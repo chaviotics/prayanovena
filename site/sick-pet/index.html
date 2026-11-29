@@ -501,7 +501,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.markdone,.donenote,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -875,6 +875,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   var state = load(); if (!state || typeof state !== "object") state = {};
   state.done = Array.isArray(state.done) ? state.done : [];
   state.on = state.on && typeof state.on === "object" ? state.on : {};   /* the date each day was prayed (days ticked before Nov 2026 have none) */
+  if (typeof state.start !== "string" || !/^\d{4}-\d\d-\d\d$/.test(state.start)) state.start = null;
   var $ = function(id){ return document.getElementById(id); };
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -925,10 +926,10 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }
   function facts(){
-    var today = todayISO(), open = [], last = null, lastDay = null, todayCount = 0, first = null;
+    var today = todayISO(), open = [], last = null, lastDay = null, todayCount = 0, first = null, undated = false;
     for (var k = 1; k <= 9; k++){
       if (!isDone(k)){ open.push(k); continue; }
-      var d = state.on[k]; if (!d) continue;
+      var d = state.on[k]; if (typeof d !== "string"){ undated = true; continue; }
       if (d === today) todayCount++;
       if (!last || d >= last){ last = d; lastDay = k; }
       if (!first || d < first) first = d;
@@ -940,7 +941,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     /* a dated novena (Christmas: "endsOn": "12-24") keeps its fixed last day; others have no deadline */
     var target = ENDS_ON ? (state.start || today).slice(0, 4) + "-" + ENDS_ON : null;
     return {today:today, count:count, open:open, next:open[0] || null, plan:plan, finish:finish, future:future,
-            last:last, lastDay:lastDay, first:first || state.start, todayCount:todayCount,
+            last:last, lastDay:lastDay, first:(undated || !first) && state.start && (!first || state.start < first) ? state.start : first, todayCount:todayCount,
             behind:target && open.length ? daysBetween(target, finish) : 0, target:target,
             gap:last ? daysBetween(last, today) : 0,
             now:!future && !todayCount && open.length && (count || state.start) ? open[0] : null};   /* the day marked "today" */
@@ -1051,10 +1052,11 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     $("prevBtn").disabled = sel === 1; $("prevBtn").innerHTML = '<span aria-hidden="true">‹ </span>' + (sel > 1 ? "Day " + (sel-1) : "");
     $("nextBtn").disabled = sel === 9; $("nextBtn").innerHTML = (sel < 9 ? "Day " + (sel+1) : "") + '<span aria-hidden="true"> ›</span>';
     /* the start row: one "Choose a start date" link before starting; afterwards just when it began, and Start over */
-    $("startText").textContent = count === 9 && f.first ? "Prayed " + fmt(f.first) + " – " + fmt(f.last) : count ? (f.first ? "Began " + fmt(f.first) : "") : state.start ? "Begins " + fmt(state.start) : (picking ? "" : "Beginning on another day?");
+    $("startText").textContent = count === 9 ? (f.first && f.last ? "Prayed " + fmt(f.first) + " – " + fmt(f.last) : "") : count ? (f.first ? "Began " + fmt(f.first) : "")
+      : state.start ? (state.start > f.today ? "Begins " : "Planned for ") + fmt(state.start) : (picking ? "" : "Beginning on another day?");
     $("pickWrap").hidden = !(picking && !count);
     $("pickStart").hidden = count > 0 || picking; $("pickStart").textContent = state.start ? "Change" : "Choose a start date";
-    $("beginNow").hidden = !(state.start && !count && !picking);
+    $("beginNow").hidden = !(f.future && !picking);
     $("startDate").value = state.start || ""; $("startDate").min = f.today;
     $("resetAll").hidden = !count;
     if (!armT) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
@@ -1120,17 +1122,26 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     save(state); render();
     toast(state.done.length === 9 ? "All 9 days prayed. Thanks be to God." : "Day " + sel + " prayed. God bless you.");
   });
-  $("startDate").addEventListener("change", function(e){ state.start = e.target.value || null; if (state.start) picking = false; save(state); sel = suggested(); render(); });
+  /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
+  $("startDate").addEventListener("change", function(e){
+    var v = e.target.value, t = todayISO();
+    if (!v || v < t || v > addDays(t, 366)) return;
+    state.start = v; save(state); sel = suggested(); render();
+  });
+  $("startDate").addEventListener("blur", function(){ if (picking && state.start){ picking = false; render();
+    setTimeout(function(){ var a = document.activeElement; if (!a || a === document.body) $("pickStart").focus(); }, 0); } });
   $("pickStart").addEventListener("click", function(){ picking = true; render(); try{ $("startDate").focus(); }catch(e){} });
   $("cancelPick").addEventListener("click", function(){ picking = false; render(); $("pickStart").focus(); });
   $("beginNow").addEventListener("click", function(){ state.start = null; save(state); sel = suggested(); render(); $("pickStart").focus(); });
+  /* the button that was pressed hides itself, so keep keyboard and screen-reader users on the open day's button */
+  function focusDay(){ chips.some(function(c){ if (c.classList.contains("sel") && c.offsetParent){ c.focus(); return true; } }); }
   /* "Start again from Day 1" (after a long gap) or "Back to Day N" (when another day is open) */
   $("altBtn").addEventListener("click", function(){
     var f = facts();
-    if (!(f.gap >= 8 && sel === f.next)){ choose(f.next); return; }
+    if (!(f.gap >= 8 && sel === f.next)){ choose(f.next); focusDay(); return; }
     if (!armR){ armR = setTimeout(function(){ armR = null; render(); }, 3500); render(); toast("Tap again to start from Day 1.", 3500); return; }
     clearTimeout(armR); armR = null;
-    state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Starting again from Day 1. Your intention is kept.");
+    state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
   $("resetAll").addEventListener("click", function(){
     var r = $("resetAll");
