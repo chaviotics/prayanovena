@@ -163,7 +163,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 @media (hover:hover){.cc a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
 /* 3 or more on a phone: a row that scrolls sideways, the next card peeking in so the row reads as more */
 @media (max-width:759px){
-  .cc-list.many{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:2px 20px 8px;scrollbar-width:none}
+  .cc-list.many{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px;padding:6px 20px 8px;margin-top:-4px;scrollbar-width:none}   /* room for the focus ring */
   .cc-list.many::-webkit-scrollbar{display:none}
   .cc-list.many .cc{flex:0 0 84%;scroll-snap-align:start}
 }
@@ -646,7 +646,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   function gapDays(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
   var STALE = 30;   /* a novena left untouched this many days leaves Continue praying (its card keeps the progress) */
   function paintCards(){
-    var started = [], cont = [], t = today();
+    var cont = [], t = today();
     cards.forEach(function(c){
       var p = c.querySelector(".prog"), go = c.querySelector(".go span");
       c.classList.remove("started"); if (p) p.textContent = ""; if (go) go.textContent = "Pray";
@@ -667,14 +667,14 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       if (n !== null && n < 1){ p.textContent = "Begins " + fmt(s.start); cont.push({c: c, kind: "soon", rank: 2, start: s.start, when: s.start}); return; }
       if (done === 0 && n === null) return;
       c.classList.add("started");
-      started.push(c);
       var day = on ? next : (n !== null && n >= 1 && n <= 9 ? n : next);   /* the novena page opens this day */
       var prayedToday = on ? last === t : list.indexOf(day) >= 0, todayDay = day;
       if (on && prayedToday){ todayDay = 0; for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0 && +d > todayDay) todayDay = +d; }
       p.textContent = done ? done + " of 9 prayed" : "Day " + n + " today";
       go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + day;
+      /* untouched: judged from the last prayed date, so only where the page keeps dates */
       var seen = last || s.start || t;
-      if (gapDays(seen, t) > STALE) return;
+      if (last && gapDays(last, t) > STALE) return;
       /* "tomorrow": the next unprayed day where the page keeps dates, else the calendar's next day */
       cont.push({c: c, kind: prayedToday ? "today" : "due", rank: prayedToday ? 1 : 0, list: list, done: done, day: day,
                  todayDay: todayDay, tomorrow: on ? next : day + 1, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
@@ -694,7 +694,12 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   function esc(x){ return String(x).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
   function paintContinue(cont){
     if (!contSec) return;
-    cont.sort(function(a, b){ return a.rank - b.rank || (a.kind === "soon" ? (a.when < b.when ? -1 : 1) : (a.when > b.when ? -1 : 1)); });
+    /* within a rank: upcoming soonest first, the rest most recently prayed first */
+    cont.sort(function(a, b){
+      var x = a.when || "", y = b.when || "";
+      return a.rank - b.rank || (x === y ? 0 : (a.kind === "soon" ? (x < y ? -1 : 1) : (x > y ? -1 : 1)));
+    });
+    var act = document.activeElement, keep = act && ccList.contains(act) ? act.getAttribute("data-slug") : null;
     ccList.innerHTML = cont.map(function(x){
       var c = x.c, slug = c.getAttribute("data-slug"), a = c.querySelector("a"), title = c.querySelector("h3").textContent,
           ic = c.querySelector(".ic use").getAttribute("href").slice(1), st, sub = "", btn, quiet = false, segs = "";
@@ -721,7 +726,9 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
         sub = inD === 1 ? "Tomorrow" : "In " + inD + " days";
         btn = "Open"; quiet = true;
       }
-      return '<li class="cc"><a href="' + esc(a.getAttribute("href")) + '" aria-labelledby="ct-' + slug + ' cs-' + slug + ' cx-' + slug + ' cg-' + slug + '">'
+      /* a day to pray opens on that day (#day-N), so the card and the page always agree */
+      var href = a.getAttribute("href") + (x.kind === "due" ? "#day-" + x.day : "");
+      return '<li class="cc"><a href="' + esc(href) + '" data-slug="' + slug + '" aria-labelledby="ct-' + slug + ' cs-' + slug + ' cx-' + slug + ' cg-' + slug + '">'
         + '<div class="row1"><span class="ic" aria-hidden="true">' + icon(ic) + '</span><div><h3 id="ct-' + slug + '">' + esc(title) + '</h3>'
         + '<p class="st" id="cs-' + slug + '">' + st + '</p></div></div>'
         + '<span class="meter" aria-hidden="true">' + segs + '</span>'
@@ -730,6 +737,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     }).join("");
     ccList.classList.toggle("many", cont.length >= 3);
     contSec.hidden = cont.length === 0;
+    if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
   paintCards();
   paintSaved();
