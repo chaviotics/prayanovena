@@ -405,6 +405,7 @@ def page(n, mode):
         # "startHint": a novena tied to dates (Christmas, Dec 16–24) says when to begin instead of "Begin on any day."
         "START_HINT": esc(n.get("startHint", START_HINT)).replace(" 10 minutes", " 10&nbsp;minutes"),
         "START_HINT_JS": json.dumps(n.get("startHint", START_HINT), ensure_ascii=False),
+        "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
         "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips,
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
