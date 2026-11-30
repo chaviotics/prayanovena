@@ -1,0 +1,14 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make rekindling-love` from `novenas/rekindling-love/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (scene) | Duccio di Buoninsegna, *The Wedding at Cana (Maestà, predella)*, 1308–11. Commons `Duccio di Buoninsegna - Wedding at Cana - WGA06775.jpg`, 960px thumbnail; day crop [0, 0.02, 0.6, 0.489] | Artist died c. 1318; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art) |
+| day2.webp, day2_full.webp | Day 2 (stretch) | Andrei Rublev, *The Trinity*, 1412 (Genesis 18). Commons `Angelsatmamre-trinity-rublev-1410.jpg`, 1280px thumbnail; day crop [0, 0.1, 1, 0.702] | Artist died 1430; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (stretch) | William West, *The Israelites Passing through the Wilderness, Preceded by the Pillar of Light*, 1845 (Exodus 13:21). Commons `William West (b.c.1793-1861) - The Israelites Passing through the Wilderness, Preceded by the Pillar of Light - K4234 - Bristol City Museum ^ Art Gallery.jpg`, 960px thumbnail; day crop [0.2, 0.05, 0.9, 0.803] | Artist died 1861; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (stretch) | Gerbrand van den Eeckhout, *Joseph and His Brothers*, 1657 (Genesis 45). Commons `Gerbrand van den Eeckhout - Josef and his brothers - Google Art Project.jpg`, 1920px thumbnail; day crop [0.35, 0.06, 0.95, 0.46] | Artist died 1674; faithful photo of a 2D work (Commons: public domain, Google Art Project) |
+| day5.webp, day5_full.webp | Day 5 (names) | Vincent van Gogh, *The Red Vineyard*, 1888. Commons `Vincent van Gogh - Red Vineyard at Arles (1888).jpg`, 1920px thumbnail; day crop [0.2, 0.2, 0.9, 0.859] | Artist died 1890; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (stretch) | Rogier van der Weyden, *The Visitation*, 1435–40 (Luke 1:39–56). Commons `Rogier van der Weyden - Visitation - WGA25716.jpg`, original file; day crop [0, 0.22, 1, 0.66] | Artist died 1464; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | Jan van der Venne, *Saint Paul with Saints Aquila and Priscilla*, 1616–51 (Acts 18:1–3). Commons `Jan van de Venne - Saint Paul with Saints Aquila and Priscilla.jpg`, 1920px thumbnail; day crop [0.05, 0.0, 0.9, 0.993] | Artist died c. 1651; faithful photo of a 2D work (Commons: CC0) |
+| day9.webp, day9_full.webp | Day 9 (practice) | Jean-Baptiste-Siméon Chardin, *The Prayer before Meal*, 1744. Commons `Jean Siméon Chardin - The Prayer before Meal - WGA04770.jpg`, 960px thumbnail; day crop [0, 0.22, 1, 0.8] | Artist died 1779; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art) |

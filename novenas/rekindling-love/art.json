@@ -1,0 +1,154 @@
+{
+  "days": [
+    {
+      "file": "Duccio di Buoninsegna - Wedding at Cana - WGA06775.jpg",
+      "width": 960,
+      "crop": [
+        0,
+        0.02,
+        0.6,
+        0.489
+      ],
+      "kind": "scene",
+      "artist": "Duccio di Buoninsegna",
+      "title": "The Wedding at Cana (Maestà, predella)",
+      "year": "1308–11",
+      "place": "",
+      "alt": "Mary sits at the wedding table beside Jesus and the guests, while servants pour into the large jars.",
+      "look": "Look again at Mary, turned toward her Son at the crowded table. What is the empty place in your love that you could name to Him without being afraid?",
+      "license": "Artist died c. 1318; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
+    },
+    {
+      "file": "Angelsatmamre-trinity-rublev-1410.jpg",
+      "width": 1280,
+      "crop": [
+        0,
+        0.1,
+        1,
+        0.702
+      ],
+      "kind": "stretch",
+      "artist": "Andrei Rublev",
+      "title": "The Trinity",
+      "year": "1412",
+      "place": "",
+      "passage": "Genesis 18",
+      "alt": "Three angels sit around a table with a chalice, their heads bowed toward one another in quiet love.",
+      "look": "Look again at the three heads inclined toward one another around the one cup. Where does the love between you and the one you love draw its life?",
+      "license": "Artist died 1430; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "William West (b.c.1793-1861) - The Israelites Passing through the Wilderness, Preceded by the Pillar of Light - K4234 - Bristol City Museum ^ Art Gallery.jpg",
+      "width": 960,
+      "crop": [
+        0.2,
+        0.05,
+        0.9,
+        0.803
+      ],
+      "kind": "stretch",
+      "artist": "William West",
+      "title": "The Israelites Passing through the Wilderness, Preceded by the Pillar of Light",
+      "year": "1845",
+      "place": "",
+      "passage": "Exodus 13:21",
+      "alt": "A shaft of light stands over a rocky desert valley as the Israelites travel through it.",
+      "look": "Look again at the narrow path and the light standing over it. What did the first steps of your love look like, and what would it be to follow that light again?",
+      "license": "Artist died 1861; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Gerbrand van den Eeckhout - Josef and his brothers - Google Art Project.jpg",
+      "width": 1920,
+      "crop": [
+        0.35,
+        0.06,
+        0.95,
+        0.46
+      ],
+      "kind": "stretch",
+      "artist": "Gerbrand van den Eeckhout",
+      "title": "Joseph and His Brothers",
+      "year": "1657",
+      "place": "",
+      "passage": "Genesis 45",
+      "alt": "Joseph, richly dressed, embraces his brother Benjamin while the other brothers kneel around them.",
+      "look": "Look again at Joseph holding his brother close. What small tender word or gesture could you offer today instead of keeping a hurt?",
+      "license": "Artist died 1674; faithful photo of a 2D work (Commons: public domain, Google Art Project)"
+    },
+    {
+      "file": "Vincent van Gogh - Red Vineyard at Arles (1888).jpg",
+      "width": 1920,
+      "crop": [
+        0.2,
+        0.2,
+        0.9,
+        0.859
+      ],
+      "kind": "names",
+      "artist": "Vincent van Gogh",
+      "title": "The Red Vineyard",
+      "year": "1888",
+      "place": "",
+      "alt": "Workers move among the rows of a vineyard in red and gold light, with a sun low over the fields.",
+      "look": "Look again at the rows of vines and the people working among them. What little fox has slipped into your vineyard, and what would it take to catch it today?",
+      "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Rogier van der Weyden - Visitation - WGA25716.jpg",
+      "width": 0,
+      "crop": [
+        0,
+        0.22,
+        1,
+        0.66
+      ],
+      "kind": "stretch",
+      "artist": "Rogier van der Weyden",
+      "title": "The Visitation",
+      "year": "1435–40",
+      "place": "",
+      "passage": "Luke 1:39–56",
+      "alt": "Mary and Elizabeth greet one another with a gentle embrace on a country road.",
+      "look": "Look again at the two women meeting each other so gently. How could you show honor to the one you love in some small, ordinary way today?",
+      "license": "Artist died 1464; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
+    },
+    null,
+    {
+      "file": "Jan van de Venne - Saint Paul with Saints Aquila and Priscilla.jpg",
+      "width": 1920,
+      "crop": [
+        0.05,
+        0.0,
+        0.9,
+        0.993
+      ],
+      "kind": "stretch",
+      "artist": "Jan van der Venne",
+      "title": "Saint Paul with Saints Aquila and Priscilla",
+      "year": "1616–51",
+      "place": "",
+      "passage": "Acts 18:1–3",
+      "alt": "Paul sits writing in a workshop while Priscilla spins at her wheel and Aquila works at a loom behind her.",
+      "look": "Look again at the shared workshop, each one busy yet in the same room. What shared purpose could draw the two of you side by side again?",
+      "license": "Artist died c. 1651; faithful photo of a 2D work (Commons: CC0)"
+    },
+    {
+      "file": "Jean Siméon Chardin - The Prayer before Meal - WGA04770.jpg",
+      "width": 960,
+      "crop": [
+        0,
+        0.22,
+        1,
+        0.8
+      ],
+      "kind": "practice",
+      "artist": "Jean-Baptiste-Siméon Chardin",
+      "title": "The Prayer before Meal",
+      "year": "1744",
+      "place": "",
+      "alt": "A mother sets a table while a little girl folds her hands to say grace and another child waits at the table.",
+      "look": "Look again at the small hands folded before the meal. For what, and for whom, will you say thank you today?",
+      "license": "Artist died 1779; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
+    }
+  ]
+}

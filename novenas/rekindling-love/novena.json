@@ -1,0 +1,219 @@
+{
+ "slug": "rekindling-love",
+ "storageKey": "novena-rekindling-love",
+ "status": "published",
+ "order": 25,
+ "category": "love-friendship",
+ "title": "Novena for Rekindling Love in a Relationship",
+ "cardTitle": "Rekindling Love",
+ "icon": "fire",
+ "barTitle": "Rekindling Love",
+ "barShort": "Rekindle Love",
+ "kicker": "9 days of prayer to renew a tired love",
+ "card": "For couples, dating, engaged or married, whose love has grown tired or distant: 9 days asking God to rekindle tenderness and joy.",
+ "ogDescription": "9 days of prayer to rekindle love in a relationship, through Our Lady, Sts. Louis & Zélie, Priscilla & Aquila.",
+ "description": "A 9-day Catholic novena to rekindle love in a relationship, through Mary, Cause of Our Joy, Sts. Louis and Zélie Martin, and Sts. Priscilla and Aquila.",
+ "keywords": [
+  "rekindle love",
+  "rekindling love",
+  "relationship",
+  "marriage",
+  "marriage problems",
+  "distant relationship",
+  "love grown cold",
+  "lost spark",
+  "spark",
+  "romance",
+  "tired marriage",
+  "couples",
+  "dating",
+  "engaged",
+  "boyfriend",
+  "girlfriend",
+  "husband",
+  "wife",
+  "reconnect",
+  "forgiveness",
+  "tenderness",
+  "pag-ibig",
+  "relasyon",
+  "mag-asawa",
+  "cause of our joy",
+  "st. louis martin",
+  "st. zélie martin",
+  "louis and zelie martin",
+  "priscilla and aquila",
+  "wedding at cana"
+ ],
+ "ogSaints": [
+  "zelie",
+  "louis"
+ ],
+ "epigraph": {
+  "text": "Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert.",
+  "ref": "Isaiah 43:19"
+ },
+ "closingVerse": {
+  "text": "Love bears all things, believes all things, hopes all things, endures all things.",
+  "ref": "1 Corinthians 13:7"
+ },
+ "printTitle": [
+  "Novena for Rekindling",
+  "Love in a Relationship"
+ ],
+ "printClosing": [
+  "Love bears all things, believes all things,",
+  "hopes all things, endures all things."
+ ],
+ "saints": [
+  {
+   "id": "louis-zelie",
+   "name": "Sts. Louis & Zélie Martin",
+   "dates": "1823–1894 & 1831–1877",
+   "feast": "Feast · Jul 12",
+   "patron": "Husband & wife, canonized together 2015",
+   "bio": "Louis, a watchmaker, and Zélie, a lacemaker, married in Alençon, France, in 1858. Louis later gave up his own trade to help run her lace business. Parents of St. Thérèse.",
+   "alt": "Photographs: Louis Martin and Zélie Martin, side by side, 19th century",
+   "openingRole": "who loved each other through joys and sorrows"
+  },
+  {
+   "id": "priscilla-aquila",
+   "name": "Sts. Priscilla & Aquila",
+   "dates": "1st century",
+   "feast": "Feast · Jul 8",
+   "patron": "Married coworkers of St. Paul",
+   "bio": "Jewish tentmakers, husband and wife. Forced from Rome under Claudius, they took St. Paul into their home and work at Corinth, taught Apollos together, and hosted a church in their house.",
+   "alt": "Etching: Sts. Aquila and Priscilla at work making a tent, by Jacques Callot",
+   "openingRole": "who worked and served side by side"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Mary, Cause of Our Joy"
+  },
+  {
+   "img": "louis-zelie",
+   "text": "Sts. Louis and Zélie Martin"
+  },
+  {
+   "img": "priscilla-aquila",
+   "text": "Sts. Priscilla and Aquila"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You are the source of all love. You see how our love has grown tired, distant or routine, and how much we long for it to be warm again. We do not ask You to bring back the past, but to make our love new. Today we ask Mary, Cause of Our Joy; Sts. Louis and Zélie Martin, who loved each other through joys and sorrows; and Sts. Priscilla and Aquila, who worked and served side by side, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, at Cana You gave new wine when the wine ran out. Renew the love You have given us, teach us to choose each other every day, and keep our hearts close to Yours.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If you can, go to Confession and attend Mass during these 9 days, together if possible. Pair prayer with action: plan regular, unhurried time together, such as a weekly date, and consider a Catholic couples’ retreat or a marriage enrichment weekend. Couples’ counseling is a wise step, not a failure. This novena is not a call to stay in a relationship that harms you: if there is abuse or fear, seek safety and talk to a priest, a counselor or someone you trust."
+  },
+  {
+   "h": "Alone or together",
+   "p": "You can pray this novena with the one you love or on your own for both of you, keeping the “we”. Feelings rise and fall, and a dry season is not a failure; love is also a choice made again each day (Day&nbsp;6). If you are dating or engaged, these days may also bring clarity about the road ahead (Day&nbsp;7). If you are married, they ask how to love each other better now."
+  }
+ ],
+ "intentionPlaceholder": "Write the name of the one you love, and the graces you ask: tenderness, patience, joy.",
+ "icons": [
+  "wine",
+  "heart",
+  "flower",
+  "hand-heart",
+  "paw-print",
+  "calendar-check",
+  "compass",
+  "users",
+  "sun-horizon"
+ ],
+ "credits": "Images: Jacques Callot, <em>Saints Aquila and Priscilla of Rome</em>, 1632–36, Rijksmuseum · Louis Martin and Zélie Martin, photographs, 19th century, via the Carmel of Lisieux archives · Giotto, <em>The Wedding at Cana</em>, about 1305, Scrovegni Chapel, Padua. Public domain.",
+ "days": [
+  {
+   "title": "When the Wine Runs Out",
+   "ref": "John 2:1–3",
+   "verse": "On the third day there was a marriage at Cana in Galilee, and the mother of Jesus was there; Jesus also was invited to the marriage, with his disciples. When the wine failed, the mother of Jesus said to him, “They have no wine.”",
+   "refl": "At a wedding in Cana the wine ran out, and Mary noticed before anyone asked. She did not hide the problem or blame anyone; she simply told her Son, “They have no wine.” Many couples know that moment. Love that once felt full can grow tired, distant or routine, and no one quite knows when it happened. We begin these nine days by saying it honestly to Jesus, without shame and without blame: something has run low between us, and we need His help.",
+   "more": "The wine running out was not the end of the wedding at Cana. A tired love is not a sign that God has left a relationship, or that it was a mistake. Dry seasons come to many couples who love each other and love God. Mary, Cause of Our Joy, notices what is missing in our hearts and homes, and she still brings it to her Son, trusting Him to do what is best.",
+   "prayer": "Lord Jesus, You came to the wedding at Cana and cared about the joy of a newly married couple. We bring You our love as it is today: tired in places, distant in others, more routine than we want it to be. We do not hide it, and we do not blame each other. Mary, Cause of Our Joy, you noticed when the wine ran out; notice what has run low in us, and bring it to your Son, who knows what we need.",
+   "step": "Tell God honestly, aloud or on paper, what has run low in your relationship, without blaming anyone."
+  },
+  {
+   "title": "Love Begins in God",
+   "ref": "1 John 4:7–8",
+   "verse": "Beloved, let us love one another; for love is of God, and he who loves is born of God and knows God. He who does not love does not know God; for God is love.",
+   "refl": "St. John says that “love is of God.” Our love for each other does not begin with us; it is drawn from God, who is love. When love grows thin, we often try harder on our own strength, or wait for the other person to change first. John points us back to the source. We cannot give what we have not first received. Today we ask God to fill our own hearts again, so that we have something to give the one we love.",
+   "more": "Later in the same letter John writes, “We love, because he first loved us” (1 John 4:19). Before we loved each other, God loved each of us. The Church teaches that the intimate community of life and love in marriage was established by the Creator (CCC 1603). Whether we are married or still on the way, our love is His gift before it is our work, and He can fill us again.",
+   "prayer": "God our Father, You are love, and every true love comes from You. We confess that we have tried to love on our own strength, and our strength has run thin. Fill our hearts again with Your love, so that we can give it to each other freely. Where we wait for the other to change first, make us willing to begin. Let our love for each other grow from Your love for us, and lead us both closer to You.",
+   "step": "Spend five quiet minutes thanking God for loving you first, then pray by name for the one you love."
+  },
+  {
+   "title": "Remembering Our First Love",
+   "ref": "Jeremiah 2:2",
+   "verse": "Go and proclaim in the hearing of Jerusalem, Thus says the LORD, I remember the devotion of your youth, your love as a bride, how you followed me in the wilderness, in a land not sown.",
+   "refl": "Through Jeremiah, God recalls the early days of His people: “the devotion of your youth, your love as a bride.” God does not forget how love began, and He invites us to remember too. We can think back to how we met, what first drew us to each other, the long talks and small kindnesses that once came so easily. Remembering is not living in the past. It helps us see the one we love with fresh eyes, as the person we chose.",
+   "more": "In Revelation, the Lord asks a church that had abandoned the love it had at first to remember, and to do again the works it did at first (Revelation 2:4–5). The same wisdom fits a couple. Feelings often follow small acts more than the other way around: a note, a walk, a question asked with real interest, a meal without phones. We cannot force the past to return, but we can begin again.",
+   "prayer": "Lord, You remember the love of Your people when it was young. Help us to remember too: how we met, what we first loved in each other, and the joy we once found so easily. Thank You for those early days and for every good gift since. Give us fresh eyes to see the one we love as You see them, and the humility to do again the small things we did at first.",
+   "step": "Share one memory from your early days together, or write it down, and do one small thing you used to do at first."
+  },
+  {
+   "title": "Tender & Kind",
+   "ref": "Ephesians 4:31–32",
+   "verse": "Let all bitterness and wrath and anger and clamor and slander be put away from you, with all malice, and be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you.",
+   "refl": "St. Paul names what poisons love: bitterness, wrath, anger, clamor, slander and malice. Then he names what heals it: “be kind to one another, tenderhearted.” Tenderness is not only a feeling; it lives in words and small gestures. A gentle tone instead of a sharp one, a thank-you, a hand on the shoulder, a real question about the other’s day. Over time, small unkindnesses can harden a heart. Small kindnesses, practiced daily, can help soften it again.",
+   "more": "St. Zélie Martin led a crowded life. She ran her own lace business in Alençon and was the mother of nine children. Yet when she and Louis were apart, the letters she wrote to him were full of warm affection. Her tenderness was not saved for quiet days; it was woven into busy, ordinary ones. Kindness can find room in our busiest week too, in a message, a word or a small gesture.",
+   "prayer": "Lord Jesus, You are gentle and humble of heart. Take from us the bitterness, sharp words and quiet resentments that wound our love. Make us kind to each other, tenderhearted and quick to forgive. Teach us tenderness in small things: a gentle word, a thank-you, a touch, a moment of real attention. St. Zélie Martin, who wrote to her husband with warm affection, pray for us, that we may love each other with tender hearts.",
+   "step": "Do one small, tender thing for the one you love today: a kind note, a thank-you, a gentle word."
+  },
+  {
+   "title": "The Little Foxes",
+   "ref": "Song of Solomon 2:15",
+   "verse": "Catch us the foxes, the little foxes, that spoil the vineyards, for our vineyards are in blossom.",
+   "refl": "In the Song of Solomon, the lovers ask for help to catch “the little foxes, that spoil the vineyards.” It is rarely one great betrayal that wears love down. More often it is little things: a habit that irritates, a hurt never mentioned, a promise forgotten, a word said in haste and never taken back. Each one is small. Together they can spoil a vineyard in blossom. Today we ask God to show us, gently and honestly, the little foxes in our own love.",
+   "more": "St. Peter writes, “Above all hold unfailing your love for one another, since love covers a multitude of sins” (1 Peter 4:8). Covering does not mean pretending nothing happened. It means naming a hurt calmly, asking forgiveness for our own part, and letting the rest go. Some hurts need a longer conversation, or help from a priest or counselor. Many small ones simply need a humble “I’m sorry.”",
+   "prayer": "Lord, You see the small things that have worn down our love: hurts we never mentioned, habits that irritate, words said in haste. Show us the little foxes in our hearts and in our home. Give us the courage to name our hurts gently, the humility to ask forgiveness for our own part, and the generosity to forgive. Let love cover what can be covered, and give us wisdom about what needs to be spoken.",
+   "step": "Ask forgiveness for one small hurt you have caused, and let go of one small hurt you have been holding."
+  },
+  {
+   "title": "Choosing Each Other Again",
+   "ref": "Romans 12:9–10",
+   "verse": "Let love be genuine; hate what is evil, hold fast to what is good; love one another with brotherly affection; outdo one another in showing honor.",
+   "refl": "St. Paul writes, “Let love be genuine,” and then asks for something we can do: “outdo one another in showing honor.” Genuine love is not only a feeling that comes and goes. It is also a choice, made again each day, to put the other first: to listen, to notice, to speak well of them. Feelings rise and fall, and a dry season is not a failure. Warmth often follows faithful choices, though not always, and not on our timetable. Today we choose each other again.",
+   "more": "St. Louis Martin was a skilled watchmaker with his own trade in Alençon. Yet he gave it up to help Zélie run her lace business. It was a quiet, practical choice that honored her gifts and her work. The Church speaks of spouses growing in communion through day-to-day fidelity to their promise (CCC 1644). Love is chosen again and again in ordinary decisions like this one.",
+   "prayer": "Lord, You chose us before we ever chose You, and You keep choosing us. Teach us to choose each other again today: to listen, to notice, and to outdo one another in showing honor. When feelings are slow, make our love genuine in what we do. For those of us who are married, renew the tenderness of our married love and the gift of ourselves to each other. St. Louis Martin, who set aside his own work for his wife, pray for us.",
+   "step": "Do one thing today that puts the one you love first, and tell them one thing you honor in them."
+  },
+  {
+   "title": "Wisdom for the Road Ahead",
+   "ref": "James 1:5",
+   "verse": "If any of you lacks wisdom, let him ask God, who gives to all men generously and without reproaching, and it will be given him.",
+   "refl": "St. James tells us that God gives wisdom “to all men generously and without reproaching.” We do not have to know everything about the road ahead; we only have to ask. Every couple faces questions about time, priorities, family and faith, and some are hard to see clearly when love feels tired. James invites us to bring them to God without fear of being scolded, trusting that He will give the light we need for the next step.",
+   "more": "If we are dating or engaged, this is a time of discernment toward marriage. A fading spark may call for renewed effort, or it may be a signal worth listening to; prayer, honest conversation and good counsel help us tell which. If we are married, our covenant is for life, and the question is how to love each other better now. Either way, we ask for clarity and the courage to follow it.",
+   "prayer": "Holy Spirit, giver of wisdom, we ask You for light on the road ahead. Where we are confused, give us clarity. Where we are afraid, give us courage. If we are dating or engaged, help us see honestly where You are leading us. If we are married, show us how to love each other better in the life we share. Free us from rash decisions and from fear, and guide each step we take.",
+   "step": "Ask God for wisdom about one question in your relationship, then talk it over with each other or with someone you trust."
+  },
+  {
+   "title": "Side by Side",
+   "ref": "Acts 18:26",
+   "verse": "He began to speak boldly in the synagogue; but when Priscilla and Aquila heard him, they took him and expounded to him the way of God more accurately.",
+   "refl": "Priscilla and Aquila heard Apollos preaching boldly in the synagogue and saw that he needed to know more, so together they took him aside and taught him “the way of God more accurately.” Their love looked outward. A couple can grow so focused on what is wrong between them that they forget to look up. A shared purpose can renew love: serving at church, helping a neighbor, welcoming friends to the table, working side by side for something beyond ourselves.",
+   "more": "Scripture always mentions them together. They were tentmakers who took St. Paul into their home and their work (Acts 18:1–3). Paul later wrote that they “risked their necks for my life,” and he greeted “the church in their house” (Romans 16:3–5). Their marriage was a shared mission, open to others. Finding even one small way to serve together can draw us closer than we expect.",
+   "prayer": "Lord, You gave Priscilla and Aquila a love that looked outward, working, welcoming and teaching side by side. Lift our eyes beyond our own troubles. Show us one way to serve You together, at home, in our parish or among our neighbors, and let a shared purpose draw us closer. Make our home a place of welcome. Sts. Priscilla and Aquila, pray for us, that we may grow closer as we work together for Your kingdom.",
+   "step": "Choose one small way to serve together this week: help a neighbor, invite a friend to dinner, or volunteer at church."
+  },
+  {
+   "title": "Gratitude & Trust in God’s Will",
+   "ref": "1 Thessalonians 5:16–18",
+   "verse": "Rejoice always, pray constantly, give thanks in all circumstances; for this is the will of God in Christ Jesus for you.",
+   "refl": "St. Paul asks us to “give thanks in all circumstances,” not only when everything feels right. We end these nine days with thanks for the one we love, for the love God has already given us, and for every small sign of renewal along the way. We do not know exactly how or when God will answer our prayer. With Mary, Cause of Our Joy, St. Louis and St. Zélie Martin, and Sts. Priscilla and Aquila, we place our love in His hands.",
+   "more": "Looking back, we may notice small graces: a kind word, a laugh shared, an apology, a quiet evening, a prayer said together. Some days may still have felt dry, and that too can be offered to God. Love that keeps choosing, thanking and forgiving is love at work, even when feelings lag behind. Our story is not finished, and it rests in the hands of a faithful God.",
+   "prayer": "Lord, on this ninth day we thank You for the one we love and for every grace of these nine days, seen and unseen. Thank you, Mary, Cause of Our Joy, St. Louis and St. Zélie Martin, and Sts. Priscilla and Aquila, for carrying our prayers to Jesus. We place our love, our hopes and our future in Your hands. Keep renewing what You have begun in us, and let Your will be done.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}
