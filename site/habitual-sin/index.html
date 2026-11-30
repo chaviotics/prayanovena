@@ -134,6 +134,17 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
 .heronote[open] summary svg{transform:rotate(180deg)}
 .heronote p{margin:0;padding:2px 16px 14px;font-size:calc(17px * var(--scale));line-height:1.5}
+/* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed.
+   Under the today card on phones and tablets, so "Pray Day 1" stays above the day bar; under the title on desktop */
+.fit{margin:16px 0 8px;background:var(--wash);border-radius:12px;padding:14px 18px 6px}
+.fit[hidden]{display:none}
+.fit p{margin:0;line-height:1.45;font-size:calc(16px * var(--scale))}
+.fit-for{color:var(--ink)}
+.fit .fit-alt{margin-top:10px;color:var(--muted)}
+.fit-alt a{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:-4px;padding:0 4px;color:var(--wine);text-decoration:none}
+.fit-alt a span{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+.fit-alt a:hover span,.fit-alt a:focus-visible span{text-decoration-color:currentColor}
+.fit-alt a .i{font-size:18px;color:var(--gold);flex:none}
 
 /* ---- today card ---- */
 .today{margin:24px 0 8px;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:20px 20px 18px}
@@ -446,7 +457,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .wrap{max-width:1120px;padding:0 40px}
   .days,.flow,.today .cta,.hero .cross{display:none}
   /* the page is a grid: the sidebar on the left, and the title opens the prayer column like a book page */
-  main.wrap{display:grid;grid-template-columns:300px minmax(0,660px);grid-template-areas:"side hero" "side col" "side close";column-gap:64px;justify-content:center;align-items:start}
+  main.wrap{display:grid;grid-template-columns:300px minmax(0,660px);grid-template-areas:"side hero" "side fit" "side col" "side close";column-gap:64px;justify-content:center;align-items:start}
   .layout{display:contents}
   /* the sidebar never scrolls on its own: when it is taller than the window it moves with the page and stops when
      its top or bottom edge comes into view (script below sets --side-top), so there is no second scrollbar */
@@ -463,6 +474,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
   .epi .cite{margin-top:6px}
   .heronote{grid-row:6;margin:22px 0 0;max-width:none}
+  .fit{grid-area:fit;margin:0 0 32px}
   .today{margin:0;padding:18px 18px 14px}
   .today-top{gap:14px}
   .daynum{font-size:52px;min-width:44px}
@@ -509,7 +521,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.fit,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -1037,6 +1049,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
       else plan = "Ends " + fmt(f.finish) + ".";
     }
     $("tStatus").textContent = st;
+    if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;
     $("beginLabel").textContent = done ? "Pray Day " + sel + " again" : "Pray Day " + sel;

@@ -20,6 +20,7 @@ BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "check", "calendar-chec
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
 MARIAN_MEMORARE = PRAYERS["memorare"]
+TELL_APART = json.load(open(os.path.join(ROOT, "novenas", "tell_apart.json"), encoding="utf-8"))  # similar novenas told apart (see its "_how")
 
 
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -306,6 +307,24 @@ def art_parts(n, mode):
             "ART_VIEWER": viewer, "HOW_PICTURE": how}
 
 
+def tell_apart(n, mode):
+    """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and a link to the other one
+    (after the today card on phones and tablets, under the title on desktop)"""
+    t = TELL_APART.get(n["slug"])
+    if not t:
+        return ""
+    alts = []
+    for a in t["see"]:
+        other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
+        back = any(b["slug"] == n["slug"] for b in TELL_APART.get(a["slug"], {}).get("see", []))
+        assert other.get("status") == "published" and back, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
+        name = "Novena for " + (other.get("cardTitle") or re.sub(r"^Novena for (the )?", "", other["title"]))
+        href = ("../%s/index.html" if mode == "site" else SITE_URL + "/%s/") % a["slug"]
+        alts.append('<p class="fit-alt">%s <a href="%s"><span>%s</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p>'
+                    % (esc(a["ask"]), href, esc(name)))
+    return '\n  <div class="fit" id="fit"><p class="fit-for">%s</p>%s</div>' % (esc(t["for"]), "".join(alts))
+
+
 def scripture(t):
     """escape, and show the divine name LORD in small caps as the RSV prints it"""
     return esc(t).replace("LORD", '<span class="sc">Lord</span>')
@@ -395,7 +414,7 @@ def page(n, mode):
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
         "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
-        "FACES": faces, "DAY1_TITLE": esc(n["days"][0]["title"]),
+        "FACES": faces, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
         "DAY1_VERSE": verse_html(n["days"][0]["verse"]), "DAY1_REF": esc(n["days"][0]["ref"]), "DAY1_REFL": esc(n["days"][0]["refl"]),
         "DAY_LIST": "\n".join(
@@ -416,7 +435,7 @@ def page(n, mode):
         "CLOSE_REF": esc(n["closingVerse"]["ref"]),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
-        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else [])
+        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else [])
                          + (INSTALL_ICONS + ["bookmark-simple", "bookmark-simple-fill"] if mode == "site" else [])),
         "INSTALL_OFFER": INSTALL_OFFER if mode == "site" else "",
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
