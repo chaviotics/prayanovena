@@ -23,10 +23,7 @@ import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON_URL = "https://images.weserv.nl/?url=api.iconify.design/ph/{}.svg%3Fcolor%3D%252394702A%26height%3D96&output=png"
-MARIAN_MEMORARE = ("Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to your protection, "
-                   "implored your help, or sought your intercession was left unaided. Inspired by this confidence, I fly unto you, "
-                   "O Virgin of virgins, my Mother. To you do I come; before you I stand, sinful and sorrowful. O Mother of the Word "
-                   "Incarnate, despise not my petitions, but in your mercy hear and answer me.")
+MARIAN_MEMORARE = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))["memorare"]
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 
 

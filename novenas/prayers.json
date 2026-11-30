@@ -1,0 +1,9 @@
+{
+ "_how": "The fixed prayers every novena shares, stored once: build.py puts them in every page, print_pdf.py in every PDF. To change one: edit it here (plain text, no Amen, no HTML; the templates add those), run python3 tools/print_pdf.py only for signOfTheCross, comeHolySpirit or memorare (it remakes every novena's PDF; the PDFs name the other three but don't print them; the retired print-*.html layouts other than print-flow6 keep their own copies), then python3 tools/build.py. Check with git diff site/ and pdftotext, not screenshots. Wording changes need Chav's approval first.",
+ "signOfTheCross": "In the name of the Father, and of the Son, and of the Holy Spirit.",
+ "comeHolySpirit": "Come, Holy Spirit, fill the hearts of Your faithful and kindle in them the fire of Your love.",
+ "ourFather": "Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.",
+ "hailMary": "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death.",
+ "gloryBe": "Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end.",
+ "memorare": "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to your protection, implored your help, or sought your intercession was left unaided. Inspired by this confidence, I fly unto you, O Virgin of virgins, my Mother. To you do I come; before you I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in your mercy hear and answer me."
+}

@@ -18,10 +18,8 @@ ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
 BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "book-open", "paper-plane-tilt", "printer",
               "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
-MARIAN_MEMORARE = ("Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to your protection, "
-                   "implored your help, or sought your intercession was left unaided. Inspired by this confidence, I fly unto you, "
-                   "O Virgin of virgins, my Mother. To you do I come; before you I stand, sinful and sorrowful. O Mother of the Word "
-                   "Incarnate, despise not my petitions, but in your mercy hear and answer me.")
+PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
+MARIAN_MEMORARE = PRAYERS["memorare"]
 
 
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -408,6 +406,8 @@ def page(n, mode):
         "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
         "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips,
+        "SIGN_OF_THE_CROSS": esc(PRAYERS["signOfTheCross"]), "COME_HOLY_SPIRIT": esc(PRAYERS["comeHolySpirit"]),
+        "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
         "CLOSE_REF": esc(n["closingVerse"]["ref"]),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
@@ -438,9 +438,13 @@ def pdf_path(n):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from print_pdf import print_version, VERSIONS
     made = json.loads(read(VERSIONS)).get(n["slug"]) if os.path.exists(VERSIONS) else None
-    if made != print_version(n["slug"]):
+    if made != print_version(n["slug"]) and n["slug"] not in STALE_PDFS:  # once per novena (this runs 3 times per page)
+        STALE_PDFS.add(n["slug"])
         print("WARNING: %s PDF is out of date; run python3 tools/print_pdf.py %s" % (n["slug"], n["slug"]))
     return p
+
+
+STALE_PDFS = set()
 
 
 def print_link(n, mode):

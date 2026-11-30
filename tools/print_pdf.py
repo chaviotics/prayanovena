@@ -46,7 +46,11 @@ def print_version(slug):
     for p in (os.path.join(ROOT, "novenas", slug, "novena.json"), os.path.join(ROOT, "templates", LAYOUTS[SITE_LAYOUT][0]),
               os.path.abspath(__file__), os.path.join(ROOT, "tools", "print_render.js")):
         h.update(open(p, "rb").read())
+    h.update(json.dumps([build.PRAYERS[k] for k in PRINTED_PRAYERS]).encode())  # only the shared prayers print shows
     return h.hexdigest()[:12]
+
+
+PRINTED_PRAYERS = ("signOfTheCross", "comeHolySpirit", "memorare")  # novenas/prayers.json; the Our Father, Hail Mary and Glory Be are only named
 
 
 def fonts_css():
@@ -254,6 +258,7 @@ def fill(n, size, layout="classic", tips_at="end", saints_at=(2, 2, 0), notes_pa
         "OPENING_PRAYER": esc(n["openingPrayer"]), "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]),
         "MEMORARE_TITLE": "Memorare" if mem.get("to") == "Mary" else "Memorare to " + esc(mem["to"]),
         "MEMORARE_TEXT": esc(MARIAN_MEMORARE if mem.get("to") == "Mary" and not mem.get("text") else mem["text"]),
+        "SIGN_OF_THE_CROSS": esc(build.PRAYERS["signOfTheCross"]), "COME_HOLY_SPIRIT": esc(build.PRAYERS["comeHolySpirit"]),
         "TIP_COLS": str(min(len(n["tips"]), 3)), "DAYS": "\n".join(days), "DAY_PAGES": day_pages, "FLOW_TIPS": flow_tips, "CLOSE1": scripture(c1), "CLOSE2": scripture(c2), "CLOSE_REF": esc(n["closingVerse"]["ref"]),
     }
     t = open(os.path.join(ROOT, "templates", LAYOUTS[layout][0]), encoding="utf-8").read()
