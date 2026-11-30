@@ -465,17 +465,16 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       if (n !== null && n < 1){ p.textContent = "Begins " + fmt(s.start); cont.push({c: c, kind: "soon", rank: 2, start: s.start, when: s.start}); return; }
       if (done === 0 && n === null) return;
       c.classList.add("started");
-      var day = on ? next : (n !== null && n >= 1 && n <= 9 ? n : next);   /* the novena page opens this day */
-      var prayedToday = on ? last === t : list.indexOf(day) >= 0, todayDay = day;
-      if (on && prayedToday){ todayDay = 0; for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0 && +d > todayDay) todayDay = +d; }
-      p.textContent = done ? done + " of 9 prayed" : "Day " + n + " today";
-      go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + day;
-      /* untouched: judged from the last prayed date, so only where the page keeps dates */
+      /* progress, not the calendar: the novena page opens the next unprayed day, however many days have passed */
+      var day = next, prayedToday = last === t, todayDay = 0;
+      if (prayedToday) for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0 && +d > todayDay) todayDay = +d;
+      p.textContent = done ? done + " of 9 prayed" : "Day 1 today";
+      go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + next;
+      /* untouched: judged from the last prayed date (older progress has none, so it stays) */
       var seen = last || s.start || t;
       if (last && gapDays(last, t) > STALE) return;
-      /* "tomorrow": the next unprayed day where the page keeps dates, else the calendar's next day */
       cont.push({c: c, kind: prayedToday ? "today" : "due", rank: prayedToday ? 1 : 0, list: list, done: done, day: day,
-                 todayDay: todayDay, tomorrow: on ? next : day + 1, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
+                 todayDay: todayDay, tomorrow: next, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
     });
     paintContinue(cont);
     /* the list: saved novenas first (newest saved first), then the rest in the library's order. Novenas in progress
