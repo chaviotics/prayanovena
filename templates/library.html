@@ -415,9 +415,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       if (done === 0 && n === null) return;
       c.classList.add("started");
       started.push(c);
-      var day = n !== null && n >= 1 && n <= 9 ? n : next;   /* the novena page opens this day */
-      p.textContent = done ? done + " of 9 prayed" : "Day " + n + " today";
-      go.textContent = list.indexOf(day) >= 0 ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + day;
+      /* progress, not the calendar: the novena page opens the next unprayed day, however many days have passed */
+      var on = s.on && typeof s.on === "object" ? s.on : {}, t = today(), prayedToday = false;
+      for (var j in on) if (on[j] === t && list.indexOf(+j) >= 0) prayedToday = true;
+      p.textContent = done ? done + " of 9 prayed" : "Day 1 today";
+      go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + next;
     });
     /* first the novenas in progress, then the saved ones (newest saved first), then the rest in the library's order,
        so a returning visitor finds theirs at once */
