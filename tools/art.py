@@ -148,11 +148,14 @@ def make(slug, only=None):
         kb = [os.path.getsize(os.path.join(out, f)) // 1024 for f in ("day%d.webp" % i, "day%d_full.webp" % i)]
         print("day", i, "%d KB + %d KB" % tuple(kb), a["artist"], "-", a["title"])
         rows.append(row(i, a))
+    c = load(slug).get("card")
     md = os.path.join(out, "images.md")  # keep the library card's row (tools/art.py card)
     rows += [l for l in (open(md, encoding="utf-8").read().splitlines() if os.path.exists(md) else []) if l.startswith("| card.webp")]
     with open(md, "w", encoding="utf-8") as f:
         f.write("# Day pictures (app only, all public domain)\n\nMade by `tools/art.py make %s` from `novenas/%s/art.json`.\n\n"
                 "| Files | Used for | Work | Why public domain |\n|---|---|---|---|\n" % (slug, slug) + "\n".join(rows) + "\n")
+    if c and not c.get("from") and (not only or c["day"] in only):
+        card(slug)  # the card is cut from a day picture, so it follows that day
 
 
 def card(slug):
