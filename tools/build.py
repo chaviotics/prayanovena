@@ -353,6 +353,20 @@ def page(n, mode):
         return "img/%s.jpg" % name
 
     faces = "".join('<img src="%s" alt="">' % src(s["id"] + "_face") for s in n["saints"])
+    # the cover: the library card's painting across the top of the page, the saints' faces on its lower edge (app only)
+    card = os.path.join(ROOT, "novenas", slug, "art", "card.webp")
+    a = art_data(slug)
+    if a and a.get("card") and os.path.exists(card):
+        if mode == "artifact":
+            with open(card, "rb") as f:
+                csrc = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
+        else:
+            csrc = "art/card.webp"  # the same file as the library card, so it is usually already cached
+        cover = ('    <div class="cover" aria-hidden="true"><img class="cover-img" src="%s" alt="" width="720" height="360" fetchpriority="high">'
+                 '<div class="faces">%s</div></div>\n' % (csrc, faces))
+    else:
+        cover = ""
+    faces_row = '    <div class="faces" aria-hidden="true">%s</div>\n' % faces  # hidden while the cover shows
     litany = "\n".join(
         '          <p>%s%s, <span class="resp">pray for us.</span></p>' % (
             ('<img class="av" src="%s" alt="">' % src(l["img"] + "_face")) if l.get("img") else
@@ -414,7 +428,7 @@ def page(n, mode):
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
         "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
-        "FACES": faces, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
+        "COVER": cover, "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
         "DAY1_VERSE": verse_html(n["days"][0]["verse"]), "DAY1_REF": esc(n["days"][0]["ref"]), "DAY1_REFL": esc(n["days"][0]["refl"]),
         "DAY_LIST": "\n".join(
