@@ -1,0 +1,88 @@
+{
+ "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line and a link to the other (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
+ "peace-in-the-family": {
+  "for": "For a home under strain, where people still live together and talk but keep clashing.",
+  "see": [
+   {
+    "slug": "family-reconciliation",
+    "ask": "Is the hurt older, or have you stopped talking?"
+   }
+  ]
+ },
+ "family-reconciliation": {
+  "for": "For family hurt that has lasted: someone you no longer speak to, a betrayal, years of coldness.",
+  "see": [
+   {
+    "slug": "peace-in-the-family",
+    "ask": "Do you still talk, but keep clashing at home?"
+   }
+  ]
+ },
+ "finding-love": {
+  "for": "For anyone hoping to meet someone to share life with.",
+  "see": [
+   {
+    "slug": "unrequited-love",
+    "ask": "Do you already love someone who does not love you back?"
+   }
+  ]
+ },
+ "unrequited-love": {
+  "for": "For anyone who loves someone who does not love them back.",
+  "see": [
+   {
+    "slug": "finding-love",
+    "ask": "Still hoping to meet someone, with no one in particular yet?"
+   }
+  ]
+ },
+ "life-decisions": {
+  "for": "For anyone facing a real choice: what to study, where to go, what work to take.",
+  "see": [
+   {
+    "slug": "feeling-lost",
+    "ask": "No choice in front of you, just feeling lost or adrift?"
+   }
+  ]
+ },
+ "feeling-lost": {
+  "for": "For anyone who feels adrift or empty, unsure what their life is for.",
+  "see": [
+   {
+    "slug": "life-decisions",
+    "ask": "Facing a particular choice, like a course, a move or a job?"
+   },
+   {
+    "slug": "spiritual-dryness",
+    "ask": "Is it your prayer that feels empty, more than your life?"
+   }
+  ]
+ },
+ "spiritual-dryness": {
+  "for": "For anyone whose faith is still there, but whose prayer feels empty and God seems far.",
+  "see": [
+   {
+    "slug": "feeling-lost",
+    "ask": "Is it your whole life that feels aimless, not only prayer?"
+   }
+  ]
+ },
+ "serving-in-ministry": {
+  "for": "For anyone getting ready to serve: the nerves, the pressure and the many things to do.",
+  "see": [
+   {
+    "slug": "weary-servants",
+    "ask": "Worn out, or hurt by the community you serve?"
+   }
+  ]
+ },
+ "weary-servants": {
+  "for": "For anyone who serves and is burned out or hurt, not just busy.",
+  "see": [
+   {
+    "slug": "serving-in-ministry",
+    "ask": "Nervous or stretched before a big event?"
+   }
+  ]
+ }
+}
