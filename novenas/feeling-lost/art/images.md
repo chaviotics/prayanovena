@@ -1,0 +1,15 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make feeling-lost` from `novenas/feeling-lost/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (stretch) | Heinrich Hofmann, *Christ and the Rich Young Ruler*, 1889, Riverside Church, New York (Mark 10). Commons `Hoffman-ChristAndTheRichYoungRuler.jpg`, 960px thumbnail; day crop [0.1, 0.03, 0.85, 0.742] | Artist died 1911; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (scene) | James Tissot, *The Good Shepherd*, c. 1886–94, Brooklyn Museum. Commons `Brooklyn Museum - The Good Shepherd (Le bon pasteur) - James Tissot - overall.jpg`, 960px thumbnail; day crop [0, 0.07, 1, 0.472] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (scene) | Carl Bloch, *Christ the Consoler*. Commons `Christ The Consolator.jpg`, 960px thumbnail; day crop [0, 0.16, 0.88, 0.656] | Artist died 1890; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (stretch) | William Holman Hunt, *The Light of the World*, 1904 (Revelation 3:20). Commons `Light of the World Hunt.jpg`, 1280px thumbnail; day crop [0.1, 0.27, 0.9, 0.642] | Artist died 1910; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (stretch) | Gabriel von Max, *The Raising of the Daughter of Jairus*, 1881, Walters Art Museum (Luke 8). Commons `Gabriel Max - The Raising of the Daughter of Jairus - Walters 37170.jpg`, original file; day crop [0.2, 0.1, 0.8, 0.665] | Artist died 1915; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (scene) | Duccio di Buoninsegna, *The Last Supper (Maestà, back)*, 1308–11. Commons `Duccio di Buoninsegna - Last Supper - WGA06786.jpg`, 960px thumbnail; day crop [0, 0.065, 1, 0.935] | Artist died c. 1318; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (practice) | David Teniers the Younger, *The Works of Mercy*, 1640s. Commons `David Teniers (II) - The Works of Mercy - WGA22084.jpg`, 1280px thumbnail; day crop [0.08, 0.3, 0.63, 0.88] | Artist died 1690; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | James Tissot, *The Good Samaritan*, c. 1886–94, Brooklyn Museum (Luke 10). Commons `Brooklyn Museum - The Good Samaritan (Le bon samaritain) - James Tissot.jpg`, original file; day crop [0, 0.45, 1, 0.892] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (names) | Barthélemy d’Eyck (Master of the Aix Annunciation), *The Prophet Jeremiah*, c. 1445, Royal Museums of Fine Arts of Belgium, Brussels. Commons `Master Of The Aix Annunciation - The Prophet Jeremiah - WGA14509.jpg`, 960px thumbnail; day crop [0, 0.2, 1, 0.627] | Artist died c. 1476; faithful photo of a 2D work (Commons: public domain) |

@@ -1,0 +1,170 @@
+{
+ "days": [
+  {
+   "file": "Hoffman-ChristAndTheRichYoungRuler.jpg",
+   "width": 960,
+   "crop": [
+    0.1,
+    0.03,
+    0.85,
+    0.7424
+   ],
+   "kind": "stretch",
+   "artist": "Heinrich Hofmann",
+   "title": "Christ and the Rich Young Ruler",
+   "year": "1889",
+   "place": "Riverside Church, New York",
+   "passage": "Mark 10",
+   "alt": "A young man in a rich cloak and jeweled cap stands before Jesus, who speaks to him with an open hand.",
+   "look": "Look again at the young man’s rich cloak and the way he stands apart. He had great possessions and asked Jesus about eternal life, but went away sorrowful. What have you been holding that has not filled you?",
+   "license": "Artist died 1911; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Brooklyn Museum - The Good Shepherd (Le bon pasteur) - James Tissot - overall.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.07,
+    1,
+    0.47182
+   ],
+   "kind": "scene",
+   "artist": "James Tissot",
+   "title": "The Good Shepherd",
+   "year": "c. 1886–94",
+   "place": "Brooklyn Museum",
+   "alt": "A shepherd climbs a rocky hillside with a lost sheep lying across his shoulders.",
+   "look": "Look again at the sheep across the shepherd’s shoulders, and at the steep rocks he has climbed to reach it. What would it be like to be carried?",
+   "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Christ The Consolator.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.16,
+    0.88,
+    0.6562
+   ],
+   "kind": "scene",
+   "artist": "Carl Bloch",
+   "title": "Christ the Consoler",
+   "year": "",
+   "place": "",
+   "alt": "Christ stands with his arms open among tired, bowed people who kneel and lean toward him.",
+   "look": "Look again at the open arms of Christ and the weary faces turned toward him. What would you set down if you came closer?",
+   "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Light of the World Hunt.jpg",
+   "width": 1280,
+   "crop": [
+    0.1,
+    0.27,
+    0.9,
+    0.6423
+   ],
+   "kind": "stretch",
+   "artist": "William Holman Hunt",
+   "title": "The Light of the World",
+   "year": "1904",
+   "place": "",
+   "passage": "Revelation 3:20",
+   "alt": "Christ in a robe and crown, holding a lantern, stands at a closed and overgrown door at night.",
+   "look": "Look again at the lantern in his hand, glowing in the dark. Here Jesus knocks and waits at a door that has no handle on his side. What small light do you need today?",
+   "license": "Artist died 1910; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Gabriel Max - The Raising of the Daughter of Jairus - Walters 37170.jpg",
+   "width": 0,
+   "crop": [
+    0.2,
+    0.1,
+    0.8,
+    0.665
+   ],
+   "kind": "stretch",
+   "artist": "Gabriel von Max",
+   "title": "The Raising of the Daughter of Jairus",
+   "year": "1881",
+   "place": "Walters Art Museum",
+   "passage": "Luke 8",
+   "alt": "A girl in white sits up in bed and reaches toward Jesus, who takes her hand out of the shadows.",
+   "look": "Look again at the girl’s face and her hand reaching into the light. Jairus’s daughter had died, and Jesus took her by the hand and said, “Child, arise.” What in you might be ready to wake?",
+   "license": "Artist died 1915; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Duccio di Buoninsegna - Last Supper - WGA06786.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.065,
+    1,
+    0.935
+   ],
+   "kind": "scene",
+   "artist": "Duccio di Buoninsegna",
+   "title": "The Last Supper (Maestà, back)",
+   "year": "1308–11",
+   "place": "",
+   "alt": "Jesus sits at table with his disciples, one of them leaning against him, while the others look toward him.",
+   "look": "Look again at the disciples turned toward Jesus, asking him where he is going. What would you ask him about your own way?",
+   "license": "Artist died c. 1318; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "David Teniers (II) - The Works of Mercy - WGA22084.jpg",
+   "width": 1280,
+   "crop": [
+    0.08,
+    0.3,
+    0.63,
+    0.88
+   ],
+   "kind": "practice",
+   "artist": "David Teniers the Younger",
+   "title": "The Works of Mercy",
+   "year": "1640s",
+   "place": "",
+   "alt": "Villagers hand out bread and drink to poor people gathered around a table, with a mother and child in front.",
+   "look": "Look again at the hands passing out bread, and at the mother and child waiting in front. Who might be near enough for you to help this week?",
+   "license": "Artist died 1690; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Brooklyn Museum - The Good Samaritan (Le bon samaritain) - James Tissot.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0.45,
+    1,
+    0.8924
+   ],
+   "kind": "stretch",
+   "artist": "James Tissot",
+   "title": "The Good Samaritan",
+   "year": "c. 1886–94",
+   "place": "Brooklyn Museum",
+   "passage": "Luke 10",
+   "alt": "A traveler kneels in a rocky ravine and lifts a wounded man from the ground.",
+   "look": "Look again at the traveler bending down to raise the fallen man. A Samaritan stopped for a beaten stranger whom a priest and a Levite had passed by. Who has lifted you, and whom could you lift?",
+   "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Master Of The Aix Annunciation - The Prophet Jeremiah - WGA14509.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.2,
+    1,
+    0.6275
+   ],
+   "kind": "names",
+   "artist": "Barthélemy d’Eyck (Master of the Aix Annunciation)",
+   "title": "The Prophet Jeremiah",
+   "year": "c. 1445",
+   "place": "Royal Museums of Fine Arts of Belgium, Brussels",
+   "alt": "The prophet Jeremiah in a red robe stands in a niche reading from an open book.",
+   "look": "Look again at the prophet reading quietly, as if listening for a word. What would you like to hear God say to you?",
+   "license": "Artist died c. 1476; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ]
+}
