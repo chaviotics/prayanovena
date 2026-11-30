@@ -127,6 +127,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .cite{display:block;font-style:normal;font-size:calc(11.5px * var(--scale));letter-spacing:.12em;color:var(--muted);margin-top:4px;text-transform:uppercase}
 .faces{display:flex;justify-content:center;gap:10px;margin:20px 0 0}
 .faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--frame)}
+/* an optional question a reader may have before Day 1 ("heroNote" in novena.json), closed by default so "Pray Day 1" stays near the top */
+.heronote{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;text-align:left}
+.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3}
+.heronote summary::-webkit-details-marker{display:none}
+.heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
+.heronote[open] summary svg{transform:rotate(180deg)}
+.heronote p{margin:0;padding:2px 16px 14px;font-size:calc(17px * var(--scale));line-height:1.5}
 
 /* ---- today card ---- */
 .today{margin:24px 0 8px;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:20px 20px 18px}
@@ -455,6 +462,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .sub{grid-column:2;grid-row:4;font-size:20px;margin:0}
   .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
   .epi .cite{margin-top:6px}
+  .heronote{grid-row:6;margin:22px 0 0;max-width:none}
   .today{margin:0;padding:18px 18px 14px}
   .today-top{gap:14px}
   .daynum{font-size:52px;min-width:44px}
