@@ -15,7 +15,7 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
 ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
-BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "check", "caret-down", "footprints", "hands-praying", "arrow-left", "book-open", "paper-plane-tilt", "printer",
+BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "book-open", "paper-plane-tilt", "printer",
               "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
@@ -403,6 +403,7 @@ def page(n, mode):
         # "startHint": a novena tied to dates (Christmas, Dec 16–24) says when to begin instead of "Begin on any day."
         "START_HINT": esc(n.get("startHint", START_HINT)).replace(" 10 minutes", " 10&nbsp;minutes"),
         "START_HINT_JS": json.dumps(n.get("startHint", START_HINT), ensure_ascii=False),
+        "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
         "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips,
         "SIGN_OF_THE_CROSS": esc(PRAYERS["signOfTheCross"]), "COME_HOLY_SPIRIT": esc(PRAYERS["comeHolySpirit"]),
