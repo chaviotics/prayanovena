@@ -127,12 +127,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .cite{display:block;font-style:normal;font-size:calc(11.5px * var(--scale));letter-spacing:.12em;color:var(--muted);margin-top:4px;text-transform:uppercase}
 .faces{display:flex;justify-content:center;gap:10px;margin:20px 0 0}
 .faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--frame)}
-/* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed */
-.fit{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;padding:14px 18px 6px;text-align:left}
+/* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed.
+   Under the today card on phones and tablets, so "Pray Day 1" stays above the day bar; under the title on desktop */
+.fit{margin:16px 0 8px;background:var(--wash);border-radius:12px;padding:14px 18px 6px}
 .fit[hidden]{display:none}
 .fit p{margin:0;line-height:1.45;font-size:calc(16px * var(--scale))}
 .fit-for{color:var(--ink)}
-.fit-alt{margin-top:10px !important;color:var(--muted)}
+.fit .fit-alt{margin-top:10px;color:var(--muted)}
 .fit-alt a{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:-4px;padding:0 4px;color:var(--wine);text-decoration:none}
 .fit-alt a span{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
 .fit-alt a:hover span,.fit-alt a:focus-visible span{text-decoration-color:currentColor}
@@ -449,7 +450,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .wrap{max-width:1120px;padding:0 40px}
   .days,.flow,.today .cta,.hero .cross{display:none}
   /* the page is a grid: the sidebar on the left, and the title opens the prayer column like a book page */
-  main.wrap{display:grid;grid-template-columns:300px minmax(0,660px);grid-template-areas:"side hero" "side col" "side close";column-gap:64px;justify-content:center;align-items:start}
+  main.wrap{display:grid;grid-template-columns:300px minmax(0,660px);grid-template-areas:"side hero" "side fit" "side col" "side close";column-gap:64px;justify-content:center;align-items:start}
   .layout{display:contents}
   /* the sidebar never scrolls on its own: when it is taller than the window it moves with the page and stops when
      its top or bottom edge comes into view (script below sets --side-top), so there is no second scrollbar */
@@ -465,7 +466,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .sub{grid-column:2;grid-row:4;font-size:20px;margin:0}
   .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
   .epi .cite{margin-top:6px}
-  .fit{grid-row:6;margin:22px 0 0;max-width:none}
+  .fit{grid-area:fit;margin:0 0 32px}
   .today{margin:0;padding:18px 18px 14px}
   .today-top{gap:14px}
   .daynum{font-size:52px;min-width:44px}
@@ -549,7 +550,6 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     <p class="sub">through the intercession of<br><span class="l2"><span class="nb">St. Raphael</span>, <span class="nb">St. Louis Martin</span> <span class="nb">&amp; St. Zélie Martin</span></span></p>
     <p class="epi">“Many waters cannot quench love, neither can floods drown it.”<span class="cite">Song of Solomon 8:7</span></p>
     <div class="faces" aria-hidden="true"><img src="img/raphael_face.jpg" alt=""><img src="img/louis_face.jpg" alt=""><img src="img/zelie_face.jpg" alt=""></div>
-    <div class="fit" id="fit"><p class="fit-for">For anyone hoping to meet someone to share life with.</p><p class="fit-alt">Do you already love someone who does not love you back? <a href="../unrequited-love/index.html"><span>Novena for When Love Is Not Returned</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p></div>
   </div>
 
   <div class="layout">
@@ -592,6 +592,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     </ul>
   </nav>
   </aside>
+  <div class="fit" id="fit"><p class="fit-for">For anyone hoping to meet someone to share life with.</p><p class="fit-alt">Do you already love someone who does not love you back? <a href="../unrequited-love/index.html"><span>Novena for When Love Is Not Returned</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p></div>
   <div class="col">
 
   <section id="prayer" aria-labelledby="prayHead">

@@ -1,11 +1,11 @@
 {
  "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line and a link to the other (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
  "peace-in-the-family": {
-  "for": "For a home under strain, where people still live together and talk but keep clashing.",
+  "for": "For a family under strain, where people still talk but keep clashing.",
   "see": [
    {
     "slug": "family-reconciliation",
-    "ask": "Is the hurt older, or have you stopped talking?"
+    "ask": "Has the hurt lasted for years, or have you stopped speaking?"
    }
   ]
  },
@@ -14,7 +14,7 @@
   "see": [
    {
     "slug": "peace-in-the-family",
-    "ask": "Do you still talk, but keep clashing at home?"
+    "ask": "Do you still talk, but keep clashing?"
    }
   ]
  },
@@ -32,16 +32,16 @@
   "see": [
    {
     "slug": "finding-love",
-    "ask": "Still hoping to meet someone, with no one in particular yet?"
+    "ask": "Hoping to meet someone, with no one in particular in mind?"
    }
   ]
  },
  "life-decisions": {
-  "for": "For anyone facing a real choice: what to study, where to go, what work to take.",
+  "for": "For anyone facing a big choice: what to study, where to go, what work to take.",
   "see": [
    {
     "slug": "feeling-lost",
-    "ask": "No choice in front of you, just feeling lost or adrift?"
+    "ask": "No particular choice to make, but feeling lost or adrift?"
    }
   ]
  },
@@ -77,7 +77,7 @@
   ]
  },
  "weary-servants": {
-  "for": "For anyone who serves and is burned out or hurt, not just busy.",
+  "for": "For anyone who serves and is worn out, hurt or running on empty.",
   "see": [
    {
     "slug": "serving-in-ministry",

@@ -308,19 +308,21 @@ def art_parts(n, mode):
 
 
 def tell_apart(n, mode):
-    """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and a link to the other one"""
+    """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and a link to the other one
+    (after the today card on phones and tablets, under the title on desktop)"""
     t = TELL_APART.get(n["slug"])
     if not t:
         return ""
     alts = []
     for a in t["see"]:
         other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
-        assert other.get("status") == "published" and a["slug"] in TELL_APART, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
+        back = any(b["slug"] == n["slug"] for b in TELL_APART.get(a["slug"], {}).get("see", []))
+        assert other.get("status") == "published" and back, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
         name = "Novena for " + (other.get("cardTitle") or re.sub(r"^Novena for (the )?", "", other["title"]))
         href = ("../%s/index.html" if mode == "site" else SITE_URL + "/%s/") % a["slug"]
         alts.append('<p class="fit-alt">%s <a href="%s"><span>%s</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p>'
                     % (esc(a["ask"]), href, esc(name)))
-    return '\n    <div class="fit" id="fit"><p class="fit-for">%s</p>%s</div>' % (esc(t["for"]), "".join(alts))
+    return '\n  <div class="fit" id="fit"><p class="fit-for">%s</p>%s</div>' % (esc(t["for"]), "".join(alts))
 
 
 def scripture(t):
