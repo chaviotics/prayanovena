@@ -597,7 +597,7 @@ def library(novenas, search=None):
         a = art_data(n["slug"])
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
-            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="288" loading="lazy" decoding="async">'
+            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" loading="lazy" decoding="async">'
                    '<span class="faces">%s</span></span>' % (n["slug"], faces))
         else:
             top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'

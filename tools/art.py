@@ -24,7 +24,7 @@ Commands:
   python3 tools/art.py fetch <slug>     download each day's source to .cache/art/ (curl; skips files already there)
   python3 tools/art.py make <slug> [N…] crop + resize into novenas/<slug>/art/day<N>.webp (720x540) and day<N>_full.webp
                                         (at most 900 wide, 1200 tall), and write novenas/<slug>/art/images.md
-  python3 tools/art.py card <slug>      the library card picture, novenas/<slug>/art/card.webp (720x288, 5:2), from "card"
+  python3 tools/art.py card <slug>      the library card picture, novenas/<slug>/art/card.webp (720x360, 2:1), from "card"
   python3 tools/art.py sheet <slug> <out.jpg>   contact sheet of the 9 day pictures, to check the crops by eye
   python3 tools/art.py meta "File name.jpg"     Commons metadata (artist, date, license, credit), to fill in art.json
   python3 tools/art.py search "query" [n]       Commons file search: name | size | date | artist | license per hit
@@ -41,7 +41,7 @@ CACHE = os.path.join(ROOT, ".cache", "art")
 UA = "pray-a-novena-build/1.0 (static site; public-domain art)"
 KINDS = ("scene", "names", "saint", "practice", "stretch")
 DAY_W, DAY_H, FULL_W, FULL_H = 720, 540, 900, 1200
-CARD_W, CARD_H = 720, 288  # the library card banner, 5:2 (Chav, 2026-11-30); the page shows it at this ratio
+CARD_W, CARD_H = 720, 360  # the library card banner, 2:1 (Chav, 2026-11-30); the page shows it at this ratio
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wm_images import thumb  # noqa: E402
@@ -159,7 +159,7 @@ def make(slug, only=None):
 
 
 def card(slug):
-    """the library card picture: a 5:2 detail of one day picture (centred on "focus", "zoom" times closer), made from the
+    """the library card picture: a 2:1 detail of one day picture (centred on "focus", "zoom" times closer), made from the
     day's 720x540 WebP, so it needs no download. A row in art/images.md names the painting."""
     from PIL import Image
     art = load(slug); c = art["card"]; src = c.get("from") or slug
