@@ -16,11 +16,15 @@ Each novena may have novenas/<slug>/art.json:
     "look":   the line after the reflection: "Look again at ... ?" about something visible in the day picture,
     "license": why it is public domain (for images.md)
   }
+  and an optional "card": the picture on the novena's library card, a detail of one day picture:
+    {"day": N, "focus": [x, y] centre of the detail as fractions of that day picture, "zoom": 1 or more,
+     "from": another slug, only when the picture comes from that novena's days}
 
 Commands:
   python3 tools/art.py fetch <slug>     download each day's source to .cache/art/ (curl; skips files already there)
   python3 tools/art.py make <slug> [N…] crop + resize into novenas/<slug>/art/day<N>.webp (720x540) and day<N>_full.webp
                                         (at most 900 wide, 1200 tall), and write novenas/<slug>/art/images.md
+  python3 tools/art.py card <slug>      the library card picture, novenas/<slug>/art/card.webp (720x288, 5:2), from "card"
   python3 tools/art.py sheet <slug> <out.jpg>   contact sheet of the 9 day pictures, to check the crops by eye
   python3 tools/art.py meta "File name.jpg"     Commons metadata (artist, date, license, credit), to fill in art.json
   python3 tools/art.py search "query" [n]       Commons file search: name | size | date | artist | license per hit
@@ -37,6 +41,7 @@ CACHE = os.path.join(ROOT, ".cache", "art")
 UA = "pray-a-novena-build/1.0 (static site; public-domain art)"
 KINDS = ("scene", "names", "saint", "practice", "stretch")
 DAY_W, DAY_H, FULL_W, FULL_H = 720, 540, 900, 1200
+CARD_W, CARD_H = 720, 288  # the library card banner, 5:2 (Chav, 2026-11-30); the page shows it at this ratio
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wm_images import thumb  # noqa: E402
@@ -74,6 +79,12 @@ def check(slug, art):
         assert a["look"].startswith("Look again at ") and a["look"].endswith("?"), (slug, "day", i, "look line")
         for f in ("day%d.webp" % i, "day%d_full.webp" % i):
             assert os.path.exists(os.path.join(ROOT, "novenas", slug, "art", f)), (slug, "missing", f, "run tools/art.py make")
+    c = art.get("card")
+    if c:
+        assert c.get("day") in range(1, 10) and len(c.get("focus", [])) == 2 and c.get("zoom", 1) >= 1, (slug, "card needs day, focus, zoom")
+        src = load(c["from"]) if c.get("from") else art
+        assert src and src["days"][c["day"] - 1], (slug, "card picture's day has no picture")
+        assert os.path.exists(os.path.join(ROOT, "novenas", slug, "art", "card.webp")), (slug, "missing card.webp", "run tools/art.py card")
     return days
 
 
@@ -137,9 +148,36 @@ def make(slug, only=None):
         kb = [os.path.getsize(os.path.join(out, f)) // 1024 for f in ("day%d.webp" % i, "day%d_full.webp" % i)]
         print("day", i, "%d KB + %d KB" % tuple(kb), a["artist"], "-", a["title"])
         rows.append(row(i, a))
-    with open(os.path.join(out, "images.md"), "w", encoding="utf-8") as f:
+    md = os.path.join(out, "images.md")  # keep the library card's row (tools/art.py card)
+    rows += [l for l in (open(md, encoding="utf-8").read().splitlines() if os.path.exists(md) else []) if l.startswith("| card.webp")]
+    with open(md, "w", encoding="utf-8") as f:
         f.write("# Day pictures (app only, all public domain)\n\nMade by `tools/art.py make %s` from `novenas/%s/art.json`.\n\n"
                 "| Files | Used for | Work | Why public domain |\n|---|---|---|---|\n" % (slug, slug) + "\n".join(rows) + "\n")
+
+
+def card(slug):
+    """the library card picture: a 5:2 detail of one day picture (centred on "focus", "zoom" times closer), made from the
+    day's 720x540 WebP, so it needs no download. A row in art/images.md names the painting."""
+    from PIL import Image
+    art = load(slug); c = art["card"]; src = c.get("from") or slug
+    a = load(src)["days"][c["day"] - 1]
+    im = Image.open(os.path.join(ROOT, "novenas", src, "art", "day%d.webp" % c["day"])).convert("RGB")
+    W, H = im.size; z = c.get("zoom", 1); ratio = CARD_W / CARD_H
+    w = W / z; h = w / ratio
+    if h > H / z:
+        h = H / z; w = h * ratio
+    fx, fy = c["focus"]
+    x = min(max(fx * W - w / 2, 0), W - w); y = min(max(fy * H - h / 2, 0), H - h)
+    out = os.path.join(ROOT, "novenas", slug, "art")
+    im.crop((round(x), round(y), round(x + w), round(y + h))).resize((CARD_W, CARD_H), Image.LANCZOS).save(
+        os.path.join(out, "card.webp"), "WEBP", quality=74, method=6)
+    md = os.path.join(out, "images.md")
+    rows = [l for l in open(md, encoding="utf-8").read().splitlines() if not l.startswith("| card.webp")]
+    rows.append("| card.webp | Library card | Detail of %s, *%s*%s (%s Day %d) | %s |" % (
+        a["artist"], a["title"], ", " + a["year"] if a.get("year") else "", "this novena's" if src == slug else "`%s`" % src, c["day"], a["license"]))
+    with open(md, "w", encoding="utf-8") as f:
+        f.write("\n".join(rows) + "\n")
+    print(slug, "card.webp %d KB" % (os.path.getsize(os.path.join(out, "card.webp")) // 1024), "-", a["title"])
 
 
 def sheet(slug, dest):
@@ -257,6 +295,8 @@ if __name__ == "__main__":
         fetch(a[1])
     elif len(a) >= 2 and a[0] == "make":
         make(a[1], [int(x) for x in a[2:]] or None)
+    elif len(a) == 2 and a[0] == "card":
+        card(a[1])
     elif len(a) == 3 and a[0] == "sheet":
         sheet(a[1], a[2])
     elif len(a) == 2 and a[0] == "meta":

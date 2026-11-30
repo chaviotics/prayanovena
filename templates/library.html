@@ -103,6 +103,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .card .ic{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:21px;background:var(--paper)}
 .card .faces{display:flex;padding-left:9px}
 .card .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--sheet);margin-left:-9px;box-shadow:0 0 0 1px var(--gold);background:var(--wash)}
+/* the card picture: a 5:2 banner edge to edge across the top, the saints' faces on its lower right edge */
+.card .pic{position:relative;display:block;margin:-16px -18px 16px;aspect-ratio:5/2;background:var(--wash)}
+.card .pic>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px 13px 0 0}
+.card.started a:has(.pic){padding-top:16px}
+.card.started .pic>img{border-radius:0}
+.card .pic .faces{position:absolute;right:14px;bottom:-11px;padding-left:7px}
+.card .pic .faces img{width:30px;height:30px;margin-left:-7px}
 .card h3{font-family:var(--display);font-weight:700;font-size:calc(clamp(23px,6vw,27px) * var(--scale));line-height:1.12;color:var(--wine);margin:0 0 4px;text-wrap:balance}
 .card .through{margin:0;font-style:italic;color:var(--muted);font-size:calc(17px * var(--scale));line-height:1.35}
 .card .blurb{margin:10px 0 0;font-size:calc(17.5px * var(--scale));line-height:1.45}
@@ -217,6 +224,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
   .card a{height:100%;display:flex;flex-direction:column;padding:20px 22px 16px}
   .card.started a{padding-top:18px}
+  .card .pic{margin:-20px -22px 16px}
+  .card.started a:has(.pic){padding-top:20px}
   .card .save{left:11px;bottom:calc(12.8px * var(--scale) - 6px)}
   .card .blurb{margin-bottom:14px}
   .card .foot{margin-top:auto}
@@ -499,7 +508,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     var act = document.activeElement, keep = act && ccList.contains(act) ? act.getAttribute("data-slug") : null;
     ccList.innerHTML = cont.map(function(x){
       var c = x.c, slug = c.getAttribute("data-slug"), a = c.querySelector("a"), title = c.querySelector("h3").textContent,
-          ic = c.querySelector(".ic use").getAttribute("href").slice(1), st, sub = "", btn, quiet = false, segs = "";
+          ic = "i-" + c.getAttribute("data-icon"), st, sub = "", btn, quiet = false, segs = "";
       for (var k = 1; k <= 9; k++){
         var cls = x.kind === "finished" || (x.list && x.list.indexOf(k) >= 0) ? "on" : (x.kind === "due" && k === x.day ? "now" : "");
         segs += "<i" + (cls ? ' class="' + cls + '"' : "") + "></i>";

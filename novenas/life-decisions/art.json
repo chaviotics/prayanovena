@@ -167,5 +167,6 @@
    "look": "Look again at Mary’s raised hand as she bows her head. What would you like to give over to God today?",
    "license": "Artist died 1639; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 8, "focus": [0.5, 0.5], "zoom": 1}
 }

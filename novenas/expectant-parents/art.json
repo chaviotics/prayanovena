@@ -164,5 +164,6 @@
    "look": "Look again at Mary’s raised hand. What would your own yes to God sound like today?",
    "license": "Artist died 1519; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 7, "focus": [0.5, 0.5], "zoom": 1}
 }

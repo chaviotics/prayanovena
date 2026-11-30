@@ -168,5 +168,6 @@
    "look": "Look again at Paul's hand on the book and his far-off gaze. What do you wish to thank God for tonight?",
    "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 3, "focus": [0.5, 0.5], "zoom": 1}
 }

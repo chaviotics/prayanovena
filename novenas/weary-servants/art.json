@@ -167,5 +167,6 @@
    "look": "Look again at the shepherd resting his hand on a sheep. Can you picture yourself as the one he is gently looking after?",
    "license": "5th-century mosaic; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 1, "focus": [0.5, 0.35], "zoom": 1}
 }

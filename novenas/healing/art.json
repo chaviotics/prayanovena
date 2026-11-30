@@ -164,5 +164,6 @@
    "look": "Look again at the family kneeling in the shadow. What are you most thankful for after these nine days?",
    "license": "Rembrandt died 1669; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 7, "focus": [0.5, 0.45], "zoom": 1}
 }

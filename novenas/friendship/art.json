@@ -166,5 +166,6 @@
    "look": "Look again at Peter and Paul standing together. For which friend do you want to give thanks today?",
    "license": "Artist died 1614; faithful photo of a 2D work (Commons: public domain)"
   }
- ]
+ ],
+ "card": {"day": 9, "focus": [0.5, 0.45], "zoom": 1}
 }
