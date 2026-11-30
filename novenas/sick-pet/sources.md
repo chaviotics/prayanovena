@@ -17,6 +17,8 @@ All passages were checked by `tools/check_verses.py` against the RSVCE chapter f
 | Day 7 | Isaiah 40:11 | OK |
 | Day 8 | Psalm 34:18 | DIFF only from the source's run-together small caps ("TheLordis"); text is "The LORD is near..." |
 | Day 9 | Psalm 145:9 | DIFF only from the same small-caps quirk; text is "The LORD is good to all..." |
+| Note before Day 1 | Psalm 50:11 | OK (checked by hand against the same RSVCE file, 2026-11-30) |
+| Note before Day 1 | Matthew 12:11 | Paraphrased, not quoted (sheep lifted out of a pit on the sabbath); RSVCE file checked |
 
 Sir 38:9 and Ps 103:3 were avoided because they read as promises of healing.
 
@@ -47,7 +49,8 @@ Source short names: FM = franciscanmedia.org saint of the day; Brit = britannica
 ### Our Lady, Health of the Sick
 - "Health of the Sick" (Salus infirmorum) is an invocation of the Litany of Loreto (EWTN-litany). No date or apparition claimed.
 
-## Church teaching (paraphrased, not quoted)
+## Church teaching
+- CCC 2416 (note before Day 1, quoted): "By their mere existence they bless him and give him glory." and "the gentleness with which saints like St. Francis of Assisi or St. Philip Neri treated animals" (paraphrased). Checked word for word on vatican.va/archive/ENG0015/__P8B.HTM, 2026-11-30.
 - CCC 2416 (Day 1, tips): animals are God's creatures in His providential care; we owe them kindness.
 - CCC 2418 (Day 9, tips): love for animals must not take the affection due only to persons, nor money owed first to relieve human misery.
 - No claim is made about animals in heaven; the Church has no definitive teaching.
