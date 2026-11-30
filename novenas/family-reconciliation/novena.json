@@ -1,0 +1,242 @@
+{
+  "slug": "family-reconciliation",
+  "storageKey": "novena-family-reconciliation",
+  "status": "published",
+  "order": 26,
+  "category": "family",
+  "title": "Novena for Healing and Reconciliation in the Family",
+  "cardTitle": "Family Reconciliation",
+  "icon": "handshake",
+  "barTitle": "Family Reconciliation",
+  "barShort": "Reconciliation",
+  "kicker": "9 days of prayer to heal lasting family hurt",
+  "card": "For hurt that has lasted in a family: estrangement, betrayal or old wounds. 9 days asking God to heal, to help us forgive and to reconcile.",
+  "ogDescription": "9 days of prayer to heal lasting family hurt, through Our Lady, St. Monica, St. Elizabeth and St. Stanislaus.",
+  "description": "A 9-day Catholic novena to heal estrangement and old family wounds, through Our Lady, Undoer of Knots, St. Monica, St. Elizabeth and St. Stanislaus Kostka.",
+  "keywords": [
+    "family reconciliation",
+    "reconciliation",
+    "estrangement",
+    "estranged family",
+    "estranged parent",
+    "estranged child",
+    "estranged son",
+    "estranged daughter",
+    "estranged sibling",
+    "family rift",
+    "family wounds",
+    "healing family wounds",
+    "old wounds",
+    "betrayal",
+    "forgiveness",
+    "forgiving family",
+    "asking forgiveness",
+    "resentment",
+    "bitterness",
+    "prodigal son",
+    "elder brother",
+    "not speaking",
+    "no contact",
+    "undoer of knots",
+    "untier of knots",
+    "mary undoer of knots",
+    "st. monica",
+    "st. elizabeth of portugal",
+    "queen isabel",
+    "sibling rivalry",
+    "brothers",
+    "stanislaus kostka",
+    "st. stanislaus kostka",
+    "peacemaker",
+    "pagkakasundo",
+    "pagpapatawad",
+    "pamilya",
+    "sugat ng pamilya",
+    "magkakapatid"
+  ],
+  "ogSaints": [
+    "monica",
+    "elizabeth-portugal"
+  ],
+  "epigraph": {
+    "text": "The LORD is near to the brokenhearted, and saves the crushed in spirit.",
+    "ref": "Psalm 34:18"
+  },
+  "closingVerse": {
+    "text": "Therefore, if any one is in Christ, he is a new creation; the old has passed away, behold, the new has come.",
+    "ref": "2 Corinthians 5:17"
+  },
+  "printTitle": [
+    "Novena for Healing and",
+    "Reconciliation in the Family"
+  ],
+  "printClosing": [
+    "Therefore, if any one is in Christ, he is a new creation;",
+    "the old has passed away, behold, the new has come."
+  ],
+  "saints": [
+    {
+      "id": "monica",
+      "name": "St. Monica",
+      "dates": "c. 331–387",
+      "feast": "Feast · Aug 27",
+      "patron": "Patron of mothers & wives",
+      "bio": "Mother of St. Augustine. For years she wept and prayed for her son as he turned from the faith. For a time she kept her distance, then welcomed him back to her home and table.",
+      "alt": "Painting: St. Monica in a white veil, hands clasped in prayer, by Luis Tristán",
+      "openingRole": "who wept and prayed for years for her son"
+    },
+    {
+      "id": "elizabeth-portugal",
+      "name": "St. Elizabeth of Portugal",
+      "dates": "1271–1336",
+      "feast": "Feast · Jul 4",
+      "patron": "Known as the Peacemaker",
+      "bio": "Queen of Portugal, wife of King Denis. In 1323 she rode out between the armies of her husband and their son, and the fighting stopped. She died in 1336 while making peace once more.",
+      "alt": "Painting: St. Elizabeth of Portugal, a young queen in a small crown and a blue and gold gown, holding roses in her lifted skirt, by Francisco de Zurbarán",
+      "openingRole": "who made peace between a father and his son"
+    },
+    {
+      "id": "stanislaus-kostka",
+      "name": "St. Stanislaus Kostka",
+      "dates": "1550–1568",
+      "feast": "Feast · Nov 13",
+      "patron": "Jesuit novice",
+      "bio": "A Polish senator’s son, he was treated harshly by his brother Paul at school in Vienna for his piety. He left on foot to join the Jesuits in Rome and died a novice at 17.",
+      "alt": "Painting: St. Stanislaus Kostka, a young Jesuit in a black habit, hands joined in prayer, school of Peter Paul Rubens",
+      "openingRole": "who bore his brother’s harshness without hatred"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Our Lady, Undoer of Knots"
+    },
+    {
+      "img": "monica",
+      "text": "St. Monica"
+    },
+    {
+      "img": "elizabeth-portugal",
+      "text": "St. Elizabeth of Portugal"
+    },
+    {
+      "img": "stanislaus-kostka",
+      "text": "St. Stanislaus Kostka"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, You know the hurt that has lasted in our family: the silence and the old wounds. We cannot undo the past or change another person’s heart, but we bring it to You. Teach us to forgive and to ask forgiveness, and bring reconciliation where it is Your will. Today we ask Our Lady, Undoer of Knots, to whom we hand what is tangled; St. Monica, who prayed for years for her son; St. Elizabeth of Portugal, who made peace between a father and his son; and St. Stanislaus Kostka, who bore his brother’s harshness without hatred, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, by Your Cross You reconciled us to the Father. Heal the wounds in our family, soften every hardened heart, beginning with our own, and make us instruments of Your peace, whatever others may choose.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If you can, go to Confession and attend Mass during these 9 days. If a relative died before you made peace, ask your parish to offer a Mass for them (Day&nbsp;5). Talk with a trusted priest, counselor or family therapist: prayer goes alongside good help, never instead of it. Reconciliation also depends on the other person’s freedom; your own healing and peace are real graces even if they never change (Day&nbsp;9)."
+    },
+    {
+      "h": "If there has been abuse",
+      "p": "Forgiveness never asks anyone to return to abuse or danger, and keeping a safe distance can be wise and loving (Day&nbsp;7). The one who was hurt is never to blame. If you or someone else is unsafe, reach out now to someone you trust, your parish or the local authorities, or call emergency services."
+    }
+  ],
+  "intentionPlaceholder": "Write the names of those you long to be reconciled with, or the hurt you ask God to heal.",
+  "icons": [
+    "heart-break",
+    "plant",
+    "hand-heart",
+    "cross",
+    "church",
+    "house-line",
+    "shield-check",
+    "door-open",
+    "sun-horizon"
+  ],
+  "credits": "Images: Luis Tristán, <em>St Monica</em>, 1616, Museo del Prado · Francisco de Zurbarán, <em>Santa Isabel de Portugal</em>, c. 1635, Museo del Prado · Johann Georg Melchior Schmidtner, <em>Mary Untier of Knots</em>, c. 1700 · School of Peter Paul Rubens, <em>Hl. Stanislaus Kostka</em>, Bavarian State Painting Collections. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "Pour Out Your Heart",
+      "ref": "Psalm 62:8",
+      "verse": "Trust in him at all times, O people; / pour out your heart before him; / God is a refuge for us.",
+      "refl": "The psalmist does not ask us to tidy our feelings before we pray. He says, “pour out your heart before him.” Lasting hurt in a family is heavy: a parent, child or sibling we no longer speak to, a betrayal we cannot forget, years of coldness that have set in. Often we carry it quietly, or tell ourselves it no longer matters. We begin these nine days by telling God the truth: what happened, how it still hurts, and what we fear. He is our refuge, and He can bear all of it.",
+      "more": "The Psalms are full of such honest prayer. Another psalm says, “For my father and my mother have forsaken me, but the LORD will take me up” (Psalm 27:10). Whether we feel abandoned, wronged, or ashamed of our own part, God does not ask us to pretend. Grief and even anger, told to Him, are already prayer. Naming the hurt honestly is where healing begins, even before anything else changes.",
+      "prayer": "Heavenly Father, You know our family and everything that has happened in it. We pour out our hearts before You: the hurt we still carry, the words we cannot forget, the people we miss, and the anger we have not let go. We hide none of it from You. Be our refuge when the old pain returns. Begin Your healing in us, even where nothing yet seems to change, and teach us to trust You at all times.",
+      "step": "Write down, for God alone, what happened and how it still hurts. Then offer the page to Him in a short prayer."
+    },
+    {
+      "title": "Sown in Tears",
+      "ref": "Psalm 126:5–6",
+      "verse": "May those who sow in tears / reap with shouts of joy! / He that goes forth weeping, / bearing the seed for sowing, / shall come home with shouts of joy, / bringing his sheaves with him.",
+      "refl": "This psalm was sung by people who knew loss. It does not pretend that tears are not real; it trusts that they are not wasted. The one who “goes forth weeping, bearing the seed for sowing” keeps sowing anyway. Healing in a family is often slow. Years may pass with no reply to a letter, no call on a birthday. Our patient prayer in those years is seed in the ground. We cannot see it grow, but we can trust the God who brings growth in His own way and time.",
+      "more": "St. Monica knew such years. Her son Augustine had turned away from the faith she had taught him, and she wept and prayed for him for years. A bishop told her to leave him alone for a time and only pray for him, then sent her off with words she took as from heaven: “it is not possible that the son of these tears should perish” (Confessions 3.12). Her tears, too, were seed.",
+      "prayer": "Lord God, You see every tear we shed. We bring You the years of waiting, the unanswered calls, and the prayers that seem to fall on stone. Keep us from giving up, and keep our hearts from hardening while we wait. Through the prayers of St. Monica, who wept and prayed for her son for years, give us patient and faithful hearts, and let nothing we sow in tears be lost in Your hands.",
+      "step": "Choose one short prayer for the person you are estranged from, and pray it each day of this novena, even on days you do not feel like it."
+    },
+    {
+      "title": "Forgiven, We Forgive",
+      "ref": "Ephesians 4:31–32",
+      "verse": "Let all bitterness and wrath and anger and clamor and slander be put away from you, with all malice, and be kind to one another, tenderhearted, forgiving one another, as God in Christ forgave you.",
+      "refl": "St. Paul names what lasting hurt can grow into: bitterness, wrath, anger, clamor, slander and malice. Then he gives the reason we can let them go: “as God in Christ forgave you.” We do not forgive by gritting our teeth. We forgive because we have been forgiven first, far more than we could repay. Before we count what others owe us, we stand before the mercy God has shown us. From that mercy, slowly, comes the strength to begin forgiving those who hurt us.",
+      "more": "The Catechism teaches that we cannot forgive in our own strength. We can forgive only by sharing, through the Holy Spirit, in God’s own mercy (CCC 2842), and that such forgiveness has no limit (CCC 2845). Forgiving is not saying the wrong was small or did not matter. It is letting the mercy we have received flow through us, beginning with the bitterness we hold. It is God’s work in us before it is ours.",
+      "prayer": "Father of mercies, in Christ You have forgiven us far more than we could ever repay. Take from us the bitterness, anger and malice that have grown in us over the years. Make us kind and tenderhearted, even when it is hard. Mary, Undoer of Knots, we place in your hands the knots that resentment has pulled tight. Let the mercy we have received from God become, little by little, the mercy we can give.",
+      "step": "Make an examination of conscience, and go to Confession if you can. Receive God’s mercy for yourself before you try to give it."
+    },
+    {
+      "title": "Father, Forgive Them",
+      "ref": "Luke 23:34",
+      "verse": "And Jesus said, “Father, forgive them; for they know not what they do.”",
+      "refl": "Jesus prayed these words while the wrong was still being done to Him, not after anyone said sorry. Forgiveness does not wait until the other person deserves it or asks for it. Nor is it excusing the wrong, forgetting it, or pretending it did not hurt. Jesus did not pretend the nails were nothing; He handed those who drove them to His Father. Forgiveness is a choice of the will, made again and again, often long before our feelings follow. We can begin by praying His words.",
+      "more": "St. Stanislaus Kostka knew this choice. As a teenager at school in Vienna, he was treated harshly by his older brother Paul, who was exasperated by his piety. His early biographers say he bore it patiently, without hatred, and even served his brother in small ways. In the end he left on foot to follow God’s call. Forgiving did not mean staying under Paul’s harshness; it meant refusing to hate him.",
+      "prayer": "Lord Jesus, from the Cross You prayed for those who were hurting You. We find it hard to pray that way. Some wounds are deep, and the memories still return. Give us the grace to choose forgiveness, even when our feelings lag behind, and to choose it again each time the old pain comes back. Turn our hurt into compassion and our anger into prayer. St. Stanislaus, who bore his brother’s harshness without hatred, pray for us. Father, forgive them; and forgive us, too.",
+      "step": "Pray “Father, forgive them” for one person who hurt you, by name. If you cannot yet mean it, ask God for the desire to mean it."
+    },
+    {
+      "title": "Our Own Part",
+      "ref": "Matthew 5:23–24",
+      "verse": "So if you are offering your gift at the altar, and there remember that your brother has something against you, leave your gift there before the altar and go; first be reconciled to your brother, and then come and offer your gift.",
+      "refl": "Jesus turns our attention from what others did to what we did. If “your brother has something against you,” He says, go first and be reconciled. In most lasting family hurts, the fault is not all on one side. We may have said words we regret, kept silent when we should have spoken, or let pride keep us from the first step. Asking forgiveness can be harder than giving it. We can own our part honestly, without taking on blame that is not ours.",
+      "more": "Sometimes the person has died, and the chance to make peace seems gone. Even then, love still has something to do. From the beginning the Church has prayed for the dead, above all by offering the Mass for them (CCC 1032). In the communion of saints, our “first be reconciled” can become a Mass offered for a parent, brother or sister we never made peace with, and forgiveness given and asked in prayer.",
+      "prayer": "Lord Jesus, You ask us to leave our gift at the altar and go first to be reconciled. Show us honestly where we have wronged those in our family, and give us the humility to ask forgiveness without excuses. Where a first step would be wise, give us courage; where it would not, show us another way to love. For those who have died before we made peace, receive our prayers and grant them Your peace.",
+      "step": "Write one honest sentence of apology for any part that was yours. Decide prayerfully whether to send it, or, if they have died, ask for a Mass for them."
+    },
+    {
+      "title": "The Elder Brother",
+      "ref": "Luke 15:28–32",
+      "verse": "But he was angry and refused to go in. His father came out and entreated him, but he answered his father, ‘Lo, these many years I have served you, and I never disobeyed your command; yet you never gave me a kid, that I might make merry with my friends. But when this son of yours came, who has devoured your living with harlots, you killed for him the fatted calf!’ And he said to him, ‘Son, you are always with me, and all that is mine is yours. It was fitting to make merry and be glad, for this your brother was dead, and is alive; he was lost, and is found.’",
+      "refl": "We often stop the parable when the younger son comes home. But Jesus goes on to the elder brother, who stayed, worked, and never disobeyed, and who now stands outside, angry. He cannot even say “my brother”; he says “this son of yours.” Many family wounds look like this: years of feeling overlooked, favoritism, a sense that someone else got what we deserved. The father does not scold him. He comes out and pleads with him: “Son, you are always with me.”",
+      "more": "St. Elizabeth of Portugal saw this kind of resentment tear her own family apart. In 1323 her son Afonso, angry at his father King Denis’s favor toward a half-brother, took up arms against him. As the armies faced each other at Alvalade, near Lisbon, the queen rode out between them, and the fighting stopped. Like the father in the parable, she went out to meet the anger.",
+      "prayer": "Merciful Father, You come out to the one who stands outside, angry and hurt. Look on the old resentments in our family: the favoritism we felt, the inheritance we thought unfair, the grudges we have kept for years. Come out to us, too, and soften what has hardened. Through the prayers of St. Elizabeth of Portugal, who made peace between a father and his son, teach us to say “my brother” and “my sister” again.",
+      "step": "Name one old resentment, about money, favoritism or a past slight, and tell God honestly that you want to let it go, even if you cannot yet."
+    },
+    {
+      "title": "Guarding the Heart",
+      "ref": "Proverbs 4:23",
+      "verse": "Keep your heart with all vigilance; / for from it flow the springs of life.",
+      "refl": "Proverbs tells us to keep our hearts “with all vigilance.” Forgiveness does not mean leaving the heart unguarded. Where there has been abuse, manipulation or danger, forgiving never requires going back into harm. Wise distance can be a loving choice, and the one who was hurt is never to blame. We can let go of hatred, wish the other person well and pray for them, while keeping the limits that protect us and others. God asks us to forgive, not to put ourselves in harm’s way.",
+      "more": "St. Monica, too, kept a distance for a time. Grieved by her son’s errors, she had begun to keep away from sharing her table with him. Then, Augustine writes, she dreamed of a bright young man who told her that where she was, her son was too. After that she let him live with her and eat at her table again (Confessions 3.11). She held the distance with love, and kept the door open.",
+      "prayer": "Lord God, You ask us to guard our hearts, not to harden them. Give us wisdom to know when distance is needed, and courage to keep the limits that protect us and those in our care. Free us from hatred, even where we must stay apart. Through the prayers of St. Monica, who kept her distance with love, keep our hearts open, and show us in Your time whether, and when, the door may safely open again.",
+      "step": "If you keep a distance from someone, ask God whether it is still wise, and talk it over with a trusted priest or counselor if you are unsure."
+    },
+    {
+      "title": "When the Door Opens",
+      "ref": "Genesis 45:14–15",
+      "verse": "Then he fell upon his brother Benjamin’s neck and wept; and Benjamin wept upon his neck. And he kissed all his brothers and wept upon them; and after that his brothers talked with him.",
+      "refl": "Joseph’s brothers had sold him into slavery. Years later, when he finally made himself known to them, he wept so loudly that the Egyptians heard it. Only “after that” did his brothers talk with him. Reconciliation, when it comes, is a gift: often slow, often awkward, and wet with tears. We cannot force it, and it does not always come in this life. But we can pray for it, keep our hearts ready, and welcome even the smallest opening: a message, a visit, a few words.",
+      "more": "St. Elizabeth of Portugal gave her last strength to such an opening. In 1336, old and frail, she learned that her son, now King Afonso IV, was at war with the King of Castile, who had mistreated her granddaughter. She hurried to Estremoz, where the armies stood, to work for peace between them. The effort brought on a fever, and she died there on July 4, 1336. Her very last days were spent making peace.",
+      "prayer": "God of peace, You long to bring together what has been torn apart. If a door begins to open in our family, give us the grace to step through it gently, with humility, patience and few words. Keep us from old arguments and from demanding everything at once. Through the prayers of St. Elizabeth of Portugal, who gave her last days to making peace, make us peacemakers, and let every small step be a work of Your grace.",
+      "step": "Ask God for one small, safe opening, such as a short message, a card or a kind word, and take it only if it would bring peace."
+    },
+    {
+      "title": "Gratitude & Surrender",
+      "ref": "Genesis 50:20",
+      "verse": "As for you, you meant evil against me; but God meant it for good, to bring it about that many people should be kept alive, as they are today.",
+      "refl": "After their father died, Joseph’s brothers feared he would finally take revenge. Instead he told them, “You meant evil against me; but God meant it for good.” Joseph did not pretend the wrong was good; he called it evil. But he saw that God had brought good out of it, and the Catechism cites this very verse to show it (CCC 312). On this ninth day we give thanks for the graces of these nine days, and we place our family in God’s hands, healed or still waiting.",
+      "more": "We may end this novena with the door still closed. That is not a sign that our prayer failed or our faith was weak. Sometimes good comes late, in ways we cannot foresee: Paul Kostka, once so harsh with his brother, lived to see Stanislaus beatified in 1605 and gave testimony about his deep prayer. Whatever happens, our own healing and peace are real graces, and we trust the rest to God.",
+      "prayer": "Heavenly Father, we thank You for walking with us through these nine days: for every tear You have gathered, every hurt we have named, and every step toward forgiveness. We place our family in Your hands, those near and those far away, the living and the dead. Where reconciliation comes, we will praise You; where it has not yet come, give us peace and keep us hoping. Mary, St. Monica, St. Elizabeth and St. Stanislaus, pray for us.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}

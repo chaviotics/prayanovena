@@ -1,0 +1,15 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make family-reconciliation` from `novenas/family-reconciliation/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (stretch) | Jan Victors, *Hannah Prays in the Temple*, 1643, Dordrechts Museum (1 Samuel 1). Commons `Jan Victors - Hanna, moeder van Samuel, biddend in de tempel - DM-861-327 - Dordrechts Museum.jpg`, 960px thumbnail; day crop [0.15, 0.24, 0.85, 0.673] | Artist died 1676; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (saint) | Ary Scheffer, *Saint Augustine and Saint Monica*, 1854. Commons `Saint Augustine and Saint Monica.jpg`, 960px thumbnail; day crop [0.25, 0.14, 1, 0.577] | Artist died 1858; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (stretch) | Dirck Volckertsz. Coornhert after Maarten van Heemskerck, *The King Forgives the Servant’s Debt (Parable of the Unforgiving Servant)*, 1554, Rijksmuseum (Matthew 18:23–27). Commons `Kwijtschelding van de schuld van de knecht door de koning Gelijkenis van de ondankbare knecht (serietitel), RP-P-OB-102.479.jpg`, 1920px thumbnail; day crop [0.156, 0.279, 0.851, 0.679] | Print of 1554 (Commons: CC0, Rijksmuseum) |
+| day4.webp, day4_full.webp | Day 4 (scene) | Diego Velázquez, *Christ Crucified*, c. 1632, Museo del Prado. Commons `Cristo crucificado.jpg`, 960px thumbnail; day crop [0.29, 0.075, 0.71, 0.286] | Artist died 1660; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (practice) | Raphael, *The Mass at Bolsena*, 1511. Commons `Raphael - The Mass at Bolsena.jpg`, 1280px thumbnail; day crop [0.32, 0.22, 0.77, 0.67] | Artist died 1520; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (scene) | Rembrandt van Rijn, *The Return of the Prodigal Son*, c. 1668. Commons `Rembrandt Harmensz van Rijn - Return of the Prodigal Son - Google Art Project.jpg`, 1280px thumbnail; day crop [0.38, 0.08, 0.98, 0.425] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | William Holman Hunt, *The Light of the World*, 1904 (Revelation 3:20). Commons `Light of the World Hunt.jpg`, 1280px thumbnail; day crop [0.2, 0.62, 0.8, 0.899] | Artist died 1910; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (scene) | Providence Lithograph Company, *Joseph Forgives His Brothers*, 1907. Commons `Joseph Forgives His Brothers.jpg`, original file; day crop [0.35, 0.12, 1.0, 0.546] | Lithograph (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (stretch) | Louis-André-Gabriel Bouchet, *Joseph Recognized by His Brothers*, 1789, Musée des Beaux-Arts de Lyon (Genesis 45). Commons `BOUCHET - Joseph reconnu par ses freres, 1789.jpg`, 1280px thumbnail; day crop [0.4, 0.2, 1.0, 0.794] | Artist died 1842; faithful photo of a 2D work (Commons: public domain) |
