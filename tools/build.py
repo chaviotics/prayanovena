@@ -428,7 +428,7 @@ def page(n, mode):
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
         "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
-        "COVER": cover, "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
+        "COVER": cover, "HERO_CLASS": " has-cover" if cover else "", "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
         "DAY1_VERSE": verse_html(n["days"][0]["verse"]), "DAY1_REF": esc(n["days"][0]["ref"]), "DAY1_REFL": esc(n["days"][0]["refl"]),
         "DAY_LIST": "\n".join(

@@ -129,20 +129,22 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--frame)}
 /* the cover (a novena with a card picture): its painting edge to edge under the bar, the saints' faces on its lower edge.
    Short, and shorter on short screens, so "Pray Day 1" stays in view on a phone */
-.hero:has(.cover){padding-top:0}
-.cover{position:relative;margin:0 calc(50% - 50vw) 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
+.hero.has-cover{padding-top:0}
+.cover{position:relative;margin:0 -20px 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
 .cover-img{display:block;width:100%;height:100%;object-fit:cover}
 .cover .faces{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
 .cover .faces img{width:52px;height:52px;margin-left:-10px;border:2.5px solid var(--paper);box-shadow:0 0 0 1px var(--frame)}
-.hero:has(.cover) .cross{display:none}
-.hero:has(.cover)>.faces{display:none}   /* the faces sit on the cover instead */
+.hero.has-cover .cross{display:none}
+.hero.has-cover>.faces{display:none}   /* the faces sit on the cover instead */
+@media (max-width:420px){.cover{margin-left:-16px;margin-right:-16px}}   /* matches .wrap's narrower padding */
+@media print{.hero.has-cover>.faces{display:flex}}   /* the cover doesn't print, so the faces row does */
 @media (max-width:600px){  /* once a day is prayed, phones skip the cover so today's button is at the top (Chav, 2026-11-30) */
   .begun .cover{display:none}
-  .begun .hero:has(.cover){padding-top:22px}
-  .begun .hero:has(.cover)>.faces{display:flex}
+  .begun .hero.has-cover{padding-top:22px}
+  .begun .hero.has-cover>.faces{display:flex}
 }
 @media (min-width:601px){  /* tablets and up: a 3:1 picture within the column, so a wide screen doesn't turn it into a thin strip */
-  .hero:has(.cover){padding-top:24px}
+  .hero.has-cover{padding-top:24px}
   .cover{margin:0 0 40px;height:auto;aspect-ratio:3/1;border-radius:14px}
   .cover-img{border-radius:14px}
 }
@@ -494,11 +496,11 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .epi .cite{margin-top:6px}
   .heronote{grid-row:6;margin:22px 0 0;max-width:none}
   /* the cover heads the prayer column like a page header; the faces sit on its lower left edge, Notion style */
-  .hero:has(.cover){padding-top:32px}
+  .hero.has-cover{padding-top:32px}
   .cover{grid-row:1}
   .cover .faces{left:22px;transform:none;bottom:-28px}
   .cover .faces img{width:56px;height:56px}
-  .hero:has(.cover) .sub{grid-column:1 / -1}
+  .hero.has-cover .sub{grid-column:1 / -1}
   .fit{grid-area:fit;margin:0 0 32px}
   .today{margin:0;padding:18px 18px 14px}
   .today-top{gap:14px}
@@ -576,7 +578,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 </nav>
 
 <main class="wrap" id="top">
-  <div class="hero">
+  <div class="hero has-cover">
     <div class="cover" aria-hidden="true"><img class="cover-img" src="art/card.webp" alt="" width="720" height="360" fetchpriority="high"><div class="faces"><img src="img/francis_face.jpg" alt=""><img src="img/anthony_face.jpg" alt=""><img src="img/martin_face.jpg" alt=""></div></div>
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">9 days of prayer for a sick animal</p>
