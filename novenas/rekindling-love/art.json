@@ -150,5 +150,6 @@
       "look": "Look again at the small hands folded before the meal. For what, and for whom, will you say thank you today?",
       "license": "Artist died 1779; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
     }
-  ]
+  ],
+ "card": {"day": 1, "focus": [0.5, 0.55], "zoom": 1}
 }

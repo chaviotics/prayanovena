@@ -594,23 +594,29 @@ def library(novenas, search=None):
     for n in pub:
         icons.append(n.get("icon", "cross"))
         faces = "".join('<img src="%s/img/%s_face.jpg" alt="" width="36" height="36">' % (n["slug"], s["id"]) for s in n["saints"])
+        a = art_data(n["slug"])
+        if a and a.get("card"):
+            # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
+            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" loading="lazy" decoding="async">'
+                   '<span class="faces">%s</span></span>' % (n["slug"], faces))
+        else:
+            top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
+                   '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
         title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
         names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
         through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
         blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
         sl = n["slug"]
         cards.append(
-            '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s">'
-            '<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
-            '<div class="faces" aria-hidden="true">%s</div></div>'
-            '<h3 id="t-%s">%s</h3><p class="through">through %s</p>'
+            '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s">'
+            '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p>'
             '<p class="blurb">%s</p>'
             '<div class="foot"><p class="prog" id="p-%s"></p>'
             '<span class="go" aria-hidden="true"><span>Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
             # Save sits beside the card's link, not inside it (a button can't live in a link)
             '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], esc(search_text(n, title)), sl, sl, sl, n.get("icon", "cross"), faces, sl, esc(title), through, blurb, sl, esc(title)))
+                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), esc(search_text(n, title)), sl, sl, sl, top, sl, esc(title), through, blurb, sl, esc(title)))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:
@@ -640,7 +646,7 @@ def library(novenas, search=None):
     t = t.replace("{{CARDS}}", "\n".join(cards))
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
-    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True))
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check"] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
