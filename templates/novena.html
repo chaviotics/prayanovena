@@ -270,6 +270,21 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 .daynav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 .donenote{margin:12px 0 0;text-align:center;font-style:italic;color:var(--muted);font-size:calc(16.5px * var(--scale))}
 .donenote[hidden]{display:none}
+/* the quiet mark: a lit candle over "Come back tomorrow" / "All 9 days prayed"; its flame lights once when the day is marked */
+.litmark{display:block;width:56px;height:56px;margin:20px auto 0}
+.litmark svg{display:block;width:100%;height:100%}
+.litmark[hidden]{display:none}
+.litmark+.donenote{margin-top:6px}
+.litmark .flame{transform-origin:32px 24px}
+@media (prefers-reduced-motion:no-preference){
+  .litmark.lit .flame{animation:light 1.1s ease-out both}
+  .litmark.lit .rays{animation:rays 1.4s ease-out .5s both}
+}
+@keyframes light{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes rays{0%{opacity:0}100%{opacity:1}}
+/* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
+.saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
+.saint .also .i{font-size:16px;margin-left:6px;vertical-align:-2px}
 .daynav button{flex:1;min-height:44px;border:1px solid var(--rule);background:var(--sheet);border-radius:10px;padding:10px;cursor:pointer;font-size:calc(15.5px * min(var(--scale),1.15));color:var(--ink)}
 .daynav button:disabled{opacity:.4;cursor:default;visibility:hidden}
 .sharerow{display:flex;justify-content:center;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
@@ -395,7 +410,8 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .saint .portrait{grid-column:1;grid-row:1 / span 4;width:76px;height:95px;border-radius:38px 38px 8px 8px}
   .saint h3,.saint .meta,.saint .pat{grid-column:2}
   .saint .pat{margin-bottom:0}
-  .saint div p:last-child{grid-column:1 / -1;grid-row:5;margin-top:10px}
+  .saint div p:last-of-type{grid-column:1 / -1;grid-row:5;margin-top:10px}
+  .saint .also{grid-column:1 / -1;grid-row:6;justify-self:start}
 }
 
 /* ---- desktop: a prayer column with a sidebar ---- */
@@ -475,7 +491,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -621,6 +637,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
         <p class="rubric" style="margin-top:12px">Close with the Sign of the Cross.</p>
 <div class="todaystep"><p class="tslabel"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-footprints"/></svg>Today’s step</p><p id="dStep">{{DAY1_STEP}}</p></div>
         <button class="markdone" id="markBtn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span id="markLabel">Mark Day 1 as prayed</span></button>
+        <span class="litmark" id="litMark" hidden>{{CANDLE}}</span>
         <p class="donenote" id="doneNote" hidden></p>
         {{INSTALL_OFFER}}
         <div class="daynav">
@@ -895,7 +912,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     var dn = $("doneNote"), msg = "";
     if (done && count === 9) msg = "All 9 days prayed. Thanks be to God.";
     else if (prayedToday && f.next) msg = "Come back tomorrow for Day " + f.next + ".";
-    dn.textContent = msg; dn.hidden = !msg;
+    dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     /* the "Add to home screen" offer rides with "Come back tomorrow" (templates/install.js decides if this browser can add it) */
     var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
     chips.forEach(function(c){
@@ -952,6 +969,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     }
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     save(state); render();
+    var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
     toast(state.done.length === 9 ? "All 9 days prayed. Thanks be to God." : "Day " + sel + " prayed. God bless you.");
   });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
