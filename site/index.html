@@ -88,10 +88,10 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 @media (max-width:600px){.savedbtn>span{display:none}}
 @media (max-width:600px){.bar .name{display:none}.bar .mark{font-size:30px}#themeLabel{display:none}.iconbtn{padding:0;width:44px}}
 
-.hero{padding:28px 0 4px;text-align:center}
-.cross{color:var(--wine);font-size:48px;line-height:1}
+.hero{padding:20px 0 0;text-align:center}
+.cross{color:var(--wine);font-size:44px;line-height:1}
 .kicker{margin:10px 0 0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
-h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:10px 0 10px}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:8px 0 8px}
 .lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(18px,5vw,21px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
 
 .h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-family:var(--display);font-weight:700;font-size:calc(27px * var(--scale));color:var(--wine);margin:36px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
@@ -255,6 +255,18 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .search input::placeholder{color:var(--muted);opacity:1}
 .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
 .search input::-webkit-search-cancel-button{display:none}
+.hero .finder{margin:20px auto 0}
+.hero .search{margin:0}
+.hero .search input{height:54px;font-size:calc(17.5px * var(--scale));box-shadow:0 1px 2px rgb(42 37 33 / .04),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search .ph{font-size:calc(17.5px * var(--scale))}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .hero .search input:not(:focus){box-shadow:none}}
+:root[data-mode="dark"] .hero .search input:not(:focus){box-shadow:none}
+/* "Choose a novena" shows only under Continue praying, to part the two lists; on a first visit (and while searching)
+   the cards follow the search with just a space, and the heading stays for screen readers and the skip link */
+.cont[hidden] + #listHead,.searching #listHead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:26px}
+.searching .cont{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
 /* the hint over the box: a few example searches, once, then the plain hint (the script; still with reduce motion).
@@ -264,9 +276,9 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .search .ph.out{opacity:0}
 .search.has-v .ph{display:none}
 /* suggestions: a panel under the box while it is focused and empty (over the page, so nothing moves under a finger) */
-.filters{position:relative}
-.sugg{display:none;position:absolute;left:0;right:0;top:56px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
-.filters.sugg-on .sugg{display:flex}
+.finder{position:relative;text-align:left}
+.sugg{display:none;position:absolute;left:0;right:0;top:60px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
+.finder.sugg-on .sugg{display:flex}
 .sugg .h{flex-basis:100%;font-size:calc(14.5px * var(--scale));color:var(--muted);font-style:italic}
 .sugg button,.empty .row button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
 .sugg button:hover,.empty .row button:hover{border-color:var(--gold)}
@@ -285,11 +297,29 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .count{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:calc(15.5px * var(--scale));color:var(--muted)}
 .count[hidden]{display:none}
 .count b{color:var(--ink);font-weight:600}
-@media (max-width:759px){.filters .chips{display:none}}
-@media (min-width:760px){
+@media (max-width:1099px){.filters .chips{display:none}}
+.chips .ch{display:none}
+/* wide screens: the intentions become a sidebar beside the cards, and stay in view while scrolling (Chav, Dec 1:
+   a row of 12 chips looked messy). Narrower screens keep the Filter button and its sheet */
+@media (min-width:760px){.fsheet{max-width:560px;margin:0 auto}}
+@media (min-width:1100px){
   .fbtn{display:none}
-  .tools{position:absolute;right:0;top:0;margin:0}
-  .sugg{max-width:520px}
+  .lib{display:grid;grid-template-columns:208px minmax(0,1fr);column-gap:32px;align-items:start}
+  .lib .filters{display:contents}
+  .lib .chips{grid-column:1;grid-row:1 / span 4;position:sticky;top:68px;flex-direction:column;flex-wrap:nowrap;gap:2px;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .chips .ch{display:block;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--gold);font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));color:var(--wine)}
+  .lib .chip{width:100%;justify-content:space-between;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;white-space:normal;text-align:left}
+  .lib .chip:hover{background:var(--wash)}
+  .lib .chip[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:700}
+  .lib .chip[aria-pressed="true"] .n{color:var(--gold-text);opacity:1}
+  .lib .chip-saved{justify-content:flex-start}
+  .lib .chip-saved .n{margin-left:auto}
+  .lib .tools{grid-column:2;grid-row:1;margin:0 0 14px}
+  .lib .count{grid-column:2;grid-row:2;margin:-6px 0 14px}
+  .lib .cards{grid-column:2;grid-row:3;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .lib .card h3{font-size:calc(24px * var(--scale))}
+  .lib .cards.list{grid-template-columns:repeat(2,1fr)}
+  .lib .empty{grid-column:2;grid-row:3}
 }
 /* the Filter sheet (phones): slides up from the bottom; one choice, applied when tapped */
 .scrim{position:fixed;inset:0;z-index:30;background:rgb(20 14 10 / .45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
@@ -352,7 +382,12 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* ---- wider screens: the same page, given room ---- */
 @media (min-width:760px){
   .wrap{max-width:1080px;padding:0 32px}
-  .hero{padding:56px 0 12px}
+  .hero{padding:56px 0 0}
+  .hero .finder{max-width:600px;margin-top:28px}
+  .hero .search input{height:58px;font-size:calc(18.5px * var(--scale))}
+  .hero .search .ph{font-size:calc(18.5px * var(--scale))}
+  .sugg{top:64px}
+  .cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
   .h2{margin-top:52px}
@@ -365,7 +400,6 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   .card .blurb{margin-bottom:14px}
   .card .foot{margin-top:auto}
   .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 0;-webkit-mask-image:none;mask-image:none}
-  .search{max-width:520px}
 }
 @media (min-width:960px){
   .how{grid-template-columns:repeat(3,1fr);gap:32px}
@@ -377,7 +411,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* wide screens: 3 novenas to a row, so the whole library shows at once */
 @media (min-width:1200px){
   .wrap{max-width:1200px}
-  .hero{padding-top:44px}
+  .hero{padding-top:48px}
   .cards{grid-template-columns:repeat(3,1fr)}
 }
 /* common questions: heading on the left, answers on the right, using the full width */
@@ -419,6 +453,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <p class="kicker">9 days of prayer</p>
     <h1>Pray a Novena</h1>
     <p class="lede">Catholic novenas for every intention.</p>
+    <div class="finder"><div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg><label class="sr" for="q">Search novenas</label><input id="q" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search"><span class="ph" id="qHint" aria-hidden="true">Search by intention or saint</span><button type="button" class="clear" id="qClear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sugg" id="sugg" role="group" aria-label="Suggested searches"><span class="h" aria-hidden="true">Try one of these</span><button type="button" data-q="exam">Exam</button><button type="button" data-q="money">Money</button><button type="button" data-q="sick">Sickness</button><button type="button" data-q="grief">Grief</button><button type="button" data-q="lonely">Lonely</button><button type="button" data-q="st. joseph">St. Joseph</button></div></div>
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
@@ -427,7 +462,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   </section>
 
   <h2 class="h2" id="listHead" tabindex="-1">Choose a novena</h2>
-  <div class="filters"><div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg><label class="sr" for="q">Search novenas</label><input id="q" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search"><span class="ph" id="qHint" aria-hidden="true">Search by intention or saint</span><button type="button" class="clear" id="qClear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sugg" id="sugg" role="group" aria-label="Suggested searches"><span class="h" aria-hidden="true">Try one of these</span><button type="button" data-q="exam">Exam</button><button type="button" data-q="money">Money</button><button type="button" data-q="sick">Sickness</button><button type="button" data-q="grief">Grief</button><button type="button" data-q="lonely">Lonely</button><button type="button" data-q="st. joseph">St. Joseph</button></div><div class="tools"><button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lbl" id="fLbl">All intentions</span><svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button><div class="view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true" aria-label="Show as cards" title="Cards"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rows"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Show as a list" title="List"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div></div><div class="chips" id="chips" role="group" aria-label="Filter by intention"><button type="button" class="chip" data-cat="all" aria-pressed="true">All<span class="n"><span class="sr">, </span>27<span class="sr"> novenas</span></span></button><button type="button" class="chip chip-saved" data-cat="saved" aria-pressed="false" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg><span class="lbl">Saved</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="exams-school" aria-pressed="false">School &amp; exams<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="work-money" aria-pressed="false">Work &amp; money<span class="n"><span class="sr">, </span>3<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="healing" aria-pressed="false">Health &amp; healing<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="family" aria-pressed="false">Family<span class="n"><span class="sr">, </span>4<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="love-friendship" aria-pressed="false">Love &amp; friendship<span class="n"><span class="sr">, </span>4<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="decisions-growth" aria-pressed="false">Wisdom &amp; decisions<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="spiritual-life" aria-pressed="false">Spiritual life<span class="n"><span class="sr">, </span>5<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="travel" aria-pressed="false">Travel &amp; abroad<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="hard-times" aria-pressed="false">Hard times<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="departed" aria-pressed="false">The departed<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="seasons" aria-pressed="false">Seasons &amp; feasts<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button></div><p class="count" id="count" hidden></p></div>
+  <div class="lib">
+  <div class="filters"><div class="chips" id="chips" role="group" aria-label="Filter by intention"><span class="ch" aria-hidden="true">Intentions</span><button type="button" class="chip" data-cat="all" aria-pressed="true">All<span class="n"><span class="sr">, </span>27<span class="sr"> novenas</span></span></button><button type="button" class="chip chip-saved" data-cat="saved" aria-pressed="false" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg><span class="lbl">Saved</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="exams-school" aria-pressed="false">School &amp; exams<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="work-money" aria-pressed="false">Work &amp; money<span class="n"><span class="sr">, </span>3<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="healing" aria-pressed="false">Health &amp; healing<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="family" aria-pressed="false">Family<span class="n"><span class="sr">, </span>4<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="love-friendship" aria-pressed="false">Love &amp; friendship<span class="n"><span class="sr">, </span>4<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="decisions-growth" aria-pressed="false">Wisdom &amp; decisions<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="spiritual-life" aria-pressed="false">Spiritual life<span class="n"><span class="sr">, </span>5<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="travel" aria-pressed="false">Travel &amp; abroad<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="hard-times" aria-pressed="false">Hard times<span class="n"><span class="sr">, </span>2<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="departed" aria-pressed="false">The departed<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button><button type="button" class="chip" data-cat="seasons" aria-pressed="false">Seasons &amp; feasts<span class="n"><span class="sr">, </span>1<span class="sr"> novenas</span></span></button></div><div class="tools"><button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lbl" id="fLbl">All intentions</span><svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button><div class="view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true" aria-label="Show as cards" title="Cards"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rows"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Show as a list" title="List"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div></div><p class="count" id="count" hidden></p></div>
   <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>
   <ul class="cards" id="cards" aria-labelledby="listHead">
 <li class="card" data-key="novena-relief-from-debt" data-slug="relief-from-debt" data-cat="work-money" data-icon="hand-coins" data-saints="joseph rita-of-cascia jude-thaddeus" data-search="relief from debt and financial hardship novena for relief from debt and financial hardship for anyone carrying debt or money worries: 9 days of trust, honest work and wise stewardship. work &amp; money st. joseph st. rita of cascia st. jude thaddeus mary, help of christians st. joseph st. rita of cascia st. jude thaddeus debt money bills loan utang pera financial hardship bayarin st. joseph st. jude st. rita worried worry anxious anxiety financial stress stressed bills broke loan"><a href="relief-from-debt/index.html" aria-labelledby="t-relief-from-debt p-relief-from-debt"><span class="pic" aria-hidden="true"><img src="relief-from-debt/art/card.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span class="faces"><img src="relief-from-debt/img/joseph_face.jpg" alt="" width="36" height="36"><img src="relief-from-debt/img/rita_face.jpg" alt="" width="36" height="36"><img src="relief-from-debt/img/jude_face.jpg" alt="" width="36" height="36"></span></span><h3 id="t-relief-from-debt">Relief from Debt and Financial Hardship</h3><p class="through">through <span class="nb">St. Joseph</span>, <span class="nb">St. Rita of Cascia</span> &amp;&nbsp;<span class="nb">St. Jude Thaddeus</span></p><p class="blurb">For anyone carrying debt or money worries: 9&nbsp;days of trust, honest work and wise stewardship.</p><div class="foot"><p class="prog" id="p-relief-from-debt"></p><span class="go" aria-hidden="true"><span>Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a><button type="button" class="save" aria-pressed="false" aria-label="Save Relief from Debt and Financial Hardship" title="Save this novena"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>
@@ -459,6 +495,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 <li class="card" data-key="novena-feeling-lost" data-slug="feeling-lost" data-cat="hard-times" data-icon="path" data-saints="pier-giorgio-frassati augustine-of-hippo charles-de-foucauld" data-search="when you feel lost novena for when you feel lost for anyone who feels lost, adrift or just going through the motions: 9 days asking god for light and to wake us to the life he made us for. hard times st. pier giorgio frassati st. augustine of hippo st. charles de foucauld mary, star of the sea st. pier giorgio frassati st. augustine of hippo st. charles de foucauld feeling lost lost lost in life no direction purpose meaning emptiness empty drifting going through the motions restless restless heart searching for god direction wake up lost faith lost friend nawawala walang direksyon ligaw layunin star of the sea stella maris pier giorgio frassati st. augustine charles de foucauld sad down discouraged stuck unmotivated no purpose"><a href="feeling-lost/index.html" aria-labelledby="t-feeling-lost p-feeling-lost"><span class="pic" aria-hidden="true"><img src="feeling-lost/art/card.webp" alt="" width="720" height="360" loading="lazy" decoding="async"><span class="faces"><img src="feeling-lost/img/frassati_face.jpg" alt="" width="36" height="36"><img src="feeling-lost/img/augustine_face.jpg" alt="" width="36" height="36"><img src="feeling-lost/img/foucauld_face.jpg" alt="" width="36" height="36"></span></span><h3 id="t-feeling-lost">When You Feel Lost</h3><p class="through">through <span class="nb">St. Pier Giorgio Frassati</span>, <span class="nb">St. Augustine of Hippo</span> &amp;&nbsp;<span class="nb">St. Charles de Foucauld</span></p><p class="blurb">For anyone who feels lost, adrift or just going through the motions: 9&nbsp;days asking God for light and to wake us to the life He made us for.</p><div class="foot"><p class="prog" id="p-feeling-lost"></p><span class="go" aria-hidden="true"><span>Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a><button type="button" class="save" aria-pressed="false" aria-label="Save When You Feel Lost" title="Save this novena"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>
   </ul>
   <div class="empty" id="empty" hidden><svg class="candle" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="rays" style="stroke:var(--gold)" stroke-width="2" d="M14 18.5l3 1.5M50 18.5l-3 1.5M17 10l3 3M47 10l-3 3"/><path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/><path style="stroke:var(--wine)" stroke-width="2.4" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="2.6" x="25" y="27.5" width="14" height="25" rx="2"/><path style="stroke:var(--wine)" stroke-width="2.6" d="M18 56.5h28"/></svg><p>No novena matches “<span id="emptyQ"></span>”. Try one of these, or a saint’s name.</p><div class="row"><button type="button" data-q="exam">Exam</button><button type="button" data-q="money">Money</button><button type="button" data-q="sick">Sickness</button><button type="button" data-q="grief">Grief</button><button type="button" data-q="lonely">Lonely</button><button type="button" data-q="st. joseph">St. Joseph</button></div><button type="button" class="linkbtn" id="showAll">Show all novenas</button></div>
+  </div>
 
   <div class="h2 h2row"><h2>How a novena works</h2><a class="more" href="about/index.html">Learn more</a></div>
   <ul class="how">
@@ -683,6 +720,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
     if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
+    document.body.classList.toggle("searching", words.length > 0);   /* results come straight under the box: Continue praying steps aside */
     paintTools(shown);
   }
   function dropSaint(){
@@ -729,7 +767,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
   /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
      motion; stops for good once the box is touched */
-  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
+  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".finder");
   var HINTS = ["board exam", "job search", "surgery", "heartbreak", "sick dog", "debt", "grief", "flight", "St. Jude"], hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
   function hintStop(){
     clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
@@ -821,7 +859,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
         e.preventDefault(); (document.activeElement === x ? on : x).focus();
       }
     });
-    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    var wide = matchMedia("(min-width:1100px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
     if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
   }
 
@@ -972,7 +1010,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   if (q && sq && !saint) q.value = sq;
   if (saint || (q && q.value)){
     apply(false); paintSugg();
-    try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
+    /* a saint's novenas: from the list's heading; a search (?q=) keeps the box in view, the results are right under it */
+    if (saint) try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
   } else if (chips.length && location.hash.length > 1){
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});

@@ -683,7 +683,7 @@ def library(novenas, search=None):
         saved = ('<button type="button" class="chip chip-saved" data-cat="saved" aria-pressed="false" hidden>'
                  '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg>'
                  '<span class="lbl">Saved</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button>')
-        chips = ('<div class="chips" id="chips" role="group" aria-label="Filter by intention">' + btn % ("all", "true", "All", len(pub)) + saved
+        chips = ('<div class="chips" id="chips" role="group" aria-label="Filter by intention"><span class="ch" aria-hidden="true">Intentions</span>' + btn % ("all", "true", "All", len(pub)) + saved
                  + "".join(btn % (k, "false", esc(v), used.count(k)) for k, v in CATEGORIES if k in used) + "</div>")
     if search is None:
         search = len(pub) >= SEARCH_MIN
@@ -711,8 +711,10 @@ def library(novenas, search=None):
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div></div>')
     tools = ""
     if chips or box:
-        tools = ('<div class="filters">%s%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
-                 % (box, bar, chips))
+        tools = ('<div class="filters">%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
+                 % (chips, bar))
+    # the search box sits in the hero, under the tagline (its suggestions open under it); the filters stay with the cards
+    t = t.replace("{{SEARCH}}", '<div class="finder">%s</div>' % box if box else "")
     t = t.replace("{{FILTERS}}", tools)
     names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
     t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg if search else "").replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))

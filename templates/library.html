@@ -86,10 +86,10 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 @media (max-width:600px){.savedbtn>span{display:none}}
 @media (max-width:600px){.bar .name{display:none}.bar .mark{font-size:30px}#themeLabel{display:none}.iconbtn{padding:0;width:44px}}
 
-.hero{padding:28px 0 4px;text-align:center}
-.cross{color:var(--wine);font-size:48px;line-height:1}
+.hero{padding:20px 0 0;text-align:center}
+.cross{color:var(--wine);font-size:44px;line-height:1}
 .kicker{margin:10px 0 0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
-h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:10px 0 10px}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:8px 0 8px}
 .lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(18px,5vw,21px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
 
 .h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-family:var(--display);font-weight:700;font-size:calc(27px * var(--scale));color:var(--wine);margin:36px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
@@ -199,6 +199,18 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search input::placeholder{color:var(--muted);opacity:1}
 .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
 .search input::-webkit-search-cancel-button{display:none}
+.hero .finder{margin:20px auto 0}
+.hero .search{margin:0}
+.hero .search input{height:54px;font-size:calc(17.5px * var(--scale));box-shadow:0 1px 2px rgb(42 37 33 / .04),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search .ph{font-size:calc(17.5px * var(--scale))}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .hero .search input:not(:focus){box-shadow:none}}
+:root[data-mode="dark"] .hero .search input:not(:focus){box-shadow:none}
+/* "Choose a novena" shows only under Continue praying, to part the two lists; on a first visit (and while searching)
+   the cards follow the search with just a space, and the heading stays for screen readers and the skip link */
+.cont[hidden] + #listHead,.searching #listHead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:26px}
+.searching .cont{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
 /* the hint over the box: a few example searches, once, then the plain hint (the script; still with reduce motion).
@@ -208,9 +220,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search .ph.out{opacity:0}
 .search.has-v .ph{display:none}
 /* suggestions: a panel under the box while it is focused and empty (over the page, so nothing moves under a finger) */
-.filters{position:relative}
-.sugg{display:none;position:absolute;left:0;right:0;top:56px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
-.filters.sugg-on .sugg{display:flex}
+.finder{position:relative;text-align:left}
+.sugg{display:none;position:absolute;left:0;right:0;top:60px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
+.finder.sugg-on .sugg{display:flex}
 .sugg .h{flex-basis:100%;font-size:calc(14.5px * var(--scale));color:var(--muted);font-style:italic}
 .sugg button,.empty .row button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
 .sugg button:hover,.empty .row button:hover{border-color:var(--gold)}
@@ -229,11 +241,29 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .count{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:calc(15.5px * var(--scale));color:var(--muted)}
 .count[hidden]{display:none}
 .count b{color:var(--ink);font-weight:600}
-@media (max-width:759px){.filters .chips{display:none}}
-@media (min-width:760px){
+@media (max-width:1099px){.filters .chips{display:none}}
+.chips .ch{display:none}
+/* wide screens: the intentions become a sidebar beside the cards, and stay in view while scrolling (Chav, Dec 1:
+   a row of 12 chips looked messy). Narrower screens keep the Filter button and its sheet */
+@media (min-width:760px){.fsheet{max-width:560px;margin:0 auto}}
+@media (min-width:1100px){
   .fbtn{display:none}
-  .tools{position:absolute;right:0;top:0;margin:0}
-  .sugg{max-width:520px}
+  .lib{display:grid;grid-template-columns:208px minmax(0,1fr);column-gap:32px;align-items:start}
+  .lib .filters{display:contents}
+  .lib .chips{grid-column:1;grid-row:1 / span 4;position:sticky;top:68px;flex-direction:column;flex-wrap:nowrap;gap:2px;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .chips .ch{display:block;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--gold);font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));color:var(--wine)}
+  .lib .chip{width:100%;justify-content:space-between;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;white-space:normal;text-align:left}
+  .lib .chip:hover{background:var(--wash)}
+  .lib .chip[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:700}
+  .lib .chip[aria-pressed="true"] .n{color:var(--gold-text);opacity:1}
+  .lib .chip-saved{justify-content:flex-start}
+  .lib .chip-saved .n{margin-left:auto}
+  .lib .tools{grid-column:2;grid-row:1;margin:0 0 14px}
+  .lib .count{grid-column:2;grid-row:2;margin:-6px 0 14px}
+  .lib .cards{grid-column:2;grid-row:3;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .lib .card h3{font-size:calc(24px * var(--scale))}
+  .lib .cards.list{grid-template-columns:repeat(2,1fr)}
+  .lib .empty{grid-column:2;grid-row:3}
 }
 /* the Filter sheet (phones): slides up from the bottom; one choice, applied when tapped */
 .scrim{position:fixed;inset:0;z-index:30;background:rgb(20 14 10 / .45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
@@ -296,7 +326,12 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* ---- wider screens: the same page, given room ---- */
 @media (min-width:760px){
   .wrap{max-width:1080px;padding:0 32px}
-  .hero{padding:56px 0 12px}
+  .hero{padding:56px 0 0}
+  .hero .finder{max-width:600px;margin-top:28px}
+  .hero .search input{height:58px;font-size:calc(18.5px * var(--scale))}
+  .hero .search .ph{font-size:calc(18.5px * var(--scale))}
+  .sugg{top:64px}
+  .cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
   .h2{margin-top:52px}
@@ -309,7 +344,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .card .blurb{margin-bottom:14px}
   .card .foot{margin-top:auto}
   .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 0;-webkit-mask-image:none;mask-image:none}
-  .search{max-width:520px}
 }
 @media (min-width:960px){
   .how{grid-template-columns:repeat(3,1fr);gap:32px}
@@ -321,7 +355,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* wide screens: 3 novenas to a row, so the whole library shows at once */
 @media (min-width:1200px){
   .wrap{max-width:1200px}
-  .hero{padding-top:44px}
+  .hero{padding-top:48px}
   .cards{grid-template-columns:repeat(3,1fr)}
 }
 /* common questions: heading on the left, answers on the right, using the full width */
@@ -363,6 +397,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <p class="kicker">9 days of prayer</p>
     <h1>Pray a Novena</h1>
     <p class="lede">Catholic novenas for every intention.</p>
+    {{SEARCH}}
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
@@ -371,11 +406,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   </section>
 
   <h2 class="h2" id="listHead" tabindex="-1">Choose a novena</h2>
+  <div class="lib">
   {{FILTERS}}
   <ul class="cards" id="cards" aria-labelledby="listHead">
 {{CARDS}}
   </ul>
   <div class="empty" id="empty" hidden>{{CANDLE}}<p>No novena matches “<span id="emptyQ"></span>”. Try one of these, or a saint’s name.</p><div class="row">{{SUGG}}</div><button type="button" class="linkbtn" id="showAll">Show all novenas</button></div>
+  </div>
 
   <div class="h2 h2row"><h2>How a novena works</h2><a class="more" href="about/index.html">Learn more</a></div>
   <ul class="how">
@@ -477,6 +514,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
     if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
+    document.body.classList.toggle("searching", words.length > 0);   /* results come straight under the box: Continue praying steps aside */
     paintTools(shown);
   }
   function dropSaint(){
@@ -523,7 +561,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 
   /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
      motion; stops for good once the box is touched */
-  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
+  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".finder");
   var HINTS = {{SEARCH_HINTS}}, hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
   function hintStop(){
     clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
@@ -615,7 +653,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         e.preventDefault(); (document.activeElement === x ? on : x).focus();
       }
     });
-    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    var wide = matchMedia("(min-width:1100px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
     if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
   }
 
@@ -766,7 +804,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   if (q && sq && !saint) q.value = sq;
   if (saint || (q && q.value)){
     apply(false); paintSugg();
-    try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
+    /* a saint's novenas: from the list's heading; a search (?q=) keeps the box in view, the results are right under it */
+    if (saint) try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
   } else if (chips.length && location.hash.length > 1){
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
