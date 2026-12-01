@@ -18,11 +18,12 @@ Pray a Novena: a static library of 9-day Catholic novenas. `novenas/<slug>/noven
 
 ## Shipping
 
-How a finished `/ship` change lands. New novenas use the novena-maker skill (`skill/SKILL.md`), not ship.
+How a finished `/forge` change lands. New novenas use the novena-maker skill (`skill/SKILL.md`), not forge.
 
-- **Gate**, in a clean clone of the branch tip, every exit code 0: `python3 tools/build.py` (no WARNING lines) then `git diff --exit-code site/` (committed `site/` matches the build); plus `python3 tools/make.py <slug>` for each novena touched.
-- **Preview:** a change to the site is shown to Chav as a Claude artifact (`build.py --artifact <slug>` or `shots.py` screenshots) before it lands.
-- **Merge:** one change per pull request into `main`, after the gate and an independent review; Chav merges it, or says "land it". Merging to `main` is the deploy.
+- **Gate**, in a clean clone of the branch tip, every exit code 0: `python3 tools/build.py` (no WARNING lines) then `git diff --exit-code site/`; plus `python3 tools/make.py <slug>` per novena touched.
+- **Preview:** a site change is shown to Chav as a Claude artifact (`build.py --artifact <slug>` or `shots.py`), linked in the PR.
+- **Merge:** through a pull request Chav merges on GitHub, one change per PR, after the gate and an independent review. Merging to `main` is the deploy.
+- **Log:** the entry goes in `log/YYYY-MM.md` in the same PR, with no model name.
 - **Stop and ask before merging:** new dependencies; anything published outside the repo; prayer, reflection or Scripture wording; the locked print format; anything that changes every novena (templates, all PDFs).
 - **Review with the strongest model:** prayer and Scripture wording, saint facts, the Privacy page, CSP and analytics.
 
