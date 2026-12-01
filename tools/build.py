@@ -714,7 +714,9 @@ def library(novenas, search=None):
         tools = ('<div class="filters">%s%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
                  % (box, bar, chips))
     t = t.replace("{{FILTERS}}", tools)
-    t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg).replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))
+    names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
+    t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg if search else "").replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))
+    t = t.replace("{{SAINT_NAMES}}", json.dumps(names, ensure_ascii=False, sort_keys=True))
     # WebSite tells Google the site's name ("Pray a Novena", not the domain) for search results
     t = t.replace("{{JSON_LD}}", json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Pray a Novena",
                                           "alternateName": ["prayanovena.com", "Pray a Novena: Catholic novenas for every intention"],
@@ -787,14 +789,13 @@ def about(novenas, mode="site"):
         shown = p["novenas"] if k <= 3 else p["novenas"][:2]
         names = " · ".join(esc(card_title(n)) for n in shown) + (" · and %d more" % (k - 2) if k > 3 else "")
         nm = esc(s["name"] + ("" if re.search(r"\d", s["dates"]) else " the " + s["dates"]))
-        href, more, label = "%s%s/index.html" % (up, first["slug"]), "", ""
+        href, more = "%s%s/index.html" % (up, first["slug"]), ""
         if k > 1:
             href = "%s?saint=%s" % (up, key)
             more = '<span class="all">See all %d novenas<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></span>' % k
-            label = ' aria-label="%s: see all %d novenas"' % (esc(s["name"]), k)
-        rows.append('      <li><a href="%s"%s><img src="%s" alt="" width="56" height="56" loading="lazy"><span><span class="nm">%s</span>'
+        rows.append('      <li><a href="%s"><img src="%s" alt="" width="56" height="56" loading="lazy"><span><span class="nm">%s</span>'
                     '<span class="pt">%s</span><span class="nv">%s</span>%s</span></a></li>' % (
-                        href, label, img("%s/img/%s_face.jpg" % (p["faceof"], s["id"])), nm, esc(s["patron"]), names, more))
+                        href, img("%s/img/%s_face.jpg" % (p["faceof"], s["id"])), nm, esc(s["patron"]), names, more))
     t = t.replace("{{PEOPLE}}", "\n".join(rows))
 
     url = SITE_URL + "/about/"

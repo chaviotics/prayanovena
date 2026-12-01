@@ -476,6 +476,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       status.textContent = saint ? noun + " with " + saint.name : cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : noun + (cat === "all" ? "" : " for " + chipName(cat));
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
+    if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
     paintTools(shown);
   }
   function dropSaint(){
@@ -523,15 +524,18 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
      motion; stops for good once the box is touched */
   var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
-  var HINTS = {{SEARCH_HINTS}}, hk = -1, htimer = null, PLAIN = hint ? hint.textContent : "";
-  function hintStop(){ clearInterval(htimer); htimer = null; HINTS = []; }
+  var HINTS = {{SEARCH_HINTS}}, hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
+  function hintStop(){
+    clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
+    if (hint){ hint.textContent = PLAIN; hint.classList.remove("out"); }
+  }
   function hintStep(){
     if (document.hidden) return;
     hk++;
     var txt = hk < HINTS.length ? "Try \u201c" + HINTS[hk] + "\u201d" : PLAIN, last = hk >= HINTS.length;
     hint.classList.add("out");
-    setTimeout(function(){ hint.textContent = txt; hint.classList.remove("out"); }, 350);
-    if (last) hintStop();
+    hfade = setTimeout(function(){ hint.textContent = txt; hint.classList.remove("out"); }, 350);
+    if (last){ clearInterval(htimer); htimer = null; HINTS = []; }
   }
   if (hint && !matchMedia("(prefers-reduced-motion: reduce)").matches) htimer = setInterval(hintStep, 2800);
 
@@ -548,7 +552,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   [].forEach.call(document.querySelectorAll("#sugg button[data-q], .empty .row button[data-q]"), function(b){
     b.addEventListener("pointerdown", function(e){ if (b.closest("#sugg")) e.preventDefault(); });
     b.addEventListener("click", function(e){
-      q.value = b.getAttribute("data-q"); dropSaint(); apply(true);
+      q.value = b.getAttribute("data-q"); setCat("all", true);   /* a suggestion searches the whole library */
       if (e.detail === 0) q.focus(); else q.blur();   /* a tap closes the keyboard so the results show */
       paintSugg();
     });
@@ -611,7 +615,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         e.preventDefault(); (document.activeElement === x ? on : x).focus();
       }
     });
-    matchMedia("(min-width:760px)").addEventListener("change", function(m){ if (m.matches) closeSheet(false); });
+    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
   }
 
   /* the bookmark on each card, and the Saved chip's count. Saving never moves cards under the finger: the new order
@@ -756,14 +761,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
   var params = null; try{ params = new URLSearchParams(location.search); }catch(e){}
   var sk = params && params.get("saint"), sq = params && params.get("q");
-  if (sk){
-    var nm = null;
-    [].some.call(document.querySelectorAll(".card .nb"), function(b){
-      var t = b.textContent.replace(/^Sts?\. /, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      if (t === sk){ nm = b.textContent; return true; }
-    });
-    if (nm) saint = {key: sk, name: nm};
-  }
+  var SAINTS = {{SAINT_NAMES}};   /* saint key -> name, from build.py (saint_key) */
+  if (sk && Object.prototype.hasOwnProperty.call(SAINTS, sk)) saint = {key: sk, name: SAINTS[sk]};
   if (q && sq && !saint) q.value = sq;
   if (saint || (q && q.value)){
     apply(false); paintSugg();

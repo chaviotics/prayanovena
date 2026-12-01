@@ -682,6 +682,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       status.textContent = saint ? noun + " with " + saint.name : cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : noun + (cat === "all" ? "" : " for " + chipName(cat));
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
+    if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
     paintTools(shown);
   }
   function dropSaint(){
@@ -729,15 +730,18 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
      motion; stops for good once the box is touched */
   var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
-  var HINTS = ["board exam", "job search", "surgery", "heartbreak", "sick dog", "debt", "grief", "flight", "St. Jude"], hk = -1, htimer = null, PLAIN = hint ? hint.textContent : "";
-  function hintStop(){ clearInterval(htimer); htimer = null; HINTS = []; }
+  var HINTS = ["board exam", "job search", "surgery", "heartbreak", "sick dog", "debt", "grief", "flight", "St. Jude"], hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
+  function hintStop(){
+    clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
+    if (hint){ hint.textContent = PLAIN; hint.classList.remove("out"); }
+  }
   function hintStep(){
     if (document.hidden) return;
     hk++;
     var txt = hk < HINTS.length ? "Try \u201c" + HINTS[hk] + "\u201d" : PLAIN, last = hk >= HINTS.length;
     hint.classList.add("out");
-    setTimeout(function(){ hint.textContent = txt; hint.classList.remove("out"); }, 350);
-    if (last) hintStop();
+    hfade = setTimeout(function(){ hint.textContent = txt; hint.classList.remove("out"); }, 350);
+    if (last){ clearInterval(htimer); htimer = null; HINTS = []; }
   }
   if (hint && !matchMedia("(prefers-reduced-motion: reduce)").matches) htimer = setInterval(hintStep, 2800);
 
@@ -754,7 +758,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   [].forEach.call(document.querySelectorAll("#sugg button[data-q], .empty .row button[data-q]"), function(b){
     b.addEventListener("pointerdown", function(e){ if (b.closest("#sugg")) e.preventDefault(); });
     b.addEventListener("click", function(e){
-      q.value = b.getAttribute("data-q"); dropSaint(); apply(true);
+      q.value = b.getAttribute("data-q"); setCat("all", true);   /* a suggestion searches the whole library */
       if (e.detail === 0) q.focus(); else q.blur();   /* a tap closes the keyboard so the results show */
       paintSugg();
     });
@@ -817,7 +821,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
         e.preventDefault(); (document.activeElement === x ? on : x).focus();
       }
     });
-    matchMedia("(min-width:760px)").addEventListener("change", function(m){ if (m.matches) closeSheet(false); });
+    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
   }
 
   /* the bookmark on each card, and the Saved chip's count. Saving never moves cards under the finger: the new order
@@ -962,14 +967,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
   var params = null; try{ params = new URLSearchParams(location.search); }catch(e){}
   var sk = params && params.get("saint"), sq = params && params.get("q");
-  if (sk){
-    var nm = null;
-    [].some.call(document.querySelectorAll(".card .nb"), function(b){
-      var t = b.textContent.replace(/^Sts?\. /, "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-      if (t === sk){ nm = b.textContent; return true; }
-    });
-    if (nm) saint = {key: sk, name: nm};
-  }
+  var SAINTS = {"albert-the-great": "St. Albert the Great", "anne": "St. Anne", "anthony-the-abbot": "St. Anthony the Abbot", "augustine-of-hippo": "St. Augustine of Hippo", "basil-the-great": "St. Basil the Great", "benedict-of-nursia": "St. Benedict of Nursia", "bernadette": "St. Bernadette", "cajetan": "St. Cajetan", "camillus-de-lellis": "St. Camillus de Lellis", "cecilia": "St. Cecilia", "charles-de-foucauld": "St. Charles de Foucauld", "elizabeth": "St. Elizabeth", "elizabeth-ann-seton": "St. Elizabeth Ann Seton", "elizabeth-of-portugal": "St. Elizabeth of Portugal", "frances-xavier-cabrini": "St. Frances Xavier Cabrini", "francis-de-sales": "St. Francis de Sales", "francis-of-assisi": "St. Francis of Assisi", "francis-xavier": "St. Francis Xavier", "gerard-majella": "St. Gerard Majella", "giuseppe-moscati": "St. Giuseppe Moscati", "gregory-nazianzen": "St. Gregory Nazianzen", "hildegard-of-bingen": "St. Hildegard of Bingen", "homobonus": "St. Homobonus", "ignatius-of-loyola": "St. Ignatius of Loyola", "jane-frances-de-chantal": "St. Jane Frances de Chantal", "joachim": "St. Joachim", "john-bosco": "St. John Bosco", "john-henry-newman": "St. John Henry Newman", "john-of-the-cross": "St. John of the Cross", "john-the-baptist": "St. John the Baptist", "joseph": "St. Joseph", "joseph-of-cupertino": "St. Joseph of Cupertino", "jude-thaddeus": "St. Jude Thaddeus", "louis-martin": "St. Louis Martin", "louis-zelie-martin": "Sts. Louis & Zélie Martin", "martha": "St. Martha", "martin-de-porres": "St. Martin de Porres", "monica": "St. Monica", "paul": "St. Paul", "pier-giorgio-frassati": "St. Pier Giorgio Frassati", "priscilla-aquila": "Sts. Priscilla & Aquila", "raphael": "St. Raphael", "rita-of-cascia": "St. Rita of Cascia", "stanislaus-kostka": "St. Stanislaus Kostka", "teresa-of-calcutta": "St. Teresa of Calcutta", "therese-of-lisieux": "St. Thérèse of Lisieux", "thomas-aquinas": "St. Thomas Aquinas", "zechariah": "St. Zechariah", "zelie-martin": "St. Zélie Martin"};   /* saint key -> name, from build.py (saint_key) */
+  if (sk && Object.prototype.hasOwnProperty.call(SAINTS, sk)) saint = {key: sk, name: SAINTS[sk]};
   if (q && sq && !saint) q.value = sq;
   if (saint || (q && q.value)){
     apply(false); paintSugg();
