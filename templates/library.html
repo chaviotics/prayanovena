@@ -201,8 +201,87 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search input::-webkit-search-cancel-button{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
+/* the hint over the box: a few example searches, once, then the plain hint (the script; still with reduce motion).
+   The input's own placeholder stays for screen readers, unseen */
+.search input::placeholder{color:transparent}
+.search .ph{position:absolute;left:46px;right:48px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:calc(17px * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease}
+.search .ph.out{opacity:0}
+.search.has-v .ph{display:none}
+/* suggestions: a panel under the box while it is focused and empty (over the page, so nothing moves under a finger) */
+.filters{position:relative}
+.sugg{display:none;position:absolute;left:0;right:0;top:56px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
+.filters.sugg-on .sugg{display:flex}
+.sugg .h{flex-basis:100%;font-size:calc(14.5px * var(--scale));color:var(--muted);font-style:italic}
+.sugg button,.empty .row button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
+.sugg button:hover,.empty .row button:hover{border-color:var(--gold)}
+/* Filter (phones) and the Cards / List switch */
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:70%;padding:0 14px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * var(--scale));font-weight:500;cursor:pointer}
+.fbtn>.i{font-size:19px;color:var(--gold)}
+.fbtn .car{font-size:15px;color:var(--muted)}
+.fbtn .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbtn:hover{border-color:var(--gold)}
+.fbtn.on{background:var(--wine);border-color:var(--wine);color:var(--paper)}
+.fbtn.on>.i,.fbtn.on .car{color:inherit}
+.view{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;background:var(--sheet);margin-left:auto}
+.view button{width:40px;height:36px;border:0;border-radius:999px;background:none;color:var(--muted);display:grid;place-items:center;font-size:21px;cursor:pointer}
+.view button[aria-pressed="true"]{background:var(--wash);color:var(--wine);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.count{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:calc(15.5px * var(--scale));color:var(--muted)}
+.count[hidden]{display:none}
+.count b{color:var(--ink);font-weight:600}
+@media (max-width:759px){.filters .chips{display:none}}
+@media (min-width:760px){
+  .fbtn{display:none}
+  .tools{position:absolute;right:0;top:0;margin:0}
+  .sugg{max-width:520px}
+}
+/* the Filter sheet (phones): slides up from the bottom; one choice, applied when tapped */
+.scrim{position:fixed;inset:0;z-index:30;background:rgb(20 14 10 / .45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.fsheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:86svh;display:flex;flex-direction:column;background:var(--sheet);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgb(0 0 0 / .18);transform:translateY(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+.sheet-open .scrim{opacity:1;visibility:visible;transition:opacity .25s}
+.sheet-open .fsheet{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.fsheet .grab{width:38px;height:4px;border-radius:4px;background:var(--rule-strong);opacity:.6;margin:8px auto 2px}
+.fsheet .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px 8px 20px}
+.fsheet h2{margin:0;font-family:var(--display);font-weight:700;font-size:calc(25px * var(--scale));color:var(--wine)}
+.fsheet .x{width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center;font-size:20px;cursor:pointer}
+.fsheet .x:hover{background:var(--wash)}
+.opts{list-style:none;margin:0;padding:0 0 calc(14px + env(safe-area-inset-bottom));overflow-y:auto;border-top:1px solid var(--rule)}
+.opts li+li{border-top:1px solid var(--rule)}
+.opts button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 20px;border:0;background:none;color:var(--ink);font:inherit;font-size:calc(17.5px * var(--scale));text-align:left;cursor:pointer}
+.opts button:hover{background:var(--wash)}
+.opts .t{flex:1}
+.opts .n{font-size:.86em;font-weight:600;color:var(--gold-text);font-variant-numeric:tabular-nums}
+.opts .ck{font-size:22px;color:var(--wine);visibility:hidden}
+.opts .bm{font-size:18px;color:var(--wine)}
+.opts [aria-checked="true"] .t{font-weight:700;color:var(--wine)}
+.opts [aria-checked="true"] .ck{visibility:visible}
+.opts button:focus-visible{outline-offset:-3px;border-radius:0}
+/* List view: the same cards as rows (picture, title, saints, progress), for scanning the whole library */
+.cards.list{gap:10px}
+.cards.list .card a{display:grid;grid-template-columns:76px 1fr;column-gap:14px;align-content:center;align-items:center;min-height:96px;height:auto;padding:10px 52px 10px 10px}
+.cards.list .card a>*:not(.pic):not(.top){grid-column:2}
+.cards.list .card .pic{grid-column:1;grid-row:1 / span 3;margin:0;width:76px;height:76px;aspect-ratio:auto;border-radius:10px;overflow:hidden}
+.cards.list .card .pic>img{border-radius:10px!important}
+.cards.list .card .top{grid-column:1;grid-row:1 / span 3;margin:0;justify-content:center}
+.cards.list .card .top .faces,.cards.list .card .pic .faces,.cards.list .card .blurb,.cards.list .card .go{display:none}
+.cards.list .card h3{font-size:calc(21px * var(--scale));margin:0 0 1px;text-wrap:pretty}
+.cards.list .card .through{font-size:calc(15.5px * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cards.list .card .foot{margin:0;padding:0;border:0;display:block}
+.cards.list .card .prog{padding:2px 0 0;font-size:calc(14.5px * var(--scale))}
+.cards.list .card .prog:empty{display:none}
+.cards.list .card .save{left:auto;right:4px;top:50%;bottom:auto;transform:translateY(-50%)}
+.cards.list .card.started a,.cards.list .card.started a:has(.pic){border-top-width:1px;border-left:3px solid var(--gold);padding-top:10px;padding-left:8px}
+@media (min-width:760px){.cards.list{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1200px){.cards.list{grid-template-columns:repeat(3,1fr)}}
+/* the quiet mark: a candle (empty search; a day prayed under Continue praying) */
+.candle{display:block;width:64px;height:64px;margin:0 auto 8px}
+.cc .st .candle{display:inline-block;width:1.4em;height:1.4em;margin:-3px 0 -3px -3px}
+.cc .st .candle .rays{display:none}
 .card[hidden]{display:none}
-.empty{margin:4px 0 0;padding:18px 20px;border:1px dashed var(--rule-strong);border-radius:14px;color:var(--muted);font-size:calc(17px * var(--scale))}
+.empty{margin:4px 0 0;padding:26px 20px 22px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);text-align:center}
+.empty[hidden]{display:none}
+.empty p{margin:0 0 12px;font-size:calc(17.5px * var(--scale));color:var(--ink)}
+.empty .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 12px}
 .linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--wine);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* text size popover (same as the novena pages) */
@@ -296,7 +375,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <ul class="cards" id="cards" aria-labelledby="listHead">
 {{CARDS}}
   </ul>
-  <p class="empty" id="empty" hidden>No novena matches “<span id="emptyQ"></span>”. Try another word, like a saint’s name or what you are praying for. <button type="button" class="linkbtn" id="showAll">Show all novenas</button></p>
+  <div class="empty" id="empty" hidden>{{CANDLE}}<p>No novena matches “<span id="emptyQ"></span>”. Try one of these, or a saint’s name.</p><div class="row">{{SUGG}}</div><button type="button" class="linkbtn" id="showAll">Show all novenas</button></div>
 
   <div class="h2 h2row"><h2>How a novena works</h2><a class="more" href="about/index.html">Learn more</a></div>
   <ul class="how">
@@ -324,6 +403,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <span class="cite">Matthew 7:7</span>
   </div>
 </main>
+<div class="scrim" id="scrim"></div>
+<div class="fsheet" id="fSheet" role="dialog" aria-modal="true" aria-labelledby="fSheetH"><div class="grab" aria-hidden="true"></div>
+  <div class="sh"><h2 id="fSheetH">Filter by intention</h2><button type="button" class="x" id="fClose" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <ul class="opts" id="fOpts" role="radiogroup" aria-labelledby="fSheetH"></ul>
+</div>
 {{FOOTER}}
 <script>
 (function(){
@@ -370,7 +454,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   /* filters: intention chips (+ search box when present). The chip is kept in the address (#work-money) so it can be shared. */
   var cards = [].slice.call(document.querySelectorAll(".card")), chips = [].slice.call(document.querySelectorAll(".chip")),
       q = document.getElementById("q"), qClear = document.getElementById("qClear"), status = document.getElementById("filterStatus"),
-      empty = document.getElementById("empty"), savedChip = document.querySelector(".chip-saved"), cat = "all";
+      empty = document.getElementById("empty"), savedChip = document.querySelector(".chip-saved"), cat = "all",
+      saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
   var order = cards.slice();   /* the library's own order, before anything is moved to the top */
   function norm(t){ return (t || "").toLowerCase().replace(/[’']/g, "'").normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
   function chipName(c){ var b = document.querySelector('.chip[data-cat="' + c + '"]'); return b ? (b.querySelector(".lbl") || b.firstChild).textContent : ""; }
@@ -379,7 +464,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     cards.forEach(function(c){
       var hay = norm(c.getAttribute("data-search"));
       var inCat = cat === "all" || (cat === "saved" ? saved.indexOf(c.getAttribute("data-slug")) >= 0 : c.getAttribute("data-cat") === cat);
-      var ok = inCat && words.every(function(w){ return hay.indexOf(w) >= 0; });
+      var ok = inCat && words.every(function(w){ return hay.indexOf(w) >= 0; })
+        && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
       c.hidden = !ok; if (ok) shown++;
     });
     chips.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === cat)); });
@@ -387,11 +473,19 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     if (empty){ empty.hidden = shown > 0; document.getElementById("emptyQ").textContent = q ? q.value : ""; }
     if (status && announce){
       var noun = shown === 1 ? "1 novena" : shown + " novenas";
-      status.textContent = cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : noun + (cat === "all" ? "" : " for " + chipName(cat));
+      status.textContent = saint ? noun + " with " + saint.name : cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : noun + (cat === "all" ? "" : " for " + chipName(cat));
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
+    if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
+    paintTools(shown);
+  }
+  function dropSaint(){
+    if (!saint) return;
+    saint = null;
+    try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
   }
   function setCat(c, announce){
+    dropSaint();
     cat = chips.some(function(b){ return b.getAttribute("data-cat") === c && !b.hidden; }) ? c : "all";
     try{ history.replaceState(null, "", cat === "all" ? location.pathname + location.search : "#" + cat); }catch(e){}
     apply(announce);
@@ -402,12 +496,128 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     try{ b.scrollIntoView({block:"nearest", inline:"center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }catch(e){}
   }); });
   if (q){
-    q.addEventListener("input", function(){ apply(true); });
+    q.addEventListener("input", function(){ if (q.value) dropSaint(); apply(true); });
     q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value){ q.value = ""; apply(true); } });
     qClear.addEventListener("click", function(){ q.value = ""; apply(true); q.focus(); });
   }
   var showAll = document.getElementById("showAll");
   if (showAll) showAll.addEventListener("click", function(){ if (q) q.value = ""; setCat("all", true); });
+
+  /* what is showing, under the Filter row ("4 novenas for Family · Show all"), and the Filter button's label */
+  var count = document.getElementById("count"), fBtn = document.getElementById("fBtn"), fLbl = document.getElementById("fLbl");
+  function paintTools(shown){
+    var name = cat === "all" ? "All intentions" : chipName(cat), qv = q ? q.value.trim() : "";
+    if (fBtn){ fLbl.textContent = name; fBtn.classList.toggle("on", cat !== "all"); fBtn.setAttribute("aria-label", "Filter by intention: " + name); }
+    if (!count) return;
+    count.hidden = !((cat !== "all" || qv || saint) && shown > 0);
+    if (count.hidden) return;
+    count.innerHTML = "<span><b>" + (shown === 1 ? "1 novena" : shown + " novenas") + "</b>" + (saint ? " with " + esc(saint.name) : cat === "saved" ? " saved" : cat !== "all" ? " for " + esc(name) : "")
+      + (qv ? " matching \u201c" + esc(qv) + "\u201d" : "") + '</span><button type="button" class="linkbtn" data-all>Show all</button>';
+  }
+  if (count) count.addEventListener("click", function(e){
+    if (!e.target.closest("[data-all]")) return;
+    if (q) q.value = "";
+    setCat("all", true);
+    var h = document.getElementById("listHead"); h.focus({preventScroll: true});
+  });
+
+  /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
+     motion; stops for good once the box is touched */
+  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
+  var HINTS = {{SEARCH_HINTS}}, hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
+  function hintStop(){
+    clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
+    if (hint){ hint.textContent = PLAIN; hint.classList.remove("out"); }
+  }
+  function hintStep(){
+    if (document.hidden) return;
+    hk++;
+    var txt = hk < HINTS.length ? "Try \u201c" + HINTS[hk] + "\u201d" : PLAIN, last = hk >= HINTS.length;
+    hint.classList.add("out");
+    hfade = setTimeout(function(){ hint.textContent = txt; hint.classList.remove("out"); }, 350);
+    if (last){ clearInterval(htimer); htimer = null; HINTS = []; }
+  }
+  if (hint && !matchMedia("(prefers-reduced-motion: reduce)").matches) htimer = setInterval(hintStep, 2800);
+
+  /* suggestions under the box while it is focused and empty. A tap fills the box (the box keeps focus until then);
+     Escape closes them */
+  var sugg = document.getElementById("sugg"), hush = false;
+  function paintSugg(){
+    if (!q) return;
+    var a = document.activeElement;
+    if (a !== q && !(sugg && sugg.contains(a))) hush = false;
+    if (filters) filters.classList.toggle("sugg-on", !hush && !q.value && (a === q || (sugg && sugg.contains(a))));
+    sform.classList.toggle("has-v", !!q.value);
+  }
+  [].forEach.call(document.querySelectorAll("#sugg button[data-q], .empty .row button[data-q]"), function(b){
+    b.addEventListener("pointerdown", function(e){ if (b.closest("#sugg")) e.preventDefault(); });
+    b.addEventListener("click", function(e){
+      q.value = b.getAttribute("data-q"); setCat("all", true);   /* a suggestion searches the whole library */
+      if (e.detail === 0) q.focus(); else q.blur();   /* a tap closes the keyboard so the results show */
+      paintSugg();
+    });
+  });
+  if (q){
+    if (filters){ filters.addEventListener("focusin", paintSugg); filters.addEventListener("focusout", function(){ setTimeout(paintSugg, 0); }); }
+    q.addEventListener("input", paintSugg);
+    q.addEventListener("focus", hintStop);
+    q.addEventListener("pointerdown", function(){ hush = false; setTimeout(paintSugg, 0); });
+    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && !q.value){ hush = true; paintSugg(); } });
+  }
+
+  /* Cards / List, remembered on this device */
+  var ul = document.getElementById("cards"), viewBtns = [].slice.call(document.querySelectorAll(".view button"));
+  function paintView(){
+    var v = get("novenas-view") === "list" ? "list" : "cards";
+    viewBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
+    ul.classList.toggle("list", v === "list");
+  }
+  viewBtns.forEach(function(b){ b.addEventListener("click", function(){ set("novenas-view", b.getAttribute("data-view")); paintView(); }); });
+  paintView();
+
+  /* the Filter sheet (phones): the chips as a list with counts, one choice applied when tapped, focus kept inside */
+  var sheet = document.getElementById("fSheet"), opts = document.getElementById("fOpts"), scrim = document.getElementById("scrim");
+  function radios(){ return [].slice.call(opts.querySelectorAll("[role=radio]")); }
+  function openSheet(){
+    opts.innerHTML = chips.filter(function(b){ return !b.hidden; }).map(function(b){
+      var c = b.getAttribute("data-cat"), on = c === cat, n = (b.querySelector(".cnt") || b.querySelector(".n")).textContent.replace(/\D/g, "");
+      return '<li><button type="button" role="radio" data-cat="' + c + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">'
+        + (c === "saved" ? icon("i-bookmarks-simple").replace('class="i"', 'class="i bm"') : "")
+        + '<span class="t">' + esc(c === "all" ? "All novenas" : chipName(c)) + '</span><span class="n"><span class="sr">, </span>' + n + '<span class="sr"> novenas</span></span>'
+        + icon("i-check").replace('class="i"', 'class="i ck"') + "</button></li>";
+    }).join("");
+    radios().forEach(function(r){ r.addEventListener("click", function(){
+      setCat(r.getAttribute("data-cat"), true); closeSheet(true);
+    }); });
+    root.classList.add("sheet-open"); root.style.overflow = "hidden";
+    fBtn.setAttribute("aria-expanded", "true");
+    setTimeout(function(){ (opts.querySelector('[aria-checked="true"]') || radios()[0]).focus(); }, 30);
+  }
+  function closeSheet(back){
+    if (!root.classList.contains("sheet-open")) return;
+    root.classList.remove("sheet-open"); root.style.overflow = "";
+    fBtn.setAttribute("aria-expanded", "false");
+    if (back) fBtn.focus({preventScroll: true});
+  }
+  if (fBtn){
+    fBtn.addEventListener("click", openSheet);
+    scrim.addEventListener("click", function(){ closeSheet(true); });
+    document.getElementById("fClose").addEventListener("click", function(){ closeSheet(true); });
+    sheet.addEventListener("keydown", function(e){
+      if (e.key === "Escape"){ e.preventDefault(); closeSheet(true); return; }
+      var rs = radios(), i = rs.indexOf(document.activeElement);
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && i >= 0){
+        e.preventDefault(); var nx = rs[(i + (e.key === "ArrowDown" ? 1 : rs.length - 1)) % rs.length];
+        rs.forEach(function(r){ r.tabIndex = -1; }); nx.tabIndex = 0; nx.focus();
+      }
+      if (e.key === "Tab"){   /* two stops: Close and the chosen option */
+        var x = document.getElementById("fClose"), on = rs.filter(function(r){ return r.tabIndex === 0; })[0];
+        e.preventDefault(); (document.activeElement === x ? on : x).focus();
+      }
+    });
+    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
+  }
 
   /* the bookmark on each card, and the Saved chip's count. Saving never moves cards under the finger: the new order
      shows on the next visit */
@@ -496,6 +706,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 
   /* Continue praying: one card per novena in progress, what needs praying today first */
   var contSec = document.getElementById("cont"), ccList = document.getElementById("ccList");
+  var CANDLE = (function(m){ return m ? m.outerHTML : icon("i-check"); })(document.querySelector(".empty .candle"));   /* the site's quiet mark */
   function icon(id){ return '<svg class="i" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
   function esc(x){ return String(x).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
   function paintContinue(cont){
@@ -519,11 +730,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         sub = x.gap >= 2 ? "Last prayed " + fmt(x.last) : "Day 9 on " + fmt(addDays(today(), 9 - x.day));
         btn = (x.done ? "Continue Day " : "Pray Day ") + x.day;
       } else if (x.kind === "today"){
-        st = icon("i-check") + "Day " + x.todayDay + " prayed today";
+        st = CANDLE + "Day " + x.todayDay + " prayed today";
         sub = x.tomorrow <= 9 ? "Day " + x.tomorrow + " tomorrow, " + fmt(addDays(today(), 1)) : "";
         btn = "Open"; quiet = true;
       } else if (x.kind === "finished"){
-        st = icon("i-check") + "All 9 days prayed";
+        st = CANDLE + "All 9 days prayed";
         sub = "Thanks be to God.";
         btn = "Open"; quiet = true;
       } else {
@@ -547,10 +758,19 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }
   paintCards();
   paintSaved();
-  if (chips.length && location.hash.length > 1){
+  /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
+  var params = null; try{ params = new URLSearchParams(location.search); }catch(e){}
+  var sk = params && params.get("saint"), sq = params && params.get("q");
+  var SAINTS = {{SAINT_NAMES}};   /* saint key -> name, from build.py (saint_key) */
+  if (sk && Object.prototype.hasOwnProperty.call(SAINTS, sk)) saint = {key: sk, name: SAINTS[sk]};
+  if (q && sq && !saint) q.value = sq;
+  if (saint || (q && q.value)){
+    apply(false); paintSugg();
+    try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
+  } else if (chips.length && location.hash.length > 1){
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
-  } else if (q && q.value) apply(false);
+  } else apply(false);
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); });
