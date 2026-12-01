@@ -65,4 +65,4 @@ Dated entries are in `log/YYYY-MM.md`, one file per month, newest at the bottom.
 
 ## Ideas to weigh (not decided)
 
-In `docs/research/ideas.md` (one row per idea, Chav's call per row); products looked at are in `docs/research/landscape.md`. `/scout <idea>` researches one; `/ship <idea>` builds one (see "Shipping" in `CLAUDE.md`).
+In `docs/research/ideas.md` (one row per idea, Chav's call per row); products looked at are in `docs/research/landscape.md`. `/scout <idea>` researches one; `/forge <idea>` builds one (see "Shipping" in `CLAUDE.md`).
