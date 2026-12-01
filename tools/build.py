@@ -703,9 +703,12 @@ def library(novenas, search=None):
                '<div class="sugg" id="sugg" role="group" aria-label="Suggested searches"><span class="h" aria-hidden="true">Try one of these</span>%s</div>' % sugg)
     # phones: the chips fold into a Filter button that opens a sheet (built by the script from the chips); every size
     # gets the Cards / List switch
-    bar = ('<div class="tools">' + ('<button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet">'
+    bar = ('<div class="tools">' + ('<span class="fwrap"><button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lbl" id="fLbl">All intentions</span>'
-           '<svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>' if chips else '')
+           '<svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>'
+           # an intention picked: an x on the button clears it in one tap
+           '<button type="button" class="fclear" id="fClear" aria-label="Clear filter" title="Clear filter" hidden>'
+           '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></span>' if chips else '')
            + '<div class="view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true" aria-label="Show as cards" title="Cards">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-rows"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Show as a list" title="List">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div></div>')
