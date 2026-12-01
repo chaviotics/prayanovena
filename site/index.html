@@ -382,6 +382,15 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
 @media (max-width:600px){#sizeBtn>span{display:none}.sizer{right:16px}}
 @media (hover:hover){.card a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -431,7 +440,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,#themeBtn{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
 </style>
 </head>
 <body>
@@ -444,13 +453,21 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <span class="spacer"></span>
     <a class="navlink" href="about/index.html">About</a>
     <button class="iconbtn savedbtn" id="savedBtn" type="button" aria-label="Saved novenas" title="Saved novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg><span>Saved</span></button>
-    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size" title="Text size"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-text-aa"/></svg><span>Text</span></button>
-    <div class="sizer" id="sizer" role="group" aria-label="Text size">
-      <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
-      <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
-      <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+    <button class="iconbtn barsearch" id="barSearch" type="button" aria-label="Search novenas" title="Search novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></button>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-text-aa"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <p class="sz-h" id="szSize">Text size</p>
+      <div class="sz-row" role="group" aria-labelledby="szSize">
+        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
+        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
+        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      </div>
+      <p class="sz-h" id="szMode">Theme</p>
+      <div class="sz-row" role="group" aria-labelledby="szMode">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      </div>
     </div>
-    <button class="iconbtn" id="themeBtn" type="button"><svg class="i" aria-hidden="true" focusable="false" id="themeIcon"><use href="#i-moon"/></svg><span id="themeLabel">Dark</span></button>
   </div>
 </header>
 
@@ -667,7 +684,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
   function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
   /* text size, shared with every novena page */
-  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
   function paintScale(){
     var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
     root.style.setProperty("--scale", sc);
@@ -683,16 +700,12 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   function paint(){
     var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
     var d = isDark();
-    document.getElementById("themeIcon").firstElementChild.setAttribute("href", d ? "#i-sun" : "#i-moon");
-    document.getElementById("themeLabel").textContent = d ? "Light" : "Dark";
-    document.getElementById("themeBtn").setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); document.getElementById("themeBtn").title = d ? "Switch to light mode" : "Switch to dark mode";
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
     [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
   }
-  document.getElementById("themeBtn").addEventListener("click", function(){
-    var next = isDark() ? "light" : "dark";
-    set(MODEKEY, next);
-    paint();
-  });
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
   paint();
 
@@ -1025,6 +1038,22 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
   } else apply(false);
+  /* search from anywhere: the top bar's search icon shows once the hero's box has scrolled away, and brings you back to
+     that same box (one search, not two). Other pages link here with ?search, which opens with the box focused */
+  var finder = document.querySelector(".hero .finder"), barSearch = document.getElementById("barSearch");
+  function toSearch(smooth){
+    if (!q || !finder) return;
+    q.focus({preventScroll: true});
+    try{ finder.scrollIntoView({block: "center", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto"}); }catch(e){}
+  }
+  if (barSearch && finder && q && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ barSearch.hidden = es[0].isIntersecting; }, {rootMargin: "-52px 0px 0px 0px"}).observe(finder);
+    barSearch.addEventListener("click", function(){ toSearch(true); });
+  }
+  if (params && params.has("search")){
+    try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+    toSearch(false);
+  }
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); });
