@@ -83,7 +83,7 @@ Copy an example's shape. Field rules:
 | `order` | Position on the library page |
 | `epigraph`, `closingVerse` | RSV-CE text, up to about 25 words each: `{"text", "ref"}` |
 | `printTitle`, `printClosing` | Two lines each, for the print title and the closing verse |
-| `saints[]` | `id` (image file stem), `name`, `dates`, `feast`, `patron`, `bio` (up to 35 words, facts only), `alt` (describes the artwork), `openingRole` |
+| `saints[]` | `id` (image file stem), `name`, `dates`, `feast`, `patron`, `bio` (up to 35 words, facts only; after who they were, say how their life lives out this novena's intention, e.g. how they gave thanks in the thanksgiving novena; Chav, 2026-12-02), `alt` (describes the artwork), `openingRole` |
 | `litany[]` | `{"img", "text"}`, Marian title first. `img` is optional and points to `img/<img>_face.jpg` |
 | `openingPrayer` | 85–110 words. Addresses the Father, names the burden plainly, names each intercessor with a short role, ends "through Christ our Lord." The template adds "Amen." |
 | `closingPrayer` | 25–40 words, addressed to Jesus. The template adds "Amen." |
