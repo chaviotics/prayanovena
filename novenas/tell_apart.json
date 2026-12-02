@@ -84,5 +84,49 @@
     "ask": "Nervous or stretched before a big event?"
    }
   ]
+ },
+ "hearts-desire": {
+  "for": "For something good you have long hoped for or truly need, that no other novena names.",
+  "see": [
+   {
+    "slug": "relief-from-debt",
+    "ask": "Struggling with debt or bills?"
+   },
+   {
+    "slug": "finding-a-job",
+    "ask": "Mainly looking for work?"
+   },
+   {
+    "slug": "impossible-cases",
+    "ask": "Does it feel hopeless, with every door closed?"
+   }
+  ]
+ },
+ "relief-from-debt": {
+  "for": "For anyone weighed down by debt, bills or money worries.",
+  "see": [
+   {
+    "slug": "hearts-desire",
+    "ask": "Hoping for something good, not weighed down by debt?"
+   }
+  ]
+ },
+ "finding-a-job": {
+  "for": "For anyone looking for work.",
+  "see": [
+   {
+    "slug": "hearts-desire",
+    "ask": "Hoping for something else you need or have long wanted?"
+   }
+  ]
+ },
+ "impossible-cases": {
+  "for": "For a situation that feels hopeless, with every door closed.",
+  "see": [
+   {
+    "slug": "hearts-desire",
+    "ask": "Not desperate, just longing for something good?"
+   }
+  ]
  }
 }
