@@ -27,7 +27,7 @@ SEARCH_WORDS = json.load(open(os.path.join(ROOT, "novenas", "search_words.json")
 GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                 '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500'
-                '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">')
+                '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Pro:ital,wght@1,400..600&display=swap" rel="stylesheet">')
 PAGE_TIMEOUT_MS = 4000  # how long a page waits for the network before showing the saved copy
 
 # Library filters. Each novena.json names one "category"; a chip shows only when a published novena uses it.
@@ -96,7 +96,7 @@ def local_fonts(up):
     """the site's own copies of the fonts (site/fonts), so pages look right offline"""
     return ('<link rel="preload" href="{0}fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>\n'
             '<link rel="preload" href="{0}fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>\n'
-            '<link rel="stylesheet" href="{0}fonts/fonts.css?v=2">').format(up)
+            '<link rel="stylesheet" href="{0}fonts/fonts.css?v=3">').format(up)
 
 
 # Cloudflare Web Analytics (Chav, 2026-11-26): cookieless page counts. The site is DNS-only at Cloudflare and served by
