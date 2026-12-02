@@ -10,7 +10,7 @@
  "barTitle": "A Heart’s Desire",
  "barShort": "Desire Novena",
  "kicker": "9 days of asking the Father with trust",
- "card": "For something good you have long hoped for or truly need, from a laptop for school to a place to live: 9 days asking the Father with trust.",
+ "card": "For a heartfelt desire you have long carried, or something you truly need: 9 days asking the Father with trust.",
  "ogDescription": "9 days of prayer for a heart’s desire, through Our Lady of Perpetual Help, St. Joseph, St. Thérèse and St. John Bosco.",
  "description": "A 9-day Catholic novena for a heart’s desire or special intention, through Our Lady of Perpetual Help, St. Joseph, St. Thérèse and St. John Bosco.",
  "keywords": [
@@ -38,7 +38,9 @@
   "baclaran",
   "st. joseph",
   "st. therese",
-  "st. john bosco"
+  "st. john bosco",
+  "device",
+  "instrument"
  ],
  "ogSaints": [
   "joseph",
@@ -125,7 +127,7 @@
    "p": "If you can, go to Confession and attend Mass during these 9 days. Pair prayer with doing your part (Day&nbsp;7): work, save a little each week, or ask people who can help, such as a teacher, employer or scholarship office. Beware of false shortcuts: loan sharks, debt you cannot repay, and offers that sound too good to be true. When a gift comes, share it (Day&nbsp;9). Weighed down by debt? Pray the <a href=\"/relief-from-debt/\">Novena for Relief from Debt</a>. Looking for work? Pray the <a href=\"/finding-a-job/\">Novena for Finding a Job</a>."
   }
  ],
- "intentionPlaceholder": "Write what you hope for, such as a phone to help you study and work, or the person you are praying for.",
+ "intentionPlaceholder": "Write your heart’s desire, or the person you are praying for.",
  "icons": [
   "eye",
   "door-open",
@@ -143,7 +145,7 @@
    "title": "Name It Honestly",
    "ref": "Mark 10:51",
    "verse": "And Jesus said to him, “What do you want me to do for you?” And the blind man said to him, “Master, let me receive my sight.”",
-   "refl": "Jesus already knew what Bartimaeus needed, yet He asked him, “What do you want me to do for you?” He wanted to hear it in the man’s own words. We begin these nine days the same way, by naming our heart’s desire to God plainly. It may be a phone or laptop for school or work, a place to live, a chance to study, a job that pays enough, or a trip home to see the people we love. Nothing good is too small or too ordinary to bring to Him.",
+   "refl": "Jesus already knew what Bartimaeus needed, yet He asked him, “What do you want me to do for you?” He wanted to hear it in the man’s own words. We begin these nine days the same way, by naming our heart’s desire to God plainly. It may be something we truly need, or a dream we have carried for years. Nothing good is too small or too ordinary to bring to Him.",
    "more": "The Church teaches that “every need can become the object of petition” (CCC 2633). Asking God for something we need or have long hoped for is not selfish or childish; it is how children speak to a Father. Bartimaeus did not dress up his request or apologize for it. He simply asked. As we name our desire, we can also tell God why it matters to us and what we hope to do with it.",
    "prayer": "Heavenly Father, You know what we hope for before we say a word, yet You invite us to ask. Like the blind man by the road, we come to Jesus and name our desire plainly, without shame and without pretending. Thank You for caring about the ordinary things of our lives. Give us honest hearts, and teach us to trust You with this hope, whatever Your answer may be.",
    "step": "Name your desire to God in one plain sentence, aloud or on paper, and tell Him why it matters to you."
@@ -170,8 +172,8 @@
    "title": "He Knows What We Need",
    "ref": "Matthew 6:8",
    "verse": "Do not be like them, for your Father knows what you need before you ask him.",
-   "refl": "Jesus tells us that our Father knows what we need before we ask. Then why ask at all? Because prayer is not giving God information; it is trusting Him with our lives. He knows the student who needs a laptop for class, the worker who needs tools or a way to get to work, the job seeker waiting for a break, and the parent stretching every paycheck to feed a household. Nothing about our need is hidden from Him, and nothing in it bores Him.",
-   "more": "Knowing that God sees our needs can also help us sort them gently. Some things we need; others we simply want, and both may be brought to Him. It helps to ask ourselves what the gift is for. A phone may be for studying, staying in touch with loved ones or earning a living. Naming the purpose often purifies the desire, and it reminds us that God cares about the good we hope to do.",
+   "refl": "Jesus tells us that our Father knows what we need before we ask. Then why ask at all? Because prayer is not giving God information; it is trusting Him with our lives. He knows the student who needs help to keep studying, the worker who needs tools or a way to get to work, the job seeker waiting for a break, and the parent stretching every paycheck to feed a household. Nothing about our need is hidden from Him, and nothing in it bores Him.",
+   "more": "Knowing that God sees our needs can also help us sort them gently. Some things we need; others we simply want, and both may be brought to Him. It helps to ask ourselves what the gift is for. What we long for may help us study, work, stay close to the people we love, or share a gift with others. Naming the purpose often purifies the desire, and it reminds us that God cares about the good we hope to do.",
    "prayer": "Father, You know what we need before we ask, and nothing in our lives is hidden from You. We trust You with our needs and with our wants, too. Help us see clearly which is which, without shame. Purify this desire, show us what it is truly for, and let whatever You give us serve You and the people around us. Keep us from worry and envy, and give us peace.",
    "step": "Write down what this gift would be for: the good it would help you do, and for whom."
   },
