@@ -6,4 +6,6 @@ Check in one pass: doctrine; no superstition, guarantees or platitudes; the plan
 
 Write `out/brief/<slug>/review.md`: a numbered list of MUST-FIX, SHOULD-FIX and NIT, each with the field path. Paths are 0-based: Day 1 is `days[0]`, Day 5 is `days[4]`. For every wording fix, also add an entry to `out/brief/<slug>/review-fixes.json`, a list of `{"file": "novenas/<slug>/novena.json", "path": "days[4].more", "old": "exact current text", "new": "replacement", "why": "short"}`. `old` is the text as it reads (no JSON escaping) and must occur once in that field; keep it short but unique. The thread applies them with `python3 tools/make.py <slug> --fixes …`. Picture fixes go in review.md only.
 
+**Print length is not your job:** don't render test PDFs or run print_pdf.py (the thanksgiving review spent about $3 on a dozen test prints). If make.py reported a small body size (under about 9pt), say so in one line and name the likely cause from the text: the Pray column (prayer + step) runs taller than the Reflection column, or tall one-column poems sit on the last days; reflection trims alone don't raise the type.
+
 Reply in 12 lines or fewer: counts by level and the 3 most important items.

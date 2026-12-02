@@ -25,6 +25,8 @@ Every novena uses the same prayer structure and design. Only the content changes
 
 Measured on 15 builds (Nov 2026): most of a build's usage is the coordinating thread re-reading its own memory on every step, so a small memory and fewer steps save more than anything else. The leanest so far (Peace in the Family, $6.96 to a reviewed preview) ran in a fresh thread whose memory stayed at 159k tokens; the same setup run from a long thread (296k) cost $8.11. The Opus review caught real slips every time, so it is never skipped.
 
+**What went wrong once (Novena of Thanksgiving, Dec 1 2026, on Claude Pro): $12.30 to preview against a $6–8 target, and the 5-hour limit ran out mid-build** (paused 3.5 hours; the weekly meter rose 41% → 59%). Three causes, each now guarded in `skill/briefs/`: the picture helper idled through Wikimedia 429 back-offs and stored its memory again each time (about $3); the reviewer ran a dozen test PDFs to explain a small print size (about $3); and long prayers plus tall one-column poems shrank the print type to 8.87pt, which reflection trims could not fix (only prayer and step trims helped). On Pro, plan on about one novena per 5-hour window and about 5 a week.
+
 - **One fresh thread per novena.** Don't build a novena in a thread that already carries other work.
 - **Check the limit meter before you start.** Start only when the 5-hour meter is under about 40%; running out mid-build stalls the work and makes every helper store its memory again.
 - **The thread coordinates: it decides and waits.** It picks the intercessors and the 9 verses itself (section 1 and the verse list from the research helper), briefs the helpers, applies small fixes, and takes the final look. It does not write the 9 days itself and never reads helper transcripts; while helpers run, it ends its turn. Novena threads run at **medium** effort.
@@ -81,7 +83,7 @@ Copy an example's shape. Field rules:
 | `order` | Position on the library page |
 | `epigraph`, `closingVerse` | RSV-CE text, up to about 25 words each: `{"text", "ref"}` |
 | `printTitle`, `printClosing` | Two lines each, for the print title and the closing verse |
-| `saints[]` | `id` (image file stem), `name`, `dates`, `feast`, `patron`, `bio` (up to 35 words, facts only), `alt` (describes the artwork), `openingRole` |
+| `saints[]` | `id` (image file stem), `name`, `dates`, `feast`, `patron`, `bio` (up to 35 words, facts only; after who they were, say how their life lives out this novena's intention, e.g. how they gave thanks in the thanksgiving novena; Chav, 2026-12-02), `alt` (describes the artwork), `openingRole` |
 | `litany[]` | `{"img", "text"}`, Marian title first. `img` is optional and points to `img/<img>_face.jpg` |
 | `openingPrayer` | 85–110 words. Addresses the Father, names the burden plainly, names each intercessor with a short role, ends "through Christ our Lord." The template adds "Amen." |
 | `closingPrayer` | 25–40 words, addressed to Jesus. The template adds "Amen." |
@@ -97,8 +99,8 @@ Each day has these fields:
 - `verse`: RSV-CE, exact. Put " / " between poetry lines, and keep "LORD" in capitals (it shows in small caps).
 - `refl`: paragraph 1, 75–95 words. It is printed. It opens up the Scripture itself and carries it into the person's life; no saint retelling here (the verse's own author or setting is fine).
 - `more`: paragraph 2, 55–75 words. Printed too (since 2026-11-24), right after paragraph 1. When one of the novena's saints truly fits the day, give a concrete, relatable moment from their life that lives out the verse, in 2–4 sentences, then at most one sentence tying it back (Chav, 2026-11-24). Never force it: on days with no fitting saint, stay with Scripture (its background, a teaching of the Church with CCC numbers only if certain, or a gentle application). The Scripture block itself never changes.
-- `prayer`: 70–90 words. Says "we", names the one intercessor (or two) whose story fits the day, not all of them, with a light touch (one short clause or "St. X, pray for us", never retelling the story), and stops before "(Name your intention.)".
-- `step`: one concrete, doable action, up to 30 words.
+- `prayer`: 70–90 words, aim for about 70 (print fit). Says "we", names the one intercessor (or two) whose story fits the day, not all of them, with a light touch (one short clause or "St. X, pray for us", never retelling the story), and stops before "(Name your intention.)".
+- `step`: one concrete, doable action, up to 30 words; aim for 22 or fewer (print fit).
 
 **The arc of the days:** start with honest fear or need, then trust, then the specific graces asked for, and end on **Day 9: gratitude and surrender to God's will**. Day 9's step is always "Write down three graces you noticed during these nine days, and thank God for them together." The print layout has a "Graces I have noticed" box after it.
 
