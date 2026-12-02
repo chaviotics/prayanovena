@@ -706,6 +706,7 @@ def library(novenas, search=None):
     t = read(os.path.join(ROOT, "templates", "library.html"))
     cards, icons = [], []
     pub = [n for n in novenas if n.get("status") == "published"]
+    labels = {v["key"]: v["label"] for v in saint_list(pub)}
     for n in pub:
         icons.append(n.get("icon", "cross"))
         faces = "".join('<img src="%s/img/%s_face.jpg" alt="" width="36" height="36">' % (n["slug"], s["id"]) for s in n["saints"])
@@ -720,18 +721,20 @@ def library(novenas, search=None):
         title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
         names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
         through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
+        # List view's line instead: the short names ("St. Rita"), dot-separated, each kept whole, wrapping so none is cut off
+        short = " · ".join('<span class="nb">%s</span>' % esc(labels[saint_key(x)]) for x in n["saints"])
         blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
         sl = n["slug"]
         cards.append(
             '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s">'
-            '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p>'
+            '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p><p class="saints">%s</p>'
             '<p class="blurb">%s</p>'
             '<div class="foot"><p class="prog" id="p-%s"></p>'
             '<span class="go" aria-hidden="true"><span>Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
             # Save sits beside the card's link, not inside it (a button can't live in a link)
             '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_text(n, title)), sl, sl, sl, top, sl, esc(title), through, blurb, sl, esc(title)))
+                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_text(n, title)), sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, esc(title)))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:
