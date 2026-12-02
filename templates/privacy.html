@@ -100,6 +100,11 @@ ul.list li::marker{color:var(--gold)}
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
 #sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
 </style>
 </head>
 <body>
@@ -108,7 +113,7 @@ ul.list li::marker{color:var(--gold)}
   <div class="wrap">
     <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
     <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
-    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-text-aa"/></svg><span>Text</span></button>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
       <p class="sz-h" id="szSize">Text size</p>
       <div class="sz-row" role="group" aria-labelledby="szSize">
