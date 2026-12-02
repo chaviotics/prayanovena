@@ -991,8 +991,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
   } else apply(false);
-  /* search from anywhere: the top bar's search icon shows once the hero's box has scrolled away, and brings you back to
-     that same box (one search, not two). Other pages link here with ?search, which opens with the box focused */
+  /* search from anywhere: the top bar's search icon shows once the hero's box has scrolled away and opens the search
+     panel (search.js) where you are; without that script it brings you back to the hero's box. ?search (the other
+     pages' icon without their script) opens with the box focused */
   var finder = document.querySelector(".hero .finder"), barSearch = document.getElementById("barSearch");
   function toSearch(smooth){
     if (!q || !finder) return;
@@ -1001,7 +1002,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }
   if (barSearch && finder && q && "IntersectionObserver" in window){
     new IntersectionObserver(function(es){ barSearch.hidden = es[0].isIntersecting; }, {rootMargin: "-52px 0px 0px 0px"}).observe(finder);
-    barSearch.addEventListener("click", function(){ toSearch(true); });
+    barSearch.addEventListener("click", function(){ if (!window.novenaSearch) toSearch(true); });
   }
   if (params && params.has("search")){
     try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
@@ -1013,5 +1014,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 })();
 </script>
 {{SW}}
+<script src="search.js" defer></script>
 </body>
 </html>
