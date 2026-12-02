@@ -15,7 +15,7 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
 ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
-BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
+BASE_ICONS = ["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
               "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
@@ -473,7 +473,7 @@ def page(n, mode):
     vals = {
         "TITLE_TAG": title_tag, "HEAD_META": head, "BAR_TITLE": esc(n["barTitle"]), "BAR_SHORT": esc(n["barShort"]),
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
-        "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "SEARCH_HREF": ("../index.html" if mode == "site" else SITE_URL + "/") + "?search", "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
+        "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "SEARCH_HREF": ("../index.html" if mode == "site" else SITE_URL + "/") + "?search", "SEARCH_JS": '<script src="../search.js" defer></script>' if mode == "site" else "", "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
         "COVER": cover, "HERO_CLASS": " has-cover" if cover else "", "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
@@ -648,6 +648,41 @@ def search_text(n, title):
     return re.sub(r"\s+", " ", t)
 
 
+def saint_list(pub):
+    """every saint in the published novenas, most novenas first: key, name, id and slug of their first novena, count,
+    label ("St. Rita" for St. Rita of Cascia, only when no other saint shares it) and pill (one of the "Pray with a
+    saint" suggestions: SAINT_PILLS_MIN+ novenas, at most SAINT_PILLS_MAX)"""
+    by = {}
+    for n in pub:
+        for x in n["saints"]:
+            by.setdefault(saint_key(x), {"key": saint_key(x), "name": x["name"], "id": x["id"], "slug": n["slug"], "count": 0})["count"] += 1
+    short = lambda nm: re.sub(r" of .*$", "", nm)
+    shorts = [short(v["name"]) for v in by.values()]
+    out = sorted(by.values(), key=lambda v: (-v["count"], v["name"]))
+    for i, v in enumerate(out):
+        v["label"] = short(v["name"]) if shorts.count(short(v["name"])) == 1 else v["name"]
+        v["pill"] = v["count"] >= SAINT_PILLS_MIN and i < SAINT_PILLS_MAX
+    return out
+
+
+def search_index(novenas):
+    """site/search.json: what the top bar's search panel on a novena, About or Privacy page needs (templates/search.js):
+    the suggestions, the saints and each novena's card line and search words. Paths are from the site's root."""
+    pub = [n for n in novenas if n.get("status") == "published"]
+    nov = []
+    for n in pub:
+        title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
+        names = [x["name"] for x in n["saints"]]
+        a = art_data(n["slug"])
+        nov.append({"slug": n["slug"], "title": title, "through": "through " + (names[0] if len(names) == 1 else ", ".join(names[:-1]) + " & " + names[-1]),
+                    "pic": n["slug"] + "/art/card.webp" if a and a.get("card") else "", "icon": n.get("icon", "cross"), "search": search_text(n, title)})
+    icons = sorted(set([ic for _, _, ic in SEARCH_SUGGEST] + [x["icon"] for x in nov] + ["magnifying-glass", "x", "arrow-right"]))
+    return {"sugg": [[l, v, ic] for l, v, ic in SEARCH_SUGGEST],
+            "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": "%s/img/%s_face.jpg" % (x["slug"], x["id"]),
+                        "slug": x["slug"], "pill": x["pill"]} for x in saint_list(pub)],
+            "novenas": nov, "sprite": "".join(icon_symbol(i) for i in icons)}
+
+
 def library(novenas, search=None):
     t = read(os.path.join(ROOT, "templates", "library.html"))
     cards, icons = [], []
@@ -697,17 +732,8 @@ def library(novenas, search=None):
             print("WARNING: the search hint/suggestion %r finds no novena" % w)
     sugg = "".join('<button type="button" class="pill" data-q="%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</button>'
                    % (esc(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
-    # "Pray with a saint": the saints in the most novenas; a tap shows just theirs (?saint=). The short name ("St. Rita"
-    # for St. Rita of Cascia) only when no other saint shares it
-    by = {}
-    for n in pub:
-        for x in n["saints"]:
-            by.setdefault(saint_key(x), [x, n["slug"], 0])[2] += 1
-    short = lambda nm: re.sub(r" of .*$", "", nm)
-    shorts = [short(x["name"]) for x, _, _ in by.values()]
-    top = sorted((v for v in by.items() if v[1][2] >= SAINT_PILLS_MIN), key=lambda kv: (-kv[1][2], kv[1][0]["name"]))[:SAINT_PILLS_MAX]
     spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s/img/%s_face.jpg" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
-                     % (k, esc(x["name"]), c, sl, x["id"], esc(short(x["name"]) if shorts.count(short(x["name"])) == 1 else x["name"]), c) for k, (x, sl, c) in top)
+                     % (x["key"], esc(x["name"]), x["count"], x["slug"], x["id"], esc(x["label"]), x["count"]) for x in saint_list(pub) if x["pill"])
     if search:
         # the hint over the box (.ph) is drawn by the script; the real placeholder stays for screen readers, unseen
         box = ('<div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>'
@@ -749,7 +775,7 @@ def library(novenas, search=None):
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check",
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check",
                                          "sliders-horizontal", "caret-down", "rows", "list-thumbs"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
@@ -843,10 +869,11 @@ def about(novenas, mode="site"):
     else:
         head = ""
     t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html" if mode == "site" else live).replace("{{UP}}", up)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")   # the top bar's search panel
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "arrow-left", "arrow-right"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
@@ -882,10 +909,11 @@ def privacy(mode="site"):
         breadcrumbs("Privacy", url),
     ]) if mode == "site" else ""
     t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")   # the top bar's search panel
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="privacy/index.html", scripture=False, install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "arrow-left"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
@@ -929,6 +957,10 @@ def build_site(search=None):
     with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
         f.write(library(novenas, search))
     print("built library with", sum(1 for n in novenas if n.get("status") == "published"), "published novenas")
+    # the search panel the other pages open from their top bar
+    with open(os.path.join(site, "search.json"), "w", encoding="utf-8") as f:
+        json.dump(search_index(novenas), f, ensure_ascii=False, separators=(",", ":"))
+    shutil.copy(os.path.join(ROOT, "templates", "search.js"), os.path.join(site, "search.js"))
     build_about(novenas, site)
     build_privacy(site)
     build_seo(novenas, site)
