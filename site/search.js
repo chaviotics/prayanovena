@@ -79,7 +79,7 @@
     + '.ns-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}'
     /* phones: the whole screen, the box at the top */
     + '@media (max-width:759px){.ns-scrim{display:none}.ns-box{inset:0;left:0;top:0;width:auto;max-height:none;transform:none;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top,0px)}'
-    + '.ns.in .ns-box{animation-name:nsUp}@keyframes nsUp{from{opacity:0;transform:translateY(-12px)}}.ns-top{padding:8px 12px}}';
+    + '.ns.in .ns-box{animation-name:nsUp}@keyframes nsUp{from{opacity:0;transform:translateY(-12px)}}.ns-top{padding:22px 12px 14px}}'   /* breathing room under the phone's status bar (Chav, Dec 2) */;
 
   function build(){
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
