@@ -266,8 +266,8 @@ dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
 .sub-h{font-size:calc(12.5px * var(--scale));margin:16px 0 6px}
 .intent{background:var(--wash);border-radius:12px;padding:14px 16px;margin-top:6px}
 .intent label{display:block;font-size:calc(12.5px * var(--scale));margin-bottom:6px}
-.intent textarea{display:block;width:100%;min-height:calc(3em + 22px);max-height:calc(12em + 22px);border:1px solid var(--rule-strong);border-radius:8px;background:var(--sheet);padding:10px 12px;font-size:calc(17px * var(--scale));line-height:1.5;resize:none;overflow-y:auto}
-/* the box grows to fit its placeholder or what is written (2 to 8 lines), then scrolls; the copy below only measures */
+.intent textarea{display:block;width:100%;min-height:calc(3em + 22px);border:1px solid var(--rule-strong);border-radius:8px;background:var(--sheet);padding:10px 12px;font-size:calc(17px * var(--scale));line-height:1.5;resize:none;overflow-y:auto}
+/* the box grows to fit its placeholder or what is written (2 lines at least, no cap, so a long intention is shown whole); the copy below only measures */
 .intent textarea::placeholder{color:var(--muted);color:color-mix(in srgb,var(--muted) 85%,var(--sheet));opacity:1} /* about 5:1 in both modes; the browser grey was 3.5:1 in dark */
 .intent{position:relative}.intent .measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;height:0;min-height:0;max-height:none;overflow:hidden}
 .hint{font-size:calc(14.5px * var(--scale));color:var(--muted);margin:4px 0 0}
@@ -1259,7 +1259,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   var it = $("intention"); it.value = state.intention || "";
   it.addEventListener("input", function(){ state.intention = it.value; save(state); fitIntent(); });
   /* size the intention box to the taller of its placeholder and its text, so the placeholder is never cut off
-     and the box does not jump when typing starts; CSS keeps it between 2 and 8 lines and scrolls past that */
+     and the box does not jump when typing starts; CSS keeps it at 2 lines at least and it grows with no cap */
   var itCopy = it.cloneNode(false);
   itCopy.removeAttribute("id"); itCopy.removeAttribute("placeholder"); itCopy.className = "measure";
   itCopy.setAttribute("aria-hidden", "true"); itCopy.tabIndex = -1;
