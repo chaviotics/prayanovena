@@ -1,6 +1,6 @@
 /* Pray a Novena: the top bar's search panel, on every page (home also keeps its own box in the hero).
    On a novena, About or Privacy page the search icon is a link to the library (?search), so it still works without
-   this script; on home it is a button that shows once the hero's box has scrolled away. A tap opens a panel over the
+   this script; on home it is a button. A tap opens a panel over the
    page, wherever you are on it (on desktop also "/" or Ctrl/Cmd+K): the box (focused), then the same suggestions as home (intentions, "Pray with a saint");
    typing lists the saints and novenas that match. Cancel, Escape, a tap outside or the phone's Back closes it and
    leaves the page as it was. The list of novenas comes from search.json (built by tools/build.py), fetched on first
@@ -232,7 +232,7 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault(); open();
   });
-  /* desktop: "/" or Ctrl/Cmd+K, except while typing. On home with the hero's box in view, that box instead */
+  /* desktop: "/" or Ctrl/Cmd+K, except while typing */
   document.addEventListener("keydown", function(e){
     var k = e.key, cmd = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (k === "k" || k === "K");
     if (opened || !(cmd || (k === "/" && !e.metaKey && !e.ctrlKey && !e.altKey))) return;
@@ -240,8 +240,6 @@
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (document.documentElement.classList.contains("sheet-open") || document.querySelector("dialog[open]")) return;   /* another sheet is open */
     e.preventDefault();
-    var hb = document.querySelector(".hero .finder input"), r = hb && hb.getBoundingClientRect();
-    if (r && r.bottom > 60 && r.top < innerHeight){ hb.focus(); return; }
     load().catch(function(){}); open();
   });
   if (matchMedia("(hover: hover) and (pointer: fine)").matches) link.title = "Search novenas (/)";

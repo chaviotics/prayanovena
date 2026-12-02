@@ -434,7 +434,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <span class="spacer"></span>
     <a class="navlink" href="about/index.html">About</a>
     <button class="iconbtn savedbtn" id="savedBtn" type="button" aria-label="Saved novenas" title="Saved novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg><span>Saved</span></button>
-    <button class="iconbtn barsearch" id="barSearch" type="button" aria-label="Search novenas" title="Search novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></button>
+    <button class="iconbtn barsearch" id="barSearch" type="button" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></button>
     <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
       <p class="sz-h" id="szSize">Text size</p>
@@ -991,8 +991,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
   } else apply(false);
-  /* search from anywhere: the top bar's search icon shows once the hero's box has scrolled away and opens the search
-     panel (search.js) where you are; without that script it brings you back to the hero's box. ?search (the other
+  /* search from anywhere: the top bar's search icon (always shown, as on every page) opens the search panel
+     (search.js) where you are; without that script it brings you back to the hero's box. ?search (the other
      pages' icon without their script) opens with the box focused */
   var finder = document.querySelector(".hero .finder"), barSearch = document.getElementById("barSearch");
   function toSearch(smooth){
@@ -1000,10 +1000,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     q.focus({preventScroll: true});
     try{ finder.scrollIntoView({block: "center", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto"}); }catch(e){}
   }
-  if (barSearch && finder && q && "IntersectionObserver" in window){
-    new IntersectionObserver(function(es){ barSearch.hidden = es[0].isIntersecting; }, {rootMargin: "-52px 0px 0px 0px"}).observe(finder);
-    barSearch.addEventListener("click", function(){ if (!window.novenaSearch) toSearch(true); });
-  }
+  if (barSearch && finder && q) barSearch.addEventListener("click", function(){ if (!window.novenaSearch) toSearch(true); });
   if (params && params.has("search")){
     try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
     toSearch(false);
