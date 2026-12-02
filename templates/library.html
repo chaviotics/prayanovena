@@ -219,13 +219,41 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search .ph{position:absolute;left:46px;right:48px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:calc(17px * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease}
 .search .ph.out{opacity:0}
 .search.has-v .ph{display:none}
-/* suggestions: a panel under the box while it is focused and empty (over the page, so nothing moves under a finger) */
+/* suggestions: a panel under the box while it is focused (over the page, so nothing moves under a finger). Empty box:
+   intentions and saints to tap. Typing: the saints and novena titles that match, then how many novenas match below */
 .finder{position:relative;text-align:left}
-.sugg{display:none;position:absolute;left:0;right:0;top:60px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
-.finder.sugg-on .sugg{display:flex}
-.sugg .h{flex-basis:100%;font-size:calc(14.5px * var(--scale));color:var(--muted);font-style:italic}
-.sugg button,.empty .row button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
-.sugg button:hover,.empty .row button:hover{border-color:var(--gold)}
+.sugg{display:none;position:absolute;left:0;right:0;top:60px;z-index:4;max-height:min(70svh,560px);overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px;border:1px solid var(--rule);border-radius:18px;background:var(--sheet);box-shadow:0 12px 36px rgb(0 0 0 / .16)}
+.finder.sugg-on .sugg,.finder.live-on .sugg{display:block}
+.sg-idle,.sg-live,.sg-foot{display:none}
+.sugg-on .sg-idle,.live-on .sg-live{display:block}
+.live-on .sg-foot:not(:empty){display:flex}
+.sg-sec{padding:10px 16px 6px}
+.sg-sec+.sg-sec{border-top:1px solid var(--rule)}
+.sg-h{margin:0 0 8px;font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.sg-live .sg-sec{padding:10px 0 4px}
+.sg-live .sg-h{padding:0 16px}
+.pills,.empty .row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 11px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
+.pill:hover{border-color:var(--gold)}
+.pill .i{font-size:17px;color:var(--gold)}
+.pill.face{padding-left:4px}
+.pill.face img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold)}
+.pill .n{font-size:.86em;font-weight:600;color:var(--gold-text)}
+.sg-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;color:var(--ink);text-decoration:none;cursor:pointer}
+.sg-row:hover,.sg-row[aria-selected="true"]{background:var(--wash)}
+.sg-row .th{width:56px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.sg-row .ic{width:56px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--wash);color:var(--gold);font-size:22px}
+.sg-row .fc{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--gold)}
+.sg-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sg-row .t{font-family:var(--display);font-weight:700;font-size:calc(19px * var(--scale));color:var(--wine)}
+.sg-row .t b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.sg-row .s{font-size:calc(14.5px * var(--scale));color:var(--muted)}
+.sg-row.more{min-height:44px;color:var(--wine);font-weight:600;font-size:calc(15.5px * var(--scale))}
+.sg-foot{align-items:center;justify-content:space-between;gap:10px;margin:4px 16px 0;padding-top:10px;border-top:1px solid var(--rule);font-size:calc(15px * var(--scale));color:var(--muted)}
+.sg-foot b{color:var(--ink)}
+.sg-foot .keys{display:none;white-space:nowrap}
+.kbd{display:inline-block;padding:0 6px;border:1px solid var(--rule-strong);border-radius:5px;font-size:12.5px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.sg-foot .keys{display:inline}}
 /* Filter (phones) and the Cards / List switch */
 .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
 .fwrap{position:relative;display:inline-flex;min-width:0;max-width:70%}
@@ -347,6 +375,10 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .hero .search input{height:58px;font-size:calc(18.5px * var(--scale))}
   .hero .search .ph{font-size:calc(18.5px * var(--scale))}
   .sugg{top:64px}
+  .sg-sec,.sg-live .sg-h{padding-left:20px;padding-right:20px}
+  .sg-live .sg-sec{padding-left:0;padding-right:0}
+  .sg-row{padding:6px 20px}
+  .sg-foot{margin:4px 20px 0}
   .cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
@@ -512,7 +544,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   var cards = [].slice.call(document.querySelectorAll(".card")), chips = [].slice.call(document.querySelectorAll(".chip")),
       q = document.getElementById("q"), qClear = document.getElementById("qClear"), status = document.getElementById("filterStatus"),
       empty = document.getElementById("empty"), savedChip = document.querySelector(".chip-saved"), cat = "all",
-      saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
+      lastShown = 0, saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
   var order = cards.slice();   /* the library's own order, before anything is moved to the top */
   function norm(t){ return (t || "").toLowerCase().replace(/[’']/g, "'").normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
   function chipName(c){ var b = document.querySelector('.chip[data-cat="' + c + '"]'); return b ? (b.querySelector(".lbl") || b.firstChild).textContent : ""; }
@@ -525,6 +557,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
       c.hidden = !ok; if (ok) shown++;
     });
+    lastShown = shown;
     chips.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === cat)); });
     if (qClear) qClear.hidden = !(q && q.value);
     if (empty){ empty.hidden = shown > 0; document.getElementById("emptyQ").textContent = q ? q.value : ""; }
@@ -555,7 +588,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }); });
   if (q){
     q.addEventListener("input", function(){ if (q.value) dropSaint(); apply(true); });
-    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value){ q.value = ""; apply(true); } });
+    /* Escape closes the suggestions first, then clears the box */
+    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value && !(filters && filters.classList.contains("live-on"))){ q.value = ""; apply(true); } });
     qClear.addEventListener("click", function(){ q.value = ""; apply(true); q.focus(); });
   }
   var showAll = document.getElementById("showAll");
@@ -599,30 +633,150 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }
   if (hint && !matchMedia("(prefers-reduced-motion: reduce)").matches) htimer = setInterval(hintStep, 2800);
 
-  /* suggestions under the box while it is focused and empty. A tap fills the box (the box keeps focus until then);
-     Escape closes them */
-  var sugg = document.getElementById("sugg"), hush = false;
+  /* suggestions under the box while it is focused. Empty box: intentions (a tap searches) and saints (a tap shows
+     theirs, ?saint=). Typing: the saints and novena titles whose words start with what is typed, as a listbox the
+     arrow keys move through (Enter opens one), and how many novenas match, listed below. A tap keeps the box focused
+     until it lands; Escape or Enter closes the panel */
+  var sugg = document.getElementById("sugg"), live = document.getElementById("sgLive"), foot = document.getElementById("sgFoot"),
+      hush = false, sIdx = null, liveQ = null, moreSaints = false, act = -1;
+  function plain(t){ return norm(t).replace(/[^a-z0-9\s-]/g, ""); }
+  function words(t){ return plain(t).split(/[\s-]+/).filter(Boolean); }
+  function hits(name, qw){   /* every typed word starts a word of the name */
+    var nw = words(name);
+    return qw.every(function(w){ return nw.some(function(x){ return x.indexOf(w) === 0; }); });
+  }
+  function mark(name, qw){   /* the typed start of each word in bold */
+    return name.split(" ").map(function(tok){
+      var p = plain(tok), n = 0;
+      qw.forEach(function(w){ if (p.indexOf(w) === 0 && w.length > n) n = w.length; });
+      if (tok.charAt(0) === "(" || !n) return esc(tok);
+      return "<b>" + esc(tok.slice(0, n)) + "</b>" + esc(tok.slice(n));
+    }).join(" ");
+  }
+  function saintIndex(){   /* each saint: name, face, novenas (from the cards, in the library's order) */
+    if (sIdx) return sIdx;
+    var by = {}; sIdx = [];
+    order.forEach(function(c){
+      var imgs = c.querySelectorAll(".faces img");
+      (c.getAttribute("data-saints") || "").split(" ").forEach(function(k, i){
+        if (!k) return;
+        if (!by[k]){ by[k] = {key: k, name: SAINTS[k] || k, face: imgs[i] ? imgs[i].getAttribute("src") : "", cards: []}; sIdx.push(by[k]); }
+        by[k].cards.push(c);
+      });
+    });
+    sIdx.sort(function(a, b){ return b.cards.length - a.cards.length || (a.name < b.name ? -1 : 1); });
+    return sIdx;
+  }
+  function cardInfo(c){
+    var img = c.querySelector(".pic img");
+    return {title: c.querySelector("h3").textContent, href: c.querySelector("a").getAttribute("href"),
+            through: c.querySelector(".through").textContent, pic: img ? img.getAttribute("src") : "", icon: c.getAttribute("data-icon")};
+  }
+  function liveOpts(){ return [].slice.call(live.querySelectorAll("[role=option]")); }
+  function setAct(i){
+    var o = liveOpts(); act = o.length ? (i + o.length) % o.length : -1;
+    o.forEach(function(el, j){ el.setAttribute("aria-selected", String(j === act)); });
+    if (act >= 0){ q.setAttribute("aria-activedescendant", o[act].id); o[act].scrollIntoView({block: "nearest"}); }
+    else q.removeAttribute("aria-activedescendant");
+  }
+  function renderLive(){   /* true when something matches */
+    var v = q.value.trim(), qw = words(v);
+    if (v === liveQ) return !!live.firstChild;
+    liveQ = v; act = -1; q.removeAttribute("aria-activedescendant");
+    if (!qw.length){ live.innerHTML = ""; foot.innerHTML = ""; return false; }
+    var ss = saintIndex().filter(function(x){ return hits(x.name, qw); }),
+        ns = order.filter(function(c){ return hits(c.querySelector("h3").textContent, qw); }).slice(0, 3), h = "", id = 0;
+    if (ss.length){
+      var cut = moreSaints || ss.length <= 5 ? ss.length : 4;
+      h += '<div class="sg-sec" role="group" aria-labelledby="sgS"><p class="sg-h" id="sgS">Saints</p>';
+      ss.slice(0, cut).forEach(function(x){
+        var one = x.cards.length === 1, sub = one ? cardInfo(x.cards[0]).title : x.cards.length + " novenas";
+        h += (one ? '<a href="' + esc(cardInfo(x.cards[0]).href) + '"' : '<div data-saint="' + esc(x.key) + '"') + ' class="sg-row" role="option" tabindex="-1" id="sgo' + (id++) + '" aria-selected="false">'
+          + (x.face ? '<img class="fc" src="' + esc(x.face) + '" alt="" width="40" height="40">' : "")
+          + '<span class="tx"><span class="t">' + mark(x.name, qw) + '</span><span class="s">' + esc(sub) + "</span></span>" + (one ? "</a>" : "</div>");
+      });
+      if (cut < ss.length){
+        var rest = ss.slice(cut).map(function(x){ return x.name; });
+        h += '<div class="sg-row more" role="option" tabindex="-1" data-more id="sgo' + (id++) + '" aria-selected="false">'
+          + (rest.length === 1 ? "1 more saint: " : rest.length + " more saints: ") + esc(rest.join(", ")) + "</div>";
+      }
+      h += "</div>";
+    }
+    if (ns.length){
+      h += '<div class="sg-sec" role="group" aria-labelledby="sgN"><p class="sg-h" id="sgN">Novenas</p>';
+      ns.forEach(function(c){
+        var x = cardInfo(c);
+        h += '<a href="' + esc(x.href) + '" class="sg-row" role="option" tabindex="-1" id="sgo' + (id++) + '" aria-selected="false">'
+          + (x.pic ? '<img class="th" src="' + esc(x.pic) + '" alt="" width="56" height="40">' : '<span class="ic" aria-hidden="true"><svg class="i"><use href="#i-' + esc(x.icon) + '"/></svg></span>')
+          + '<span class="tx"><span class="t">' + mark(x.title, qw) + '</span><span class="s">' + esc(x.through) + "</span></span></a>";
+      });
+      h += "</div>";
+    }
+    live.innerHTML = h;
+    foot.innerHTML = h && lastShown ? "<span><b>" + (lastShown === 1 ? "1 novena" : lastShown + " novenas") + "</b> " + (lastShown === 1 ? "matches" : "match")
+      + " “" + esc(v) + "”, listed below</span>" + '<span class="keys"><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">Enter</span></span>' : "";
+    return !!h;
+  }
   function paintSugg(){
     if (!q) return;
-    var a = document.activeElement;
-    if (a !== q && !(sugg && sugg.contains(a))) hush = false;
-    if (filters) filters.classList.toggle("sugg-on", !hush && !q.value && (a === q || (sugg && sugg.contains(a))));
+    var a = document.activeElement, inside = a === q || (sugg && sugg.contains(a));
+    if (!inside){ hush = false; liveQ = null; }
+    var on = !hush && inside, isLive = on && !!q.value.trim() && renderLive();
+    if (filters){ filters.classList.toggle("sugg-on", on && !q.value); filters.classList.toggle("live-on", isLive); }
+    q.setAttribute("aria-expanded", String(isLive));
+    if (!isLive) q.removeAttribute("aria-activedescendant");
     sform.classList.toggle("has-v", !!q.value);
   }
+  function pickSaint(k){   /* a saint's novenas, as from their link (?saint=); the box is cleared */
+    var x = saintIndex().filter(function(s){ return s.key === k; })[0];
+    if (!x) return;
+    if (x.cards.length === 1){ location.href = cardInfo(x.cards[0]).href; return; }
+    q.value = ""; cat = "all"; saint = {key: k, name: x.name};
+    try{ history.replaceState(null, "", location.pathname + "?saint=" + encodeURIComponent(k)); }catch(e){}
+    apply(true);
+    var lh = document.getElementById("listHead");
+    lh.focus({preventScroll: true});
+    try{ lh.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }catch(e){}
+    paintSugg();
+  }
+  function choose(el, kb){
+    if (el.hasAttribute("data-more")){ moreSaints = true; liveQ = null; paintSugg(); setAct(kb ? 0 : -1); return; }
+    if (el.hasAttribute("data-saint")) pickSaint(el.getAttribute("data-saint"));
+    else location.href = el.getAttribute("href");
+  }
+  if (sugg){
+    sugg.addEventListener("pointerdown", function(e){ if (e.target.closest("button,[role=option]")) e.preventDefault(); });   /* the box keeps focus */
+    live.addEventListener("click", function(e){
+      var el = e.target.closest("[role=option]");
+      if (!el || el.tagName === "A") return;   /* a novena is a real link */
+      choose(el, false);
+    });
+    [].forEach.call(sugg.querySelectorAll("button[data-saint]"), function(b){ b.addEventListener("click", function(){ pickSaint(b.getAttribute("data-saint")); }); });
+  }
   [].forEach.call(document.querySelectorAll("#sugg button[data-q], .empty .row button[data-q]"), function(b){
-    b.addEventListener("pointerdown", function(e){ if (b.closest("#sugg")) e.preventDefault(); });
     b.addEventListener("click", function(e){
       q.value = b.getAttribute("data-q"); setCat("all", true);   /* a suggestion searches the whole library */
       if (e.detail === 0) q.focus(); else q.blur();   /* a tap closes the keyboard so the results show */
-      paintSugg();
+      hush = true; paintSugg();
     });
   });
   if (q){
+    q.setAttribute("role", "combobox"); q.setAttribute("aria-autocomplete", "list"); q.setAttribute("aria-controls", "sgLive"); q.setAttribute("aria-expanded", "false");
     if (filters){ filters.addEventListener("focusin", paintSugg); filters.addEventListener("focusout", function(){ setTimeout(paintSugg, 0); }); }
-    q.addEventListener("input", paintSugg);
+    q.addEventListener("input", function(){ hush = false; moreSaints = false; paintSugg(); });
     q.addEventListener("focus", hintStop);
     q.addEventListener("pointerdown", function(){ hush = false; setTimeout(paintSugg, 0); });
-    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && !q.value){ hush = true; paintSugg(); } });
+    q.addEventListener("keydown", function(e){
+      var isLive = filters && filters.classList.contains("live-on");
+      if (e.key === "Escape" && (isLive || !q.value)){ if (isLive) e.preventDefault(); hush = true; paintSugg(); return; }   /* (a search box clears itself on Escape) */
+      if (isLive && (e.key === "ArrowDown" || e.key === "ArrowUp")){ e.preventDefault(); setAct(act < 0 && e.key === "ArrowUp" ? -1 : act + (e.key === "ArrowDown" ? 1 : -1)); return; }
+      if (e.key === "Enter"){
+        e.preventDefault();
+        if (isLive && act >= 0){ choose(liveOpts()[act], true); return; }
+        hush = true; paintSugg();   /* Enter: the results below */
+        if (matchMedia("(pointer: coarse)").matches) q.blur();
+      }
+    });
   }
 
   /* Cards / List, remembered on this device */
