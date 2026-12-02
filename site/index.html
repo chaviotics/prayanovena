@@ -69,6 +69,9 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 .h2row h2{font:inherit;color:inherit;margin:0}
 .h2 .more{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;font-family:var(--body);font-size:calc(15.5px * var(--scale));font-weight:600;white-space:nowrap;text-underline-offset:3px}
 .faq-h{font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));color:var(--ink);margin:48px 0 8px}
+/* two short groups under small gold labels, like the search panel's "What are you praying for?" (Chav, Dec 2 2026) */
+.faq-k{margin:24px 0 8px;padding-left:2px;font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.faq-k:first-child{margin-top:16px}
 .faq{border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 2px;cursor:pointer;list-style:none;font-size:calc(17.5px * var(--scale));font-weight:600;color:var(--ink)}
@@ -472,6 +475,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   .faq-block{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:0 48px;align-items:start;margin-top:76px}
   .faq-block .faq-h{margin:10px 0 0;max-width:none}
   .faq-block .faq{max-width:none}
+  .faq-block .faq-k:first-child{margin-top:14px}
 }
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
@@ -573,14 +577,20 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
   <section class="faq-block" aria-labelledby="faqHead">
   <h3 class="faq-h" id="faqHead">Common questions</h3>
+  <div class="faq-groups">
+  <h4 class="faq-k">Praying a novena</h4>
   <div class="faq">
     <details><summary>Can I pray more than 1 novena at a time?</summary><p>Yes. You can pray 2&nbsp;novenas side by side, say one for healing and one for finances, and each keeps its own progress here. Keep to what you can pray with attention. Or pray one novena and bring both intentions to it.</p></details>
-    <details><summary>How do I keep my novenas at the top?</summary><p>A novena you are praying shows at the top, under Continue praying. To keep others at hand, tap the bookmark on a novena’s card, or Save at the top of its page: saved novenas come first in the list, and Saved at the top of the page shows just those. Like your progress, they are kept only on this device.</p></details>
     <details><summary>What if I miss a day?</summary><p>Simply pick up where you left off. A novena is a devotion, not a test.</p></details>
-    <details><summary>Where is my intention saved?</summary><p>Only on your phone or computer. Your progress, start date and intention are never uploaded, and there are no accounts. <a href="privacy/index.html">Privacy</a></p></details>
-    <details><summary>Can I put this on my home screen?</summary><p>Yes. It then opens from its own icon like an app, even without signal, and there is nothing to download from an app store. On iPhone or iPad, tap Share, then Add to Home Screen. On Android, or in Chrome or Edge on a computer, open the browser&rsquo;s menu and choose Add to home screen or Install. In Safari on a Mac, choose File, then Add to Dock.</p><p data-inst hidden><button class="inst-btn" type="button" data-install><span data-inst-label>Add to home screen</span></button></p></details>
     <details><summary>Are we praying to the saints instead of God?</summary><p>No. We worship God alone. When we pray to a saint, we are asking that saint to pray for us, the way we ask a friend, because the saints are alive with God. <a href="about/index.html#saints">Why we ask the saints</a></p></details>
     <details><summary>Does a novena guarantee an answer?</summary><p>No novena comes with a guarantee. We bring our intention to God and trust His answer, which may be yes, not yet, or a grace we did not expect.</p></details>
+  </div>
+  <h4 class="faq-k">Using the app</h4>
+  <div class="faq">
+    <details><summary>How do I keep my novenas at the top?</summary><p>A novena you are praying shows at the top, under Continue praying. To keep others at hand, tap the bookmark on a novena’s card, or Save at the top of its page: saved novenas come first in the list, and Saved at the top of the page shows just those. Like your progress, they are kept only on this device.</p></details>
+    <details><summary>Where is my intention saved?</summary><p>Only on your phone or computer. Your progress, start date and intention are never uploaded, and there are no accounts. <a href="privacy/index.html">Privacy</a></p></details>
+    <details><summary>Can I put this on my home screen?</summary><p>Yes. It then opens from its own icon like an app, even without signal, and there is nothing to download from an app store. On iPhone or iPad, tap Share, then Add to Home Screen. On Android, or in Chrome or Edge on a computer, open the browser&rsquo;s menu and choose Add to home screen or Install. In Safari on a Mac, choose File, then Add to Dock.</p><p data-inst hidden><button class="inst-btn" type="button" data-install><span data-inst-label>Add to home screen</span></button></p></details>
+  </div>
   </div>
   </section>
 
