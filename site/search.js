@@ -1,11 +1,12 @@
-/* Pray a Novena: the top bar's search panel on a novena, About or Privacy page (home has its own box in the hero).
-   The search icon is a link to the library (?search), so it still works without this script. With it, a tap opens a
-   panel over the page: the box (focused), then the same suggestions as home (intentions, "Pray with a saint");
+/* Pray a Novena: the top bar's search panel, on every page (home also keeps its own box in the hero).
+   On a novena, About or Privacy page the search icon is a link to the library (?search), so it still works without
+   this script; on home it is a button. A tap opens a panel over the
+   page, wherever you are on it (on desktop also "/" or Ctrl/Cmd+K): the box (focused), then the same suggestions as home (intentions, "Pray with a saint");
    typing lists the saints and novenas that match. Cancel, Escape, a tap outside or the phone's Back closes it and
    leaves the page as it was. The list of novenas comes from search.json (built by tools/build.py), fetched on first
    use. Copied to site/search.js by build.py; edit templates/search.js. */
 (function(){
-  var link = document.querySelector("a.barsearch");
+  var link = document.querySelector(".barsearch");
   var me = document.currentScript;
   if (!link || !me || !window.fetch) return;
   var ROOT = new URL(".", me.src).href;   /* the site's root: search.json and its paths are from here */
@@ -210,7 +211,12 @@
     document.documentElement.style.overflow = "hidden";
     q.focus({preventScroll: true});   /* in the tap itself, so a phone shows its keyboard */
     try{ history.pushState({ns: 1}, ""); pushed = true; }catch(e){ pushed = false; }
-    load().then(paint, function(){ shut(); location.href = link.href; });   /* no list (offline, first visit): the library */
+    load().then(paint, function(){ shut(); fallback(); });
+  }
+  function fallback(){   /* no list (offline, first visit): the library's own box */
+    if (link.href){ location.href = link.href; return; }
+    var hb = document.querySelector(".hero .finder input");
+    if (hb){ hb.focus({preventScroll: true}); try{ hb.scrollIntoView({block: "center"}); }catch(e){} }
   }
   function shut(){
     if (!opened) return;
@@ -226,5 +232,17 @@
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault(); open();
   });
+  /* desktop: "/" or Ctrl/Cmd+K, except while typing */
+  document.addEventListener("keydown", function(e){
+    var k = e.key, cmd = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (k === "k" || k === "K");
+    if (opened || !(cmd || (k === "/" && !e.metaKey && !e.ctrlKey && !e.altKey))) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if (document.documentElement.classList.contains("sheet-open") || document.querySelector("dialog[open]")) return;   /* another sheet is open */
+    e.preventDefault();
+    load().catch(function(){}); open();
+  });
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) link.title = "Search novenas (/)";
+  window.novenaSearch = {open: open};   /* home's button leaves its tap to this panel */
   ["pointerenter", "focus", "touchstart"].forEach(function(t){ link.addEventListener(t, function(){ load().catch(function(){}); }, {passive: true, once: true}); });
 })();

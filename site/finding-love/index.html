@@ -371,6 +371,11 @@ ol.how li::marker{color:var(--gold-text);font-weight:600}
 .foot-inst{margin:4px 0 10px}
 .foot-inst button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 7px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
 .foot-inst button:hover{background:var(--wash)}
+.foot-share{margin:4px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.foot-share button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px 6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
+.foot-share button:hover{background:var(--wash)}
+.foot-share .i{width:18px;height:18px;color:var(--gold)}
+.fs-note{min-height:1.4em;font-size:calc(14px * var(--scale));color:var(--muted);word-break:break-all}
 .foot-inst img,.inst-offer img{display:block;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
 .foot-inst img{width:30px;height:30px}
 .inst-offer{display:flex;gap:14px;align-items:flex-start;margin:14px 0 0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--wash);text-align:left}
@@ -403,7 +408,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .isheet .is-done{display:block;width:100%;min-height:48px;margin:18px 0 0;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
 @media (min-width:601px){dialog.isheet{margin:auto;border-radius:20px;padding-bottom:18px}}
 @media (prefers-reduced-motion:reduce){dialog.isheet[open]{animation:none}}
-@media print{.foot-inst,.inst-offer,dialog.isheet{display:none}}
+@media print{.foot-inst,.foot-share,.inst-offer,dialog.isheet{display:none}}
 
 
 /* ---- overlays: text size popover, toast ---- */
@@ -807,6 +812,19 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   <div class="wrap">
     <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><span aria-hidden="true">·</span><a href="../about/index.html">About</a><span aria-hidden="true">·</span><a href="../privacy/index.html">Privacy</a></nav>
     <p class="foot-inst" data-inst hidden><button type="button" data-install><img src="../icon-192.png" alt="" width="30" height="30"><span data-inst-label>Add to home screen</span></button></p>
+    <p class="foot-share"><button type="button" id="footShare"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg><span>Share Pray a Novena</span></button><span class="fs-note" id="footShareNote" role="status"></span></p>
+<script>
+(function(){
+  var b = document.getElementById("footShare"), n = document.getElementById("footShareNote"), t = null;
+  var S = {title: "Pray a Novena", text: "Catholic novenas for every intention", url: "https://prayanovena.com/"};
+  function say(m){ n.textContent = m; clearTimeout(t); t = setTimeout(function(){ n.textContent = ""; }, 3000); }
+  b.addEventListener("click", function(){
+    if (navigator.share){ navigator.share(S).catch(function(){}); return; }
+    var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(S.url) : Promise.reject();
+    p.then(function(){ say("Link copied"); }, function(){ say(S.url); });
+  });
+})();
+</script>
     <p class="fnote warn" id="storeFoot" hidden></p>
     <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>
     <p class="fnote credits">Images: Giovanni Biliverti, <em>The Archangel Raphael Refusing Tobias’s Gift</em>, early 17th century, Palatine Gallery, Pitti Palace, Florence · Louis Martin and Zélie Martin, photographs, 19th century, via the Carmel of Lisieux archives · Giotto, <em>The Wedding at Cana</em>, about 1305, Scrovegni Chapel, Padua. Public domain.</p>

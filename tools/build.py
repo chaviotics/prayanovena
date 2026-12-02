@@ -147,6 +147,11 @@ FOOTER_CSS = """
 .foot-inst{margin:4px 0 10px}
 .foot-inst button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 7px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
 .foot-inst button:hover{background:var(--wash)}
+.foot-share{margin:4px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.foot-share button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px 6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
+.foot-share button:hover{background:var(--wash)}
+.foot-share .i{width:18px;height:18px;color:var(--gold)}
+.fs-note{min-height:1.4em;font-size:calc(14px * var(--scale));color:var(--muted);word-break:break-all}
 .foot-inst img,.inst-offer img{display:block;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
 .foot-inst img{width:30px;height:30px}
 .inst-offer{display:flex;gap:14px;align-items:flex-start;margin:14px 0 0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--wash);text-align:left}
@@ -179,7 +184,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .isheet .is-done{display:block;width:100%;min-height:48px;margin:18px 0 0;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
 @media (min-width:601px){dialog.isheet{margin:auto;border-radius:20px;padding-bottom:18px}}
 @media (prefers-reduced-motion:reduce){dialog.isheet[open]{animation:none}}
-@media print{.foot-inst,.inst-offer,dialog.isheet{display:none}}
+@media print{.foot-inst,.foot-share,.inst-offer,dialog.isheet{display:none}}
 """
 
 
@@ -191,15 +196,27 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
         cur = ' aria-current="page"' if href == current else ""
         links.append('<a href="%s%s"%s>%s</a>' % (up, href, cur, label))
     notes = "".join('\n    <p class="fnote credits">%s</p>' % c for c in credits)
+    # Share: the site, through the phone's share sheet or a copied link. Mostly for people who added the site to their
+    # home screen, whose app has no address bar to share from (site pages only, like install)
+    share = ('    <p class="foot-share"><button type="button" id="footShare"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg>'
+             '<span>Share Pray a Novena</span></button><span class="fs-note" id="footShareNote" role="status"></span></p>\n'
+             '<script>\n(function(){\n  var b = document.getElementById("footShare"), n = document.getElementById("footShareNote"), t = null;\n'
+             '  var S = {title: "Pray a Novena", text: "Catholic novenas for every intention", url: %s};\n'
+             '  function say(m){ n.textContent = m; clearTimeout(t); t = setTimeout(function(){ n.textContent = ""; }, 3000); }\n'
+             '  b.addEventListener("click", function(){\n'
+             '    if (navigator.share){ navigator.share(S).catch(function(){}); return; }\n'
+             '    var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(S.url) : Promise.reject();\n'
+             '    p.then(function(){ say("Link copied"); }, function(){ say(S.url); });\n'
+             '  });\n})();\n</script>\n' % json.dumps(SITE_URL + "/")) if install else ""
     inst = ('    <p class="foot-inst" data-inst hidden><button type="button" data-install><img src="%sicon-192.png" alt="" width="30" height="30">'
             '<span data-inst-label>Add to home screen</span></button></p>\n' % up) if install else ""
     return ('<footer class="site-foot">\n  <div class="wrap">\n'
             '    <nav class="foot-nav" aria-label="Site">%s</nav>\n'
-            '%s%s'
+            '%s%s%s'
             '    <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>%s\n'
             '%s'
             '    <p class="amdg">To God be the glory</p>\n'
-            '  </div>\n</footer>%s') % ('<span aria-hidden="true">·</span>'.join(links), inst, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", notes,
+            '  </div>\n</footer>%s') % ('<span aria-hidden="true">·</span>'.join(links), inst, share, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", notes,
                                        '    <p class="fnote credits">%s</p>\n' % RSV_NOTICE if scripture else "", install_kit(up) if install else "")
 
 
@@ -776,7 +793,7 @@ def library(novenas, search=None):
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check",
-                                         "sliders-horizontal", "caret-down", "rows", "list-thumbs"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
+                                         "sliders-horizontal", "caret-down", "rows", "list-thumbs", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
@@ -873,7 +890,7 @@ def about(novenas, mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
@@ -913,7 +930,7 @@ def privacy(mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="privacy/index.html", scripture=False, install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "paper-plane-tilt"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
