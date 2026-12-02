@@ -86,10 +86,10 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 @media (max-width:600px){.savedbtn>span{display:none}}
 @media (max-width:600px){.bar .name{display:none}.bar .mark{font-size:30px}#themeLabel{display:none}.iconbtn{padding:0;width:44px}}
 
-.hero{padding:28px 0 4px;text-align:center}
-.cross{color:var(--wine);font-size:48px;line-height:1}
+.hero{padding:20px 0 0;text-align:center}
+.cross{color:var(--wine);font-size:44px;line-height:1}
 .kicker{margin:10px 0 0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
-h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:10px 0 10px}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1;margin:8px 0 8px}
 .lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(18px,5vw,21px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
 
 .h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;font-family:var(--display);font-weight:700;font-size:calc(27px * var(--scale));color:var(--wine);margin:36px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
@@ -199,6 +199,18 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search input::placeholder{color:var(--muted);opacity:1}
 .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
 .search input::-webkit-search-cancel-button{display:none}
+.hero .finder{margin:20px auto 0}
+.hero .search{margin:0}
+.hero .search input{height:54px;font-size:calc(17.5px * var(--scale));box-shadow:0 1px 2px rgb(42 37 33 / .04),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search input:focus{box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent),0 6px 20px rgb(42 37 33 / .07)}
+.hero .search .ph{font-size:calc(17.5px * var(--scale))}
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .hero .search input:not(:focus){box-shadow:none}}
+:root[data-mode="dark"] .hero .search input:not(:focus){box-shadow:none}
+/* "Choose a novena" shows only under Continue praying, to part the two lists; on a first visit (and while searching)
+   the cards follow the search with just a space, and the heading stays for screen readers and the skip link */
+.cont[hidden] + #listHead,.searching #listHead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:26px}
+.searching .cont{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
 /* the hint over the box: a few example searches, once, then the plain hint (the script; still with reduce motion).
@@ -207,33 +219,86 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .search .ph{position:absolute;left:46px;right:48px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:calc(17px * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease}
 .search .ph.out{opacity:0}
 .search.has-v .ph{display:none}
-/* suggestions: a panel under the box while it is focused and empty (over the page, so nothing moves under a finger) */
-.filters{position:relative}
-.sugg{display:none;position:absolute;left:0;right:0;top:56px;z-index:4;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 14px;border:1px solid var(--rule);border-radius:16px;background:var(--sheet);box-shadow:0 10px 30px rgb(0 0 0 / .14)}
-.filters.sugg-on .sugg{display:flex}
-.sugg .h{flex-basis:100%;font-size:calc(14.5px * var(--scale));color:var(--muted);font-style:italic}
-.sugg button,.empty .row button{min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
-.sugg button:hover,.empty .row button:hover{border-color:var(--gold)}
+/* suggestions: a panel under the box while it is focused (over the page, so nothing moves under a finger). Empty box:
+   intentions and saints to tap. Typing: the saints and novena titles that match, then how many novenas match below */
+.finder{position:relative;text-align:left}
+.sugg{display:none;position:absolute;left:0;right:0;top:60px;z-index:4;max-height:min(70svh,560px);overflow-y:auto;overscroll-behavior:contain;padding:4px 0 8px;border:1px solid var(--rule);border-radius:18px;background:var(--sheet);box-shadow:0 12px 36px rgb(0 0 0 / .16)}
+.finder.sugg-on .sugg,.finder.live-on .sugg{display:block}
+.sg-idle,.sg-live,.sg-foot{display:none}
+.sugg-on .sg-idle,.live-on .sg-live{display:block}
+.live-on .sg-foot:not(:empty){display:flex}
+.sg-sec{padding:10px 16px 6px}
+.sg-sec+.sg-sec{border-top:1px solid var(--rule)}
+.sg-h{margin:0 0 8px;font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.sg-live .sg-sec{padding:10px 0 4px}
+.sg-live .sg-h{padding:0 16px}
+.pills,.empty .row{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 11px;border:1px solid var(--rule);border-radius:999px;background:var(--wash);color:var(--ink);font:inherit;font-size:calc(15.5px * var(--scale));cursor:pointer}
+.pill:hover{border-color:var(--gold)}
+.pill .i{font-size:17px;color:var(--gold)}
+.pill.face{padding-left:4px}
+.pill.face img{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--gold)}
+.pill .n{font-size:.86em;font-weight:600;color:var(--gold-text)}
+.sg-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px;color:var(--ink);text-decoration:none;cursor:pointer}
+.sg-row:hover,.sg-row[aria-selected="true"]{background:var(--wash)}
+.sg-row .th{width:56px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+.sg-row .ic{width:56px;height:40px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--wash);color:var(--gold);font-size:22px}
+.sg-row .fc{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--gold)}
+.sg-row .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sg-row .t{font-family:var(--display);font-weight:700;font-size:calc(19px * var(--scale));color:var(--wine)}
+.sg-row .t b{font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.sg-row .s{font-size:calc(14.5px * var(--scale));color:var(--muted)}
+.sg-row.more{min-height:44px;color:var(--wine);font-weight:600;font-size:calc(15.5px * var(--scale))}
+.sg-foot{align-items:center;justify-content:space-between;gap:10px;margin:4px 16px 0;padding-top:10px;border-top:1px solid var(--rule);font-size:calc(15px * var(--scale));color:var(--muted)}
+.sg-foot b{color:var(--ink)}
+.sg-foot .keys{display:none;white-space:nowrap}
+.kbd{display:inline-block;padding:0 6px;border:1px solid var(--rule-strong);border-radius:5px;font-size:12.5px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.sg-foot .keys{display:inline}}
 /* Filter (phones) and the Cards / List switch */
 .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}
-.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:70%;padding:0 14px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * var(--scale));font-weight:500;cursor:pointer}
+.fwrap{position:relative;display:inline-flex;min-width:0;max-width:70%}
+.fbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;padding:0 14px 0 13px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * var(--scale));font-weight:500;cursor:pointer}
 .fbtn>.i{font-size:19px;color:var(--gold)}
 .fbtn .car{font-size:15px;color:var(--muted)}
 .fbtn .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fbtn:hover{border-color:var(--gold)}
 .fbtn.on{background:var(--wine);border-color:var(--wine);color:var(--paper)}
 .fbtn.on>.i,.fbtn.on .car{color:inherit}
+.fbtn.on{padding-right:46px}
+.fbtn.on .car{display:none}
+.fclear{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:none;color:var(--paper);display:grid;place-items:center;font-size:17px;cursor:pointer}
+.fclear[hidden]{display:none}
+.fclear:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+.fclear:focus-visible{border-radius:50%;outline-color:var(--paper);outline-offset:-4px}
 .view{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;gap:2px;background:var(--sheet);margin-left:auto}
 .view button{width:40px;height:36px;border:0;border-radius:999px;background:none;color:var(--muted);display:grid;place-items:center;font-size:21px;cursor:pointer}
 .view button[aria-pressed="true"]{background:var(--wash);color:var(--wine);box-shadow:inset 0 0 0 1px var(--rule-strong)}
 .count{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:calc(15.5px * var(--scale));color:var(--muted)}
 .count[hidden]{display:none}
 .count b{color:var(--ink);font-weight:600}
-@media (max-width:759px){.filters .chips{display:none}}
-@media (min-width:760px){
-  .fbtn{display:none}
-  .tools{position:absolute;right:0;top:0;margin:0}
-  .sugg{max-width:520px}
+@media (max-width:1099px){.filters .chips{display:none}}
+.chips .ch{display:none}
+/* wide screens: the intentions become a sidebar beside the cards, and stay in view while scrolling (Chav, Dec 1:
+   a row of 12 chips looked messy). Narrower screens keep the Filter button and its sheet */
+@media (min-width:760px){.fsheet{max-width:560px;margin:0 auto}}
+@media (min-width:1100px){
+  .fbtn,.fwrap{display:none}
+  .lib{display:grid;grid-template-columns:208px minmax(0,1fr);column-gap:32px;align-items:start}
+  .lib .filters{display:contents}
+  .lib .chips{grid-column:1;grid-row:1 / span 4;position:sticky;top:68px;flex-direction:column;flex-wrap:nowrap;gap:2px;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .chips .ch{display:block;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--gold);font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));color:var(--wine)}
+  .lib .chip{width:100%;justify-content:space-between;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:none;white-space:normal;text-align:left}
+  .lib .chip:hover{background:var(--wash)}
+  .lib .chip[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:700}
+  .lib .chip[aria-pressed="true"] .n{color:var(--gold-text);opacity:1}
+  .lib .chip-saved{justify-content:flex-start}
+  .lib .chip-saved .n{margin-left:auto}
+  .lib .tools{grid-column:2;grid-row:1;margin:0 0 14px}
+  .lib .count{grid-column:2;grid-row:2;margin:-6px 0 14px}
+  .lib .cards{grid-column:2;grid-row:3;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .lib .card h3{font-size:calc(24px * var(--scale))}
+  .lib .cards.list{grid-template-columns:repeat(2,1fr)}
+  .lib .empty{grid-column:2;grid-row:3}
 }
 /* the Filter sheet (phones): slides up from the bottom; one choice, applied when tapped */
 .scrim{position:fixed;inset:0;z-index:30;background:rgb(20 14 10 / .45);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
@@ -289,6 +354,15 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
 @media (max-width:600px){#sizeBtn>span{display:none}.sizer{right:16px}}
 @media (hover:hover){.card a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -296,7 +370,16 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* ---- wider screens: the same page, given room ---- */
 @media (min-width:760px){
   .wrap{max-width:1080px;padding:0 32px}
-  .hero{padding:56px 0 12px}
+  .hero{padding:56px 0 0}
+  .hero .finder{max-width:600px;margin-top:28px}
+  .hero .search input{height:58px;font-size:calc(18.5px * var(--scale))}
+  .hero .search .ph{font-size:calc(18.5px * var(--scale))}
+  .sugg{top:64px}
+  .sg-sec,.sg-live .sg-h{padding-left:20px;padding-right:20px}
+  .sg-live .sg-sec{padding-left:0;padding-right:0}
+  .sg-row{padding:6px 20px}
+  .sg-foot{margin:4px 20px 0}
+  .cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
   .h2{margin-top:52px}
@@ -309,7 +392,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .card .blurb{margin-bottom:14px}
   .card .foot{margin-top:auto}
   .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0 0;-webkit-mask-image:none;mask-image:none}
-  .search{max-width:520px}
 }
 @media (min-width:960px){
   .how{grid-template-columns:repeat(3,1fr);gap:32px}
@@ -321,7 +403,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* wide screens: 3 novenas to a row, so the whole library shows at once */
 @media (min-width:1200px){
   .wrap{max-width:1200px}
-  .hero{padding-top:44px}
+  .hero{padding-top:48px}
   .cards{grid-template-columns:repeat(3,1fr)}
 }
 /* common questions: heading on the left, answers on the right, using the full width */
@@ -334,7 +416,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,#themeBtn{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
 </style>
 </head>
 <body>
@@ -347,13 +429,21 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <span class="spacer"></span>
     <a class="navlink" href="about/index.html">About</a>
     <button class="iconbtn savedbtn" id="savedBtn" type="button" aria-label="Saved novenas" title="Saved novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg><span>Saved</span></button>
-    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size" title="Text size"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-text-aa"/></svg><span>Text</span></button>
-    <div class="sizer" id="sizer" role="group" aria-label="Text size">
-      <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
-      <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
-      <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+    <button class="iconbtn barsearch" id="barSearch" type="button" aria-label="Search novenas" title="Search novenas" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></button>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-text-aa"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <p class="sz-h" id="szSize">Text size</p>
+      <div class="sz-row" role="group" aria-labelledby="szSize">
+        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
+        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
+        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      </div>
+      <p class="sz-h" id="szMode">Theme</p>
+      <div class="sz-row" role="group" aria-labelledby="szMode">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      </div>
     </div>
-    <button class="iconbtn" id="themeBtn" type="button"><svg class="i" aria-hidden="true" focusable="false" id="themeIcon"><use href="#i-moon"/></svg><span id="themeLabel">Dark</span></button>
   </div>
 </header>
 
@@ -363,6 +453,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <p class="kicker">9 days of prayer</p>
     <h1>Pray a Novena</h1>
     <p class="lede">Catholic novenas for every intention.</p>
+    {{SEARCH}}
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
@@ -371,11 +462,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   </section>
 
   <h2 class="h2" id="listHead" tabindex="-1">Choose a novena</h2>
+  <div class="lib">
   {{FILTERS}}
   <ul class="cards" id="cards" aria-labelledby="listHead">
 {{CARDS}}
   </ul>
   <div class="empty" id="empty" hidden>{{CANDLE}}<p>No novena matches “<span id="emptyQ"></span>”. Try one of these, or a saint’s name.</p><div class="row">{{SUGG}}</div><button type="button" class="linkbtn" id="showAll">Show all novenas</button></div>
+  </div>
 
   <div class="h2 h2row"><h2>How a novena works</h2><a class="more" href="about/index.html">Learn more</a></div>
   <ul class="how">
@@ -417,7 +510,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
   function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
   /* text size, shared with every novena page */
-  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
   function paintScale(){
     var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
     root.style.setProperty("--scale", sc);
@@ -433,16 +526,12 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   function paint(){
     var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
     var d = isDark();
-    document.getElementById("themeIcon").firstElementChild.setAttribute("href", d ? "#i-sun" : "#i-moon");
-    document.getElementById("themeLabel").textContent = d ? "Light" : "Dark";
-    document.getElementById("themeBtn").setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); document.getElementById("themeBtn").title = d ? "Switch to light mode" : "Switch to dark mode";
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
     [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
   }
-  document.getElementById("themeBtn").addEventListener("click", function(){
-    var next = isDark() ? "light" : "dark";
-    set(MODEKEY, next);
-    paint();
-  });
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
   paint();
 
@@ -455,7 +544,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   var cards = [].slice.call(document.querySelectorAll(".card")), chips = [].slice.call(document.querySelectorAll(".chip")),
       q = document.getElementById("q"), qClear = document.getElementById("qClear"), status = document.getElementById("filterStatus"),
       empty = document.getElementById("empty"), savedChip = document.querySelector(".chip-saved"), cat = "all",
-      saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
+      lastShown = 0, saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
   var order = cards.slice();   /* the library's own order, before anything is moved to the top */
   function norm(t){ return (t || "").toLowerCase().replace(/[’']/g, "'").normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
   function chipName(c){ var b = document.querySelector('.chip[data-cat="' + c + '"]'); return b ? (b.querySelector(".lbl") || b.firstChild).textContent : ""; }
@@ -468,6 +557,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
       c.hidden = !ok; if (ok) shown++;
     });
+    lastShown = shown;
     chips.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === cat)); });
     if (qClear) qClear.hidden = !(q && q.value);
     if (empty){ empty.hidden = shown > 0; document.getElementById("emptyQ").textContent = q ? q.value : ""; }
@@ -477,6 +567,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
     if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
+    document.body.classList.toggle("searching", words.length > 0);   /* results come straight under the box: Continue praying steps aside */
     paintTools(shown);
   }
   function dropSaint(){
@@ -497,17 +588,20 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }); });
   if (q){
     q.addEventListener("input", function(){ if (q.value) dropSaint(); apply(true); });
-    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value){ q.value = ""; apply(true); } });
+    /* Escape closes the suggestions first, then clears the box */
+    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && q.value && !(filters && filters.classList.contains("live-on"))){ q.value = ""; apply(true); } });
     qClear.addEventListener("click", function(){ q.value = ""; apply(true); q.focus(); });
   }
   var showAll = document.getElementById("showAll");
   if (showAll) showAll.addEventListener("click", function(){ if (q) q.value = ""; setCat("all", true); });
 
   /* what is showing, under the Filter row ("4 novenas for Family · Show all"), and the Filter button's label */
-  var count = document.getElementById("count"), fBtn = document.getElementById("fBtn"), fLbl = document.getElementById("fLbl");
+  var count = document.getElementById("count"), fBtn = document.getElementById("fBtn"), fLbl = document.getElementById("fLbl"), fClear = document.getElementById("fClear");
+  if (fClear) fClear.addEventListener("click", function(){ setCat("all", true); fBtn.focus(); });
   function paintTools(shown){
     var name = cat === "all" ? "All intentions" : chipName(cat), qv = q ? q.value.trim() : "";
     if (fBtn){ fLbl.textContent = name; fBtn.classList.toggle("on", cat !== "all"); fBtn.setAttribute("aria-label", "Filter by intention: " + name); }
+    if (fClear){ fClear.hidden = cat === "all"; fClear.setAttribute("aria-label", "Clear filter: " + name); }
     if (!count) return;
     count.hidden = !((cat !== "all" || qv || saint) && shown > 0);
     if (count.hidden) return;
@@ -523,7 +617,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 
   /* the search hint: a few example searches, one pass (about 25 seconds), then the plain hint. Still with reduce
      motion; stops for good once the box is touched */
-  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".filters");
+  var hint = document.getElementById("qHint"), sform = q ? q.parentNode : null, filters = document.querySelector(".finder");
   var HINTS = {{SEARCH_HINTS}}, hk = -1, htimer = null, hfade = null, PLAIN = hint ? hint.textContent : "";
   function hintStop(){
     clearInterval(htimer); clearTimeout(hfade); htimer = null; HINTS = [];
@@ -539,30 +633,150 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   }
   if (hint && !matchMedia("(prefers-reduced-motion: reduce)").matches) htimer = setInterval(hintStep, 2800);
 
-  /* suggestions under the box while it is focused and empty. A tap fills the box (the box keeps focus until then);
-     Escape closes them */
-  var sugg = document.getElementById("sugg"), hush = false;
+  /* suggestions under the box while it is focused. Empty box: intentions (a tap searches) and saints (a tap shows
+     theirs, ?saint=). Typing: the saints and novena titles whose words start with what is typed, as a listbox the
+     arrow keys move through (Enter opens one), and how many novenas match, listed below. A tap keeps the box focused
+     until it lands; Escape or Enter closes the panel */
+  var sugg = document.getElementById("sugg"), live = document.getElementById("sgLive"), foot = document.getElementById("sgFoot"),
+      hush = false, sIdx = null, liveQ = null, moreSaints = false, act = -1;
+  function plain(t){ return norm(t).replace(/[^a-z0-9\s-]/g, ""); }
+  function words(t){ return plain(t).split(/[\s-]+/).filter(Boolean); }
+  function hits(name, qw){   /* every typed word starts a word of the name */
+    var nw = words(name);
+    return qw.every(function(w){ return nw.some(function(x){ return x.indexOf(w) === 0; }); });
+  }
+  function mark(name, qw){   /* the typed start of each word in bold */
+    return name.split(" ").map(function(tok){
+      var p = plain(tok), n = 0;
+      qw.forEach(function(w){ if (p.indexOf(w) === 0 && w.length > n) n = w.length; });
+      if (tok.charAt(0) === "(" || !n) return esc(tok);
+      return "<b>" + esc(tok.slice(0, n)) + "</b>" + esc(tok.slice(n));
+    }).join(" ");
+  }
+  function saintIndex(){   /* each saint: name, face, novenas (from the cards, in the library's order) */
+    if (sIdx) return sIdx;
+    var by = {}; sIdx = [];
+    order.forEach(function(c){
+      var imgs = c.querySelectorAll(".faces img");
+      (c.getAttribute("data-saints") || "").split(" ").forEach(function(k, i){
+        if (!k) return;
+        if (!by[k]){ by[k] = {key: k, name: SAINTS[k] || k, face: imgs[i] ? imgs[i].getAttribute("src") : "", cards: []}; sIdx.push(by[k]); }
+        by[k].cards.push(c);
+      });
+    });
+    sIdx.sort(function(a, b){ return b.cards.length - a.cards.length || (a.name < b.name ? -1 : 1); });
+    return sIdx;
+  }
+  function cardInfo(c){
+    var img = c.querySelector(".pic img");
+    return {title: c.querySelector("h3").textContent, href: c.querySelector("a").getAttribute("href"),
+            through: c.querySelector(".through").textContent, pic: img ? img.getAttribute("src") : "", icon: c.getAttribute("data-icon")};
+  }
+  function liveOpts(){ return [].slice.call(live.querySelectorAll("[role=option]")); }
+  function setAct(i){
+    var o = liveOpts(); act = o.length ? (i + o.length) % o.length : -1;
+    o.forEach(function(el, j){ el.setAttribute("aria-selected", String(j === act)); });
+    if (act >= 0){ q.setAttribute("aria-activedescendant", o[act].id); o[act].scrollIntoView({block: "nearest"}); }
+    else q.removeAttribute("aria-activedescendant");
+  }
+  function renderLive(){   /* true when something matches */
+    var v = q.value.trim(), qw = words(v);
+    if (v === liveQ) return !!live.firstChild;
+    liveQ = v; act = -1; q.removeAttribute("aria-activedescendant");
+    if (!qw.length){ live.innerHTML = ""; foot.innerHTML = ""; return false; }
+    var ss = saintIndex().filter(function(x){ return hits(x.name, qw); }),
+        ns = order.filter(function(c){ return hits(c.querySelector("h3").textContent, qw); }).slice(0, 3), h = "", id = 0;
+    if (ss.length){
+      var cut = moreSaints || ss.length <= 5 ? ss.length : 4;
+      h += '<div class="sg-sec" role="group" aria-labelledby="sgS"><p class="sg-h" id="sgS">Saints</p>';
+      ss.slice(0, cut).forEach(function(x){
+        var one = x.cards.length === 1, sub = one ? cardInfo(x.cards[0]).title : x.cards.length + " novenas";
+        h += (one ? '<a href="' + esc(cardInfo(x.cards[0]).href) + '"' : '<div data-saint="' + esc(x.key) + '"') + ' class="sg-row" role="option" tabindex="-1" id="sgo' + (id++) + '" aria-selected="false">'
+          + (x.face ? '<img class="fc" src="' + esc(x.face) + '" alt="" width="40" height="40">' : "")
+          + '<span class="tx"><span class="t">' + mark(x.name, qw) + '</span><span class="s">' + esc(sub) + "</span></span>" + (one ? "</a>" : "</div>");
+      });
+      if (cut < ss.length){
+        var rest = ss.slice(cut).map(function(x){ return x.name; });
+        h += '<div class="sg-row more" role="option" tabindex="-1" data-more id="sgo' + (id++) + '" aria-selected="false">'
+          + (rest.length === 1 ? "1 more saint: " : rest.length + " more saints: ") + esc(rest.join(", ")) + "</div>";
+      }
+      h += "</div>";
+    }
+    if (ns.length){
+      h += '<div class="sg-sec" role="group" aria-labelledby="sgN"><p class="sg-h" id="sgN">Novenas</p>';
+      ns.forEach(function(c){
+        var x = cardInfo(c);
+        h += '<a href="' + esc(x.href) + '" class="sg-row" role="option" tabindex="-1" id="sgo' + (id++) + '" aria-selected="false">'
+          + (x.pic ? '<img class="th" src="' + esc(x.pic) + '" alt="" width="56" height="40">' : '<span class="ic" aria-hidden="true"><svg class="i"><use href="#i-' + esc(x.icon) + '"/></svg></span>')
+          + '<span class="tx"><span class="t">' + mark(x.title, qw) + '</span><span class="s">' + esc(x.through) + "</span></span></a>";
+      });
+      h += "</div>";
+    }
+    live.innerHTML = h;
+    foot.innerHTML = h && lastShown ? "<span><b>" + (lastShown === 1 ? "1 novena" : lastShown + " novenas") + "</b> " + (lastShown === 1 ? "matches" : "match")
+      + " “" + esc(v) + "”, listed below</span>" + '<span class="keys"><span class="kbd">↑</span> <span class="kbd">↓</span> <span class="kbd">Enter</span></span>' : "";
+    return !!h;
+  }
   function paintSugg(){
     if (!q) return;
-    var a = document.activeElement;
-    if (a !== q && !(sugg && sugg.contains(a))) hush = false;
-    if (filters) filters.classList.toggle("sugg-on", !hush && !q.value && (a === q || (sugg && sugg.contains(a))));
+    var a = document.activeElement, inside = a === q || (sugg && sugg.contains(a));
+    if (!inside){ hush = false; liveQ = null; }
+    var on = !hush && inside, isLive = on && !!q.value.trim() && renderLive();
+    if (filters){ filters.classList.toggle("sugg-on", on && !q.value); filters.classList.toggle("live-on", isLive); }
+    q.setAttribute("aria-expanded", String(isLive));
+    if (!isLive) q.removeAttribute("aria-activedescendant");
     sform.classList.toggle("has-v", !!q.value);
   }
+  function pickSaint(k){   /* a saint's novenas, as from their link (?saint=); the box is cleared */
+    var x = saintIndex().filter(function(s){ return s.key === k; })[0];
+    if (!x) return;
+    if (x.cards.length === 1){ location.href = cardInfo(x.cards[0]).href; return; }
+    q.value = ""; cat = "all"; saint = {key: k, name: x.name};
+    try{ history.replaceState(null, "", location.pathname + "?saint=" + encodeURIComponent(k)); }catch(e){}
+    apply(true);
+    var lh = document.getElementById("listHead");
+    lh.focus({preventScroll: true});
+    try{ lh.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); }catch(e){}
+    paintSugg();
+  }
+  function choose(el, kb){
+    if (el.hasAttribute("data-more")){ moreSaints = true; liveQ = null; paintSugg(); setAct(kb ? 0 : -1); return; }
+    if (el.hasAttribute("data-saint")) pickSaint(el.getAttribute("data-saint"));
+    else location.href = el.getAttribute("href");
+  }
+  if (sugg){
+    sugg.addEventListener("pointerdown", function(e){ if (e.target.closest("button,[role=option]")) e.preventDefault(); });   /* the box keeps focus */
+    live.addEventListener("click", function(e){
+      var el = e.target.closest("[role=option]");
+      if (!el || el.tagName === "A") return;   /* a novena is a real link */
+      choose(el, false);
+    });
+    [].forEach.call(sugg.querySelectorAll("button[data-saint]"), function(b){ b.addEventListener("click", function(){ pickSaint(b.getAttribute("data-saint")); }); });
+  }
   [].forEach.call(document.querySelectorAll("#sugg button[data-q], .empty .row button[data-q]"), function(b){
-    b.addEventListener("pointerdown", function(e){ if (b.closest("#sugg")) e.preventDefault(); });
     b.addEventListener("click", function(e){
       q.value = b.getAttribute("data-q"); setCat("all", true);   /* a suggestion searches the whole library */
       if (e.detail === 0) q.focus(); else q.blur();   /* a tap closes the keyboard so the results show */
-      paintSugg();
+      hush = true; paintSugg();
     });
   });
   if (q){
+    q.setAttribute("role", "combobox"); q.setAttribute("aria-autocomplete", "list"); q.setAttribute("aria-controls", "sgLive"); q.setAttribute("aria-expanded", "false");
     if (filters){ filters.addEventListener("focusin", paintSugg); filters.addEventListener("focusout", function(){ setTimeout(paintSugg, 0); }); }
-    q.addEventListener("input", paintSugg);
+    q.addEventListener("input", function(){ hush = false; moreSaints = false; paintSugg(); });
     q.addEventListener("focus", hintStop);
     q.addEventListener("pointerdown", function(){ hush = false; setTimeout(paintSugg, 0); });
-    q.addEventListener("keydown", function(e){ if (e.key === "Escape" && !q.value){ hush = true; paintSugg(); } });
+    q.addEventListener("keydown", function(e){
+      var isLive = filters && filters.classList.contains("live-on");
+      if (e.key === "Escape" && (isLive || !q.value)){ if (isLive) e.preventDefault(); hush = true; paintSugg(); return; }   /* (a search box clears itself on Escape) */
+      if (isLive && (e.key === "ArrowDown" || e.key === "ArrowUp")){ e.preventDefault(); setAct(act < 0 && e.key === "ArrowUp" ? -1 : act + (e.key === "ArrowDown" ? 1 : -1)); return; }
+      if (e.key === "Enter"){
+        e.preventDefault();
+        if (isLive && act >= 0){ choose(liveOpts()[act], true); return; }
+        hush = true; paintSugg();   /* Enter: the results below */
+        if (matchMedia("(pointer: coarse)").matches) q.blur();
+      }
+    });
   }
 
   /* Cards / List, remembered on this device */
@@ -615,7 +829,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         e.preventDefault(); (document.activeElement === x ? on : x).focus();
       }
     });
-    var wide = matchMedia("(min-width:760px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
+    var wide = matchMedia("(min-width:1100px)"), onWide = function(m){ if (m.matches) closeSheet(false); };
     if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);   /* iOS 13 has only addListener */
   }
 
@@ -766,11 +980,28 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   if (q && sq && !saint) q.value = sq;
   if (saint || (q && q.value)){
     apply(false); paintSugg();
-    try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
+    /* a saint's novenas: from the list's heading; a search (?q=) keeps the box in view, the results are right under it */
+    if (saint) try{ document.getElementById("listHead").scrollIntoView({block: "start"}); }catch(e){}
   } else if (chips.length && location.hash.length > 1){
     setCat(location.hash.slice(1), false);
     var on = document.querySelector('.chip[aria-pressed="true"]'); if (on && on.scrollIntoView) on.scrollIntoView({block:"nearest", inline:"nearest"});
   } else apply(false);
+  /* search from anywhere: the top bar's search icon shows once the hero's box has scrolled away, and brings you back to
+     that same box (one search, not two). Other pages link here with ?search, which opens with the box focused */
+  var finder = document.querySelector(".hero .finder"), barSearch = document.getElementById("barSearch");
+  function toSearch(smooth){
+    if (!q || !finder) return;
+    q.focus({preventScroll: true});
+    try{ finder.scrollIntoView({block: "center", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto"}); }catch(e){}
+  }
+  if (barSearch && finder && q && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ barSearch.hidden = es[0].isIntersecting; }, {rootMargin: "-52px 0px 0px 0px"}).observe(finder);
+    barSearch.addEventListener("click", function(){ toSearch(true); });
+  }
+  if (params && params.has("search")){
+    try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+    toSearch(false);
+  }
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); });
