@@ -11,8 +11,8 @@
   "barShort": "Thanksgiving",
   "kicker": "9 days of thanking God in every season",
   "card": "For a grateful heart, in good times and in hard ones: 9 days of thanking God for His gifts, even with prayers still unanswered.",
-  "ogDescription": "9 days of prayer to thank God in every season, through Our Lady, St. John Chrysostom and St. Thérèse.",
-  "description": "A 9-day Catholic novena of thanksgiving: thanking God for graces received and for His goodness even in hard times, through St. John Chrysostom and St. Thérèse.",
+  "ogDescription": "9 days of prayer to thank God in every season, through Our Lady, St. John Chrysostom, St. Francis and St. Thérèse.",
+  "description": "A 9-day Catholic novena of thanksgiving, for graces received and for God’s goodness in hard times, through St. John Chrysostom, St. Francis and St. Thérèse.",
   "keywords": [
     "thanksgiving",
     "gratitude",
@@ -69,6 +69,16 @@
       "openingRole": "who gave You glory for all things, even in exile"
     },
     {
+      "id": "francis",
+      "name": "St. Francis of Assisi",
+      "dates": "c. 1181–1226",
+      "feast": "Feast · Oct 4",
+      "patron": "Patron of Italy & ecology",
+      "bio": "A cloth merchant’s son who gave up everything to follow Christ in poverty and founded the Franciscans. Ill and nearly blind, he wrote the Canticle of the Creatures, praising God for sun, water and fire.",
+      "alt": "Painting: St. Francis of Assisi in his hooded habit, looking upward, by Zurbarán",
+      "openingRole": "who praised You in all Your creatures"
+    },
+    {
       "id": "therese",
       "name": "St. Thérèse of Lisieux",
       "dates": "1873–1897",
@@ -89,11 +99,15 @@
       "text": "St. John Chrysostom"
     },
     {
+      "img": "francis",
+      "text": "St. Francis of Assisi"
+    },
+    {
       "img": "therese",
       "text": "St. Thérèse of Lisieux"
     }
   ],
-  "openingPrayer": "Heavenly Father, every good gift we have comes from You: our life, our faith, the people we love, and graces we have not even noticed. We come to thank You, in this season as it is, with its blessings and its burdens of money, health or worry. Teach us to see Your goodness and to answer it with grateful hearts. Today we ask Mary, Cause of Our Joy; St. John Chrysostom, who gave You glory for all things, even in exile; and St. Thérèse of Lisieux, who trusted that everything is a grace, to join their thanks and prayers with ours, through Christ our Lord.",
+  "openingPrayer": "Heavenly Father, every good gift we have comes from You: our life, our faith, the people we love, and graces we have not even noticed. We come to thank You in this season as it is, with its blessings and its burdens of money, health or worry. Teach us to answer Your goodness with grateful hearts. We ask Mary, Cause of Our Joy; St. John Chrysostom, who gave You glory for all things, even in exile; St. Francis of Assisi, who praised You in all Your creatures; and St. Thérèse of Lisieux, who trusted that everything is a grace, to join their thanks with ours, through Christ our Lord.",
   "closingPrayer": "Lord Jesus, on the night before You died, You took the cup and gave thanks. Teach us to give thanks with You in every season, and make our whole life an offering of thanksgiving to the Father.",
   "memorare": {
     "to": "Mary"
@@ -124,15 +138,15 @@
     "plant",
     "wine"
   ],
-  "credits": "Images: Byzantine mosaic, <em>Saint John Chrysostom</em>, Hagia Sophia, Istanbul · Thérèse Martin at 13, photograph, 1886 · Giotto, <em>The Wedding at Cana</em> (detail), c. 1305, Scrovegni Chapel, Padua. Public domain, via Wikimedia Commons.",
+  "credits": "Images: Byzantine mosaic, <em>Saint John Chrysostom</em>, Hagia Sophia, Istanbul · Francisco de Zurbarán, <em>Saint Francis of Assisi according to Pope Nicholas V’s Vision</em> (detail), c. 1640, Museu Nacional d’Art de Catalunya · Thérèse Martin at 13, photograph, 1886 · Giotto, <em>The Wedding at Cana</em> (detail), c. 1305, Scrovegni Chapel, Padua. Public domain, via Wikimedia Commons.",
   "days": [
     {
       "title": "Forget Not His Benefits",
       "ref": "Psalm 103:1–5",
       "verse": "Bless the LORD, O my soul; / and all that is within me, bless his holy name! / Bless the LORD, O my soul, / and forget not all his benefits, / who forgives all your iniquity, / who heals all your diseases, / who redeems your life from the Pit, / who crowns you with steadfast love and mercy, / who satisfies you with good as long as you live / so that your youth is renewed like the eagle’s.",
       "refl": "“Forget not all his benefits,” the psalmist tells his own soul. We forget easily. A worry or a bill can fill the whole day, and the gifts behind us fade from view. Psalm 103 is a deliberate act of remembering: forgiveness, healing, rescue, steadfast love, good things given. We begin these nine days the same way, by looking back on purpose, not to pretend our troubles away, but to remember that God has been at work in our lives all along, and to thank Him for it.",
-      "more": "Notice that the psalm names forgiveness first, before healing or good things: the first benefit is mercy. Gratitude is not a technique to make life go better; it is our response to a God who has already given. Even a hard season holds gifts we can name, and naming them is where our thanks begins.",
-      "prayer": "Heavenly Father, You have filled our lives with gifts we easily forget. You have forgiven us, carried us through sickness and trouble, and crowned us with steadfast love. Forgive us for the times we noticed only what was missing. Open our eyes to the graces behind us and around us. As we begin this novena, let our souls bless You, and let all that is within us bless Your holy name.",
+      "more": "St. Francis of Assisi did what this psalm asks. In his Canticle of the Creatures, line after line begins “Praised be You, my Lord,” for Brother Sun, Sister Moon, Sister Water and Brother Fire. He named God’s gifts one by one, even the plainest. Gratitude is not a technique to make life go better; it is our response to a God who has already given.",
+      "prayer": "Heavenly Father, You have filled our lives with gifts we easily forget. You have forgiven us, carried us through sickness and trouble, and crowned us with steadfast love. Forgive us for the times we noticed only what was missing. Open our eyes to the graces behind us and around us. As we begin this novena, with St. Francis, let our souls bless You, and let all that is within us bless Your holy name.",
       "step": "Write down five gifts God has given you so far, and keep adding to the list during these nine days."
     },
     {
@@ -176,8 +190,8 @@
       "ref": "1 Thessalonians 5:16–18",
       "verse": "Rejoice always, pray constantly, give thanks in all circumstances; for this is the will of God in Christ Jesus for you.",
       "refl": "“Give thanks in all circumstances,” Paul writes. We are not asked to call a diagnosis, a debt or a loss good. We are asked to give thanks in the middle of it, because God is still with us there and His love has not changed. This is not pretending. We can be honestly sad, worried or tired, and still thankful. Thanks and lament can share the same prayer, as they do in many of the psalms.",
-      "more": "Paul ties thanks to prayer: “pray constantly, give thanks.” The Catechism, quoting this very verse, teaches that as in the prayer of petition, every event and need can become an offering of thanksgiving (CCC 2638). So we need not choose between asking and thanking. We can bring God the bill we cannot pay or the test result we fear, and in the same breath thank Him that we do not face it alone.",
-      "prayer": "God our Father, You ask us to give thanks in all circumstances, not only the easy ones. In this season, with its joys and its burdens, we thank You that You are with us. Where we are worried, sad or weary, receive our honest hearts. Teach us to rejoice in You, to pray without ceasing, and to make every need an offering of thanks, trusting that You hold what we cannot.",
+      "more": "St. Francis of Assisi wrote his Canticle of the Creatures when he was sick, nearly blind and suffering. Early accounts say that shortly before he died he added a verse praising God even for “Sister Death.” His thanks did not wait for his health to return. We can bring God the bill we cannot pay or the test result we fear, and still thank Him that we do not face it alone.",
+      "prayer": "God our Father, You ask us to give thanks in all circumstances, not only the easy ones. In this season, joys and burdens alike, we thank You that You are with us. Where we are worried, sad or weary, receive our honest hearts. Teach us, with St. Francis, who praised You even in sickness, to rejoice in You and to make every need an offering of thanks, trusting that You hold what we cannot.",
       "step": "Bring one worry to God in a prayer that begins, “Lord, in this too, I thank You that You are with me.”"
     },
     {
@@ -202,9 +216,9 @@
       "title": "The Cup of Salvation",
       "ref": "Psalm 116:12–14",
       "verse": "What shall I render to the LORD / for all his bounty to me? / I will lift up the cup of salvation / and call on the name of the LORD, / I will pay my vows to the LORD / in the presence of all his people.",
-      "refl": "“What shall I render to the LORD for all his bounty to me?” the psalmist asks. We can never repay God. The psalmist’s answer is not a payment but worship: to lift up the cup of salvation, call on the name of the Lord and pay his vows among God’s people. We end these nine days the same way, offering our whole life back to God as thanks, and placing what lies ahead, the joys and the burdens, in His hands. With Mary, St. John Chrysostom and St. Thérèse, we say thank You.",
+      "refl": "“What shall I render to the LORD for all his bounty to me?” the psalmist asks. We can never repay God. The psalmist’s answer is not a payment but worship: to lift up the cup of salvation, call on the name of the Lord and pay his vows among God’s people. We end these nine days the same way, offering our whole life back to God as thanks, and placing what lies ahead, the joys and the burdens, in His hands. With Mary, St. John Chrysostom, St. Francis and St. Thérèse, we say thank You.",
       "more": "For Catholics, these words bring the Mass to mind. The word “Eucharist” means thanksgiving, and in the Mass the Church thanks the Father for creation, redemption and sanctification (CCC 1328, 1360). At the Last Supper, Jesus Himself took the cup and gave thanks. When we cannot find words for our gratitude, we can bring it to Mass and join it to His. There our small thanks becomes part of His offering to the Father.",
-      "prayer": "Lord, on this ninth day we thank You for staying with us through this novena, for every grace, seen and unseen, and every gift still on its way. Thank you, Mary, Cause of Our Joy, St. John Chrysostom and St. Thérèse, for praying with us. We lift up the cup of salvation and offer You our whole life. Whatever comes, let Your will be done, and let us always give You thanks.",
+      "prayer": "Lord, on this ninth day we thank You for staying with us through this novena, for every grace, seen and unseen, and every gift still on its way. Thank you, Mary, Cause of Our Joy, St. John Chrysostom, St. Francis and St. Thérèse, for praying with us. We lift up the cup of salvation and offer You our whole life. Whatever comes, let Your will be done, and let us always give You thanks.",
       "step": "Write down three graces you noticed during these nine days, and thank God for them together."
     }
   ]
