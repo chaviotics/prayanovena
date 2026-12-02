@@ -107,14 +107,15 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .card .faces{display:flex;padding-left:9px}
 .card .faces img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--sheet);margin-left:-9px;box-shadow:0 0 0 1px var(--gold);background:var(--wash)}
 /* the card picture: a 2:1 banner edge to edge across the top, the saints' faces on its lower right edge */
-.card .pic{position:relative;display:block;margin:-16px -18px 16px;aspect-ratio:2/1;background:var(--wash)}
+.card .pic{position:relative;display:block;margin:-16px -18px 20px;aspect-ratio:2/1;background:var(--wash)}
 .card .pic>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px 13px 0 0}
 .card.started a:has(.pic){padding-top:16px}
 .card.started .pic>img{border-radius:13px 13px 0 0 / 11px 11px 0 0}   /* inside the 3px gold top border */
-.card .pic .faces{position:absolute;right:14px;bottom:-11px;padding-left:7px}
-.card .pic .faces img{width:30px;height:30px;margin-left:-7px}
+.card .pic .faces{position:absolute;right:14px;bottom:-14px;padding-left:12px}
+.card .pic .faces img{width:48px;height:48px;margin-left:-12px;border-width:2.5px}
 .card h3{font-family:var(--display);font-weight:700;font-size:calc(clamp(23px,6vw,27px) * var(--scale));line-height:1.12;color:var(--wine);margin:0 0 4px;text-wrap:balance}
 .card .through{margin:0;font-style:italic;color:var(--muted);font-size:calc(17px * var(--scale));line-height:1.35}
+.card .saints{display:none}   /* List view's saint line (below) */
 .card .blurb{margin:10px 0 0;font-size:calc(17.5px * var(--scale));line-height:1.45}
 .card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
 .card .prog{margin:0;font-size:calc(15.5px * var(--scale));font-weight:600;letter-spacing:.02em;color:var(--gold-text)}
@@ -333,7 +334,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .cards.list .card .top{grid-column:1;grid-row:1 / span 3;margin:0;justify-content:center}
 .cards.list .card .top .faces,.cards.list .card .pic .faces,.cards.list .card .blurb,.cards.list .card .go{display:none}
 .cards.list .card h3{font-size:calc(21px * var(--scale));margin:0 0 1px;text-wrap:pretty}
-.cards.list .card .through{font-size:calc(15.5px * var(--scale));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the saints as short names with dots, wrapping (the full "through …" line got cut off here) */
+.cards.list .card .through{display:none}
+.cards.list .card .saints{display:block;margin:0;font-style:italic;color:var(--muted);font-size:calc(15.5px * var(--scale));line-height:1.3;text-wrap:pretty}
 .cards.list .card .foot{margin:0;padding:0;border:0;display:block}
 .cards.list .card .prog{padding:2px 0 0;font-size:calc(14.5px * var(--scale))}
 .cards.list .card .prog:empty{display:none}
