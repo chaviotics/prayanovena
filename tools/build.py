@@ -15,7 +15,7 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
 ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
-BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
+BASE_ICONS = ["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
               "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
@@ -47,9 +47,12 @@ CATEGORIES = [
 START_HINT = "Begin on any day. Each day takes about 10 minutes."  # hero line before Day 1; "startHint" in novena.json overrides it
 CHIPS_MIN = 4    # show the filter chips once this many novenas are published
 # The search box's hint shows these one after another ("Try \u201cboard exam\u201d"), once, then rests on the plain hint;
-# tapping the box offers SEARCH_SUGGEST. build.py warns if one finds no novena, so each always leads somewhere.
+# tapping the box offers SEARCH_SUGGEST (label, search, icon) and the saints with SAINT_PILLS_MIN+ novenas (at most
+# SAINT_PILLS_MAX). build.py warns if a hint or suggestion finds no novena, so each always leads somewhere.
 SEARCH_HINTS = ["board exam", "job search", "surgery", "heartbreak", "sick dog", "debt", "grief", "flight", "St. Jude"]
-SEARCH_SUGGEST = [("Exam", "exam"), ("Money", "money"), ("Sickness", "sick"), ("Grief", "grief"), ("Lonely", "lonely"), ("St. Joseph", "st. joseph")]
+SEARCH_SUGGEST = [("Exam", "exam", "exam"), ("Money", "money", "hand-coins"), ("Sickness", "sick", "heartbeat"), ("Grief", "grief", "heart-break"),
+                  ("Work", "work", "briefcase"), ("Lonely", "lonely", "users"), ("A big decision", "decision", "compass")]
+SAINT_PILLS_MIN, SAINT_PILLS_MAX = 3, 7
 SEARCH_MIN = 10  # show the search box once this many are published (chips are enough below that)
 SAVED_KEY = "novenas-saved"  # the novenas someone saved on this device: a list of slugs, newest first (cleared with the rest on /privacy/)
 # Save on a novena page's top bar (site only: the library is where saved novenas come first). One label, "Save this
@@ -470,7 +473,7 @@ def page(n, mode):
     vals = {
         "TITLE_TAG": title_tag, "HEAD_META": head, "BAR_TITLE": esc(n["barTitle"]), "BAR_SHORT": esc(n["barShort"]),
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
-        "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
+        "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "SEARCH_HREF": ("../index.html" if mode == "site" else SITE_URL + "/") + "?search", "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
         "COVER": cover, "HERO_CLASS": " has-cover" if cover else "", "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
@@ -683,16 +686,28 @@ def library(novenas, search=None):
         saved = ('<button type="button" class="chip chip-saved" data-cat="saved" aria-pressed="false" hidden>'
                  '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg>'
                  '<span class="lbl">Saved</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button>')
-        chips = ('<div class="chips" id="chips" role="group" aria-label="Filter by intention">' + btn % ("all", "true", "All", len(pub)) + saved
+        chips = ('<div class="chips" id="chips" role="group" aria-label="Filter by intention"><span class="ch" aria-hidden="true">Intentions</span>' + btn % ("all", "true", "All", len(pub)) + saved
                  + "".join(btn % (k, "false", esc(v), used.count(k)) for k, v in CATEGORIES if k in used) + "</div>")
     if search is None:
         search = len(pub) >= SEARCH_MIN
     box = ""
     texts = [search_text(n, n.get("cardTitle") or n["title"]) for n in pub]
-    for w in SEARCH_HINTS + [v for _, v in SEARCH_SUGGEST]:   # each hint and suggestion must lead to a novena
+    for w in SEARCH_HINTS + [v for _, v, _ in SEARCH_SUGGEST]:   # each hint and suggestion must lead to a novena
         if not any(all(x in h for x in w.lower().split()) for h in texts):
             print("WARNING: the search hint/suggestion %r finds no novena" % w)
-    sugg = "".join('<button type="button" data-q="%s">%s</button>' % (esc(v), esc(l)) for l, v in SEARCH_SUGGEST)
+    sugg = "".join('<button type="button" class="pill" data-q="%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</button>'
+                   % (esc(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
+    # "Pray with a saint": the saints in the most novenas; a tap shows just theirs (?saint=). The short name ("St. Rita"
+    # for St. Rita of Cascia) only when no other saint shares it
+    by = {}
+    for n in pub:
+        for x in n["saints"]:
+            by.setdefault(saint_key(x), [x, n["slug"], 0])[2] += 1
+    short = lambda nm: re.sub(r" of .*$", "", nm)
+    shorts = [short(x["name"]) for x, _, _ in by.values()]
+    top = sorted((v for v in by.items() if v[1][2] >= SAINT_PILLS_MIN), key=lambda kv: (-kv[1][2], kv[1][0]["name"]))[:SAINT_PILLS_MAX]
+    spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s/img/%s_face.jpg" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
+                     % (k, esc(x["name"]), c, sl, x["id"], esc(short(x["name"]) if shorts.count(short(x["name"])) == 1 else x["name"]), c) for k, (x, sl, c) in top)
     if search:
         # the hint over the box (.ph) is drawn by the script; the real placeholder stays for screen readers, unseen
         box = ('<div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>'
@@ -700,19 +715,28 @@ def library(novenas, search=None):
                '<input id="q" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search">'
                '<span class="ph" id="qHint" aria-hidden="true">Search by intention or saint</span>'
                '<button type="button" class="clear" id="qClear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>'
-               '<div class="sugg" id="sugg" role="group" aria-label="Suggested searches"><span class="h" aria-hidden="true">Try one of these</span>%s</div>' % sugg)
+               # tapped and empty: intentions and saints (.sg-idle); typing: matching saints and novenas (#sgLive, filled by the script)
+               '<div class="sugg" id="sugg"><div class="sg-idle"><div class="sg-sec"><p class="sg-h" id="sgH1">What are you praying for?</p>'
+               '<div class="pills" role="group" aria-labelledby="sgH1">%s</div></div>%s</div>'
+               '<div class="sg-live" id="sgLive" role="listbox" aria-label="Suggestions"></div><p class="sg-foot" id="sgFoot" aria-hidden="true"></p></div>'
+               % (sugg, '<div class="sg-sec"><p class="sg-h" id="sgH2">Pray with a saint</p><div class="pills" role="group" aria-labelledby="sgH2">%s</div></div>' % spills if spills else ""))
     # phones: the chips fold into a Filter button that opens a sheet (built by the script from the chips); every size
     # gets the Cards / List switch
-    bar = ('<div class="tools">' + ('<button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet">'
+    bar = ('<div class="tools">' + ('<span class="fwrap"><button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fSheet">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span class="lbl" id="fLbl">All intentions</span>'
-           '<svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>' if chips else '')
+           '<svg class="i car" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>'
+           # an intention picked: an x on the button clears it in one tap
+           '<button type="button" class="fclear" id="fClear" aria-label="Clear filter" title="Clear filter" hidden>'
+           '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></span>' if chips else '')
            + '<div class="view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true" aria-label="Show as cards" title="Cards">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-rows"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Show as a list" title="List">'
            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div></div>')
     tools = ""
     if chips or box:
-        tools = ('<div class="filters">%s%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
-                 % (box, bar, chips))
+        tools = ('<div class="filters">%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
+                 % (chips, bar))
+    # the search box sits in the hero, under the tagline (its suggestions open under it); the filters stay with the cards
+    t = t.replace("{{SEARCH}}", '<div class="finder">%s</div>' % box if box else "")
     t = t.replace("{{FILTERS}}", tools)
     names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
     t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg if search else "").replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))
@@ -726,7 +750,7 @@ def library(novenas, search=None):
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check",
-                                         "sliders-horizontal", "caret-down", "rows", "list-thumbs"] + icons + INSTALL_ICONS))
+                                         "sliders-horizontal", "caret-down", "rows", "list-thumbs"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
@@ -822,7 +846,7 @@ def about(novenas, mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "arrow-left", "arrow-right"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "arrow-left", "arrow-right"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
@@ -861,7 +885,7 @@ def privacy(mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="privacy/index.html", scripture=False, install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "arrow-left"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "text-aa", "magnifying-glass", "arrow-left"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
