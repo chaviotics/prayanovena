@@ -19,13 +19,14 @@ Checked 2026-12-04 for `templates/learn.html`. Scripture is RSV-CE, checked word
 | ¶ | Use | Source |
 |---|---|---|
 | 66 | quoted: "even if Revelation is already complete, it has not been made completely explicit; it remains for Christian faith gradually to grasp its full significance over the course of the centuries" | catholicculture.org, cat_view.cfm?recnum=402 |
-| 83 | quoted: "the various theological, disciplinary, liturgical or devotional traditions, born in the local churches over time" / "can be retained, modified or even abandoned" | vatican.va, Part 1, Article 2, II |
+| 83 | quoted: "the various theological, disciplinary, liturgical or devotional traditions, born in the local churches over time" / "can be retained, modified or even abandoned" (the source opens that sentence "In the light of Tradition and under the guidance of the Church's Magisterium", paraphrased before the quote) | vatican.va, Part 1, Article 2, II |
 | 86 | quoted: "this Magisterium is not superior to the Word of God, but is its servant" | vatican.va, Part 1, Article 2, III |
+| 80–81 | paraphrased (Scripture and Tradition, 2 ways the one Word is handed on, from the same source) | vatican.va, Part 1, Article 2, I–II |
 | 88 | paraphrased (the Magisterium uses its full authority from Christ when it defines dogmas) | same |
 | 89 | quoted: "Dogmas are lights along the path of faith; they illuminate it and make it secure" | same |
-| 892 | paraphrased ("adhere to it with religious assent": accepted "with a willing and respectful mind") | vatican.va concordance (ENG0015/1/X.HTM) lists the phrase in 892; paragraph page not reachable |
+| 892 | named: "religious assent" (the faithful "adhere to it with religious assent") | vatican.va concordance (ENG0015/1/X.HTM) lists the phrase in 892; paragraph page not reachable |
 | 971 | quoted: "differs essentially" (from the adoration given to the incarnate Word, the Father and the Holy Spirit) | vatican.va ENG0015/__P2C.HTM |
-| 1580 | cited (Eastern Churches ordain married men as deacons and priests) | not re-read online this session |
+| 1580 | cited (Eastern Churches have for many centuries ordained married men as deacons and priests) | confirmed by the independent review, 2026-12-04 |
 | 1674 | cited (devotions such as pilgrimages, the stations of the cross, the rosary) | vatican.va ENG0015/__P58.HTM |
 | 1675 | quoted: "These expressions of piety extend the liturgical life of the Church, but do not replace it" | same |
 | 2041 | quoted: "to guarantee to the faithful the indispensable minimum in the spirit of prayer and moral effort" | vatican.va, Part 3, Article 3, II |
