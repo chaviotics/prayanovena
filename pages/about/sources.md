@@ -12,9 +12,11 @@ Checked 2026-11-20. Scripture is RSV-CE, checked word for word on BibleGateway v
 | 1 Timothy 2:5 | one mediator between God and men | https://www.biblegateway.com/verse/en/1tim+2:5 |
 | James 5:16 | pray for one another / the prayer of a righteous man has great power in its effects | https://www.biblegateway.com/verse/en/james+5:16 |
 | Luke 20:38 | is not God of the dead, but of the living; for all live to him | https://www.biblegateway.com/verse/en/luke+20:38 |
+| Luke 20:37 | paraphrased (added 2026-12-02): "the God of Abraham, Isaac and Jacob"; the verse reads "the God of Abraham and the God of Isaac and the God of Jacob" | https://www.biblegateway.com/verse/en/luke+20:37 |
+| Matthew 17:3 | talking with him (added 2026-12-02) | https://www.biblegateway.com/verse/en/matt+17:3 |
 | Revelation 5:8 | golden bowls full of incense, which are the prayers of the saints | https://www.biblegateway.com/verse/en/rev+5:8 |
 | John 2:5 | Do whatever he tells you | https://www.biblegateway.com/verse/en/john+2:5 |
-| Hebrews 12:1 | Since we are surrounded by so great a cloud of witnesses, … let us run with perseverance the race that is set before us | https://www.biblegateway.com/verse/en/heb+12:1 |
+| Hebrews 12:1 | Since we are surrounded by so great a cloud of witnesses, … let us run with perseverance the race that is set before us (closing quote); "so great a cloud of witnesses" also in "Why we ask the saints" (added 2026-12-02) | https://www.biblegateway.com/verse/en/heb+12:1 |
 
 Cited by reference or paraphrase only: Acts 1:4–5, Acts 2:1–4, Matthew 6:7, Acts 8:1–3.
 
