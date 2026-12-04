@@ -128,5 +128,23 @@
     "ask": "Not desperate, just longing for something good?"
    }
   ]
+ },
+ "habitual-sin": {
+  "for": "For a sin you keep falling back into, like lust, drinking or gambling.",
+  "see": [
+   {
+    "slug": "discipline",
+    "ask": "Not a sin, but a habit like putting things off, poor sleep or too much screen time?"
+   }
+  ]
+ },
+ "discipline": {
+  "for": "For everyday habits that aren’t sins: putting things off, too much phone, poor sleep, a prayer routine that keeps slipping.",
+  "see": [
+   {
+    "slug": "habitual-sin",
+    "ask": "Is it a sin you keep falling back into?"
+   }
+  ]
  }
 }
