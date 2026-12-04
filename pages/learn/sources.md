@@ -1,6 +1,6 @@
 # Learn the Faith page: sources
 
-Checked 2026-12-04 for `templates/learn.html`. Scripture is RSV-CE, checked word for word against the RSVCE chapter files of github.com/andrewheekin/obsidian-holy-bible (the source `tools/check_verses.py` uses). Catechism quotes checked on vatican.va (and catholicculture.org for 66). vatican.va's web text of 88 is the 1st edition; 88 is paraphrased here, so the edition doesn't matter.
+Checked 2026-12-04 for `templates/learn-teaching.html` (/learn/dogma-and-doctrine/) and the hub `templates/learn.html` (/learn/). Scripture is RSV-CE, checked word for word against the RSVCE chapter files of github.com/andrewheekin/obsidian-holy-bible (the source `tools/check_verses.py` uses). Catechism quotes checked on vatican.va (and catholicculture.org for 66). vatican.va's web text of 88 is the 1st edition; 88 is paraphrased here, so the edition doesn't matter.
 
 ## Scripture quoted
 
@@ -13,6 +13,7 @@ Checked 2026-12-04 for `templates/learn.html`. Scripture is RSV-CE, checked word
 | Luke 1:48 | all generations will call me blessed |
 | Revelation 19:10 | You must not do that! I am a fellow servant with you … Worship God (the verse's "and your brethren who hold the testimony of Jesus" left out at the ellipsis) |
 | Hebrews 13:8 | Jesus Christ is the same yesterday and today and for ever. (closing quote, whole verse) |
+| Acts 2:42 | And they devoted themselves to the apostles’ teaching and fellowship, to the breaking of bread and the prayers. (hub epigraph, whole verse) |
 
 ## Catechism of the Catholic Church
 

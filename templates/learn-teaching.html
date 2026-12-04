@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dogma, doctrine and devotion | Pray a Novena</title>
+<meta name="apple-mobile-web-app-title" content="Pray a Novena">
+<meta name="description" content="What never changes, what can, and where a novena fits: dogma, doctrine, discipline and devotion, and worship and honor.">
+<meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
+{{HEAD_META}}
+{{FONTS}}
+<style>
+:root{
+  --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
+  --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70; --cta:#6E1F2B; --on-cta:#FFFDF9;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;
+  --card-shadow:0 1px 2px rgb(42 37 33 / .05),0 4px 14px rgb(42 37 33 / .05);
+  --art-shadow:0 2px 6px rgb(42 37 33 / .10),0 14px 34px rgb(42 37 33 / .12);
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --cta:#C9A45A; --on-cta:#0E1524;
+    --card-shadow:none; --art-shadow:0 10px 30px rgb(0 0 0 / .35); --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --cta:#C9A45A; --on-cta:#0E1524;
+  --card-shadow:none; --art-shadow:0 10px 30px rgb(0 0 0 / .35); --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+
+/* ---- base (same as the library) ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:68px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+em,i,q,.q,.honor .la{font-family:var(--italic)}
+a{color:var(--wine);text-underline-offset:3px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+em{font-style:italic}
+
+/* Learn the Faith answer page (templates/learn-teaching.html, built by learn() in tools/build.py): tokens, top bar and script as on the About page. */
+/* ---- top bar: back to the library, then the 2 reading controls ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
+.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:28px}
+.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
+.iconbtn svg{font-size:19px;color:var(--gold)}
+.iconbtn:hover{border-color:var(--gold)}
+.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer.open{display:flex}
+.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
+.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+@media (max-width:600px){
+  #themeLabel,#sizeBtn>span{display:none}
+  .iconbtn{padding:0;width:44px}
+  .bar .mark{font-size:30px}
+  .bar .name{font-size:18px}
+  .sizer{right:16px}
+}
+
+/* ---- hero ---- */
+.hero{padding:30px 0 6px;text-align:center}
+.cross{color:var(--wine);font-size:48px;line-height:1}
+.kicker{margin:10px 0 0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10.5vw,60px);line-height:1;margin:10px 0 12px;text-wrap:balance}
+.lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(19px,5vw,23px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
+/* jump links */
+.jump{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:calc(15.5px * var(--scale));text-decoration:none;color:var(--ink)}
+.jump a:hover{border-color:var(--gold)}
+
+/* ---- sections ---- */
+section{padding-top:8px}
+.h2{font-family:var(--display);font-weight:700;font-size:calc(clamp(28px,7.4vw,34px) * var(--scale));line-height:1.12;color:var(--wine);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--gold);text-wrap:balance}
+.h2 .n{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase;margin-bottom:4px}
+p{margin:0 0 14px}
+.lead{font-size:calc(19.5px * var(--scale));line-height:1.55}
+q,.q{font-style:italic}
+.ref{white-space:nowrap;color:var(--muted);font-size:.86em}
+.h3{font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.2;color:var(--wine);margin:26px 0 8px}
+
+.h3{font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.2;color:var(--wine);margin:26px 0 8px}
+
+/* ---- Learn the Faith: the 4 levels, from what never changes to what is freely chosen ---- */
+.levels-h{margin:24px 0 10px;text-align:center;text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(21px * var(--scale));color:var(--muted)}
+.levels{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:12px}
+.levels li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 18px 16px 14px;box-shadow:var(--card-shadow)}
+.levels li:first-child{border:1.5px solid var(--gold);border-top-width:4px;padding-top:13px}  /* the thicker top edge eats 3px, so its words line up with the other cards */
+.levels .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--wash);color:var(--gold)}
+.levels .ic svg{width:26px;height:26px;fill:currentColor}
+.levels .lbl{display:block;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+.levels h3{margin:2px 0 6px;font-family:var(--display);font-size:calc(26px * var(--scale));font-weight:700;line-height:1.15;color:var(--wine)}
+.levels p{margin:0;font-size:calc(17px * var(--scale));line-height:1.5}
+.levels .eg{margin-top:8px;color:var(--muted);font-size:calc(15.5px * var(--scale))}
+.levels .eg b{font-weight:600;color:var(--ink)}
+
+/* ---- worship and honor: the 3 words ---- */
+.terms{margin:20px 0 8px;display:grid;gap:12px}
+.terms > div{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--card-shadow)}
+.terms > div:first-child{border:1.5px solid var(--gold);border-top-width:4px;padding-top:13px}
+.terms dt{margin:0}
+.terms .lbl{display:block;font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+.terms .la{display:block;margin:2px 0 4px;font-family:var(--display);font-size:calc(26px * var(--scale));font-weight:700;font-style:italic;line-height:1.15;color:var(--wine)}
+.terms dd{margin:0;font-size:calc(17px * var(--scale));line-height:1.5}
+.see{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:600;font-size:calc(16.5px * var(--scale));text-decoration:none}
+.see .i{font-size:16px}
+.wide{margin-bottom:22px}
+/* small phones: the icon moves to the card's corner, so the words get the full width (matters most at the largest text) */
+@media (max-width:480px){
+  .levels li{grid-template-columns:1fr;padding:16px 18px}
+  .levels li:first-child{padding-top:13px}
+  .levels .ic{position:absolute;top:14px;right:14px;width:42px;height:42px}
+  .levels .ic svg{width:23px;height:23px}
+  .levels .lbl,.levels h3{padding-right:50px}
+}
+.kicker a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+.kicker a:hover{text-decoration:underline}
+.ask{margin-top:36px;font-size:calc(16px * var(--scale));color:var(--muted);text-align:center}
+/* ---- callout ---- */
+.callout{margin:26px 0 6px;padding:18px 20px 6px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
+.callout h3{margin:0 0 6px;font-family:var(--display);font-size:calc(23px * var(--scale));font-weight:700;color:var(--wine)}
+
+/* ---- close ---- */
+.close{text-align:center;padding:44px 0 4px}
+.close .cross{font-size:36px}
+.close blockquote{margin:10px auto 0;max-width:30ch;font-family:var(--display);font-style:italic;color:var(--wine);font-size:calc(23px * var(--scale));line-height:1.35;text-wrap:balance}
+.cite{display:block;font-style:normal;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;font-size:calc(17px * var(--scale));text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+{{FOOTER_CSS}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- wider screens ---- */
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding:0 32px}
+  .hero{padding:56px 0 12px}
+  .lede{max-width:34ch}
+  .jump{max-width:720px}
+  .textonly{max-width:66ch;margin-left:auto;margin-right:auto}
+  .h2{margin-top:64px}
+  .wide{max-width:66ch;margin-left:auto;margin-right:auto}
+  .close{padding-top:72px}
+  .close blockquote{font-size:calc(27px * var(--scale));max-width:34ch}
+  /* the levels and the 3 words keep the reading column at 760-959px, then spread out */
+  .levels li{padding:18px 22px 18px 18px;grid-template-columns:52px 1fr;gap:18px}
+  .levels li:first-child{padding-top:15px}
+  .terms > div{padding:18px 20px}
+  .terms > div:first-child{padding-top:15px}
+  .levels .ic{width:52px;height:52px}
+}
+@media (min-width:960px){
+  .wide{max-width:880px}
+  .levels{grid-template-columns:repeat(2,1fr);gap:16px}
+  .terms{grid-template-columns:repeat(3,1fr);gap:16px}
+}
+}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
+    <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <p class="sz-h" id="szSize">Text size</p>
+      <div class="sz-row" role="group" aria-labelledby="szSize">
+        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
+        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
+        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      </div>
+      <p class="sz-h" id="szMode">Theme</p>
+      <div class="sz-row" role="group" aria-labelledby="szMode">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
+    <p class="kicker"><a href="{{UP}}learn/index.html">Learn the Faith</a></p>
+    <h1>Dogma, doctrine and devotion</h1>
+    <p class="lede">What never changes, what can, and where a novena fits.</p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#dogma">Dogma and doctrine</a></li>
+      <li><a href="#change">Can it change?</a></li>
+      <li><a href="#novena">Where a novena fits</a></li>
+      <li><a href="#worship">Worship and honor</a></li>
+    </ul>
+  </div>
+
+  <section id="dogma">
+    <div class="textonly">
+      <h2 class="h2">Dogma, doctrine and discipline</h2>
+      <p class="lead">Not everything Catholics believe or practice carries the same weight. Some truths will never change. Some practices can change, and have. Knowing which is which keeps us from treating a custom as if it were the Creed, or the Creed as if it were a custom.</p>
+    </div>
+    <div class="wide">
+      <p class="levels-h" id="levelsHead">From what never changes to what you freely choose</p>
+      <ol class="levels" aria-labelledby="levelsHead">
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-anchor"/></svg></span><div><span class="lbl">Never changes</span><h3>Dogma</h3><p>A truth God has revealed, which the Church proposes with her full authority as part of the faith, by a solemn definition or by the constant teaching of the Pope and bishops together.</p><p class="eg"><b>For example:</b> God is one God in 3&nbsp;Persons. Jesus is true God and true man. Mary is the Mother of God.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-plant"/></svg></span><div><span class="lbl">Grows deeper</span><h3>Doctrine</h3><p>All that the Church teaches about faith and morals. Every dogma is a doctrine, but not every doctrine is a dogma. Catholics accept these teachings too, with what the Church calls religious assent <span class="ref">(CCC 892)</span>.</p><p class="eg"><b>For example:</b> the Church’s social teaching, such as the dignity of work, a just wage and care for the poor.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-scales"/></svg></span><div><span class="lbl">Can change</span><h3>Discipline</h3><p>Rules the Church sets for the good of her people. She made them, so she can change them, and some differ from place to place.</p><p class="eg"><b>For example:</b> the fast before Holy Communion, Friday penance, and the language of the Mass.</p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-hands-praying"/></svg></span><div><span class="lbl">Freely chosen</span><h3>Devotion</h3><p>Ways of prayer the Church welcomes and encourages but does not require of anyone.</p><p class="eg"><b>For example:</b> the Rosary, the Stations of the Cross, and novenas.</p></div></li>
+      </ol>
+    </div>
+    <div class="textonly">
+      <h3 class="h3">What makes something a dogma?</h3>
+      <p>A dogma is not a new idea added to the faith. It is a truth God has already given, in Scripture and Tradition, which the Church declares with the full authority she received from Christ <span class="ref">(CCC 88)</span>, often at a time when it was being denied or doubted.</p>
+      <p>Most dogmas were defined by councils of the whole Church. The Council of Nicaea (325) declared that the Son is true God, one in being with the Father. The Council of Ephesus (431) declared that Mary is the Mother of God, because her Son is God. Popes have defined a dogma without a council only rarely, and after consulting the bishops; the best-known cases are Mary’s Immaculate Conception (1854) and her Assumption into heaven (1950).</p>
+      <p>Dogmas are not there to fence faith in. <q>Dogmas are lights along the path of faith; they illuminate it and make it secure</q> <span class="ref">(CCC 89)</span>.</p>
+      <div class="callout">
+        <h3>The Church serves the Word of God</h3>
+        <p>Catholics believe that Christ gave His Church a teaching office, the Magisterium, to hand on His Word faithfully. It does not stand above the Bible. The Catechism says <q>this Magisterium is not superior to the Word of God, but is its servant</q> <span class="ref">(CCC 86)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="change" class="textonly">
+    <h2 class="h2">Can Church teaching change?</h2>
+    <p class="lead">Disciplines can change, and many have. What the Church teaches as revealed truth never reverses, but her understanding of it grows deeper over time.</p>
+    <p>What God revealed in Christ is complete. Scripture speaks of <q>the faith which was once for all delivered to the saints</q> <span class="ref">(Jude 3)</span>. Yet, as the Catechism says, <q>even if Revelation is already complete, it has not been made completely explicit; it remains for Christian faith gradually to grasp its full significance over the course of the centuries</q> <span class="ref">(CCC 66)</span>. Jesus promised that the Spirit of truth <q>will guide you into all the truth</q> <span class="ref">(John 16:13)</span>.</p>
+    <p>So doctrine grows the way a person does. In the 5th&nbsp;century St.&nbsp;Vincent of Lérins compared it to a child growing into an adult: bigger and fuller, yet still the same person.</p>
+    <h3 class="h3">Tradition and traditions</h3>
+    <p>God’s Word reaches us in 2&nbsp;ways: Sacred Scripture, and Sacred Tradition, the living handing-on of what the apostles received from Christ, through their preaching, their example and the life of the Church. The 2 flow from the same source <span class="ref">(CCC 80–81)</span>. St.&nbsp;Paul told the first Christians to <q>hold to the traditions which you were taught by us, either by word of mouth or by letter</q> <span class="ref">(2 Thessalonians 2:15)</span>. That Tradition does not change.</p>
+    <p>The Church sets it apart from <q>the various theological, disciplinary, liturgical or devotional traditions, born in the local churches over time</q>. Under the guidance of the Church’s teaching office, she says, these <q>can be retained, modified or even abandoned</q> <span class="ref">(CCC 83)</span>.</p>
+    <p>That is why some practices have changed within the last century. The fast before Holy Communion, once from midnight, is now 1&nbsp;hour. The Mass, long celebrated in Latin in the West, is now usually celebrated in the language of the people.</p>
+    <p>Disciplines can also differ from place to place. The Latin Church normally ordains celibate men as priests, while the Eastern Catholic Churches have for centuries also ordained married men <span class="ref">(CCC 1580)</span>. These are matters of discipline, not dogma.</p>
+  </section>
+
+  <section id="novena" class="textonly">
+    <h2 class="h2">Where a novena fits</h2>
+    <p class="lead">A novena is a devotion. No Catholic is required to pray one, and no one is a lesser Catholic for never having prayed one.</p>
+    <p>The Church welcomes devotions like the Rosary, pilgrimages and the Stations of the Cross <span class="ref">(CCC 1674)</span>, and asks that they always lead back to the liturgy: <q>These expressions of piety extend the liturgical life of the Church, but do not replace it</q> <span class="ref">(CCC 1675)</span>. That is why a novena <a href="{{UP}}about/index.html#mass">leads to the Holy Mass</a> and never takes its place.</p>
+    <p>What the Church does ask of every Catholic is set out in the precepts of the Church, such as Mass on Sundays and holy days of obligation, confession at least once a year, and Holy Communion at least during the Easter season <span class="ref">(CCC 2042)</span>. These are Church laws, a discipline, and they are meant <q>to guarantee to the faithful the indispensable minimum in the spirit of prayer and moral effort</q> <span class="ref">(CCC 2041)</span>.</p>
+    <p>Free does not mean loose, though. A devotion still rests on doctrine. When a novena asks a saint to pray for us, it rests on the communion of saints, a truth we profess in the Creed. <a href="{{UP}}about/index.html#saints">Why we ask the saints</a></p>
+  </section>
+
+  <section id="worship">
+    <div class="textonly">
+      <h2 class="h2">Worship and honor</h2>
+      <p class="lead">Catholics worship God alone. They also honor Mary and the saints. The Church uses 3&nbsp;old words to keep the two apart.</p>
+    </div>
+    <div class="wide">
+      <dl class="terms">
+        <div><dt><span class="lbl">Worship, or adoration</span><span class="la" lang="la">Latria</span></dt><dd>Given to God alone: Father, Son and Holy Spirit. Jesus said, <q>You shall worship the Lord your God and him only shall you serve</q> <span class="ref">(Matthew 4:10)</span>.</dd></div>
+        <div><dt><span class="lbl">Special honor</span><span class="la" lang="la">Hyperdulia</span></dt><dd>Given to Mary, above all the saints, because God chose her to be the Mother of His Son. She herself said that <q>all generations will call me blessed</q> <span class="ref">(Luke 1:48)</span>.</dd></div>
+        <div><dt><span class="lbl">Honor, or veneration</span><span class="la" lang="la">Dulia</span></dt><dd>Given to the saints and angels, for what God’s grace has done in them. When St.&nbsp;John fell down to worship an angel, the angel stopped him: <q>You must not do that! I am a fellow servant with you</q> … <q>Worship God</q> <span class="ref">(Revelation 19:10)</span>. Honor never crosses into the worship that belongs to God.</dd></div>
+      </dl>
+    </div>
+    <div class="textonly">
+      <p>Honor is not a smaller amount of worship. It is a different kind of thing, the way honoring our parents is different from worshipping God. Even Mary’s special honor <q>differs essentially</q> from the adoration given to God <span class="ref">(CCC 971)</span>.</p>
+      <a class="see" href="{{UP}}about/index.html#worship">See the worship and honor diagram<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+      <p class="ask">A question you would like answered here? Email <a href="mailto:hey.there.chav@gmail.com?subject=Learn%20the%20Faith">hey.there.chav@gmail.com</a>.</p>
+    </div>
+  </section>
+
+  <div class="close">
+    <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
+    <blockquote>“Jesus Christ is the same yesterday and today and for ever.”</blockquote>
+    <span class="cite">Hebrews 13:8</span>
+    <a class="cta" href="{{HOME_HREF}}">Choose a novena<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</main>
+{{FOOTER}}
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  /* text size, shared with every page */
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function paintScale(){
+    var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
+    root.style.setProperty("--scale", sc);
+    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-scale") === sc)); });
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); set(SCALEKEY, b.getAttribute("data-scale")); paintScale(); }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  /* light or dark, shared with every page */
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+})();
+</script>
+{{SW}}
+{{SEARCH_JS}}
+</body>
+</html>
