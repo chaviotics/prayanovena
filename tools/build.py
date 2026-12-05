@@ -985,7 +985,7 @@ def build_about(novenas, site):
     print("built about")
 
 
-# Learn the Faith (Chav, Dec 2026): the Learn page (top bar "Learn") opens About's sections and the answer pages.
+# Learn the Faith (Chav, Dec 2026): the Learn page (footer; About opens with a card to it) opens About's sections and the answer pages.
 # Chav chose "heart first" (plan: https://claude.ai/artifact/XeeZHPxsDmVUTmiUGoAX7T); a "Start here" page and the Creed come later.
 LEARN_PAGES = {
     "learn": ("learn.html", "Learn the Faith", "Short answers about novenas and the Catholic faith, with Scripture and the Catechism."),
