@@ -291,7 +291,15 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 .after .donenote{margin-top:6px}
 .tlink{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px;display:inline-flex;align-items:center}
 .after-h{margin:22px 0 2px;text-align:left;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(24px * min(var(--scale),1.15));line-height:1.2}
+.after-h{scroll-margin-top:24px}.after-h:focus{outline:none}
 ul.next{list-style:none;margin:0;padding:0;text-align:left}
+/* after Amen the page lands on "What now?" and its 4 steps come in one by one */
+@media (prefers-reduced-motion:no-preference){
+  .after.fresh .after-h,.after.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  .after.fresh ul.next li:nth-child(1){animation-delay:.2s}.after.fresh ul.next li:nth-child(2){animation-delay:.3s}
+  .after.fresh ul.next li:nth-child(3){animation-delay:.4s}.after.fresh ul.next li:nth-child(4){animation-delay:.5s}
+  .after.fresh .after-h{animation-delay:.1s}
+}
 ul.next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
 ul.next li:last-child{border-bottom:0}
 ul.next li>.i{flex:none;width:24px;height:24px;margin-top:2px;color:var(--gold)}

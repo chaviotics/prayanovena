@@ -308,9 +308,15 @@
   }
   cl.addEventListener("cancel", function(e){ e.preventDefault(); closeCl(); });
   $("clX").addEventListener("click", closeCl);
-  $("clAmen").addEventListener("click", closeCl);
+  /* Amen: close and land on "What now?", the next steps (X and Esc go back to where they were) */
+  $("clAmen").addEventListener("click", function(){ clOpener = $("afterHead"); closeCl(); });
   cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
-  cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
+  cl.addEventListener("close", function(){
+    if (!clOpener || !clOpener.offsetParent) return;
+    if (clOpener.id !== "afterHead"){ clOpener.focus(); return; }
+    var af = $("after"); af.classList.remove("fresh"); void af.offsetWidth; af.classList.add("fresh");
+    clOpener.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); clOpener.focus({preventScroll: true});
+  });
   $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
   $("startDate").addEventListener("change", function(e){

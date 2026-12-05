@@ -606,7 +606,7 @@ def page(n, mode):
         "THANKS_LINK": "" if slug == "thanksgiving" else ' <a href="%s">Novena of Thanksgiving</a>' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
-        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "church", "gift", "x"]
+        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
                          + (INSTALL_ICONS + ["bookmark-simple", "bookmark-simple-fill"] if mode == "site" else [])),
         "INSTALL_OFFER": INSTALL_OFFER if mode == "site" else "",
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
