@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/d1003e6417.css">
+<link rel="stylesheet" href="../assets/71b468ced9.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -70,6 +70,10 @@
   <div class="layout">
   <aside class="side" aria-label="Your novena">
   <div class="today" id="today">
+    <div class="invite" id="invite" hidden>
+      <p><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg><span id="inviteText"></span></p>
+      <button class="altbtn" type="button" id="inviteJoin" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="inviteJoinText"></span></button>
+    </div>
     <div class="today-top">
       <div class="daynum" id="tNum">1<small>OF 9</small></div>
       <div>
@@ -284,6 +288,7 @@
 <dialog class="sheet" id="shareSheet" aria-labelledby="shTitle">
   <h2 id="shTitle">Share this novena</h2>
   <p class="sh-sub">Novena for Genuine Friends and Community</p>
+  <button class="sh-with" type="button" role="switch" aria-checked="false" id="shWith" hidden><span><b>Pray it with them</b><small id="shWithSub"></small></span><span class="sh-sw" aria-hidden="true"></span></button>
   <ul class="sh-grid">
     <li><a class="sh-app" data-app="messenger"><span class="sh-ic" style="--c:linear-gradient(45deg,#0A7CFF,#A033FF 60%,#FF5C87)"><svg aria-hidden="true" focusable="false"><use href="#i-brand-messenger"/></svg></span>Messenger</a></li>
     <li><a class="sh-app" data-app="whatsapp" target="_blank" rel="noopener"><span class="sh-ic" style="--c:#25D366"><svg aria-hidden="true" focusable="false"><use href="#i-brand-whatsapp"/></svg></span>WhatsApp</a></li>
@@ -314,7 +319,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/9018419507.js"></script>
+<script src="../assets/2946ce0a85.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
