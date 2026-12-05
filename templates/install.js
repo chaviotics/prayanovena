@@ -3,7 +3,8 @@
    Samsung Internet), otherwise short steps in #instSheet: iPhone and iPad (Share > Add to Home Screen), Mac Safari
    (File > Add to Dock), and in-app browsers like Messenger, which can't add anything (open in Chrome or Safari first).
    [data-inst] elements show only when this browser has a way to add the site and it isn't already opened from its icon;
-   data-inst="offer" also needs data-on="1" (set by the novena page) and no earlier "Not now". */
+   data-inst="offer" also needs data-on="1" (set by the novena page) and no earlier "Not now".
+   #ibar, the bar at the bottom of phones, is the one thing that comes to the reader: see "the bar" below. */
 (function(){
   var d = document, ua = navigator.userAgent, mm = function(q){ return !!window.matchMedia && matchMedia(q).matches; };
   var installed = mm("(display-mode: standalone)") || mm("(display-mode: window-controls-overlay)") || navigator.standalone === true;
@@ -24,6 +25,52 @@
   window.addEventListener("appinstalled", function(){ deferred = null; kind = null; paint(); });
 
   function offerOff(){ try{ return localStorage.getItem(OFFER) === "no"; }catch(e){ return false; } }
+
+  /* the bar: phones only, from the second visit (a visit = a page opened 30+ minutes after the last one), where the phone
+     can add the site: Chrome's own box on Android, the steps on iPhone; never in Messenger-type browsers, never once added.
+     It rests 30 days after its X, its Add, or "Not now" on the offer, and after showing on 3 visits with no tap.
+     On a novena page it hangs under the top bar instead (templates/novena.html), waits while the offer under "Come back
+     tomorrow" shows, and leaves for good once the day's prayer (#prayer) comes into view, so it never sits over the words. "novenas-installbar" keeps
+     {v: visits, t: last page opened, off: when it began resting, n: visits it showed on, s: the last of those} */
+  var BAR = "novenas-installbar", bar = d.getElementById("ibar"), space = d.getElementById("ibarSpace");
+  var phone = touch && !inApp && Math.min(screen.width, screen.height) < 600, bs = {}, gone = false, ready = false;
+  var prayer = d.getElementById("instOffer") && d.getElementById("prayer");
+  function intoPrayer(){ if (!gone && prayer && prayer.getBoundingClientRect().top < innerHeight - 40){ gone = true; barPaint(); } }
+  function save(){ try{ localStorage.setItem(BAR, JSON.stringify(bs)); }catch(e){} }
+  /* where focus goes when the bar (or the sheet it opened) closes: the footer's own Add button, else nowhere special */
+  function footBtn(){ var b = d.querySelector(".foot-inst [data-install]"); return b && !b.closest("[hidden]") ? b : null; }
+  function rest(){
+    var had = bar.contains(d.activeElement);
+    bs.off = Date.now(); bs.n = 0; save(); barPaint();
+    if (had && footBtn()) footBtn().focus({preventScroll: true});
+  }
+  if (bar && phone && !installed){
+    try{ bs = JSON.parse(localStorage.getItem(BAR)) || {}; }catch(e){}
+    var now = Date.now();
+    if (!(now - (bs.t || 0) < 18e5)) bs.v = (bs.v || 0) + 1;
+    bs.t = now;
+    if (bs.off && now - bs.off >= 30 * 864e5){ delete bs.off; bs.n = 0; }
+    if (offerOff() && !bs.no){ bs.off = now; bs.no = 1; }   /* "Not now" said on the offer before the bar existed */
+    save();
+    setTimeout(function(){ ready = true; intoPrayer(); barPaint(); }, 1200);   /* let the page settle first */
+    if (prayer) addEventListener("scroll", intoPrayer, {passive: true});
+    bar.addEventListener("click", function(e){ if (e.target.closest("[data-install]")) setTimeout(rest, 0); });   /* after start() has used the tap */
+    d.getElementById("ibarX").addEventListener("click", rest);
+  }
+  function barPaint(){
+    if (!bar) return;
+    var offer = d.querySelector('[data-inst="offer"]');
+    var want = ready && phone && !gone && !bs.off && bs.v >= 2 && (kind === "ios" || kind === "prompt") && !(offer && !offer.hidden);
+    if (want && bs.s !== bs.v){
+      if ((bs.n || 0) >= 3){ bs.off = Date.now(); bs.n = 0; want = false; } else { bs.n = (bs.n || 0) + 1; bs.s = bs.v; }
+      save();
+    }
+    if (want){ bar.classList.remove("out"); bar.hidden = false; space.hidden = false; space.style.height = "calc(" + (bar.offsetHeight + 16) + "px + env(safe-area-inset-bottom))"; }
+    else if (!bar.hidden && !bar.classList.contains("out")){
+      bar.classList.add("out"); space.hidden = true;
+      setTimeout(function(){ if (bar.classList.contains("out")) bar.hidden = true; }, 260);
+    }
+  }
   var pc = function(){ return (kind === "prompt" || kind === "menu") && !touch; };
   function label(){ return kind === "mac" ? "Add to Dock" : pc() ? "Install on this computer" : "Add to home screen"; }
   function paint(){
@@ -37,6 +84,7 @@
       el.textContent = kind === "mac" ? "Keep it in your Dock" : pc() ? "Keep it on this computer" : "Keep it on your home screen"; });
     [].forEach.call(d.querySelectorAll("[data-inst-sub]"), function(el){
       el.textContent = kind === "mac" || pc() ? "Tomorrow’s prayer will be one click away, even offline." : "Tomorrow’s prayer will be one tap away, even without signal."; });
+    barPaint();
   }
 
   /* the steps for each case: [icon html or "", text html] */
@@ -93,11 +141,14 @@
   if (sheet){
     d.getElementById("instDone").addEventListener("click", function(){ sheet.close ? sheet.close() : sheet.removeAttribute("open"); });
     sheet.addEventListener("click", function(e){ if (e.target === sheet && sheet.close) sheet.close(); });
-    sheet.addEventListener("close", function(){ if (opener && d.contains(opener) && !opener.closest("[hidden]")) opener.focus(); });
+    sheet.addEventListener("close", function(){
+      var o = opener && d.contains(opener) && !opener.closest("[hidden]") ? opener : opener && opener.closest("#ibar") ? footBtn() : null;
+      if (o) o.focus({preventScroll: o !== opener});
+    });
   }
   window.novenaInstall = {
     paint: paint,
-    later: function(){ try{ localStorage.setItem(OFFER, "no"); }catch(e){} paint(); }
+    later: function(){ try{ localStorage.setItem(OFFER, "no"); }catch(e){} if (bar && phone){ bs.off = Date.now(); bs.no = 1; save(); } paint(); }
   };
   paint();
 })();
