@@ -603,7 +603,7 @@ def page(n, mode):
         # once all 9 days are prayed: the closing screen (blessing) and the "What now?" list under the Mark button
         "RING": ring_candle(), "BLESS_TEXT": verse_html(CLOSING_BLESSING["text"]), "BLESS_REF": esc(CLOSING_BLESSING["ref"]),
         "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
-        "THANKS_LINK": "" if slug == "thanksgiving" else ' <a href="%s">Novena of Thanksgiving</a>' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
+        "THANKS_LINK": "" if slug == "thanksgiving" else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
         "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
