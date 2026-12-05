@@ -65,7 +65,7 @@
       if ((bs.n || 0) >= 3){ bs.off = Date.now(); bs.n = 0; want = false; } else { bs.n = (bs.n || 0) + 1; bs.s = bs.v; }
       save();
     }
-    if (want){ bar.classList.remove("out"); bar.hidden = false; space.hidden = false; space.style.height = "calc(" + (bar.offsetHeight + 16) + "px + env(safe-area-inset-bottom))"; }
+    if (want){ bar.classList.remove("out"); bar.hidden = false; space.hidden = false; space.style.height = bar.offsetHeight + "px"; }
     else if (!bar.hidden && !bar.classList.contains("out")){
       bar.classList.add("out"); space.hidden = true;
       setTimeout(function(){ if (bar.classList.contains("out")) bar.hidden = true; }, 260);
