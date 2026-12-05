@@ -34,6 +34,17 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Saint pictures (site/img/, build.py write_site_imgs) and shared styles and scripts (site/assets/, build.py externalize)
+# are named by their content, so a changed file gets a new name: phones can keep each one for good.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/*.jpg"
   [headers.values]
