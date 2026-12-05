@@ -86,16 +86,20 @@
   function fmt(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); }catch(e){ return iso; } }
   function fmtShort(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric"}); }catch(e){ return iso; } }
   /* "Pray it with them" (Dec 2026): a link from the share sheet may carry the sender's Day 1 as ?start=YYYY-MM-DD, and
-     nothing else. Until this phone prays Day 1, the today card says when they begin and offers that date. A date whose
-     Day 9 has passed, more than a year ahead or broken is ignored, and so is any date on a dated novena (Christmas) */
+     nothing else. Until this phone prays Day 1, the today card says when they begin and offers that date. A date over
+     2 weeks old, more than a year ahead or broken is ignored, and so is any date on a dated novena (Christmas) */
   var INVITE = (function(){
     var m = /[?&]start=(\d{4})-(\d\d)-(\d\d)(?:&|$)/.exec(location.search); if (!m || ENDS_ON) return null;
     var d = new Date(+m[1], m[2] - 1, +m[3]), iso = m[1] + "-" + m[2] + "-" + m[3];
     if (d.getMonth() !== m[2] - 1 || d.getDate() !== +m[3]) return null;
     var g = daysBetween(iso, todayISO());
-    return g <= 8 && g >= -366 ? iso : null;
+    return g <= 14 && g >= -366 ? iso : null;
   })();
-  function dropInvite(){ if (!INVITE) return; INVITE = null; try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){} }
+  function dropInvite(){
+    if (!INVITE) return; INVITE = null;
+    var q = location.search.replace(/([?&])start=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    try{ history.replaceState(null, "", location.pathname + q + location.hash); }catch(e){}
+  }
 
   var sel = suggested();
   var m = /^#day-([1-9])$/.exec(location.hash);
@@ -155,7 +159,7 @@
     var d = DAYS[sel-1], done = isDone(sel), f = facts(), n = f.now, count = f.count, st, plan = "", alt = "";
     var prayedToday = done && state.on[sel] === f.today;
     if (INVITE && (count || state.start === INVITE)) dropInvite();   /* begun, or joined them: the page is back to normal */
-    var inv = INVITE, ahead = inv && inv > f.today;
+    var inv = INVITE, ahead = inv && inv > f.today, mine = inv && f.future;   /* mine: they planned their own later start, which keeps its lines */
     $("tNum").firstChild.nodeValue = sel;
     $("tTitle").textContent = d.title;
     $("dCap").innerHTML = "<b>DAY " + sel + "</b> · " + esc(d.title) + (done ? " · prayed" : (sel === n ? " · today" : ""));
@@ -163,7 +167,7 @@
     else if (prayedToday) st = f.next ? "Today’s prayer is done. Come back tomorrow for Day " + f.next + "." : "Today’s prayer is done.";
     else if (sel !== f.next) st = done ? (state.on[sel] ? "Prayed on " + fmt(state.on[sel]) + ". " : "Prayed. ") + "Your next day is Day " + f.next + "."
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
-    else if (inv) st = ahead ? "Begin together on " + fmt(inv) + ", or start on your own day." : "Begin with Day 1 today.";
+    else if (inv && !mine) st = ahead ? "Begin together on " + fmt(inv) + ", or start on your own day." : "Begin with Day 1 today.";
     else if (f.future) st = "Your novena begins on " + fmt(state.start) + ". You can also begin early.";
     else if (!count && !state.start) st = NV.START_HINT;
     else if (!count && state.start < f.today) st = "You planned to begin on " + fmt(state.start) + ". Begin with Day 1 today.";
@@ -178,14 +182,15 @@
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
       else plan = "Ends " + fmt(f.finish) + ".";
     }
-    if (inv){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
+    if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
       var fin = addDays(f.today, 8), lag = daysBetween(addDays(inv, 8), fin);
       plan = ahead ? "" : "Ends " + fmt(fin) + (lag ? ", " + lag + (lag === 1 ? " day" : " days") + " after them." : ", the same day as them.");
     }
     $("invite").hidden = !inv;
     if (inv){
       $("inviteText").innerHTML = "Someone shared this to pray it with you. " + (ahead ? "<b>Day 1 is " + esc(fmt(inv)) + "</b>, and Day 9 is " + esc(fmt(addDays(inv, 8))) + "."
-        : inv === f.today ? "<b>They begin today.</b>" : "<b>They\u2019re on Day " + (daysBetween(inv, f.today) + 1) + ".</b> Joining a little later is fine.");
+        : inv === f.today ? "<b>They begin today.</b>" : daysBetween(inv, f.today) < 9 ? "<b>They\u2019re on Day " + (daysBetween(inv, f.today) + 1) + ".</b> Joining a little later is fine."
+        : "<b>They began on " + esc(fmt(inv)) + ".</b> Joining later is fine.");
       $("inviteJoin").hidden = !ahead; $("inviteJoinText").innerHTML = "Begin with them <span class=\"nw\">on " + esc(fmtShort(inv)) + "</span>";
     }
     $("tStatus").textContent = st;
@@ -383,12 +388,12 @@
   function inviteDate(){
     var f = facts(), t = f.today;
     if (ENDS_ON || f.count === 9) return null;
-    return f.count ? addDays(f.plan[f.next], 1 - f.next) : (state.start && state.start > t ? state.start : t);
+    return f.count ? addDays(t, (f.todayCount ? 1 : 0) - f.count) : (state.start && state.start > t ? state.start : t);   /* begun: the Day 1 that today's day lines up with */
   }
   function paintWith(){
     var on = withBtn.getAttribute("aria-checked") === "true", d = inviteDate(), t = todayISO(), n = d ? daysBetween(d, t) + 1 : 0;
     withBtn.hidden = !d;
-    if (!d) on = false;
+    if (!d){ on = false; withBtn.setAttribute("aria-checked", "false"); }
     else $("shWithSub").textContent = d > t ? "Their Day 1 will be " + fmt(d) + ", like yours." : n > 1 ? "They\u2019ll see you\u2019re on Day " + n + "." : "Day 1 for you both: today, " + fmt(t) + ".";
     cur = !on ? {url: SHARE.url, text: SHARE.text} : {url: SHARE.url + "?start=" + d,
       text: (d > t ? "Let\u2019s pray this novena together, starting " + fmt(d) + ": " : n > 1 ? "I\u2019m on Day " + n + " of this novena. Pray it with me: " : "Let\u2019s pray this novena together, starting today: ")

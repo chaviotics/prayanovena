@@ -637,7 +637,8 @@ def print_link(n, mode):
 
 def share(n):
     """what the Share button sends: the novena's public link (never the page's own address, so no day, intention
-    or progress can ride along), its title and a short message"""
+    or progress can ride along), its title and a short message. The one exception is opt-in: the share sheet's
+    "Pray it with them" switch adds ?start=<Day 1> and its own message (templates/novena.html)"""
     return {"url": "%s/%s/" % (SITE_URL, n["slug"]), "title": n["title"],
             "text": "Sharing this novena with you: %s. 9 days of prayer, one day at a time." % n["title"]}
 
