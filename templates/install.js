@@ -28,12 +28,13 @@
 
   /* the bar: phones only, from the second visit (a visit = a page opened 30+ minutes after the last one), where the phone
      can add the site: Chrome's own box on Android, the steps on iPhone; never in Messenger-type browsers, never once added.
-     It rests 30 days after its X, its Add, or "Not now" on the offer, and after showing on 3 visits with no tap.
+     It rests 30 days after its X, any Add button, or "Not now" on the offer, and after showing on 3 visits with no tap
+     (a visit counts once the bar has stayed 2 seconds, so a glimpse on the way into a prayer doesn't use one up).
      On a novena page it hangs under the top bar instead (templates/novena.html), waits while the offer under "Come back
      tomorrow" shows, and leaves for good once the day's prayer (#prayer) comes into view, so it never sits over the words. "novenas-installbar" keeps
      {v: visits, t: last page opened, off: when it began resting, n: visits it showed on, s: the last of those} */
   var BAR = "novenas-installbar", bar = d.getElementById("ibar"), space = d.getElementById("ibarSpace");
-  var phone = touch && !inApp && Math.min(screen.width, screen.height) < 600, bs = {}, gone = false, ready = false;
+  var phone = touch && !inApp && Math.min(screen.width, screen.height) < 600, bs = {}, gone = false, ready = false, seen = null;
   var prayer = d.getElementById("instOffer") && d.getElementById("prayer");
   function intoPrayer(){ if (!gone && prayer && prayer.getBoundingClientRect().top < innerHeight - 40){ gone = true; barPaint(); } }
   function save(){ try{ localStorage.setItem(BAR, JSON.stringify(bs)); }catch(e){} }
@@ -54,18 +55,21 @@
     save();
     setTimeout(function(){ ready = true; intoPrayer(); barPaint(); }, 1200);   /* let the page settle first */
     if (prayer) addEventListener("scroll", intoPrayer, {passive: true});
-    bar.addEventListener("click", function(e){ if (e.target.closest("[data-install]")) setTimeout(rest, 0); });   /* after start() has used the tap */
+    d.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("[data-install]")) setTimeout(rest, 0); });   /* any Add, after start() has used the tap */
     d.getElementById("ibarX").addEventListener("click", rest);
   }
   function barPaint(){
     if (!bar) return;
     var offer = d.querySelector('[data-inst="offer"]');
     var want = ready && phone && !gone && !bs.off && bs.v >= 2 && (kind === "ios" || kind === "prompt") && !(offer && !offer.hidden);
-    if (want && bs.s !== bs.v){
-      if ((bs.n || 0) >= 3){ bs.off = Date.now(); bs.n = 0; want = false; } else { bs.n = (bs.n || 0) + 1; bs.s = bs.v; }
-      save();
+    if (want && bs.s !== bs.v && (bs.n || 0) >= 3){ bs.off = Date.now(); bs.n = 0; save(); want = false; }
+    if (want){
+      bar.classList.remove("out"); bar.hidden = false; space.hidden = false; space.style.height = bar.offsetHeight + "px";
+      if (bs.s !== bs.v && !seen) seen = setTimeout(function(){
+        seen = null;
+        if (!bar.hidden && !bar.classList.contains("out") && bs.s !== bs.v){ bs.n = (bs.n || 0) + 1; bs.s = bs.v; save(); }
+      }, 2000);
     }
-    if (want){ bar.classList.remove("out"); bar.hidden = false; space.hidden = false; space.style.height = bar.offsetHeight + "px"; }
     else if (!bar.hidden && !bar.classList.contains("out")){
       bar.classList.add("out"); space.hidden = true;
       setTimeout(function(){ if (bar.classList.contains("out")) bar.hidden = true; }, 260);
