@@ -130,12 +130,11 @@ FOOTER_CSS = """
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
 .site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
 .site-foot .wrap{padding-top:22px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 8px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
-.foot-nav span{color:var(--rule-strong)}
-/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
-@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
+.foot-gift{font-size:calc(14.5px * var(--scale));line-height:1.5;color:var(--muted);margin:2px auto 18px}
+.foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
@@ -209,7 +208,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
 def site_footer(up, current=None, credits=(), store_id=False, scripture=True, install=False):
     """the footer every page shares. up: path to the site root; current: this page's FOOT_NAV href; credits: notes (HTML);
-    install: the "Add to home screen" button, its guide and script (site pages only)"""
+    install: the "Add to home screen" button, its guide and script (site pages only)
+    The gift line sits under Share, after everything else, so the site never opens with an ask (Chav, Dec 4 2026)."""
     links = []
     for href, label in FOOT_NAV:
         cur = ' aria-current="page"' if href == current else ""
@@ -230,13 +230,15 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
              '    var p = navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText(S.url) : Promise.reject();\n'
              '    p.then(function(){ say("Link copied"); }, function(){ say(S.url); });\n'
              '  });\n})();\n</script>\n' % (up, json.dumps(SITE_URL + "/"))) if install else ""
+    if install and current != "support/index.html":
+        share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html">Ways to support this site</a></p>\n' % up
     return ('<footer class="site-foot">\n  <div class="wrap">\n'
             '    <nav class="foot-nav" aria-label="Site">%s</nav>\n'
             '%s%s'
             '    <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>%s\n'
             '%s'
             '    <p class="amdg">To God be the glory</p>\n'
-            '  </div>\n</footer>%s') % ('<span aria-hidden="true">·</span>'.join(links), share, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", notes,
+            '  </div>\n</footer>%s') % (''.join(links), share, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", notes,
                                        '    <p class="fnote credits">%s</p>\n' % RSV_NOTICE if scripture else "", install_kit(up) if install else "")
 
 
@@ -1021,6 +1023,42 @@ def build_privacy(site):
     print("built privacy")
 
 
+def support(mode="site"):
+    """the support page: free ways to help, then a small gift by QR Ph or PayPal. Linked only from the end of About
+    and the footers of the library and About (never a prayer page, never the top bar); noindex and not in the sitemap"""
+    t = read(os.path.join(ROOT, "templates", "support.html"))
+    up = "../" if mode == "site" else SITE_URL + "/"
+    url = SITE_URL + "/support/"
+    head = "\n".join([
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Pray a Novena">',
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:title" content="Support this site | Pray a Novena">',
+        '<link rel="canonical" href="%s">' % url,
+        '<link rel="icon" href="../favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
+        '<link rel="manifest" href="../manifest.webmanifest">',
+    ]) if mode == "site" else ""
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")
+    t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="support/index.html", scripture=False, install=mode == "site"))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "paper-plane-tilt", "hand-heart"] + (INSTALL_ICONS if mode == "site" else [])))
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
+def build_support(site):
+    d = os.path.join(site, "support")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(support())
+    shutil.copy(os.path.join(ROOT, "pages", "support", "gift-qr.png"), os.path.join(d, "gift-qr.png"))
+    print("built support")
+
+
 def build_site(search=None):
     novenas = load_novenas()
     site = os.path.join(ROOT, "site")
@@ -1062,6 +1100,7 @@ def build_site(search=None):
             f.write(learn(path=path))
     print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
+    build_support(site)
     build_seo(novenas, site)
     build_sw(site)
 

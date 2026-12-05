@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support this site | Pray a Novena</title>
+<meta name="apple-mobile-web-app-title" content="Pray a Novena">
+<meta name="description" content="Pray a Novena is free. If it has helped you pray, here is how to thank its maker with a small gift.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
+{{HEAD_META}}
+{{FONTS}}
+<style>
+/* Privacy page: one short reading column. Tokens and top bar are the same as the About page. */
+:root{
+  --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
+  --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.clearstatus,em,i{font-family:var(--italic)}
+a{color:var(--wine);text-underline-offset:3px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
+.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:28px}
+.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
+.iconbtn svg{font-size:19px;color:var(--gold)}
+.iconbtn:hover{border-color:var(--gold)}
+.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer.open{display:flex}
+.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
+.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+@media (max-width:600px){
+  #themeLabel,#sizeBtn>span{display:none}
+  .iconbtn{padding:0;width:44px}
+  .bar .mark{font-size:30px}
+  .bar .name{font-size:18px}
+  .sizer{right:16px}
+}
+
+/* ---- page ---- */
+.hero{padding:30px 0 6px;text-align:center}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 0 14px;border-radius:50%;background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule);color:var(--gold)}
+.hero-ic svg.i{width:32px;height:32px}
+.kicker{margin:0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1.05;margin:10px 0 10px}
+.lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(19px,5vw,23px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
+.h2{font-family:var(--display);font-weight:700;font-size:calc(clamp(25px,6.4vw,29px) * var(--scale));line-height:1.15;color:var(--wine);margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
+p{margin:0 0 12px}
+ul.list{margin:0 0 12px;padding-left:1.2em}
+ul.list li{margin:0 0 4px;padding-left:4px}
+ul.list li::marker{color:var(--gold)}
+.clear{margin:16px 0 4px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
+.clear p{margin:0 0 12px}
+.clearbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid var(--wine);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-size:calc(17px * var(--scale));font-weight:600;cursor:pointer}
+.clearbtn.armed{background:var(--wine);color:var(--paper)}
+.clearstatus{margin:12px 0 0;font-style:italic;color:var(--muted)}
+.clearstatus:empty{display:none}
+.updated{margin-top:28px;font-size:calc(14.5px * var(--scale));color:var(--muted)}
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding:0 32px}
+  .hero{padding:56px 0 12px}
+  main .col{max-width:66ch;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+{{FOOTER_CSS}}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
+/* the gift box: the QR code beside the two ways to give; stacks on phones */
+.give{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin:18px 0 8px;padding:18px;background:var(--wash);border-radius:12px}
+.give .qr{flex:none;display:block;width:168px;height:168px;border-radius:10px;background:#FFFFFF;border:1px solid var(--rule)}
+.give-text{flex:1 1 220px;min-width:0}.give-text p{margin:0 0 8px}.give-text p:last-child{margin:0}
+.small{font-size:calc(15.5px * var(--scale));color:var(--muted)}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
+    <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <p class="sz-h" id="szSize">Text size</p>
+      <div class="sz-row" role="group" aria-labelledby="szSize">
+        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
+        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
+        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      </div>
+      <p class="sz-h" id="szMode">Theme</p>
+      <div class="sz-row" role="group" aria-labelledby="szMode">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="hero-ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-hand-heart"/></svg></span>
+    <p class="kicker">Support</p>
+    <h1>Support this site</h1>
+    <p class="lede">Every novena is free, and always will be.</p>
+  </div>
+
+  <div class="col">
+    <h2 class="h2">Ways to help that cost nothing</h2>
+    <ul class="list">
+      <li>Pray for the people who use these novenas.</li>
+      <li>Share a novena with someone who needs it.</li>
+      <li>Write to <a href="mailto:hey.there.chav@gmail.com?subject=Pray%20a%20Novena">hey.there.chav@gmail.com</a> if you find a mistake.</li>
+    </ul>
+
+    <h2 class="h2">A small gift</h2>
+    <p>If these novenas have helped you pray and you would like to thank me, you can send a small gift. Gifts help with the site’s upkeep, such as its web address and the time I put into it, and as with everything I receive, I give a share back to the Church.</p>
+    <div class="give">
+      <img class="qr" src="gift-qr.png" width="168" height="168" alt="QR Ph code for sending a gift to Chav by GCash, Maya or a bank app">
+      <div class="give-text">
+        <p><strong>In the Philippines:</strong> scan with GCash, Maya or your bank’s app (QR Ph). On this same phone, save the code and choose “Upload QR” in your app.</p>
+        <p><strong>Outside the Philippines:</strong> <a href="https://www.paypal.com/qrcodes/p2pqrc/CGMDTXLJMP98Q" rel="noopener noreferrer" target="_blank">send a gift through PayPal<span class="sr"> (opens in a new tab)</span> ↗</a></p>
+      </div>
+    </div>
+    <p>A gift buys nothing: every prayer is complete and open to everyone, whether you give or not. And a gift to your own parish, or to someone in need, matters more.</p>
+    <p class="small">Gifts go to me personally. This is not a charity, so gifts are not tax-deductible. How gifts are handled is on the <a href="{{UP}}privacy/index.html#give">privacy page</a>.</p>
+  </div>
+</main>
+{{FOOTER}}
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function paintScale(){
+    var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
+    root.style.setProperty("--scale", sc);
+    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-scale") === sc)); });
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); set(SCALEKEY, b.getAttribute("data-scale")); paintScale(); }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+
+})();
+</script>
+{{SW}}
+{{SEARCH_JS}}
+</body>
+</html>
