@@ -2,7 +2,7 @@
 """Build the novena library.
 
   python3 tools/build.py                 # builds site/ (library + every published novena)
-  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG learn or learn/dogma-and-doctrine: a Learn the Faith page)
+  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG about: the About page; learn or learn/dogma-and-doctrine: a Learn the Faith page)
 
 Each novena lives in novenas/<slug>/ as novena.json plus img/<id>.jpg (portrait, 480x600)
 and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image. Those JPGs stay the source (print and
@@ -125,7 +125,7 @@ def sw_register(up):
 RSV_NOTICE = ("Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 "
               "National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved worldwide.")
 CCC_NOTICE = "Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana."
-FOOT_NAV = [("index.html", "All novenas"), ("learn/index.html", "Learn"), ("about/index.html", "About"), ("privacy/index.html", "Privacy")]
+FOOT_NAV = [("index.html", "All novenas"), ("about/index.html", "About"), ("learn/index.html", "Learn"), ("privacy/index.html", "Privacy")]
 # one footer for every page (styles in FOOTER_CSS): site links, the offline note, a can't-save warning (novena pages), credits, and a closing line
 FOOTER_CSS = """
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
@@ -967,7 +967,7 @@ def about(novenas, mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt", "book-open"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
@@ -985,7 +985,7 @@ def build_about(novenas, site):
     print("built about")
 
 
-# Learn the Faith (Chav, Dec 2026): the Learn page (top bar "Learn") opens About's sections and the answer pages.
+# Learn the Faith (Chav, Dec 2026): the Learn page (footer; About opens with a card to it) opens About's sections and the answer pages.
 # Chav chose "heart first" (plan: https://claude.ai/artifact/XeeZHPxsDmVUTmiUGoAX7T); a "Start here" page and the Creed come later.
 LEARN_PAGES = {
     "learn": ("learn.html", "Learn the Faith", "Short answers about novenas and the Catholic faith, with Scripture and the Catechism."),
@@ -1225,6 +1225,8 @@ if __name__ == "__main__":
         p = os.path.join(ROOT, "out", sys.argv[2].replace("/", "-") + ".html")
         if sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
             html_out = learn("artifact", sys.argv[2])
+        elif sys.argv[2] == "about":
+            html_out = about(load_novenas(), "artifact")
         else:
             html_out = page([x for x in load_novenas() if x["slug"] == sys.argv[2]][0], "artifact")
         with open(p, "w", encoding="utf-8") as f:
