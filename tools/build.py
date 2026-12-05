@@ -1105,7 +1105,54 @@ def build_site(search=None):
     build_privacy(site)
     build_seo(novenas, site)
     write_site_imgs(site)
+    externalize(site)
     build_sw(site)
+
+
+def externalize(site):
+    """move every inline <style> or <script> block (2 KB or more) that two or more pages repeat word for word into one
+    shared file, site/assets/<hash>.css or .js, so a phone downloads it once instead of in every page. Named by content:
+    a changed block gets a new name, so a new page never meets an old saved copy. Artifact previews stay self-contained
+    (they never pass through here)."""
+    d = os.path.join(site, "assets")
+    if os.path.isdir(d):
+        shutil.rmtree(d)
+    pages = []
+    for dp, _, fs in sorted(os.walk(site)):
+        if "index.html" in fs:
+            pages.append(os.path.join(dp, "index.html"))
+    block = re.compile(r"<(style|script)>(.*?)</\1>", re.S)
+    seen = {}
+    texts = {}
+    for p in pages:
+        texts[p] = read(p)
+        for m in block.finditer(texts[p]):
+            if len(m.group(2)) >= 2048:
+                seen[m.group(0)] = seen.get(m.group(0), 0) + 1
+    shared = {}
+    for whole, k in seen.items():
+        if k < 2:
+            continue
+        m = block.match(whole)
+        ext = "css" if m.group(1) == "style" else "js"
+        body = m.group(2).strip("\n") + "\n"
+        name = "assets/%s.%s" % (hashlib.sha256(body.encode()).hexdigest()[:10], ext)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(site, name), "w", encoding="utf-8") as f:
+            f.write(body)
+        shared[whole] = name
+    for p in pages:
+        up = "../" * (os.path.relpath(p, site).count("/"))
+        def swap(m):
+            name = shared.get(m.group(0))
+            if not name:
+                return m.group(0)
+            return ('<link rel="stylesheet" href="%s%s">' % (up, name)) if name.endswith(".css") else ('<script src="%s%s"></script>' % (up, name))
+        out = block.sub(swap, texts[p])
+        if out != texts[p]:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(out)
+    print("built assets/: %d shared style and script files" % len(shared))
 
 
 def build_sw(site):

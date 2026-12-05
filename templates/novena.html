@@ -739,14 +739,27 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 </dialog>
 {{ART_VIEWER}}
 <script>
+/* this novena's words and settings; the code below is the same for every novena (one shared file on the site, see build.py externalize) */
+var NV = {
+  DAYS: {{DAYS}},
+  ICONS: {{ICONS}},
+  ART: {{ART}}, /* the day pictures (null for a plain day), or [] when the novena has none */
+  SHARE: {{SHARE}}, /* the novena's public link and a short message: never the intention or progress */
+  ENDS_ON: {{ENDS_ON}}, /* "MM-DD" for a novena with a fixed last day (Christmas), else null */
+  KEY: {{KEY}},
+  SLUG: {{SLUG}},
+  START_HINT: {{START_HINT_JS}} /* the status line before Day 1 */
+};
+</script>
+<script>
 (function(){
-  var DAYS = {{DAYS}};
-  var ICONS = {{ICONS}};
-  var ART = {{ART}}; /* the day pictures (null for a plain day), or [] when the novena has none */
-  var SHARE = {{SHARE}}; /* the novena's public link and a short message: never the intention or progress */
-  var ENDS_ON = {{ENDS_ON}}; /* "MM-DD" for a novena with a fixed last day (Christmas), else null */
-  var KEY = {{KEY}}, MODEKEY = "novenas-mode", canStore = true;
-  var SLUG = {{SLUG}}, SAVEDKEY = "novenas-saved"; /* saved novenas: slugs on this device only, newest first */
+  var DAYS = NV.DAYS;
+  var ICONS = NV.ICONS;
+  var ART = NV.ART;
+  var SHARE = NV.SHARE;
+  var ENDS_ON = NV.ENDS_ON;
+  var KEY = NV.KEY, MODEKEY = "novenas-mode", canStore = true;
+  var SLUG = NV.SLUG, SAVEDKEY = "novenas-saved"; /* saved novenas: slugs on this device only, newest first */
   function load(){ try{ var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : {}; }catch(e){ canStore = false; return {}; } }
   function save(s){ if (!canStore) return; try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){ canStore = false; noteStore(); } }
   var state = load(); if (!state || typeof state !== "object") state = {};
@@ -892,7 +905,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     else if (sel !== f.next) st = done ? (state.on[sel] ? "Prayed on " + fmt(state.on[sel]) + ". " : "Prayed. ") + "Your next day is Day " + f.next + "."
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
     else if (f.future) st = "Your novena begins on " + fmt(state.start) + ". You can also begin early.";
-    else if (!count && !state.start) st = {{START_HINT_JS}};
+    else if (!count && !state.start) st = NV.START_HINT;
     else if (!count && state.start < f.today) st = "You planned to begin on " + fmt(state.start) + ". Begin with Day 1 today.";
     else if (f.todayCount) st = "You’ve prayed Day " + f.lastDay + " today. Praying Day " + sel + " now as well is fine.";
     else if (f.gap >= 8){ st = "Welcome back. Pick up with Day " + sel + ", or start again from Day 1. Either is fine."; alt = armR ? "Tap again to start from Day 1" : "Start again from Day 1"; }

@@ -1,0 +1,590 @@
+/* Novena page. Phone first: one prayer-book column (a "today" card, the 9 days, then the day's prayers
+   in the order you pray them). Phones put the 9 days in a bottom bar; from 1024px a sidebar holds them.
+   Sections: tokens · base · top bar · hero · today card · day buttons · prayer steps · guide · overlays
+   · phones (600px, 420px) · desktop (1024px) · hover · motion · print. */
+
+/* ---- tokens ---- */
+:root{
+  --paper:#FFFDF9;      /* page */
+  --sheet:#FFFFFF;      /* raised surfaces */
+  --ink:#221D1A;        /* text */
+  --muted:#5C534C;      /* secondary text */
+  --wine:#6E1F2B;       /* spoken responses, headings */
+  --gold:#94702A;       /* icons, rules of emphasis */
+  --gold-text:#896725;  /* gold for small text (4.5:1) */
+  --rule:#E3D8C6;       /* hairlines */
+  --rule-strong:#9C8B70;/* control borders (3:1) */
+  --wash:#F6F0E6;       /* soft fills */
+  --frame:var(--gold);  /* rings around saint images */
+  --cta:#6E1F2B; --on-cta:#FFFDF9;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;            /* text size: 1, 1.15 or 1.35, shared across the site */
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]):not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A; --gold-text:#D0AD66;
+    --rule:#26324C; --rule-strong:#5E6E90; --wash:#1B2740; --frame:color-mix(in srgb,#C9A45A 75%,transparent); --cta:#C9A45A; --on-cta:#0E1524; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A; --gold-text:#D0AD66;
+  --rule:#26324C; --rule-strong:#5E6E90; --wash:#1B2740; --frame:color-mix(in srgb,#C9A45A 75%,transparent); --cta:#C9A45A; --on-cta:#0E1524; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+
+/* ---- base ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:124px}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.55;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);text-rendering:optimizeLegibility;
+.epi,.resp,.rubric,.passage,.art-cap cite,.viewer cite,.viewer .vlook,.donenote,.saint .pat,em,i{font-family:var(--italic)}
+  font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1} /* modern numerals, so "1" never reads as Roman "I" */
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--wine)}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+section{padding:30px 0 8px}
+#prayer{scroll-margin-top:124px}
+/* small gold caps labels */
+.kicker,.ref,.sub-h,.intent label,.tip h3,.h2 .n,.daynum small,.dayicon,.toc-h,.todaystep .tslabel{font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.daynum,.track button,.step .num,.h2 .n,.dcap,.daynum small,.toc .num{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:12px;height:52px}
+.home{display:flex;align-items:center;gap:12px;flex:none;min-width:0;text-decoration:none;min-height:44px}
+.barshare{margin-left:auto}
+/* Save (site only): keeps this novena first in the library. Filled bookmark and a gold ring once saved */
+.barsave{margin-left:auto}
+.barsave+.barshare{margin-left:0}
+.barsave[aria-pressed="true"]{border-color:var(--gold)}
+.barsave[aria-pressed="true"] span,.barsave[aria-pressed="true"] svg{color:var(--wine)}
+.barsave[aria-pressed="true"] span{font-weight:600}
+/* tablets (to 1023px, where the sidebar layout starts): Save and Share go icon-only (a bookmark and a paper plane read without words; "Aa" doesn't), so the title keeps its room */
+@media (min-width:601px) and (max-width:1023px){.barsave>span,.barshare>span{display:none}.barsave,.barshare{width:44px;padding:0}}
+.home .back-ic{font-size:16px;color:var(--gold);margin-right:-6px}
+.bar .mark{color:var(--wine);font-size:28px;line-height:1}
+.bar .name{font-family:var(--display);font-weight:600;font-size:18px;color:var(--wine);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name .short{display:none}
+.home .lbl{font-family:var(--display);font-weight:600;font-size:18px;color:var(--wine);white-space:nowrap}
+.bar .name{color:var(--muted);min-width:0}
+.bar .name::before{content:"›";margin:0 10px 0 2px;color:var(--rule-strong)}
+@media (max-width:899px){.name .long{display:none}.name .short{display:inline}}
+.hero .back{display:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#prayHead:focus{outline:none}
+#prayHead:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:15px}
+.iconbtn svg{font-size:19px;color:var(--gold)}
+@media (hover:hover){.iconbtn:hover{border-color:var(--gold)}}  /* no sticky gold ring after a tap on phones */
+
+/* ---- hero ---- */
+.hero{padding:40px 0 12px;text-align:center}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;margin:-8px 0 6px;color:var(--gold-text);font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;font-weight:600}
+button.back{background:none;border:0;cursor:pointer;font-family:var(--body)}
+.back .i{width:16px;height:16px}
+.back:hover,.back:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.cross{color:var(--wine);font-size:26px;line-height:1}
+.cross svg{font-size:48px}
+.kicker{margin:10px 0 0;font-size:calc(12px * var(--scale))}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(34px,8vw,46px);line-height:1.05;margin:10px 0 8px;text-wrap:balance}
+.sub{font-family:var(--display);font-style:italic;font-size:calc(clamp(16.5px,4.6vw,20px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto}
+.sub .l2{display:block;text-wrap:balance}
+.sub .nb{white-space:nowrap}
+.epi{margin:18px auto 0;font-style:italic;font-size:calc(17px * var(--scale));max-width:34ch}
+.cite{display:block;font-style:normal;font-family:var(--body);font-size:calc(11.5px * var(--scale));letter-spacing:.12em;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.faces{display:flex;justify-content:center;gap:10px;margin:20px 0 0}
+.faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--frame)}
+/* the cover (a novena with a card picture): its painting edge to edge under the bar, the saints' faces on its lower edge.
+   Short, and shorter on short screens, so "Pray Day 1" stays in view on a phone */
+.hero.has-cover{padding-top:0}
+.cover{position:relative;margin:0 -20px 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
+.cover-img{display:block;width:100%;height:100%;object-fit:cover}
+.cover .faces{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
+.cover .faces img{width:52px;height:52px;margin-left:-10px;border:2.5px solid var(--paper);box-shadow:0 0 0 1px var(--frame)}
+.hero.has-cover .cross{display:none}
+.hero.has-cover>.faces{display:none}   /* the faces sit on the cover instead */
+@media (max-width:420px){.cover{margin-left:-16px;margin-right:-16px}}   /* matches .wrap's narrower padding */
+@media print{.hero.has-cover>.faces{display:flex}}   /* the cover doesn't print, so the faces row does */
+@media (max-width:600px){  /* once a day is prayed, phones skip the cover so today's button is at the top (Chav, 2026-11-30) */
+  .begun .cover{display:none}
+  .begun .hero.has-cover{padding-top:22px}
+  .begun .hero.has-cover>.faces{display:flex}
+}
+@media (min-width:601px){  /* tablets and up: a 3:1 picture within the column, so a wide screen doesn't turn it into a thin strip */
+  .hero.has-cover{padding-top:24px}
+  .cover{margin:0 0 40px;height:auto;aspect-ratio:3/1;border-radius:14px}
+  .cover-img{border-radius:14px}
+}
+/* an optional question a reader may have before Day 1 ("heroNote" in novena.json), closed by default so "Pray Day 1" stays near the top */
+.heronote{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;text-align:left}
+.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3}
+.heronote summary::-webkit-details-marker{display:none}
+.heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
+.heronote[open] summary svg{transform:rotate(180deg)}
+.heronote p{margin:0;padding:2px 16px 14px;font-size:calc(17px * var(--scale));line-height:1.5}
+/* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed.
+   Under the today card on phones and tablets, so "Pray Day 1" stays above the day bar; under the title on desktop */
+.fit{margin:16px 0 8px;background:var(--wash);border-radius:12px;padding:14px 18px 6px}
+.fit[hidden]{display:none}
+.fit p{margin:0;line-height:1.45;font-size:calc(16px * var(--scale))}
+.fit-for{color:var(--ink)}
+.fit .fit-alt{margin-top:10px;color:var(--muted)}
+.fit-alt a{display:flex;align-items:center;gap:8px;min-height:44px;margin-left:-4px;padding:0 4px;color:var(--wine);text-decoration:none}
+.fit-alt a span{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+.fit-alt a:hover span,.fit-alt a:focus-visible span{text-decoration-color:currentColor}
+.fit-alt a .i{font-size:18px;color:var(--gold);flex:none}
+
+/* ---- today card ---- */
+.today{margin:24px 0 8px;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:20px 20px 18px}
+.today-top{display:flex;align-items:flex-start;gap:16px}
+.daynum{font-family:var(--display);font-weight:700;color:var(--wine);font-size:60px;line-height:.85;min-width:56px;text-align:center}
+.daynum small{display:block;white-space:nowrap;font-family:var(--body);font-size:calc(11px * min(var(--scale),1.15));margin-top:6px}
+.today .ttl{font-family:var(--display);font-weight:700;font-size:calc(25px * var(--scale));line-height:1.15;margin:2px 0 4px;color:var(--ink);text-wrap:balance}
+.today .status{margin:0;color:var(--muted);font-size:calc(16px * var(--scale))}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font-size:calc(18px * min(var(--scale),1.15));font-weight:600;padding:14px 18px;cursor:pointer}
+.cta svg{font-size:22px}
+.startrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule);font-size:calc(15px * min(var(--scale),1.15));color:var(--muted)}
+.startrow input{border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper);padding:6px 10px;font-size:16px;min-height:44px}
+.startrow .link{background:none;border:0;color:var(--wine);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 6px;font-size:16px}
+#resetAll{margin-left:auto}
+#resetAll[hidden],.startrow [hidden]{display:none}
+.startrow .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1 1 100%}
+.startrow .pick[hidden]{display:none}
+/* when the novena ends: a forecast that moves with the person, never a deadline */
+.tplan{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--wash);color:var(--muted);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
+.tplan svg{color:var(--gold);font-size:18px;margin-top:1px}
+.tplan[hidden]{display:none}
+.altbtn{display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px;border:1.5px solid var(--rule-strong);border-radius:12px;background:transparent;color:var(--wine);font-size:calc(17px * min(var(--scale),1.15));font-weight:600;padding:10px 16px;min-height:44px;cursor:pointer}
+.altbtn[hidden]{display:none}
+
+
+/* ---- the 9 day buttons: a strip under the bar (tablet), a bottom bar (phone), a grid in the sidebar (desktop) ---- */
+.days{position:sticky;top:53px;z-index:4;background:var(--paper);border-bottom:1px solid var(--rule)}
+.dcap{display:none;margin:0;padding-top:7px;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.dcap b{color:var(--gold-text);font-weight:600;letter-spacing:.14em}
+.track{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:18px 0 4px;padding:0;list-style:none}
+.days .track{margin:0;padding:6px 0 7px}
+.track button{position:relative;width:100%;height:44px;margin:0 auto;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer;font-size:calc(15px * min(var(--scale),1.15));font-weight:600;padding:0}
+.track button.done{background:var(--gold);border-color:var(--gold);color:var(--sheet)}
+.track button.sel{border-color:var(--wine);box-shadow:0 0 0 2px var(--wine) inset;color:var(--wine)}
+.track button.done.sel{color:var(--sheet);box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--wine)}
+.track button.now::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.track button.now:not(.sel):not(.done){color:var(--wine);border-color:var(--wine)}
+.toc,.grid9{display:none}
+
+/* ---- prayer steps ---- */
+.h2{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(27px * var(--scale));margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
+.h2 .n{font-family:var(--body);font-size:12px;margin-left:auto}
+.wake{margin:-4px 0 14px;font-size:calc(15px * min(var(--scale),1.15))}
+.wake[aria-pressed="true"]{border-color:var(--gold);background:var(--wash)}
+.flow{font-size:calc(14.5px * var(--scale));color:var(--muted);margin:-6px 0 18px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.step{position:relative;padding:18px 0 20px 46px;border-bottom:1px solid var(--rule)}
+.step:last-child{border-bottom:0}
+.step .num{position:absolute;left:0;top:15px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-text);display:grid;place-items:center;font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0}
+.label{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.15;color:var(--ink)}
+.read{font-size:calc(19px * var(--scale));line-height:1.6}
+.read p{margin:0 0 .6em}
+.read p:last-child{margin-bottom:0}
+.pray .read{font-size:calc(21px * var(--scale))}
+.resp{color:var(--wine);font-style:italic}
+.rubric{color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale))}
+.dayicon{display:inline-flex;align-items:center;gap:8px;font-size:12.5px}
+.dayicon svg{font-size:20px;color:var(--gold)}
+.dayicon span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.daytitle{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(27px * var(--scale));line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.scripture{margin:0 0 14px;padding-left:14px;border-left:2px solid var(--gold)}  /* the verse and its reference share one gold bar */
+.passage{margin:0;font-style:italic;font-size:calc(19.5px * var(--scale));line-height:1.55;text-wrap:pretty}
+.passage .ln{display:block;padding-left:1.5em;text-indent:-1.5em;text-wrap:balance}
+.passage .ln:nth-child(even){padding-left:2.6em}
+.sc{font-variant:small-caps;letter-spacing:.02em}
+.ref{font-size:calc(12.5px * var(--scale));letter-spacing:.12em;font-weight:400;margin:8px 0 0}
+.refl{font-size:calc(20px * var(--scale));line-height:1.6;margin:0}
+.refl2{margin-top:.75em}
+/* the day picture (app only: hidden in print, and never in the printable PDF). Modest on wide screens so the
+   reflection stays in view; tap it or the corner button for the whole picture. Images live in <slug>/art/. */
+.art{margin:4px 0 20px;max-width:440px}
+.art-frame{position:relative;border-radius:8px;overflow:hidden;background:var(--wash);box-shadow:0 0 0 1px var(--rule)}
+.art-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;transition:opacity .2s}
+.art-img.loading{opacity:0}  /* a blank frame while the day's picture loads, never the previous day's picture */
+.art-cap{margin:7px 0 0;font-size:calc(14.5px * var(--scale));line-height:1.4;color:var(--muted);text-wrap:pretty}
+.art-cap cite,.viewer cite{font-style:italic}
+.art-btn{position:absolute;right:8px;bottom:8px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);cursor:zoom-in}
+.art-btn .i{font-size:20px}
+/* after the reflection: look again at the picture before praying (a callout with just the line and a link) */
+.lookagain{margin:28px 0 8px;background:var(--wash);border-radius:12px;padding:16px 20px 10px}
+.lookagain .rubric{margin:0;line-height:1.5}
+.lookbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 0 -4px;padding:0 4px;border:0;background:none;color:var(--wine);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer;text-align:left}
+.lookbtn .i{font-size:19px;color:var(--gold);flex:none}
+.lookbtn span{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
+dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
+dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
+.viewer img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto}
+.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
+.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
+.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
+.viewer .vcap cite{color:var(--ink)}
+.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+@media (max-width:420px){.lookagain{padding:14px 16px 8px}}
+.litany p{position:relative;margin:0 0 .25em;padding-left:calc(38px * var(--scale))}
+.litany .resp{white-space:nowrap}
+.av{position:absolute;left:0;top:.15em;width:calc(28px * var(--scale));height:calc(28px * var(--scale));border-radius:50%;object-fit:cover;vertical-align:middle;box-shadow:0 0 0 1px var(--frame)}
+.av-none{display:grid;place-items:center;background:var(--wash);color:var(--gold);font-size:calc(14px * var(--scale))}
+.sub-h{font-size:calc(12.5px * var(--scale));margin:16px 0 6px}
+.intent{background:var(--wash);border-radius:12px;padding:14px 16px;margin-top:6px}
+.intent label{display:block;font-size:calc(12.5px * var(--scale));margin-bottom:6px}
+.intent textarea{display:block;width:100%;min-height:calc(3em + 22px);border:1px solid var(--rule-strong);border-radius:8px;background:var(--sheet);padding:10px 12px;font-size:calc(17px * var(--scale));line-height:1.5;resize:none;overflow-y:auto}
+/* the box grows to fit its placeholder or what is written (2 lines at least, no cap, so a long intention is shown whole); the copy below only measures */
+.intent textarea::placeholder{color:var(--muted);color:color-mix(in srgb,var(--muted) 85%,var(--sheet));opacity:1} /* about 5:1 in both modes; the browser grey was 3.5:1 in dark */
+.intent{position:relative}.intent .measure{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;height:0;min-height:0;max-height:none;overflow:hidden}
+.hint{font-size:calc(14.5px * var(--scale));color:var(--muted);margin:4px 0 0}
+.intent .hint{margin-top:6px}
+details.prayer{border:1px solid var(--rule-strong);border-radius:10px;background:var(--sheet);margin:8px 0}
+details.prayer summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:600;font-size:calc(18px * var(--scale))}
+details.prayer summary::-webkit-details-marker{display:none}
+details.prayer summary svg{margin-left:auto;color:var(--gold);transition:transform .2s}
+details.prayer[open] summary svg{transform:rotate(180deg)}
+details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
+.todaystep{margin:22px 0 0;background:var(--wash);border-radius:12px;padding:12px 16px 14px;border-left:3px solid var(--gold)}
+.todaystep .tslabel{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:calc(12.5px * var(--scale))}
+.todaystep .tslabel svg{font-size:18px;color:var(--gold)}
+.todaystep p:last-child{margin:0;font-size:calc(18px * var(--scale));line-height:1.5}
+.markdone{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:22px 0 0;border:1.5px solid var(--cta);border-radius:12px;background:var(--cta);color:var(--on-cta);font-size:calc(18px * min(var(--scale),1.15));font-weight:600;padding:13px 16px;cursor:pointer}
+.markdone svg{color:inherit;font-size:22px}
+.markdone.is-done{background:var(--gold);border-color:var(--gold);color:var(--sheet)}
+.markdone.is-done svg{color:var(--sheet)}
+.daynav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+.donenote{margin:12px 0 0;text-align:center;font-style:italic;color:var(--muted);font-size:calc(16.5px * var(--scale))}
+.donenote[hidden]{display:none}
+/* the quiet mark: a lit candle over "Come back tomorrow" / "All 9 days prayed"; its flame lights once when the day is marked */
+.litmark{display:block;width:56px;height:56px;margin:20px auto 0}
+.litmark svg{display:block;width:100%;height:100%}
+.litmark[hidden]{display:none}
+.litmark+.donenote{margin-top:6px}
+.litmark .flame{transform-origin:32px 24px}
+@media (prefers-reduced-motion:no-preference){
+  .litmark.lit .flame{animation:light 1.1s ease-out both}
+  .litmark.lit .rays{animation:rays 1.4s ease-out .5s both}
+}
+@keyframes light{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes rays{0%{opacity:0}100%{opacity:1}}
+/* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
+.saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
+.saint .also .i{font-size:16px;margin-left:6px;vertical-align:-2px}
+.daynav button{flex:1;min-height:44px;border:1px solid var(--rule);background:var(--sheet);border-radius:10px;padding:10px;cursor:pointer;font-size:calc(15.5px * min(var(--scale),1.15));color:var(--ink)}
+.daynav button:disabled{opacity:.4;cursor:default;visibility:hidden}
+.sharerow{display:flex;justify-content:center;margin:18px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.sharerow .back{margin:0}
+
+/* ---- guide: how to pray, tips, intercessors, close ---- */
+ol.how{margin:0;padding-left:1.3em}
+ol.how li{margin:0 0 6px;padding-left:4px}
+ol.how li::marker{color:var(--gold-text);font-weight:600}
+.tips{display:grid;gap:14px}
+.printrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:16px 0 4px}
+.printlink{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px;border:1.5px solid var(--gold);border-radius:999px;color:var(--wine);text-decoration:none;font-weight:500;font-size:calc(16.5px * min(var(--scale),1.15))}
+.printlink .i{width:20px;height:20px;color:var(--gold-text)}
+.printlink:hover{background:var(--wash)}
+.side-pdf{display:none}
+.printmeta{font-size:calc(14px * min(var(--scale),1.15));color:var(--muted)}
+.tip h3{font-size:calc(12.5px * var(--scale));margin:0 0 4px}
+.tip p{margin:0;font-size:calc(17px * var(--scale))}
+/* the 9 days at a glance: every day's theme and reading in the page itself; a tap opens that day */
+.days9{list-style:none;margin:0;padding:0;display:grid}
+.days9 a{display:grid;grid-template-columns:40px 1fr;gap:0 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;min-height:44px}
+.days9 .di{grid-row:1 / span 3;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--wash);color:var(--gold)}
+.days9 .di .i{width:22px;height:22px}
+.days9 .dn{font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-size:calc(12px * min(var(--scale),1.15))}
+.days9 .dt{font-size:calc(17px * var(--scale));line-height:1.3}
+.days9 .dr{font-size:calc(14px * min(var(--scale),1.15));color:var(--muted)}
+.days9-lede{margin:0 0 6px;color:var(--muted);font-size:calc(16px * var(--scale))}
+.days9 .st{color:var(--wine);font-weight:600;letter-spacing:.14em}
+/* same states as the day buttons: prayed = gold fill, selected = wine ring, today = a wine "today" tag */
+.days9 a.done .di{background:var(--gold);color:var(--sheet)}
+.days9 a[aria-current="true"] .di{box-shadow:0 0 0 2px var(--wine) inset;color:var(--wine)}
+.days9 a.done[aria-current="true"] .di{color:var(--sheet);box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--wine)}
+.days9 a[aria-current="true"] .dt{color:var(--wine);font-weight:600}
+/* the selected day's whole row is highlighted, like the sidebar's current part; its dividers step aside */
+.days9 a[aria-current="true"]{background:var(--wash);border-radius:10px;border-bottom-color:transparent}
+.days9 li:has(+ li > a[aria-current="true"]) > a{border-bottom-color:transparent}
+.days9 a[aria-current="true"]:not(.done) .di{background:var(--sheet)}
+.saints{display:grid;gap:12px}
+.saint{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.portrait{width:92px;height:115px;object-fit:cover;border-radius:46px 46px 8px 8px;border:1px solid var(--frame);background:var(--wash)}
+.saint h3{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(22px * var(--scale));line-height:1.15;margin:0}
+.saint .meta{font-size:calc(13px * var(--scale));color:var(--muted);margin:2px 0 0}
+.saint .pat{font-style:italic;color:var(--gold-text);margin:2px 0 6px;font-size:calc(16px * var(--scale))}
+.saint p{margin:0;font-size:calc(16.5px * var(--scale))}
+.close{text-align:center;padding:36px 0 18px}
+.close blockquote{margin:0;font-family:var(--display);font-style:italic;color:var(--wine);font-size:calc(23px * var(--scale));line-height:1.35;text-wrap:balance}
+
+/* ---- site footer (shared by every page; built by tools/build.py) ---- */
+.site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
+.site-foot .wrap{padding-top:22px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
+.foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
+.foot-nav span{color:var(--rule-strong)}
+/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
+@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
+.fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
+.fnote a{color:inherit;text-underline-offset:2px}
+.fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
+.fnote.credits{font-size:calc(13px * var(--scale))}
+.amdg{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 0;font-family:var(--display);font-style:italic;font-weight:500;font-size:calc(20px * var(--scale));line-height:1.3;color:var(--wine)}
+.amdg::before,.amdg::after{content:"";flex:none;width:32px;height:1px;background:var(--gold)}
+/* ---- "Add to home screen" (one button for the footer, the FAQ and the offer under "Come back tomorrow"; built by tools/build.py) ---- */
+[data-inst][hidden]{display:none}
+.inst-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--gold);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));line-height:1.2;text-decoration:none;cursor:pointer}
+.inst-btn:hover{background:var(--wash)}
+/* footer: "Add to home screen" and Share side by side; Share shortens to "Share" while the other shows (Chav, Dec 2) */
+.foot-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 0}
+.foot-acts:has(.foot-inst:not([hidden])) .fs-long{display:none}
+.foot-inst button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px 6px 7px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
+.foot-inst button:hover{background:var(--wash)}
+.foot-share{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px 6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-weight:600;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.2;cursor:pointer}
+.foot-share:hover{background:var(--wash)}
+.foot-share .i{width:18px;height:18px;color:var(--gold)}
+.fs-note{margin:4px 0 6px;min-height:1.4em;font-size:calc(14px * var(--scale));color:var(--muted);word-break:break-all}
+.foot-inst img,.inst-offer img{display:block;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
+.foot-inst img{width:30px;height:30px}
+.inst-offer{display:flex;gap:14px;align-items:flex-start;margin:14px 0 0;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:var(--wash);text-align:left}
+.inst-offer img{flex:none;width:46px;height:46px}
+.io-t{margin:0;font-weight:600;color:var(--ink);font-size:calc(17px * var(--scale));line-height:1.3}
+.io-s{margin:2px 0 0;color:var(--muted);font-size:calc(15.5px * var(--scale));line-height:1.4}
+.io-btns{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:10px}
+.io-later{min-height:44px;padding:0 6px;border:0;background:none;color:var(--muted);font:inherit;font-size:calc(15.5px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.io-later:hover{color:var(--ink)}
+dialog.isheet{border:0;margin:auto auto 0;width:100%;max-width:460px;max-height:92vh;overflow:auto;padding:22px 18px calc(16px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgb(0 0 0 / .18);text-align:left}
+dialog.isheet[open]{animation:isUp .22s ease-out}
+@keyframes isUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
+.isheet .is-icon{display:block;width:56px;height:56px;margin:0 auto;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
+.isheet h2:focus{outline:none}
+.isheet h2{margin:12px 0 0;text-align:center;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(22px * min(var(--scale),1.15));line-height:1.2}
+.isheet .is-sub{margin:4px auto 0;max-width:34ch;text-align:center;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4;text-wrap:balance}
+.is-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.is-steps li{display:flex;gap:12px;align-items:flex-start;font-size:calc(16.5px * min(var(--scale),1.15));line-height:1.45}
+.is-steps .is-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--wash);color:var(--gold-text);font-weight:700;font-size:15px;box-shadow:0 0 0 1px var(--rule) inset}
+.is-steps b{color:var(--ink);font-weight:600}
+.is-key{display:inline-grid;place-items:center;vertical-align:-6px;width:26px;height:26px;margin:0 2px;border-radius:7px;background:var(--sheet);color:#0A7CFF;box-shadow:0 0 0 1px var(--rule-strong) inset}
+.is-key svg{width:17px;height:17px;fill:currentColor}
+.is-nw{white-space:nowrap}
+.isheet .is-open{display:flex;width:100%;min-height:50px;margin:18px 0 0;border-color:var(--cta,var(--wine));background:var(--cta,var(--wine));color:var(--on-cta,var(--paper))}
+.isheet .is-open:hover{background:var(--cta,var(--wine));filter:brightness(1.1)}
+.isheet .is-open svg{width:20px;height:20px;fill:currentColor}
+.isheet .is-open[hidden],.isheet .is-note[hidden]{display:none}
+.isheet .is-note{margin:16px 0 0;padding:10px 12px;border-radius:12px;background:var(--wash);font-size:calc(14.5px * min(var(--scale),1.15));line-height:1.45}
+.isheet .is-done{display:block;width:100%;min-height:48px;margin:18px 0 0;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+@media (min-width:601px){dialog.isheet{margin:auto;border-radius:20px;padding-bottom:18px}}
+@media (prefers-reduced-motion:reduce){dialog.isheet[open]{animation:none}}
+/* the bar at the bottom of phone pages (templates/install.js says when): docked edge to edge like the phone's own banners,
+   X first and Add last (the order iPhone app banners use), so nothing peeks out under it */
+.ibar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(14px,calc((100% - 560px) / 2)) calc(8px + env(safe-area-inset-bottom)) max(4px,calc((100% - 580px) / 2));border-top:1px solid var(--rule);background:var(--sheet);color:var(--ink);box-shadow:0 -6px 18px rgb(0 0 0 / .08);animation:ibUp .3s cubic-bezier(.2,.8,.2,1)}
+.ibar[hidden],.ibar-space[hidden]{display:none}
+.ibar.out{transform:translateY(100%);transition:transform .25s ease-in}
+@keyframes ibUp{from{transform:translateY(100%)}to{transform:none}}
+.ibar img{flex:none;width:40px;height:40px;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
+.ib-txt{flex:1;min-width:0;margin:0;line-height:1.25}
+.ib-t{display:block;font-weight:600;font-size:calc(16px * min(var(--scale),1.15))}
+.ib-s{display:block;margin-top:2px;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15))}
+.ibar .inst-btn{flex:none;padding:8px 20px}
+@media (max-width:359px){.ib-s{display:none}}
+.ib-x{flex:none;display:grid;place-items:center;width:40px;height:44px;margin-right:-4px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.ib-x:hover{color:var(--ink)}
+.ib-x svg{width:16px;height:16px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){.ibar{animation:none}.ibar.out{transition:none}}
+@media print{.foot-acts,.fs-note,.inst-offer,dialog.isheet,.ibar,.ibar-space{display:none}}
+
+
+/* ---- overlays: text size popover, toast ---- */
+.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.sizer.open{display:flex}
+.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
+.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+.toast{position:fixed;z-index:21;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:calc(15px * min(var(--scale),1.15));width:max-content;max-width:calc(100vw - 32px);text-align:center;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+/* share sheet: our own on every phone; "More apps" opens the phone's menu (or Open in Chrome inside Messenger's and Facebook's browsers on Android) */
+dialog.sheet{border:0;margin:auto auto 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px 16px calc(14px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgb(0 0 0 / .18)}
+dialog.sheet[open]{animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}
+dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
+.sheet h2{margin:0;text-align:center;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(22px * min(var(--scale),1.15));line-height:1.2}
+.sheet .sh-sub{margin:4px 0 0;text-align:center;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15));line-height:1.35;text-wrap:balance}
+.sh-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 2px;margin:18px 0 0;padding:0}
+.sh-app{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;min-height:88px;padding:8px 0;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:calc(14.5px * min(var(--scale),1.1));line-height:1.2;overflow-wrap:anywhere;text-align:center;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh-app:active{background:var(--wash)}
+.sh-ic{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff}
+.sh-ic svg{width:28px;height:28px;fill:currentColor}
+.sh-ic.text{background:var(--cta);color:var(--on-cta)}
+.sh-ic.mail{background:#5A6780;color:#fff}
+.sh-ic.copy{background:var(--wash);color:var(--wine);box-shadow:0 0 0 1px var(--rule-strong) inset}
+.sh-ic.text svg,.sh-ic.mail svg,.sh-ic.copy svg{width:30px;height:30px}
+.sh-open{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 0;padding:12px 14px;min-height:56px;border:1px solid var(--rule);border-radius:14px;background:var(--sheet);color:var(--ink);font:inherit;text-align:left;text-decoration:none;line-height:1.3;cursor:pointer}
+.sh-open svg{flex:none;width:24px;height:24px;fill:currentColor;color:var(--gold-text)}
+.sh-open b{display:block;color:var(--wine);font-weight:600}
+.sh-open small{display:block;color:var(--muted);font-size:calc(14px * min(var(--scale),1.15))}
+.sh-open[hidden],.sh-note[hidden]{display:none}
+.sh-note{margin:14px 4px 0;padding:10px 12px;border-radius:12px;background:var(--wash);color:var(--ink);text-align:center;font-size:calc(14px * min(var(--scale),1.15));line-height:1.4}
+.sh-cancel{display:block;width:100%;min-height:48px;margin:14px 0 0;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+@media (min-width:601px){dialog.sheet{margin:auto;border-radius:20px;padding-bottom:16px}}
+@media (prefers-reduced-motion:reduce){dialog.sheet[open]{animation:none}}
+
+/* ---- phones ---- */
+@media (max-width:600px){
+  html{scroll-padding-top:64px;scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #prayer{scroll-margin-top:64px}
+  .bar .wrap{gap:8px}
+  .home{gap:10px}
+  .bar .name{display:none}
+  .bar .mark{font-size:30px}
+  #sizeBtn>span,#themeLabel,.barshare>span,.barsave>span{display:none}
+  .bar .iconbtn{width:44px;min-width:44px;padding:0}
+  .bar .iconbtn svg{font-size:21px}
+  /* a shorter hero, so today's card and its button come into view sooner; the bar's arrow leads back */
+  .hero{padding-top:22px}
+  .hero .cross{display:none}
+  .kicker{margin-top:0}
+  .epi{margin-top:12px}
+  .faces{margin-top:14px}
+  .faces img{width:48px;height:48px}
+  .today{margin-top:18px}
+  /* the 9 days become a bottom tab bar, in thumb reach */
+  .days{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--rule);box-shadow:0 -6px 18px rgb(0 0 0 / .06);padding-bottom:env(safe-area-inset-bottom)}
+  .dcap{display:block}
+  .days .track{padding:5px 0 8px}
+  .toast{bottom:calc(108px + env(safe-area-inset-bottom))}
+  /* the install bar (site footer): at the bottom it would cover "Pray Day N" and crowd the 9 days, so here it hangs under
+     the top bar, over the cover and title, and leaves once the prayer comes into view (templates/install.js) */
+  .ibar{top:53px;bottom:auto;z-index:4;padding-bottom:8px;border-top:0;border-bottom:1px solid var(--rule);box-shadow:0 6px 18px rgb(0 0 0 / .08);animation-name:ibDown}
+  .ibar.out{transform:translateY(-100%);opacity:0;transition:transform .25s ease-in,opacity .2s}
+  .ibar-space{display:none}
+  @keyframes ibDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+}
+/* with Save in the bar, "All novenas" no longer fits beside 4 buttons on narrow phones: the arrow and cross still lead
+   back, and the words stay for screen readers */
+@media (max-width:399px){.home .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:420px){
+  body{font-size:calc(17px * var(--scale))}
+  .wrap{padding:0 16px}
+  .today{padding:18px 14px}
+  .daynum{font-size:52px}
+  .step{padding-left:0}
+  .step .num{position:static;display:inline-grid;flex:none}
+}
+/* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
+@media (max-width:480px){
+  .saint{grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:14px;row-gap:0;padding:14px}
+  .saint>div{display:contents}
+  .saint .portrait{grid-column:1;grid-row:1 / span 4;width:76px;height:95px;border-radius:38px 38px 8px 8px}
+  .saint h3,.saint .meta,.saint .pat{grid-column:2}
+  .saint .pat{margin-bottom:0}
+  .saint div p:last-of-type{grid-column:1 / -1;grid-row:5;margin-top:10px}
+  .saint .also{grid-column:1 / -1;grid-row:6;justify-self:start}
+}
+
+/* ---- desktop: a prayer column with a sidebar ---- */
+@media (min-width:1024px){
+  html{scroll-padding-top:80px}
+  #prayer{scroll-margin-top:80px;padding-top:0}
+  .wrap{max-width:1120px;padding:0 40px}
+  .days,.flow,.today .cta,.hero .cross{display:none}
+  /* the page is a grid: the sidebar on the left, and the title opens the prayer column like a book page */
+  main.wrap{display:grid;grid-template-columns:300px minmax(0,660px);grid-template-areas:"side hero" "side fit" "side col" "side close";column-gap:64px;justify-content:center;align-items:start}
+  .layout{display:contents}
+  /* the sidebar never scrolls on its own: when it is taller than the window it moves with the page and stops when
+     its top or bottom edge comes into view (script below sets --side-top), so there is no second scrollbar */
+  .side{grid-area:side;position:sticky;top:var(--side-top,72px);padding:4px;margin:32px -4px -4px}
+  .col{grid-area:col}
+  .close{grid-area:close}
+  .hero{grid-area:hero;text-align:left;padding:28px 0 36px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px}
+  .hero>*{grid-column:1 / -1}
+  .kicker{grid-row:2;margin:0}
+  h1{grid-row:3;font-size:clamp(44px,4vw,54px);margin:8px 0 14px}
+  .faces{grid-column:1;grid-row:4;margin:0;gap:0;padding-left:10px}
+  .faces img{width:52px;height:52px;margin-left:-10px;border:2px solid var(--paper)}
+  .sub{grid-column:2;grid-row:4;font-size:20px;margin:0}
+  .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
+  .epi .cite{margin-top:6px}
+  .heronote{grid-row:6;margin:22px 0 0;max-width:none}
+  /* the cover heads the prayer column like a page header; the faces sit on its lower left edge, Notion style */
+  .hero.has-cover{padding-top:32px}
+  .cover{grid-row:1}
+  .cover .faces{left:22px;transform:none;bottom:-28px}
+  .cover .faces img{width:56px;height:56px}
+  .hero.has-cover .sub{grid-column:1 / -1}
+  .fit{grid-area:fit;margin:0 0 32px}
+  .today{margin:0;padding:18px 18px 14px}
+  .today-top{gap:14px}
+  .daynum{font-size:52px;min-width:44px}
+  .today .ttl{font-size:calc(22px * var(--scale))}
+  .today .status{font-size:calc(15px * var(--scale))}
+  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 0}
+  .grid9 button{height:38px}
+  .startrow{gap:4px 10px}
+  .startrow input{flex:1 1 130px}
+  .toc{display:block;margin:20px 0 0}
+  .toc-h{margin:0 0 6px;padding:0 4px;font-size:calc(12px * min(var(--scale),1.15))}
+  .toc ol,.toc ul{list-style:none;margin:0 0 16px;padding:0}
+  .toc a{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px 4px 4px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:calc(16.5px * min(var(--scale),1.15));line-height:1.25}
+  .toc a:hover{background:var(--wash)}
+  .toc a[aria-current]{color:var(--wine);font-weight:600;background:var(--wash)}
+  .toc ul a{padding-left:38px}
+  /* the PDF button sits right under the 9-day card, so it is in view without scrolling the sidebar */
+  .side-pdf{display:block;margin:14px 0 0}
+  .toc .num{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-text);display:grid;place-items:center;font-size:12.5px;font-weight:600}
+  .toc a[aria-current] .num{background:var(--gold);color:var(--sheet)}
+  .wake{margin:0 0 6px}
+  /* short laptop screens: keep the whole sidebar in view */
+  @media (max-height:820px){
+    .today{padding:14px 16px 12px}
+    .grid9{margin-top:12px}
+    .grid9 button{height:34px}
+    .startrow{margin-top:10px;padding-top:10px}
+    .startrow input,.startrow .link{min-height:38px}
+    .toc{margin-top:14px}
+    .toc a{min-height:32px;padding-top:2px;padding-bottom:2px}
+    .toc ol,.toc ul{margin-bottom:10px}
+  }
+  .close{padding-top:60px;max-width:640px;margin:0 auto;justify-self:center}
+  .site-foot{margin-top:24px}
+}
+
+/* ---- hover (mouse only), motion, print ---- */
+@media (hover:hover){
+  .track button:not(.sel):not(.done):hover{border-color:var(--wine);color:var(--wine)}
+  .daynav button:not(:disabled):hover,.startrow input:hover{border-color:var(--gold)}
+  .cta:hover{filter:brightness(1.1)}
+  .markdone:not(.is-done):hover{background:var(--wash)}
+  details.prayer summary:hover{color:var(--wine)}
+  .days9 a:hover{background:var(--wash)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
