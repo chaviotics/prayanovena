@@ -91,6 +91,20 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .jump{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:calc(15.5px * var(--scale));text-decoration:none;color:var(--ink)}
 .jump a:hover{border-color:var(--gold)}
+/* phones: the 7 section links in one row you swipe, so the page starts sooner (they took 3 rows) */
+@media (max-width:600px){
+  .jump{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:none;margin:16px -20px 0;padding:6px 20px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent)}
+  .jump::-webkit-scrollbar{display:none}
+  .jump li{flex:none}
+}
+/* the door to Learn the Faith, under the hero */
+.learncard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;margin:26px 0 4px;padding:14px 16px;min-height:64px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;color:var(--ink);text-decoration:none}
+.learncard .lc-ic{grid-row:1 / span 2;font-size:28px;color:var(--gold)}
+.learncard .lc-h{font-family:var(--display);font-weight:700;font-size:calc(21px * var(--scale));line-height:1.2;color:var(--wine)}
+.learncard .lc-a{grid-column:2;color:var(--muted);font-size:calc(15.5px * var(--scale));line-height:1.4}
+.learncard .go{grid-column:3;grid-row:1 / span 2;color:var(--gold);font-size:22px;line-height:1}
+@media (hover:hover){.learncard:hover{border-color:var(--gold)}.learncard:hover .lc-h{text-decoration:underline;text-underline-offset:3px}}
 
 /* ---- sections ---- */
 section{padding-top:8px}
@@ -201,7 +215,7 @@ q,.q{font-style:italic}
   .hero{padding:56px 0 12px}
   .lede{max-width:34ch}
   .jump{max-width:720px}
-  .textonly{max-width:66ch;margin-left:auto;margin-right:auto}
+  .textonly,.learncard{max-width:66ch;margin-left:auto;margin-right:auto}
   .body{max-width:66ch}
   .h2{margin-top:64px}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:56px;align-items:start}
@@ -275,6 +289,7 @@ q,.q{font-style:italic}
       <li><a href="#site">This site</a></li>
     </ul>
   </div>
+  <a class="learncard" href="{{UP}}learn/index.html"><svg class="i lc-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><span class="lc-h">Learn the Faith</span><span class="lc-a">Short answers about the Catholic faith, with Scripture and the Catechism.</span><span class="go" aria-hidden="true">›</span></a>
 
   <section id="novena" class="textonly">
     <h2 class="h2">9&nbsp;days, 1&nbsp;intention</h2>

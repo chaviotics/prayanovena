@@ -235,8 +235,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   .close blockquote{font-size:calc(27px * var(--scale));max-width:34ch}
   .hub{max-width:66ch;margin:0 auto}
 }
-@media (min-width:960px){
-  .hub{max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:start}
+@media (min-width:1100px){   /* 3 groups side by side; below this one column reads better */
+  .hub{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;align-items:start}
   .hub .grp-h{margin-top:20px}
 }
 
@@ -283,21 +283,24 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
   <div class="hub">
     <section aria-labelledby="gNovenas">
-      <h2 class="grp-h" id="gNovenas">About novenas</h2>
+      <h2 class="grp-h" id="gNovenas">Novenas</h2>
       <ul class="rows">
-        <li><a href="../about/index.html#novena"><span class="rt">What is a novena?</span><span class="a">9&nbsp;days of prayer for 1&nbsp;intention.</span><span class="go" aria-hidden="true">›</span></a></li>
-        <li><a href="../about/index.html#began"><span class="rt">Where did novenas begin?</span><span class="a">With Mary and the apostles, waiting for the Holy Spirit.</span><span class="go" aria-hidden="true">›</span></a></li>
-        <li><a href="../about/index.html#pray"><span class="rt">How do I pray one?</span><span class="a">4 simple steps, about 10&nbsp;minutes a day.</span><span class="go" aria-hidden="true">›</span></a></li>
-        <li><a href="../about/index.html#mass"><span class="rt">Is a novena like going to Mass?</span><span class="a">No. It is a devotion that leads back to the Mass.</span><span class="go" aria-hidden="true">›</span></a></li>
         <li><a href="../learn/dogma-and-doctrine/index.html#novena"><span class="rt">Do Catholics have to pray novenas?</span><span class="a">No. A novena is a devotion, freely chosen.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="../about/index.html#mass"><span class="rt">Is a novena like going to Mass?</span><span class="a">No. It is a devotion that leads back to the Mass.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="../about/index.html"><span class="rt">New to novenas?</span><span class="a">What a novena is, where it began and how to pray one.</span><span class="go" aria-hidden="true">›</span></a></li>
       </ul>
     </section>
-    <section aria-labelledby="gQuestions">
-      <h2 class="grp-h" id="gQuestions">Questions people ask</h2>
+    <section aria-labelledby="gSaints">
+      <h2 class="grp-h" id="gSaints">Mary and the saints</h2>
       <ul class="rows">
         <li><a href="../about/index.html#worship"><span class="rt">Do Catholics worship Mary and the saints?</span><span class="a">No. God alone is worshipped; Mary and the saints are honored.</span><span class="go" aria-hidden="true">›</span></a></li>
         <li><a href="../about/index.html#saints"><span class="rt">Why ask the saints to pray for us?</span><span class="a">For the same reason we ask a friend: they are alive with God.</span><span class="go" aria-hidden="true">›</span></a></li>
         <li><a href="../about/index.html#unlikely"><span class="rt">Who are the unlikely saints?</span><span class="a">A persecutor, a gambler, a gamer: what grace can do.</span><span class="go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="gTeaching">
+      <h2 class="grp-h" id="gTeaching">Church teaching</h2>
+      <ul class="rows">
         <li><a href="../learn/dogma-and-doctrine/index.html#dogma"><span class="rt">Dogma, doctrine, discipline: what’s the difference?</span><span class="a">What never changes, and what can.</span><span class="go" aria-hidden="true">›</span></a></li>
         <li><a href="../learn/dogma-and-doctrine/index.html#change"><span class="rt">Can Church teaching change?</span><span class="a">Disciplines can. Revealed truth grows deeper, but never reverses.</span><span class="go" aria-hidden="true">›</span></a></li>
         <li><a href="../learn/dogma-and-doctrine/index.html#worship"><span class="rt">What do latria, dulia and hyperdulia mean?</span><span class="a">The Church’s 3 words for worship and honor.</span><span class="go" aria-hidden="true">›</span></a></li>
@@ -313,7 +316,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../about/index.html">About</a><a href="../privacy/index.html">Privacy</a></nav>
+    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><a href="../about/index.html">About</a><a href="../learn/index.html" aria-current="page">Learn</a><a href="../privacy/index.html">Privacy</a></nav>
     <div class="foot-acts"><span class="foot-inst" data-inst hidden><button type="button" data-install><img src="../icon-192.png" alt="" width="30" height="30"><span data-inst-label>Add to home screen</span></button></span><button type="button" class="foot-share" id="footShare" aria-label="Share Pray a Novena"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg><span>Share<span class="fs-long"> Pray a Novena</span></span></button></div>
     <p class="fs-note" id="footShareNote" role="status"></p>
 <script>
