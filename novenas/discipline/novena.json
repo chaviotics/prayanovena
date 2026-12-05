@@ -1,0 +1,225 @@
+{
+ "slug": "discipline",
+ "storageKey": "novena-discipline",
+ "status": "published",
+ "order": 30,
+ "category": "decisions-growth",
+ "title": "Novena for Discipline and Good Habits",
+ "cardTitle": "Discipline and Good Habits",
+ "barTitle": "Discipline and Good Habits",
+ "barShort": "Discipline",
+ "icon": "calendar-check",
+ "kicker": "9 days of prayer to build good habits",
+ "card": "For anyone stuck in procrastination, the snooze button or endless scrolling: 9 days asking God for the gift of self-control.",
+ "description": "A 9-day Catholic novena for discipline and good habits: procrastination, screen time and sleep, through St. Benedict, St. Francis de Sales and St. Teresa.",
+ "ogDescription": "9 days of prayer for discipline and good habits, through Our Lady, St. Benedict, St. Francis de Sales and St. Teresa.",
+ "keywords": [
+  "discipline",
+  "self-discipline",
+  "self-control",
+  "good habits",
+  "bad habits",
+  "habits",
+  "procrastination",
+  "laziness",
+  "motivation",
+  "routine",
+  "screen time",
+  "phone",
+  "social media",
+  "sleep",
+  "snooze",
+  "exercise",
+  "healthy eating",
+  "prayer routine",
+  "study habits",
+  "time management",
+  "disiplina",
+  "katamaran",
+  "st. benedict",
+  "st. francis de sales",
+  "st. teresa of avila",
+  "virgin most prudent"
+ ],
+ "epigraph": {
+  "text": "And let us not grow weary in well-doing, for in due season we shall reap, if we do not lose heart.",
+  "ref": "Galatians 6:9"
+ },
+ "closingVerse": {
+  "text": "And whatever you do, in word or deed, do everything in the name of the Lord Jesus, giving thanks to God the Father through him.",
+  "ref": "Colossians 3:17"
+ },
+ "printTitle": [
+  "Novena for Discipline",
+  "and Good Habits"
+ ],
+ "printClosing": [
+  "And whatever you do, in word or deed, do everything in the name",
+  "of the Lord Jesus, giving thanks to God the Father through him."
+ ],
+ "saints": [
+  {
+   "id": "benedict",
+   "name": "St. Benedict of Nursia",
+   "dates": "c. 480–547",
+   "feast": "Feast · Jul 11",
+   "patron": "Patron of Europe & of monks",
+   "bio": "Founded the monastery of Monte Cassino. His Rule gives each day a steady rhythm of prayer, work and holy reading, and calls itself a school with nothing severe or burdensome.",
+   "alt": "Painting: St. Benedict in a black habit reading a book, an abbot’s staff beside him, by Hans Memling",
+   "openingRole": "who taught us to pray and work"
+  },
+  {
+   "id": "desales",
+   "name": "St. Francis de Sales",
+   "dates": "1567–1622",
+   "feast": "Feast · Jan 24",
+   "patron": "Doctor of the Church",
+   "bio": "Bishop of Geneva and gentle guide of souls. In his Introduction to the Devout Life he taught ordinary people to grow holy in daily life, patient with their own faults.",
+   "alt": "Painting: St. Francis de Sales, bearded, in a dark cape with a pectoral cross",
+   "openingRole": "who taught us to be patient with our own faults"
+  },
+  {
+   "id": "teresa",
+   "name": "St. Teresa of Ávila",
+   "dates": "1515–1582",
+   "feast": "Feast · Oct 15",
+   "patron": "Doctor of the Church",
+   "bio": "Carmelite nun and reformer of Ávila. For some years she longed for her hour of prayer to end, yet kept returning to it. In 1970, the first woman named Doctor of the Church.",
+   "alt": "Painting: St. Teresa of Ávila in a Carmelite habit, hands joined, a dove above her, by Fray Juan de la Miseria",
+   "openingRole": "who kept returning to prayer when it was hard"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Mary, Virgin Most Prudent"
+  },
+  {
+   "img": "benedict",
+   "text": "St. Benedict of Nursia"
+  },
+  {
+   "img": "desales",
+   "text": "St. Francis de Sales"
+  },
+  {
+   "img": "teresa",
+   "text": "St. Teresa of Ávila"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You know the habits that scatter our days: the tasks we put off, the hours lost to screens, the sleep we neglect. We do not ask to be perfect, for You love us already. We ask for the gift of self-control, and for patience with ourselves as we grow. Today we ask Mary, Virgin Most Prudent; St. Benedict, who taught us to pray and work; St. Francis de Sales, who taught us to be patient with our own faults; and St. Teresa of Ávila, who kept returning to prayer when it was hard, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, You grew in wisdom through the quiet years of Nazareth. Give us a steady heart, faithful in little things, gentle with our failures, and free to serve You in all we do.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If you can, go to Mass during these 9 days, and to Confession, where even small, everyday faults find mercy. Change one small thing at a time: tie a new habit to something you already do (Day&nbsp;5), take away one obstacle, like charging the phone outside the bedroom (Day&nbsp;6), and ask a friend to check in (Day&nbsp;8). Avoid extreme plans and comparing yourself with others. If a habit has become a compulsion or a sin, the <a href=\"/habitual-sin/\">Novena for Freedom from Habitual Sin</a> and Confession can help. If tiredness, poor sleep or low motivation lasts for weeks, it may be depression, anxiety, ADHD or a sleep problem, not weak will: please talk to a doctor."
+  }
+ ],
+ "intentionPlaceholder": "Name the habit you want to change or build, like going to bed on time, less phone, exercise or a daily prayer.",
+ "icons": [
+  "hourglass-medium",
+  "feather",
+  "plant",
+  "house-line",
+  "sun",
+  "moon",
+  "footprints",
+  "path",
+  "hands-praying"
+ ],
+ "credits": "Images: Sassoferrato, <em>The Virgin in Prayer</em>, 17th century · Hans Memling, <em>Saint Benedict</em> (Portinari Triptych, left wing), 1487, Uffizi Gallery, Florence · unknown painter, <em>St Francis de Sales</em>, Château de Bussy-Rabutin · Fray Juan de la Miseria, <em>Saint Teresa of Ávila</em>, 1576. Public domain, via Wikimedia Commons.",
+ "ogSaints": [
+  "benedict",
+  "teresa"
+ ],
+ "days": [
+  {
+   "title": "Honest About Our Days",
+   "ref": "Psalm 90:12",
+   "verse": "So teach us to number our days that we may get a heart of wisdom.",
+   "refl": "The psalmist asks God to “teach us to number our days.” Our days are a gift, and they are not endless. Yet many of them slip away in ways we did not choose: the snooze button pressed again, the task put off until tomorrow, the hour lost to the phone, the walk we keep skipping, the prayer that keeps sliding. We begin these nine days by looking honestly at how our days really go, without excuses and without shame. God already knows. He wants to give us a heart of wisdom, not a heavier load.",
+   "more": "St. Teresa of Ávila was honest about this. In her Life she admits that for some years she was more taken up with watching the hour-glass, wishing her set time of prayer were over, than with prayer itself. Going into the oratory felt so heavy that it took all her courage to make herself go in (Life, ch. 8). A great saint once struggled with the same small battles we face.",
+   "prayer": "Heavenly Father, our days are Your gift, and You see how we spend them. We bring You the habits that steal our time and energy: what we put off, what we scroll past, what we keep meaning to begin. We hide none of it from You. St. Teresa of Ávila, who was honest about her own half-hearted prayer, pray for us. Teach us to number our days, and give us a heart of wisdom.",
+   "step": "Write down one habit you want to change and one you want to build, and when in the day each one happens."
+  },
+  {
+   "title": "A Gentle Yoke",
+   "ref": "Matthew 11:28–29",
+   "verse": "Come to me, all who labor and are heavy laden, and I will give you rest. Take my yoke upon you, and learn from me; for I am gentle and lowly in heart, and you will find rest for your souls.",
+   "refl": "Jesus does not shout at the weary to try harder. He says, “Come to me … and I will give you rest.” Then He offers a yoke, the wooden frame that lets two oxen share a load. A yoke is a kind of discipline, but His is fitted by One who is “gentle and lowly in heart.” This is the discipline we ask for: not a harsh new regime or a punishing plan, but learning from Him, step by step, a way of living that brings rest to our souls.",
+   "more": "St. Benedict wrote his Rule for monks who wanted to give their whole lives to God. Yet in the Prologue he calls it “a school for the Lord’s service” and hopes to set down in it “nothing severe and nothing burdensome.” He knew that we learn good habits the way we learn in school: slowly, with patience, often starting again. Christ’s yoke is meant to be learned, not forced.",
+   "prayer": "Lord Jesus, we come to You tired of our own failed resolutions. We have tried to change by willpower alone, and we have been hard on ourselves when we fell short. Take away every harsh plan that is not from You, and teach us Your gentle way. Through the prayers of St. Benedict, who made his Rule a school of the Lord’s service, help us take Your yoke upon us and learn from You.",
+   "step": "Choose one small habit to begin, so small it feels almost too easy, and decide exactly when you will do it tomorrow."
+  },
+  {
+   "title": "A Gift, Not Willpower",
+   "ref": "Galatians 5:22–23",
+   "verse": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control; against such there is no law.",
+   "refl": "St. Paul lists self-control among “the fruit of the Spirit,” along with love, joy, peace and patience. Fruit is not manufactured. It grows on a living branch, slowly, in sun and rain. Self-control, then, is not first a matter of gritting our teeth. It is a gift the Holy Spirit grows in us as we stay close to Christ. Our part is real: we keep showing up and we make small choices. But we can stop believing that everything depends on our strength alone.",
+   "more": "This frees us from two traps. One is pride: thinking that a tidy routine makes us better than others, or more loved by God. The other is despair: thinking that because we lack willpower, we will never change. God’s love does not rise and fall with our streaks. The fruit of the Spirit grows in His time, and He is patient with the branch.",
+   "prayer": "Come, Holy Spirit, and grow in us the fruit of self-control. We admit that our own strength runs out quickly. We have made plans and broken them, started well and slipped back. Root us in Christ, so that good habits grow from His life in us and not from pride or fear. Free us from comparing ourselves with others, and from measuring our worth by what we get done. Make us patient as You are patient.",
+   "step": "Before you begin your new habit today, pause for a moment and ask the Holy Spirit for help in your own words."
+  },
+  {
+   "title": "Faithful in Little Things",
+   "ref": "Luke 2:51–52",
+   "verse": "And he went down with them and came to Nazareth, and was obedient to them; and his mother kept all these things in her heart. And Jesus increased in wisdom and in stature, and in favor with God and man.",
+   "refl": "After the finding in the Temple, Jesus went home to Nazareth and “was obedient” to Mary and Joseph. Then Scripture is almost silent for years. Those were ordinary days: work in the shop, meals, chores, prayer, sleep. Yet in them Jesus “increased in wisdom and in stature.” And Mary “kept all these things in her heart.” Most of our lives look like Nazareth too: small, repeated, unseen tasks. That is not wasted time. It is where God grows us, one faithful day after another.",
+   "more": "St. Francis de Sales gave a whole chapter of his Introduction to the Devout Life to being faithful in things great and small. He knew that chances for great deeds are rare, while small duties come every day: a task done well, a kind word, a promise kept. Faithfulness in those little things, he taught, is how most of us grow in love. Nazareth teaches the same.",
+   "prayer": "Lord Jesus, You lived for years in the hidden, ordinary days of Nazareth, and You grew in wisdom there. Teach us to value our ordinary days: the alarm, the dishes, the commute, the homework, the small promise to ourselves. Mary, Virgin Most Prudent, who kept all these things in your heart, pray for us. Help us to be faithful in little things, to do them with love, and to find You in them.",
+   "step": "Do one small task you usually rush or skip, like making your bed, slowly and well, offering it to God."
+  },
+  {
+   "title": "Rhythm of Prayer and Work",
+   "ref": "Mark 1:35",
+   "verse": "And in the morning, a great while before day, he rose and went out to a lonely place, and there he prayed.",
+   "refl": "Mark tells us that “a great while before day,” Jesus went out to a lonely place to pray. The day before had been full: teaching, healing, crowds at the door. He did not let the work crowd out the Father. Prayer gave His days their shape. We may not rise before dawn, and we don’t need to. But we can give our days a rhythm: a set time to pray, a time to work, a time to stop. A good rhythm carries us on the days our feelings do not.",
+   "more": "St. Benedict built his Rule around such a rhythm. His monks stopped at set hours to pray together, then worked with their hands and spent time in holy reading. “Idleness is the enemy of the soul,” he wrote, and so he gave work its hours (Rule, ch. 48). But he gave prayer and reading their hours too. Each part of the day held the others in balance.",
+   "prayer": "Father, Your Son rose early to pray, and His work flowed from His time with You. Give our days a holy rhythm of prayer, work and rest. When we drift, call us back; when we are too busy to pray, slow us down. Through the prayers of St. Benedict, who gave his monks set hours for prayer, work and reading, help us find a rhythm that fits our lives and keeps You at the center.",
+   "step": "Tie a short prayer to something you already do every day, like your first coffee or sitting down to work."
+  },
+  {
+   "title": "Rest Is a Gift",
+   "ref": "Psalm 127:2",
+   "verse": "It is in vain that you rise up early and go late to rest, eating the bread of anxious toil; for he gives to his beloved sleep.",
+   "refl": "The psalm says it plainly: it is “in vain” to rise early and go late to rest, “eating the bread of anxious toil.” God “gives to his beloved sleep.” Discipline is not only doing more. It is also stopping: putting the phone down, closing the laptop, going to bed on time. Rest is not laziness. It is trust that the world does not depend on us, and that God keeps watch while we sleep. A rested body and mind are better able to pray, to love and to work.",
+   "more": "Many bad habits begin in the evening: one more video, one more episode, one more scroll, until it is far too late. Then we wake tired and reach for the snooze button, and the day starts already behind. Caring for sleep is a way of caring for the body God gave us. If poor sleep or tiredness goes on for weeks, a doctor can help; that is not weak will.",
+   "prayer": "Loving Father, You give Your beloved sleep, and yet we often refuse the gift. We stay up late with our screens and our worries, and we wake tired and anxious. Teach us to stop when the day is done, and to trust You with what is left undone. Bless our rest, our bodies and our minds. Free us from the anxious toil that thinks everything depends on us, and give us peace.",
+   "step": "Tonight, charge your phone outside your bedroom, or set a time to put screens away, and go to bed a little earlier."
+  },
+  {
+   "title": "Rising Again Without Shame",
+   "ref": "Psalm 37:23–24",
+   "verse": "The steps of a man are from the LORD, and he establishes him in whose way he delights; / though he fall, he shall not be cast headlong, for the LORD is the stay of his hand.",
+   "refl": "“Though he fall, he shall not be cast headlong, for the LORD is the stay of his hand.” The psalm expects that we will fall. Anyone building a new habit misses days: the alarm ignored, the workout skipped, the plan forgotten by Wednesday. What matters is what we do next. Shame tells us to give up, since we have already failed. The psalm says the Lord holds our hand. So we get up, without drama, and begin again today. A missed day is not the end of the road.",
+   "more": "St. Francis de Sales gave a chapter of his Introduction to the Devout Life to gentleness towards ourselves. He warned against being bitter or angry with ourselves over our faults. We should correct ourselves calmly and kindly, he taught, because a quiet, persevering effort to do better works far better than an angry, hasty one. We can speak to ourselves as a patient friend would.",
+   "prayer": "Lord, You know how often we have started over. When we fall back into old habits, do not let us fall into shame or give up. Hold our hand and lift us up. Through the prayers of St. Francis de Sales, who taught gentleness towards ourselves, help us to correct our faults calmly and to begin again without bitterness. Let each new start be an act of trust in You, not in ourselves.",
+   "step": "The next time you miss your new habit, say “Lord, I begin again,” and simply take the next small step."
+  },
+  {
+   "title": "Do Not Lose Heart",
+   "ref": "Hebrews 12:1–2",
+   "verse": "Therefore, since we are surrounded by so great a cloud of witnesses, let us also lay aside every weight, and sin which clings so closely, and let us run with perseverance the race that is set before us, looking to Jesus the pioneer and perfecter of our faith, who for the joy that was set before him endured the cross, despising the shame, and is seated at the right hand of the throne of God.",
+   "refl": "The Letter to the Hebrews pictures the Christian life as a long race. We are surrounded by “so great a cloud of witnesses,” the saints who ran before us. We lay aside every weight that slows us down, and we run “with perseverance,” not at a sprint. Above all, we keep looking to Jesus, who finished His course. Good habits take time, and the middle of the road is often the hardest part. When enthusiasm fades, we keep our eyes on Him, not on how far we still have to go.",
+   "more": "St. Teresa of Ávila is one of that cloud of witnesses. Through the years when prayer felt dry and long, she did not give it up for good. She kept going back, and she later urged that anyone who has begun to pray should never abandon it (Life, ch. 8). Her perseverance in small, hard hours prepared the ground for great graces.",
+   "prayer": "Lord Jesus, pioneer and perfecter of our faith, keep our eyes on You. When our first enthusiasm fades and the new habit feels dull or hard, give us perseverance. Help us lay aside whatever weighs us down, and to keep running at a steady pace. St. Teresa of Ávila, who kept returning to prayer through years of struggle, pray for us. Do not let us lose heart.",
+   "step": "Ask a friend to check in with you about your new habit this week, and offer to do the same for them."
+  },
+  {
+   "title": "Gratitude & Surrender",
+   "ref": "Philippians 4:6–7",
+   "verse": "Have no anxiety about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which passes all understanding, will keep your hearts and your minds in Christ Jesus.",
+   "refl": "St. Paul tells us to “have no anxiety about anything,” but to bring everything to God “with thanksgiving.” We end these nine days by thanking Him for every small step: each early night, each task begun, each time we put the phone down or started again. Nine days rarely make a new habit, and that is all right. We do not have to have it all worked out. With Mary, St. Benedict, St. Francis de Sales and St. Teresa, we place our days in His hands, and His peace keeps our hearts.",
+   "more": "Looking back, we may notice small graces: a morning that started well, a prayer we kept, a moment of rest without guilt, a day we began again after a slip. These are signs of God at work, not trophies of our own. Our habits will go on growing, slowly, in good seasons and hard ones. Whatever we do, in word or deed, we can do it with thanks.",
+   "prayer": "Lord, on this ninth day we thank You for staying with us through every hour of this novena, for every small step, and for every new beginning. Thank you, Mary, Virgin Most Prudent, St. Benedict, St. Francis de Sales and St. Teresa of Ávila, for carrying our prayers to Jesus. We place our habits, our weakness and our days in Your hands. Grow in us what is good, and let Your will be done.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}
