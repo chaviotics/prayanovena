@@ -125,7 +125,7 @@ def sw_register(up):
 RSV_NOTICE = ("Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 "
               "National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved worldwide.")
 CCC_NOTICE = "Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana."
-FOOT_NAV = [("index.html", "All novenas"), ("learn/index.html", "Learn"), ("about/index.html", "About"), ("privacy/index.html", "Privacy")]
+FOOT_NAV = [("index.html", "All novenas"), ("about/index.html", "About"), ("learn/index.html", "Learn"), ("privacy/index.html", "Privacy")]
 # one footer for every page (styles in FOOTER_CSS): site links, the offline note, a can't-save warning (novena pages), credits, and a closing line
 FOOTER_CSS = """
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
