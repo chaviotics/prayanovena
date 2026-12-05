@@ -211,12 +211,11 @@ q,.q{font-style:italic}
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
 .site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
 .site-foot .wrap{padding-top:22px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 8px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
-.foot-nav span{color:var(--rule-strong)}
-/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
-@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
+.foot-gift{font-size:calc(14.5px * var(--scale));line-height:1.5;color:var(--muted);margin:2px auto 18px}
+.foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
@@ -582,6 +581,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       <p>The opening prayers, reflections and daily prayers are new, written for this site with the help of AI. They aim to be faithful to Scripture and the teaching of the Church, but no priest has reviewed them yet, and they carry no imprimatur (a bishop’s approval to publish). Pray them as a private devotion, and take any question to your parish priest.</p>
       <h3 class="h3">Found a mistake?</h3>
       <p>If you notice an error in a prayer, a Scripture reference or a saint’s story, please email <a href="mailto:hey.there.chav@gmail.com?subject=Pray%20a%20Novena">hey.there.chav@gmail.com</a> so it can be corrected. Questions and suggestions are welcome at the same address. How this site handles your data is on the <a href="../privacy/index.html">privacy page</a>.</p>
+      <h3 class="h3">Supporting this site</h3>
+      <p>Every novena here is free, and always will be. If they have helped you pray and you would like to give a small thank-you, <a href="../support/index.html">see how to send a gift</a>.</p>
     </div>
   </section>
 
@@ -594,7 +595,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><span aria-hidden="true">·</span><a href="../learn/index.html">Learn</a><span aria-hidden="true">·</span><a href="../about/index.html" aria-current="page">About</a><span aria-hidden="true">·</span><a href="../privacy/index.html">Privacy</a></nav>
+    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><a href="../learn/index.html">Learn</a><a href="../about/index.html" aria-current="page">About</a><a href="../privacy/index.html">Privacy</a></nav>
     <div class="foot-acts"><span class="foot-inst" data-inst hidden><button type="button" data-install><img src="../icon-192.png" alt="" width="30" height="30"><span data-inst-label>Add to home screen</span></button></span><button type="button" class="foot-share" id="footShare" aria-label="Share Pray a Novena"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg><span>Share<span class="fs-long"> Pray a Novena</span></span></button></div>
     <p class="fs-note" id="footShareNote" role="status"></p>
 <script>
@@ -609,6 +610,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   });
 })();
 </script>
+    <p class="foot-gift">Every novena is free. <a href="../support/index.html">Ways to support this site</a></p>
     <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>
     <p class="fnote credits">Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-François Millet, <i>The Angelus</i>, Musée d’Orsay; Hubert and Jan van Eyck, <i>Ghent Altarpiece</i>, St. Bavo’s Cathedral; Rembrandt, <i>The Apostle Paul</i>, Kunsthistorisches Museum, Vienna; Philippe de Champaigne, <i>Saint Augustine</i>, Los Angeles County Museum of Art; Carlo Crivelli, <i>Saint Thomas Aquinas</i>, National Gallery, London; Cristóbal Lozano, <i>Ecstasy of Saint Camillus de Lellis</i>; Placido Costanzi, <i>A Miracle of Saint Joseph of Cupertino</i>, Metropolitan Museum of Art; photograph of Bartolo Longo; El Greco, <i>Saint Peter in Tears</i>, Bowes Museum; Peter Paul Rubens, <i>Saint Ignatius of Loyola</i>, Norton Simon Museum; Sassoferrato, <i>The Virgin in Prayer</i>. Public domain, via Wikimedia Commons. Portrait of St. John Bosco via ius-sdb.com; painting of St. Dominic Savio via anastpaul.com (artists unknown).</p>
     <p class="fnote credits">Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana.</p>
