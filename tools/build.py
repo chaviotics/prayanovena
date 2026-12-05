@@ -2,7 +2,7 @@
 """Build the novena library.
 
   python3 tools/build.py                 # builds site/ (library + every published novena)
-  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG about: the About page; learn or learn/dogma-and-doctrine: a Learn the Faith page)
+  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG about: the About page; learn or learn/dogma-and-doctrine: a Learn the Faith page; 404: the wrong-address page)
 
 Each novena lives in novenas/<slug>/ as novena.json plus img/<id>.jpg (portrait, 480x600)
 and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image. Those JPGs stay the source (print and
@@ -12,6 +12,7 @@ import base64, hashlib, html, json, os, re, shutil, sys
 
 import datetime
 import subprocess
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
@@ -1125,6 +1126,47 @@ def build_support(site):
     print("built support")
 
 
+def not_found(mode="site"):
+    """site/404.html: the page Netlify shows (with a 404 status) for any address the site doesn't have, and the one the
+    service worker shows offline for a page it never saved. It can open at any depth, so every path is from the root (/).
+    Candle and a short line, a guess at the novena the address meant (from search.json), the intentions, a search box.
+    noindex and not in the sitemap. mode 'artifact': links to the live site, the novenas inlined, and a row of sample
+    addresses to try (the preview's own address can't be changed)"""
+    t = read(os.path.join(ROOT, "templates", "404.html"))
+    up = "/" if mode == "site" else SITE_URL + "/"
+    head = "\n".join([
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<link rel="manifest" href="/manifest.webmanifest">',
+    ]) if mode == "site" else ""
+    chips = "".join('<li><a href="%sindex.html?q=%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</a></li>'
+                    % (up, quote(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
+    data, preview = "null", ""
+    if mode == "artifact":
+        nov = search_index(load_novenas())["novenas"]
+        for n in nov:
+            if n["pic"]:
+                with open(os.path.join(ROOT, "site", n["pic"]), "rb") as f:
+                    n["pic"] = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
+        data = json.dumps(nov, ensure_ascii=False)
+        tries = ["grieveing", "iloveyoulord", "healng", "relief-from", "finding-a-jbo"]
+        preview = ('<p style="max-width:520px;margin:0 auto 40px;padding:0 20px;text-align:center;font-size:15px;color:var(--muted)">'
+                   'Preview only: try an address. %s</p>\n<script>addEventListener("hashchange", function(){ location.reload(); });</script>'
+                   % " · ".join('<a href="#%s">/%s</a>' % (x, x) for x in tries))
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{UP_JS}}", json.dumps(up)).replace("{{DATA}}", data).replace("{{CHIPS}}", chips).replace("{{CANDLE}}", candle())
+    t = t.replace("{{PATH_JS}}", "location.pathname" if mode == "site" else '(location.hash.slice(1) || "grieveing")')
+    t = t.replace("{{SEARCH_JS}}", '<script src="/search.js" defer></script>' if mode == "site" else "").replace("{{PREVIEW}}", preview)
+    t = t.replace("{{FONTS}}", local_fonts("/") if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register("/") if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, scripture=False))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"]
+                                       + sorted(set(ic for _, _, ic in SEARCH_SUGGEST))))
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
 def build_site(search=None):
     novenas = load_novenas()
     site = os.path.join(ROOT, "site")
@@ -1165,6 +1207,9 @@ def build_site(search=None):
     print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
     build_support(site)
+    with open(os.path.join(site, "404.html"), "w", encoding="utf-8") as f:
+        f.write(not_found())
+    print("built 404.html")
     build_seo(novenas, site)
     write_site_imgs(site)
     externalize(site)
@@ -1246,7 +1291,9 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--artifact":
         os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
         p = os.path.join(ROOT, "out", sys.argv[2].replace("/", "-") + ".html")
-        if sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
+        if sys.argv[2] == "404":   # the page for a wrong address
+            html_out = not_found("artifact")
+        elif sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
             html_out = learn("artifact", sys.argv[2])
         elif sys.argv[2] == "about":
             html_out = about(load_novenas(), "artifact")

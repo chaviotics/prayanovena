@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found | Pray a Novena</title>
+<meta name="apple-mobile-web-app-title" content="Pray a Novena">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
+{{HEAD_META}}
+{{FONTS}}
+<style>
+/* The page Netlify shows for an address the site doesn't have (site/404.html, built by tools/build.py). It can open at
+   any depth (/a/b/c), so every link and file is from the site's root (/). Tokens and top bar are the same as the About page. */
+:root{
+  --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
+  --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.clearstatus,em,i{font-family:var(--italic)}
+a{color:var(--wine);text-underline-offset:3px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
+.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:28px}
+.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
+.iconbtn svg{font-size:19px;color:var(--gold)}
+.iconbtn:hover{border-color:var(--gold)}
+.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer.open{display:flex}
+.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
+.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+
+/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
+.sizer{flex-direction:column;min-width:232px}
+.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sz-row{display:flex;gap:6px}
+.sz-row button{flex:1}
+.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
+.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
+.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+@media (max-width:600px){
+  #themeLabel,#sizeBtn>span{display:none}
+  .iconbtn{padding:0;width:44px}
+  .bar .mark{font-size:30px}
+  .bar .name{font-size:18px}
+  .sizer{right:16px}
+}
+
+/* ---- page: a wrong turn, kept short. Candle and wording on top; then a guess at the novena the address meant (filled
+   in by the script below from search.json); then the intentions, the search box and the way back to the library ---- */
+.hero{padding:30px 0 4px;text-align:center}
+.candle{display:block;width:60px;height:60px;margin:0 auto 10px}
+.kicker{margin:0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(clamp(36px,9.5vw,52px) * min(var(--scale),1.15));line-height:1.05;margin:10px 0 10px;text-wrap:balance}
+.lede{text-wrap:balance;font-family:var(--italic);font-style:italic;font-size:calc(clamp(18px,4.8vw,21px) * var(--scale));line-height:1.4;color:var(--muted);margin:0 auto;max-width:32ch}
+.offline{margin:12px auto 0;max-width:34ch;font-size:calc(16px * var(--scale));color:var(--ink)}
+.offline[hidden],.guess[hidden]{display:none}
+.col{max-width:520px;margin:0 auto}
+.sub{margin:26px 0 10px;font-size:calc(16px * var(--scale));font-weight:600;color:var(--gold-text);text-align:center}
+/* the guess: one library card (picture, title, saints, Pray) */
+.gcard{display:block;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--sheet);color:inherit;text-decoration:none;box-shadow:0 6px 18px -12px rgb(60 30 10 / .35)}
+.gcard:hover{border-color:var(--gold)}
+.gcard img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:var(--wash)}
+.gcard .gb{display:block;padding:14px 18px 12px}
+.gcard .gt{display:block;font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.12;color:var(--wine)}
+.gcard .gs{display:block;margin-top:4px;font-family:var(--italic);font-style:italic;font-size:calc(16px * var(--scale));line-height:1.35;color:var(--muted)}
+.gcard .go{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-weight:600;color:var(--wine)}
+.gcard .go svg.i{color:var(--wine)}
+/* the intentions: the same suggestions as the home search, each opening the library with that search */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);text-decoration:none;font-size:calc(16px * min(var(--scale),1.15))}
+.chips a:hover{border-color:var(--gold)}
+.chips svg.i{width:18px;height:18px;color:var(--gold)}
+/* the search box: a plain form to the library (?q=), so it works without the script and offline */
+.find{position:relative;margin:22px 0 0}
+.find svg.i{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--gold);pointer-events:none}
+.find input{width:100%;height:54px;padding:0 18px 0 50px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:max(16px,calc(17px * var(--scale)));box-shadow:0 4px 14px -8px rgb(60 30 10 / .25)}
+.find input::placeholder{color:var(--muted);opacity:1}
+.find input:focus{outline:2px solid var(--gold);outline-offset:2px}
+.allbtn{display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;margin:16px 0 0;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:600;font-size:calc(17px * min(var(--scale),1.15));text-decoration:none}
+.allbtn:hover{filter:brightness(1.1)}
+.allbtn svg.i{color:var(--paper)}
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding:0 32px}
+  .hero{padding:56px 0 8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+{{FOOTER_CSS}}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
+    <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <p class="sz-h" id="szSize">Text size</p>
+      <div class="sz-row" role="group" aria-labelledby="szSize">
+        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
+        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
+        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      </div>
+      <p class="sz-h" id="szMode">Theme</p>
+      <div class="sz-row" role="group" aria-labelledby="szMode">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <div class="hero">
+    {{CANDLE}}
+    <p class="kicker">Page not found</p>
+    <h1>This page isn’t here</h1>
+    <p class="lede">The link may be old or mistyped. Every novena is still here.</p>
+    <p class="offline" id="offline" hidden>You’re offline, but every novena on this site still opens.</p>
+  </div>
+  <div class="col">
+    <section class="guess" id="guess" aria-labelledby="guessH" hidden>
+      <h2 class="sub" id="guessH">Is this the one you were looking for?</h2>
+      <a class="gcard" id="guessCard" href="{{UP}}index.html"></a>
+    </section>
+    <h2 class="sub" id="prayH">What are you praying for?</h2>
+    <ul class="chips" aria-labelledby="prayH">{{CHIPS}}</ul>
+    <form class="find" action="{{UP}}index.html" method="get" role="search">
+      <label class="sr" for="q">Search novenas by intention or saint</label>
+      <svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>
+      <input id="q" name="q" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search">
+    </form>
+    <a class="allbtn" href="{{UP}}index.html">See all novenas <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</main>
+{{FOOTER}}
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function paintScale(){
+    var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
+    root.style.setProperty("--scale", sc);
+    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-scale") === sc)); });
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); set(SCALEKEY, b.getAttribute("data-scale")); paintScale(); }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+
+})();
+</script>
+<script>
+/* guess the novena a wrong address meant: each part of the path, against each novena's address and title words
+   (a typo like /grieveing, a cut-off link like /relief-from), else its search words. Shows one card
+   only when one novena clearly wins; otherwise the intentions below do the work. Offline, a line says the library still opens. */
+(function(){
+  var UP = {{UP_JS}}, DATA = {{DATA}}, PATH = {{PATH_JS}};
+  if (!navigator.onLine) document.getElementById("offline").hidden = false;
+  var segs = (PATH || "").split("/").filter(Boolean).map(function(s){
+    try{ s = decodeURIComponent(s); }catch(e){}
+    s = s.toLowerCase().replace(/\.[a-z0-9]+$/, "");
+    return {flat: s.replace(/[^a-z0-9]/g, ""), parts: s.split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 4; })};
+  }).filter(function(s){ return s.flat.length >= 3; });
+  if (!segs.length) return;
+  function lev(a, b){
+    var p = [], i, j, c;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++){
+      c = [i];
+      for (j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      p = c;
+    }
+    return p[b.length];
+  }
+  function near(a, b){ return a.length >= 4 && b.length >= 4 && (a === b || lev(a, b) <= Math.max(1, Math.floor(Math.min(a.length, b.length) / 4))); }
+  function score(n){ return Math.max.apply(null, segs.map(function(s){ return segScore(n, s.flat, s.parts); })); }
+  function segScore(n, flat, parts){
+    var slug = n.slug.replace(/-/g, ""), words = (n.slug + " " + n.title).toLowerCase().split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 4; });
+    if (near(flat, slug) || (flat.length >= 6 && slug.indexOf(flat) === 0)) return 100;
+    var s = 0;
+    parts.concat(parts.length ? [] : [flat]).forEach(function(w){ if (words.some(function(x){ return near(w, x); })) s += 10; });
+    if (!s){ var hay = " " + n.search + " "; parts.concat([flat]).forEach(function(w){ if (w.length >= 4 && hay.indexOf(" " + w) >= 0) s += 1; }); }
+    return s;
+  }
+  function show(list){
+    var best = null, top = 0, tie = false;
+    list.forEach(function(n){ var s = score(n); if (s > top){ top = s; best = n; tie = false; } else if (s && s === top) tie = true; });
+    if (!best || tie) return;
+    var a = document.getElementById("guessCard"), h = "";
+    a.href = UP + best.slug + "/index.html";
+    if (best.pic) h += '<img src="' + (best.pic.indexOf("data:") === 0 ? "" : UP) + best.pic + '" alt="" width="600" height="300" onerror="this.remove()">';
+    a.innerHTML = h + '<span class="gb"><span class="gt"></span><span class="gs"></span><span class="go">Pray <svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></span></span>';
+    a.querySelector(".gt").textContent = best.title;
+    a.querySelector(".gs").textContent = best.through;
+    document.getElementById("guess").hidden = false;
+  }
+  if (DATA) show(DATA);
+  else if (window.fetch) fetch(UP + "search.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){ if (d) show(d.novenas); }).catch(function(){});
+})();
+</script>
+{{SW}}
+{{SEARCH_JS}}
+{{PREVIEW}}
+</body>
+</html>

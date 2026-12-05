@@ -1,5 +1,6 @@
 /* Pray a Novena service worker: keeps the whole library on this device so it opens without signal.
-   Pages: network first (corrections arrive right away), the saved copy when offline or after {{TIMEOUT}} ms.
+   Pages: network first (corrections arrive right away), the saved copy when offline or after {{TIMEOUT}} ms. Offline, an
+   address with no saved copy gets the saved 404 page (it uses root paths, so it opens whole at any depth).
    Everything else (images, fonts, icons): saved once and reused. Each page is saved once, under <dir>/index.html. Built by tools/build.py; do not edit site/sw.js. */
 var VERSION = "{{VERSION}}";
 var CACHE = "novenas-" + VERSION;
@@ -24,7 +25,7 @@ function pageKey(u){
 /* pages and the shared styles and scripts they load must all be saved, or the install fails and the phone keeps its
    previous complete copy (a page without its assets/ file would open bare offline). Everything else (pictures, fonts,
    icons) is best effort: skipped when it fails, and filled in the next time a page opens (topUp). */
-function needed(p){ return /(^|\/)index\.html$/.test(p) || /^assets\//.test(p); }
+function needed(p){ return /(^|\/)index\.html$/.test(p) || p === "404.html" || /^assets\//.test(p); }
 /* content-named files (img/, assets/) never change under the same name: reuse a copy from an older cache first */
 function named(p){ return /^(img|assets)\//.test(p); }
 function fill(c, strict){
@@ -66,12 +67,12 @@ self.addEventListener("fetch", function(e){
     e.respondWith(caches.open(CACHE).then(function(c){
       var key = pageKey(new URL(req.url));
       var net = fetch(req).then(clean).then(function(r){ if (r && r.ok) c.put(key, r.clone()); return r; });
-      var saved = c.match(key).then(function(m){ return m || c.match(url("index.html")); });
+      var saved = c.match(key);   /* no saved copy: wait for the network (a slow answer beats a wrong page) */
       return new Promise(function(resolve){
         var done = false;
         function give(r){ if (!done && r){ done = true; resolve(r); } }
         var t = setTimeout(function(){ saved.then(give); }, TIMEOUT);
-        net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ give(m || Response.error()); }); });
+        net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ return m || c.match(url("404.html")); }).then(function(m){ give(m || Response.error()); }); });
       });
     }));
     return;
