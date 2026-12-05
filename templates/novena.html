@@ -293,6 +293,92 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 }
 @keyframes light{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes rays{0%{opacity:0}100%{opacity:1}}
+/* after all 9 days: the ring of 9 around the candle, "See the closing blessing again" and a short "What now?" list */
+.after{margin:20px 0 0;text-align:center}
+.after[hidden]{display:none}
+.after .ringmark{display:block;width:64px;height:64px;margin:0 auto}
+.after .donenote{margin-top:6px}
+.tlink{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px;display:inline-flex;align-items:center}
+ul.next{list-style:none;margin:0;padding:0;text-align:left}
+/* step 2 of the closing screen: Amen turns it into "What now?", and the 4 steps come in one by one */
+.cl-next{text-align:left}
+.cl-next .cl-kick,.cl-next h2{text-align:center}
+.cl-next ul.next{margin-top:18px}
+.cl-next ul.next li{padding:16px 0}
+.cl-next .cl-amen{margin-top:26px}
+.cl-in[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .cl-in.out{animation:clOut .18s ease-in forwards}
+  .cl-next.fresh>*,.cl-next.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  .cl-next.fresh ul.next{animation:none}
+  .cl-next.fresh>:nth-child(2){animation-delay:.06s}.cl-next.fresh ul.next li:nth-child(1){animation-delay:.14s}.cl-next.fresh ul.next li:nth-child(2){animation-delay:.24s}
+  .cl-next.fresh ul.next li:nth-child(3){animation-delay:.34s}.cl-next.fresh ul.next li:nth-child(4){animation-delay:.44s}.cl-next.fresh>:nth-child(4){animation-delay:.56s}.cl-next.fresh>:nth-child(5){animation-delay:.62s}
+}
+ul.next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ul.next li:last-child{border-bottom:0}
+ul.next li>.i{flex:none;width:24px;height:24px;margin-top:2px;color:var(--gold)}
+ul.next b{font-weight:600;font-size:calc(18px * var(--scale))}
+ul.next p{margin:2px 0 0;font-size:calc(17px * var(--scale));line-height:1.45}
+ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px}
+ul.next .next-acts{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 -10px}
+ul.next .next-acts .tlink{padding:0;font-size:calc(16px * min(var(--scale),1.15))}
+/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the blessing and next steps") */
+dialog.closing{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
+.cl-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cl-x .i{width:22px;height:22px}
+.cl-in{max-width:440px;margin:0 auto;padding:calc(52px + env(safe-area-inset-top)) 28px calc(32px + env(safe-area-inset-bottom));text-align:center}
+.cl-mark{position:relative;display:block;width:104px;height:104px;margin:0 auto}
+.cl-mark::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 30%,transparent),transparent);opacity:.5}
+.cl-mark .ringmark{position:relative;display:block;width:100%;height:100%;transform-origin:50% 50%}
+.cl-kick{margin:26px 0 0;color:var(--gold-text);font-weight:600;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.12em;text-transform:uppercase}
+.closing h2{margin:8px 0 0;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(34px * min(var(--scale),1.15));line-height:1.1;outline:none}
+.cl-thanks{margin:6px 0 0;font-family:var(--italic);font-style:italic;color:var(--muted);font-size:calc(20px * var(--scale))}
+.cl-intent{margin:24px 0 0;background:var(--wash);border-radius:12px;padding:10px 14px 12px}
+.cl-intent[hidden]{display:none}
+.cl-lbl{margin:0;color:var(--gold-text);font-weight:600;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.1em;text-transform:uppercase}
+#clIntentText{margin:2px 0 0;font-family:var(--italic);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.cl-trust{margin:24px auto 0;max-width:38ch;font-size:calc(17.5px * var(--scale));line-height:1.5;text-wrap:balance}
+.cl-rule{width:48px;height:1px;background:var(--gold);margin:28px auto 24px}
+.cl-bless{margin:0;font-family:var(--italic);font-style:italic;font-size:calc(17.5px * var(--scale));line-height:1.6}
+.cl-bless .ln{display:block;text-wrap:balance}
+.cl-ref{margin:12px 0 0;color:var(--muted);font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.08em;text-transform:uppercase}
+.cl-amen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:34px 0 0;min-height:52px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(19px * min(var(--scale),1.15));cursor:pointer}
+.cl-amen .i{width:22px;height:22px}
+.cl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin:6px 0 0}
+.cl-links .tlink{font-weight:500;font-size:calc(15.5px * min(var(--scale),1.15))}
+@media (min-width:601px){dialog.closing{margin:auto;width:min(540px,92vw);height:auto;max-height:92vh;border-radius:20px;box-shadow:0 20px 50px rgb(0 0 0 / .25)}.cl-x{top:8px}.cl-in{padding:52px 44px 36px}}
+dialog.closing .seg{stroke-dasharray:12 30;stroke-dashoffset:12.5}
+dialog.closing .flame{transform-origin:32px 24px;opacity:0}
+/* the moment, in about 2 seconds and never a blank screen: the screen fades in, the 9 arcs draw round in turn while the
+   words rise beneath, the ring settles, a soft glow blooms and the flame lights and keeps a gentle flicker; the blessing
+   comes in line by line, as if spoken; closing fades out (closeCl). Reduced motion: no movement, everything shown at once */
+@media (prefers-reduced-motion:no-preference){
+  dialog.closing[open]{animation:clIn .35s ease-out}
+  dialog.closing[open]::backdrop{animation:clFade .35s ease-out}
+  dialog.closing.leaving{animation:clOut .22s ease-in forwards}
+  dialog.closing.leaving::backdrop{animation:clFade .22s ease-in reverse forwards}
+  dialog.closing[open] .seg{animation:draw .32s cubic-bezier(.3,.7,.4,1) forwards}
+  dialog.closing[open] .cl-mark .ringmark{animation:settle .7s ease-out 1.15s both}
+  dialog.closing[open] .cl-mark::before{animation:glow 1.8s ease-out 1.1s both}
+  dialog.closing[open] .flame{animation:lightc .8s ease-out 1.15s both,flicker 2.8s ease-in-out 2s infinite}
+  dialog.closing[open] .cl-rise>*,dialog.closing[open] .cl-bless .ln{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  dialog.closing[open] .cl-bless{animation:none}
+  .cl-rise>:nth-child(1){animation-delay:.35s!important}.cl-rise>:nth-child(2){animation-delay:.45s!important}.cl-rise>:nth-child(3){animation-delay:.6s!important}
+  .cl-rise>:nth-child(4){animation-delay:.75s!important}.cl-rise>:nth-child(5){animation-delay:.85s!important}.cl-rise>:nth-child(6){animation-delay:1s!important}
+  .cl-bless .ln:nth-child(1){animation-delay:1.1s!important}.cl-bless .ln:nth-child(2){animation-delay:1.3s!important}.cl-bless .ln:nth-child(3){animation-delay:1.5s!important}
+  .cl-rise>:nth-child(8){animation-delay:1.65s!important}.cl-rise>:nth-child(9){animation-delay:1.75s!important}.cl-rise>:nth-child(10){animation-delay:1.85s!important}
+}
+@media (prefers-reduced-motion:reduce){dialog.closing .seg{stroke-dashoffset:0}dialog.closing .flame{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lightc{0%{opacity:0;transform:scale(.4,.2)}55%{opacity:1;transform:scale(1.06,1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes flicker{0%,100%{transform:scale(1)}30%{transform:scale(.96,1.05)}55%{transform:scale(1.03,.97)}80%{transform:scale(.99,1.02)}}
+@keyframes settle{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes glow{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.08)}100%{opacity:.5;transform:scale(1)}}
+@keyframes clIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes clOut{to{opacity:0;transform:translateY(10px)}}
+@keyframes clFade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
 .saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
 .saint .also .i{font-size:16px;margin-left:6px;vertical-align:-2px}
@@ -526,7 +612,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -692,6 +778,11 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
         <span class="litmark" id="litMark" hidden>{{CANDLE}}</span>
         <p class="donenote" id="doneNote" hidden></p>
         {{INSTALL_OFFER}}
+        <div class="after" id="after" hidden>
+          {{RING}}
+          <p class="donenote" id="afterNote">All 9 days prayed. Thanks be to God.</p>
+          <button class="tlink" type="button" id="seeBless">See the blessing and next steps</button>
+        </div>
         <div class="daynav">
           <button type="button" id="prevBtn"><span aria-hidden="true">‹ </span>Day 0</button>
           <button type="button" id="nextBtn">Day 2<span aria-hidden="true"> ›</span></button>
@@ -759,6 +850,35 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   <a class="sh-open" id="shOpen" hidden><svg aria-hidden="true" focusable="false"><use href="#i-arrow-square-out"/></svg><span><b>Open in Chrome</b><small>to share with any app on your phone</small></span></a>
   <p class="sh-note" id="shNote" hidden></p>
   <button class="sh-cancel" type="button" id="shCancel">Cancel</button>
+</dialog>
+<dialog class="closing" id="closing" aria-labelledby="clHead">
+  <button class="cl-x" type="button" id="clX" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+  <div class="cl-in" id="clBless">
+    <span class="cl-mark">{{RING}}</span>
+    <div class="cl-rise">
+      <p class="cl-kick">{{BAR_TITLE}}</p>
+      <h2 id="clHead" tabindex="-1">You prayed all 9 days</h2>
+      <p class="cl-thanks">Thanks be to God.</p>
+      <div class="cl-intent" id="clIntent" hidden><p class="cl-lbl">Your intention</p><p id="clIntentText"></p></div>
+      <p class="cl-trust">God heard every day of your prayer. Trust him with the answer, in his time and in his way.</p>
+      <div class="cl-rule" aria-hidden="true"></div>
+      <p class="cl-bless">{{BLESS_TEXT}}</p>
+      <p class="cl-ref">{{BLESS_REF}}</p>
+      <button class="cl-amen" type="button" id="clAmen"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg>Amen</button>
+    </div>
+  </div>
+  <div class="cl-in cl-next" id="clNext" hidden>
+    <p class="cl-kick">{{BAR_TITLE}}</p>
+    <h2 id="clNextHead" tabindex="-1">What now?</h2>
+    <ul class="next">
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting and thanking</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, and thank him for each grace you see.{{THANKS_LINK}}</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chalice"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass.</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
+        <p class="next-acts"><button class="tlink" type="button" id="againBtn">Begin a new round</button><a class="tlink" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
+    </ul>
+    <button class="cl-amen" type="button" id="clDone">Done</button>
+    <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button></p>
+  </div>
 </dialog>
 {{ART_VIEWER}}
 <script>
@@ -930,7 +1050,7 @@ var NV = {
     $("viewer").addEventListener("close", function(){ if (artOpener) artOpener.focus(); });
   }
 
-  var unarm = null, armT = null, armR = null, picking = false, shownDay = 0;
+  var unarm = null, armT = null, armBtn = null, armR = null, picking = false, shownDay = 0;
   function render(){
     if (unarm){ clearTimeout(unarm); unarm = null; }
     var d = DAYS[sel-1], done = isDone(sel), f = facts(), n = f.now, count = f.count, st, plan = "", alt = "";
@@ -1003,11 +1123,13 @@ var NV = {
     $("beginNow").hidden = !(f.future && !picking);
     $("startDate").value = state.start || ""; $("startDate").min = f.today;
     $("resetAll").hidden = !count;
-    if (!armT) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
+    if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (done && count === 9) msg = "All 9 days prayed. Thanks be to God.";
-    else if (prayedToday && f.next) msg = "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = "Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
+    $("after").hidden = count < 9;
+    if (count === 9) $("afterNote").textContent = f.first && f.last ? "All 9 days prayed, " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ". Thanks be to God." : "All 9 days prayed. Thanks be to God.";
+    if (armBtn !== $("againBtn")) $("againBtn").textContent = "Begin a new round";
     /* the "Add to home screen" offer rides with "Come back tomorrow" (templates/install.js decides if this browser can add it) */
     var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
     chips.forEach(function(c){
@@ -1065,8 +1187,36 @@ var NV = {
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    toast(state.done.length === 9 ? "All 9 days prayed. Thanks be to God." : "Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
   });
+  /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
+  var cl = $("closing"), clOpener = null;
+  function openClosing(from){
+    var v = ($("intention").value || "").trim();
+    $("clIntent").hidden = !v; $("clIntentText").textContent = v;
+    clOpener = from; $("clBless").hidden = false; $("clNext").hidden = true;
+    if (!cl.showModal){ toast("All 9 days prayed. Thanks be to God."); return; }
+    cl.showModal(); cl.scrollTop = 0; try{ $("clHead").focus({preventScroll: true}); }catch(e){}
+  }
+  /* a soft exit: fade, then close (Esc too); straight away when motion is reduced */
+  function closeCl(){
+    if (reduce || !cl.open || cl.classList.contains("leaving")){ if (cl.open && reduce) cl.close(); return; }
+    cl.classList.add("leaving"); setTimeout(function(){ cl.classList.remove("leaving"); cl.close(); }, 220);
+  }
+  cl.addEventListener("cancel", function(e){ e.preventDefault(); closeCl(); });
+  $("clX").addEventListener("click", closeCl);
+  /* Amen: the same screen turns into "What now?", the next steps; Done, X and Esc close it */
+  function showNext(){
+    var a = $("clBless"), b = $("clNext");
+    function swap(){ a.classList.remove("out"); a.hidden = true; b.hidden = false; b.classList.remove("fresh"); void b.offsetWidth; b.classList.add("fresh");
+      cl.scrollTop = 0; try{ $("clNextHead").focus({preventScroll: true}); }catch(e){} }
+    if (reduce) swap(); else { a.classList.add("out"); setTimeout(swap, 180); }
+  }
+  $("clAmen").addEventListener("click", showNext);
+  $("clDone").addEventListener("click", closeCl);
+  cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
+  cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
+  $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
   $("startDate").addEventListener("change", function(e){
     var v = e.target.value, t = todayISO();
@@ -1093,12 +1243,15 @@ var NV = {
     clearTimeout(armR); armR = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
-  $("resetAll").addEventListener("click", function(){
-    var r = $("resetAll");
-    if (!armT){ r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; render(); }, 3500); return; }
-    clearTimeout(armT); armT = null;
+  /* two taps on the same button: the first arms it, the second clears (a tap on the other button arms that one instead) */
+  function clearAll(r){
+    if (!armT || armBtn !== r){ clearTimeout(armT); armBtn = r; render(); r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; armBtn = null; render(); }, 3500); return; }
+    clearTimeout(armT); armT = null; armBtn = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Progress cleared. Your intention is kept.");
-  });
+    if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
+  }
+  $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
+  $("againBtn").addEventListener("click", function(){ clearAll($("againBtn")); });
   var it = $("intention"); it.value = state.intention || "";
   it.addEventListener("input", function(){ state.intention = it.value; save(state); fitIntent(); });
   /* size the intention box to the taller of its placeholder and its text, so the placeholder is never cut off
@@ -1215,6 +1368,7 @@ var NV = {
   $("shCancel").addEventListener("click", function(){ sh.close(); });
   sh.addEventListener("close", function(){ if (shOpener) shOpener.focus(); });
   function openSheet(b){ shOpener = b; withBtn.setAttribute("aria-checked", "false"); paintWith(); sh.showModal(); }
+  $("clShare").addEventListener("click", function(){ var o = clOpener || $("markBtn"); cl.close(); if (touch && sh.showModal) openSheet(o); else copyLink(); });
   [].forEach.call(document.querySelectorAll("[data-share]"), function(b){
     b.addEventListener("click", function(){ if (touch && sh.showModal) openSheet(b); else copyLink(); });
   });
