@@ -1,178 +1,180 @@
 {
- "days": [
-  {
-   "file": "Albrecht Dürer, Saint Jerome in His Study, 1514, NGA 6642.jpg",
-   "width": 1920,
-   "crop": [
-    0.42,
-    0.3,
-    0.92,
-    0.587
-   ],
-   "kind": "names",
-   "artist": "Albrecht Dürer",
-   "title": "Saint Jerome in His Study",
-   "year": "1514",
-   "place": "National Gallery of Art, Washington",
-   "alt": "Saint Jerome writes at his desk in a quiet room, with an hourglass hanging on the wall behind him.",
-   "look": "Look again at the hourglass on the wall behind Jerome, quietly running while he works. What would an honest look at your own days show you today?",
-   "license": "Artist died 1528; faithful photo of a 2D work"
-  },
-  {
-   "file": "Christ The Consolator.jpg",
-   "width": 0,
-   "crop": [
-    0,
-    0.13,
-    0.92,
-    0.649
-   ],
-   "kind": "scene",
-   "artist": "Carl Heinrich Bloch",
-   "title": "Christus Consolator",
-   "year": "",
-   "place": "",
-   "alt": "Christ stands in white with his arms open and a glow behind his head, while tired people gather close and one man rests his head against him.",
-   "look": "Look again at the weary man leaning his head against Christ’s robe. What are you carrying that you could set down beside him?",
-   "license": "Artist died 1890; faithful photo of a 2D work"
-  },
-  {
-   "file": "Pentecostés (El Greco, c. 1600) Prado.jpg",
-   "width": 1920,
-   "crop": [
-    0,
-    0.03,
-    1,
-    0.375
-   ],
-   "kind": "stretch",
-   "artist": "El Greco",
-   "title": "Pentecost",
-   "year": "c. 1600",
-   "place": "Museo del Prado",
-   "passage": "Acts 2",
-   "alt": "Mary and the apostles gaze upward with raised hands, small flames above their heads and a dove of light overhead.",
-   "look": "Look again at Mary and the apostles beneath the flames. Waiting together in prayer, they received the Spirit as a gift, not a prize they earned. What would you ask him to grow in you?",
-   "license": "Artist died 1614; faithful photo of a 2D work"
-  },
-  {
-   "file": "Clevelandart 1960.117.jpg",
-   "width": 1920,
-   "crop": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "kind": "scene",
-   "artist": "Francisco de Zurbarán",
-   "title": "Christ and the Virgin in the House at Nazareth",
-   "year": "1635",
-   "place": "Cleveland Museum of Art",
-   "alt": "In the house at Nazareth, the boy Jesus sits on a low stool weaving a small crown of thorns, while Mary, her sewing in her lap, rests her cheek on her hand, lost in thought.",
-   "look": "Look again at Mary, her cheek on her hand, keeping these things in her heart while Jesus works beside her. What ordinary thing could you do faithfully today, even if no one sees it?",
-   "license": "Artist died 1664; faithful photo of a 2D work"
-  },
-  {
-   "file": "Brooklyn Museum - Jesus Goes Up Alone onto a Mountain to Pray (Jésus monte seul sur une montagne pour prier) - James Tissot - overall.jpg",
-   "width": 0,
-   "crop": [
-    0,
-    0.02,
-    1,
-    0.4325
-   ],
-   "kind": "stretch",
-   "artist": "James Tissot",
-   "title": "Jesus Goes Up Alone onto a Mountain to Pray",
-   "year": "1886–94",
-   "place": "Brooklyn Museum",
-   "passage": "Mark 6:46",
-   "alt": "Jesus stands alone on a rocky hilltop at night, arms a little open, under a field of stars and a thin crescent moon.",
-   "look": "Look again at Jesus alone on the hilltop beneath the stars. After long days with the crowds, he went up by himself to pray. When could your own quiet time with him begin?",
-   "license": "Artist died 1902; faithful photo of a 2D work"
-  },
-  {
-   "file": "Christ Asleep during the Tempest MET DT2002.jpg",
-   "width": 1920,
-   "crop": [
-    0.08,
-    0.15,
-    0.44,
-    0.477
-   ],
-   "kind": "stretch",
-   "artist": "Eugène Delacroix",
-   "title": "Christ Asleep during the Tempest",
-   "year": "c. 1853",
-   "place": "Metropolitan Museum of Art",
-   "passage": "Mark 4:35–41",
-   "alt": "Jesus lies asleep in the stern of a small boat, his head resting on his arm, while waves break around it and his friends cry out.",
-   "look": "Look again at Jesus asleep in the stern. On the lake he slept on through a storm while his friends panicked. What worry could you hand over before you sleep tonight?",
-   "license": "Artist died 1863; faithful photo of a 2D work"
-  },
-  {
-   "file": "16 Lorenzo Veneziano, Christ Rescuing Peter from Drowning. 1370 Staatliche Museen, Berlin..jpg",
-   "width": 960,
-   "crop": [
-    0.47,
-    0,
-    1,
-    1
-   ],
-   "kind": "stretch",
-   "artist": "Lorenzo Veneziano",
-   "title": "Christ Rescuing Peter from Drowning",
-   "year": "1370",
-   "place": "Staatliche Museen, Berlin",
-   "passage": "Matthew 14:30–31",
-   "alt": "On a gold ground, Christ stands on the waves and reaches out to Peter, who is sinking and stretches up an arm to grip his hand, while the other disciples watch from the boat.",
-   "look": "Look again at Christ’s hand gripping Peter’s. Peter stepped out bravely, then felt afraid and began to sink, and Jesus caught him at once. What would it be to take his hand and begin again?",
-   "license": "Artist died c. 1372; faithful photo of a 2D work"
-  },
-  {
-   "file": "Schottmüller, Frida - Angelico - Pala Fiesole Predella Mitte.jpg",
-   "width": 1920,
-   "crop": [
-    0.4,
-    0,
-    0.98,
-    1
-   ],
-   "kind": "names",
-   "artist": "Fra Angelico",
-   "title": "Christ Glorified in the Court of Heaven",
-   "year": "1423–24",
-   "place": "National Gallery, London",
-   "alt": "Christ stands in light holding a banner with a cross, with rows of haloed saints and angels around him, all turned toward him.",
-   "look": "Look again at the saints gathered around Christ, every face turned toward him. Who has run before you, and what would help you keep your eyes on Jesus today?",
-   "license": "Artist died 1455; early photograph of a 2D work"
-  },
-  {
-   "file": "Albrecht Dürer - Praying Hands, 1508 - Google Art Project.jpg",
-   "width": 1280,
-   "crop": [
-    0,
-    0.12,
-    1,
-    0.635
-   ],
-   "kind": "practice",
-   "artist": "Albrecht Dürer",
-   "title": "Study of Praying Hands",
-   "year": "1508",
-   "place": "Albertina, Vienna",
-   "alt": "A pair of hands pressed together in prayer, drawn in white on blue paper.",
-   "look": "Look again at the hands pressed together, each finger lined up in stillness. What could you place in them today, with thanks, before God?",
-   "license": "Artist died 1528; faithful photo of a 2D work"
-  }
- ],
- "card": {
-  "day": 3,
-  "focus": [
-   0.5,
-   0.62
+  "days": [
+    {
+      "file": "Albrecht Dürer, Saint Jerome in His Study, 1514, NGA 6642.jpg",
+      "width": 1920,
+      "crop": [
+        0.42,
+        0.3,
+        0.92,
+        0.587
+      ],
+      "kind": "names",
+      "artist": "Albrecht Dürer",
+      "title": "Saint Jerome in His Study",
+      "year": "1514",
+      "place": "National Gallery of Art, Washington",
+      "alt": "Saint Jerome writes at his desk in a quiet room, with an hourglass hanging on the wall behind him.",
+      "look": "Look again at the hourglass on the wall behind Jerome, quietly running while he works. What would an honest look at your own days show you today?",
+      "license": "Artist died 1528; faithful photo of a 2D work"
+    },
+    {
+      "file": "Caravaggio-The Conversion on the Way to Damascus.jpg",
+      "width": 1280,
+      "crop": [
+        0.15,
+        0.515,
+        1.0,
+        1.0
+      ],
+      "kind": "stretch",
+      "artist": "Caravaggio",
+      "title": "The Conversion on the Way to Damascus",
+      "year": "1600",
+      "place": "Santa Maria del Popolo, Rome",
+      "passage": "Acts 9:1–19",
+      "alt": "Saul lies on the ground with his arms flung up, blinded by a great light, beneath a startled horse on the road to Damascus.",
+      "look": "Look again at Saul’s open hands raised from the ground. Once Christ’s fierce opponent, he became Paul, who wrote “a new creation.” Who might you become, beginning from who you already are in him?",
+      "license": "Artist died 1610; faithful photo of a 2D work"
+    },
+    {
+      "file": "Pentecostés (El Greco, c. 1600) Prado.jpg",
+      "width": 1920,
+      "crop": [
+        0,
+        0.03,
+        1,
+        0.375
+      ],
+      "kind": "stretch",
+      "artist": "El Greco",
+      "title": "Pentecost",
+      "year": "c. 1600",
+      "place": "Museo del Prado",
+      "passage": "Acts 2",
+      "alt": "Mary and the apostles gaze upward with raised hands, small flames above their heads and a dove of light overhead.",
+      "look": "Look again at Mary and the apostles beneath the flames. Waiting together in prayer, they received the Spirit as a gift, not a prize they earned. What would you ask him to grow in you?",
+      "license": "Artist died 1614; faithful photo of a 2D work"
+    },
+    {
+      "file": "Brooklyn Museum - Jesus Goes Up Alone onto a Mountain to Pray (Jésus monte seul sur une montagne pour prier) - James Tissot - overall.jpg",
+      "width": 0,
+      "crop": [
+        0,
+        0.02,
+        1,
+        0.4325
+      ],
+      "kind": "stretch",
+      "artist": "James Tissot",
+      "title": "Jesus Goes Up Alone onto a Mountain to Pray",
+      "year": "1886–94",
+      "place": "Brooklyn Museum",
+      "passage": "Mark 6:46",
+      "alt": "Jesus stands alone on a rocky hilltop at night, arms a little open, under a field of stars and a thin crescent moon.",
+      "look": "Look again at Jesus alone on the hilltop beneath the stars. After long days with the crowds, he went up by himself to pray. When could your own quiet time with him begin?",
+      "license": "Artist died 1902; faithful photo of a 2D work"
+    },
+    {
+      "file": "Jean-Baptiste Siméon Chardin 003.jpg",
+      "width": 1280,
+      "crop": [
+        0,
+        0.22,
+        1,
+        0.8
+      ],
+      "kind": "practice",
+      "artist": "Jean-Baptiste-Siméon Chardin",
+      "title": "Le Bénédicité (Saying Grace)",
+      "year": "c. 1740",
+      "place": "",
+      "alt": "A mother sets plates on a white-clothed table while an older girl sits at it and a small child on a low chair joins hands to say grace.",
+      "look": "Look again at the small child with joined hands, saying grace while the meal waits. What would it mean to give thanks before you eat, and to stop at enough?",
+      "license": "Artist died 1779; faithful photo of a 2D work"
+    },
+    {
+      "file": "Christ Asleep during the Tempest MET DT2002.jpg",
+      "width": 1920,
+      "crop": [
+        0.08,
+        0.15,
+        0.44,
+        0.477
+      ],
+      "kind": "stretch",
+      "artist": "Eugène Delacroix",
+      "title": "Christ Asleep during the Tempest",
+      "year": "c. 1853",
+      "place": "Metropolitan Museum of Art",
+      "passage": "Mark 4:35–41",
+      "alt": "Jesus lies asleep in the stern of a small boat, his head resting on his arm, while waves break around it and his friends cry out.",
+      "look": "Look again at Jesus asleep in the stern. On the lake he slept on through a storm while his friends panicked. What worry could you hand over before you sleep tonight?",
+      "license": "Artist died 1863; faithful photo of a 2D work"
+    },
+    {
+      "file": "Saints Peter and John Healing the Lame Man MET DP340180.jpg",
+      "width": 1280,
+      "crop": [
+        0.26,
+        0.27,
+        0.62,
+        0.627
+      ],
+      "kind": "stretch",
+      "artist": "Nicolas Poussin",
+      "title": "Saints Peter and John Healing the Lame Man",
+      "year": "1655",
+      "place": "Metropolitan Museum of Art",
+      "passage": "Acts 3:1–10",
+      "alt": "On temple steps, Peter in an orange cloak and John beside him reach toward a crippled man sitting on the ground, who stretches up a hand to them.",
+      "look": "Look again at Peter’s hand reaching to the man on the steps. Healed, he went in walking, leaping and praising God. How could you care for your body today so it gives him glory?",
+      "license": "Artist died 1665; faithful photo of a 2D work (Commons: CC0)"
+    },
+    {
+      "file": "16 Lorenzo Veneziano, Christ Rescuing Peter from Drowning. 1370 Staatliche Museen, Berlin..jpg",
+      "width": 960,
+      "crop": [
+        0.47,
+        0,
+        1,
+        1
+      ],
+      "kind": "stretch",
+      "artist": "Lorenzo Veneziano",
+      "title": "Christ Rescuing Peter from Drowning",
+      "year": "1370",
+      "place": "Staatliche Museen, Berlin",
+      "passage": "Matthew 14:30–31",
+      "alt": "On a gold ground, Christ stands on the waves and reaches out to Peter, who is sinking and stretches up an arm to grip his hand, while the other disciples watch from the boat.",
+      "look": "Look again at Christ’s hand gripping Peter’s. Peter stepped out bravely, then felt afraid and began to sink, and Jesus caught him at once. What would it be to take his hand and begin again?",
+      "license": "Artist died c. 1372; faithful photo of a 2D work"
+    },
+    {
+      "file": "Albrecht Dürer - Praying Hands, 1508 - Google Art Project.jpg",
+      "width": 1280,
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.635
+      ],
+      "kind": "practice",
+      "artist": "Albrecht Dürer",
+      "title": "Study of Praying Hands",
+      "year": "1508",
+      "place": "Albertina, Vienna",
+      "alt": "A pair of hands pressed together in prayer, drawn in white on blue paper.",
+      "look": "Look again at the hands pressed together, each finger lined up in stillness. What could you place in them today, with thanks, before God?",
+      "license": "Artist died 1528; faithful photo of a 2D work"
+    }
   ],
-  "zoom": 1
- }
+  "card": {
+    "day": 3,
+    "focus": [
+      0.5,
+      0.62
+    ],
+    "zoom": 1
+  }
 }
