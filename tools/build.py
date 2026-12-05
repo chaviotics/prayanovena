@@ -1112,11 +1112,10 @@ def not_found(mode="site"):
     t = read(os.path.join(ROOT, "templates", "404.html"))
     up = "/" if mode == "site" else SITE_URL + "/"
     head = "\n".join([
-        '<meta name="robots" content="noindex">',
         '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="manifest" href="/manifest.webmanifest">',
-    ]) if mode == "site" else '<meta name="robots" content="noindex">'
+    ]) if mode == "site" else ""
     chips = "".join('<li><a href="%sindex.html?q=%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</a></li>'
                     % (up, quote(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
     data, preview = "null", ""
@@ -1127,7 +1126,7 @@ def not_found(mode="site"):
                 with open(os.path.join(ROOT, "site", n["pic"]), "rb") as f:
                     n["pic"] = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
         data = json.dumps(nov, ensure_ascii=False)
-        tries = ["grieveing", "iloveyoulord", "money", "relief-from", "finding-a-jbo"]
+        tries = ["grieveing", "iloveyoulord", "healng", "relief-from", "finding-a-jbo"]
         preview = ('<p style="max-width:520px;margin:0 auto 40px;padding:0 20px;text-align:center;font-size:15px;color:var(--muted)">'
                    'Preview only: try an address. %s</p>\n<script>addEventListener("hashchange", function(){ location.reload(); });</script>'
                    % " · ".join('<a href="#%s">/%s</a>' % (x, x) for x in tries))
