@@ -185,7 +185,23 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .isheet .is-done{display:block;width:100%;min-height:48px;margin:18px 0 0;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
 @media (min-width:601px){dialog.isheet{margin:auto;border-radius:20px;padding-bottom:18px}}
 @media (prefers-reduced-motion:reduce){dialog.isheet[open]{animation:none}}
-@media print{.foot-acts,.fs-note,.inst-offer,dialog.isheet{display:none}}
+/* the bar at the bottom of phone pages (templates/install.js says when): docked edge to edge like the phone's own banners,
+   X first and Add last (the order iPhone app banners use), so nothing peeks out under it */
+.ibar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(14px,calc((100% - 560px) / 2)) calc(8px + env(safe-area-inset-bottom)) max(4px,calc((100% - 580px) / 2));border-top:1px solid var(--rule);background:var(--sheet);color:var(--ink);box-shadow:0 -6px 18px rgb(0 0 0 / .08);animation:ibUp .3s cubic-bezier(.2,.8,.2,1)}
+.ibar[hidden],.ibar-space[hidden]{display:none}
+.ibar.out{transform:translateY(100%);transition:transform .25s ease-in}
+@keyframes ibUp{from{transform:translateY(100%)}to{transform:none}}
+.ibar img{flex:none;width:40px;height:40px;border-radius:22%;box-shadow:0 0 0 1px var(--rule)}
+.ib-txt{flex:1;min-width:0;margin:0;line-height:1.25}
+.ib-t{display:block;font-weight:600;font-size:calc(16px * min(var(--scale),1.15))}
+.ib-s{display:block;margin-top:2px;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15))}
+.ibar .inst-btn{flex:none;padding:8px 20px}
+@media (max-width:359px){.ib-s{display:none}}
+.ib-x{flex:none;display:grid;place-items:center;width:40px;height:44px;margin-right:-4px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.ib-x:hover{color:var(--ink)}
+.ib-x svg{width:16px;height:16px;fill:currentColor}
+@media (prefers-reduced-motion:reduce){.ibar{animation:none}.ibar.out{transition:none}}
+@media print{.foot-acts,.fs-note,.inst-offer,dialog.isheet,.ibar,.ibar-space{display:none}}
 """
 
 
@@ -228,7 +244,7 @@ INSTALL_OFFER = ('<div class="inst-offer" id="instOffer" data-inst="offer" hidde
                  '<p class="io-s" data-inst-sub>Tomorrow’s prayer will be one tap away, even without signal.</p>'
                  '<div class="io-btns"><button class="inst-btn" type="button" data-install><span data-inst-label>Add to home screen</span></button>'
                  '<button class="io-later" type="button" id="instLater">Not now</button></div></div></div>')
-INSTALL_ICONS = ["export", "plus-square", "dots-three", "dots-three-vertical", "list", "arrow-square-out"]   # the guide's step icons (add to every page's sprite)
+INSTALL_ICONS = ["export", "plus-square", "dots-three", "dots-three-vertical", "list", "arrow-square-out", "x"]   # the guide's step icons and the bar's X (add to every page's sprite)
 
 
 def install_kit(up):
@@ -242,7 +258,15 @@ def install_kit(up):
             '  <a class="inst-btn is-open" id="instOpen" hidden><svg aria-hidden="true" focusable="false"><use href="#i-arrow-square-out"/></svg>Open in Chrome</a>\n'
             '  <p class="is-note" id="instNote" hidden></p>\n'
             '  <button class="is-done" type="button" id="instDone">Got it</button>\n'
-            '</dialog>\n<script>\n%s</script>') % (up, read(os.path.join(ROOT, "templates", "install.js")))
+            '</dialog>\n'
+            # the bar at the bottom of phone pages, from the second visit (when and where: templates/install.js)
+            '<div class="ibar-space" id="ibarSpace" hidden></div>\n'
+            '<aside class="ibar" id="ibar" aria-label="Add to home screen" hidden>'
+            '<button class="ib-x" type="button" id="ibarX" aria-label="Not now"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>'
+            '<img src="%sicon-192.png" alt="" width="40" height="40">'
+            '<p class="ib-txt"><span class="ib-t">Pray a Novena, one tap away</span><span class="ib-s">Add it to your home screen.</span></p>'
+            '<button class="inst-btn" type="button" data-install>Add</button></aside>\n'
+            '<script>\n%s</script>') % (up, up, read(os.path.join(ROOT, "templates", "install.js")))
 
 
 def read(p):
