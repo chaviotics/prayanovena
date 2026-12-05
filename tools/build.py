@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
 ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
 BASE_ICONS = ["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
-              "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
+              "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out", "users"]   # the share sheet (users: the "Pray it with them" note)
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
 MARIAN_MEMORARE = PRAYERS["memorare"]
@@ -659,7 +659,8 @@ def print_link(n, mode):
 
 def share(n):
     """what the Share button sends: the novena's public link (never the page's own address, so no day, intention
-    or progress can ride along), its title and a short message"""
+    or progress can ride along), its title and a short message. The one exception is opt-in: the share sheet's
+    "Pray it with them" switch adds ?start=<Day 1> and its own message (templates/novena.html)"""
     return {"url": "%s/%s/" % (SITE_URL, n["slug"]), "title": n["title"],
             "text": "Sharing this novena with you: %s. 9 days of prayer, one day at a time." % n["title"]}
 

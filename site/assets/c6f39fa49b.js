@@ -85,6 +85,21 @@
   function suggested(){ var f = facts(); return f.todayCount && f.lastDay ? f.lastDay : (f.next || 9); }
   function fmt(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); }catch(e){ return iso; } }
   function fmtShort(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric"}); }catch(e){ return iso; } }
+  /* "Pray it with them" (Dec 2026): a link from the share sheet may carry the sender's Day 1 as ?start=YYYY-MM-DD, and
+     nothing else. Until this phone prays Day 1, the today card says when they begin and offers that date. A date over
+     2 weeks old, more than a year ahead or broken is ignored, and so is any date on a dated novena (Christmas) */
+  var INVITE = (function(){
+    var m = /[?&]start=(\d{4})-(\d\d)-(\d\d)(?:&|$)/.exec(location.search); if (!m || ENDS_ON) return null;
+    var d = new Date(+m[1], m[2] - 1, +m[3]), iso = m[1] + "-" + m[2] + "-" + m[3];
+    if (d.getMonth() !== m[2] - 1 || d.getDate() !== +m[3]) return null;
+    var g = daysBetween(iso, todayISO());
+    return g <= 14 && g >= -366 ? iso : null;
+  })();
+  function dropInvite(){
+    if (!INVITE) return; INVITE = null;
+    var q = location.search.replace(/([?&])start=[^&]*&?/, "$1").replace(/[?&]$/, "");
+    try{ history.replaceState(null, "", location.pathname + q + location.hash); }catch(e){}
+  }
 
   var sel = suggested();
   var m = /^#day-([1-9])$/.exec(location.hash);
@@ -143,6 +158,8 @@
     if (unarm){ clearTimeout(unarm); unarm = null; }
     var d = DAYS[sel-1], done = isDone(sel), f = facts(), n = f.now, count = f.count, st, plan = "", alt = "";
     var prayedToday = done && state.on[sel] === f.today;
+    if (INVITE && (count || state.start === INVITE)) dropInvite();   /* begun, or joined them: the page is back to normal */
+    var inv = INVITE, ahead = inv && inv > f.today, mine = inv && f.future;   /* mine: they planned their own later start, which keeps its lines */
     $("tNum").firstChild.nodeValue = sel;
     $("tTitle").textContent = d.title;
     $("dCap").innerHTML = "<b>DAY " + sel + "</b> · " + esc(d.title) + (done ? " · prayed" : (sel === n ? " · today" : ""));
@@ -150,6 +167,7 @@
     else if (prayedToday) st = f.next ? "Today’s prayer is done. Come back tomorrow for Day " + f.next + "." : "Today’s prayer is done.";
     else if (sel !== f.next) st = done ? (state.on[sel] ? "Prayed on " + fmt(state.on[sel]) + ". " : "Prayed. ") + "Your next day is Day " + f.next + "."
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
+    else if (inv && !mine) st = ahead ? "Begin together on " + fmt(inv) + ", or start on your own day." : "Begin with Day 1 today.";
     else if (f.future) st = "Your novena begins on " + fmt(state.start) + ". You can also begin early.";
     else if (!count && !state.start) st = NV.START_HINT;
     else if (!count && state.start < f.today) st = "You planned to begin on " + fmt(state.start) + ". Begin with Day 1 today.";
@@ -163,6 +181,17 @@
       if (f.future) plan = "Day 9 falls on " + fmt(f.finish) + ".";
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
       else plan = "Ends " + fmt(f.finish) + ".";
+    }
+    if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
+      var fin = addDays(f.today, 8), lag = daysBetween(addDays(inv, 8), fin);
+      plan = ahead ? "" : "Ends " + fmt(fin) + (lag ? ", " + lag + (lag === 1 ? " day" : " days") + " after them." : ", the same day as them.");
+    }
+    $("invite").hidden = !inv;
+    if (inv){
+      $("inviteText").innerHTML = "Someone shared this to pray it with you. " + (ahead ? "<b>Day 1 is " + esc(fmt(inv)) + "</b>, and Day 9 is " + esc(fmt(addDays(inv, 8))) + "."
+        : inv === f.today ? "<b>They begin today.</b>" : daysBetween(inv, f.today) < 9 ? "<b>They\u2019re on Day " + (daysBetween(inv, f.today) + 1) + ".</b> Joining a little later is fine."
+        : "<b>They began on " + esc(fmt(inv)) + ".</b> Joining later is fine.");
+      $("inviteJoin").hidden = !ahead; $("inviteJoinText").innerHTML = "Begin with them <span class=\"nw\">on " + esc(fmtShort(inv)) + "</span>";
     }
     $("tStatus").textContent = st;
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
@@ -281,7 +310,12 @@
   $("startDate").addEventListener("change", function(e){
     var v = e.target.value, t = todayISO();
     if (!v || v < t || v > addDays(t, 366)) return;
-    state.start = v; save(state); sel = suggested(); render();
+    state.start = v; dropInvite(); save(state); sel = suggested(); render();
+  });
+  $("inviteJoin").addEventListener("click", function(){
+    if (!INVITE) return;
+    state.start = INVITE; dropInvite(); picking = false; save(state); sel = suggested(); render();
+    toast("You\u2019ll begin together on " + fmt(state.start) + ".", 3200); $("pickStart").focus();
   });
   $("startDate").addEventListener("blur", function(){ if (picking && state.start){ picking = false; render();
     setTimeout(function(){ var a = document.activeElement; if (!a || a === document.body) $("pickStart").focus(); }, 0); } });
@@ -339,26 +373,53 @@
       if (!ok) throw new Error("copy failed");
     });
   }
-  function copyLink(){
-    copyText(SHARE.url).then(function(){ toast("Link copied. Paste it in a message to share."); },
-      function(){ toast("Copy this link: " + SHARE.url.replace(/^https:\/\//, ""), 6000); });
+  function copyLink(u){
+    u = u || SHARE.url;
+    copyText(u).then(function(){ toast("Link copied. Paste it in a message to share."); },
+      function(){ toast("Copy this link: " + u.replace(/^https:\/\//, ""), 6000); });
   }
   var touch = !!window.matchMedia && matchMedia("(pointer: coarse)").matches;
   /* our own share sheet on every phone (Chav, Nov 2026): the apps people use most, then the phone's own menu under "More apps".
      Plain links to each app's own share address; nothing loads until a person taps one */
   var ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua);
   var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|; wv\)/i.test(ua);
-  var sh = $("shareSheet"), shOpener = null, shTimer = null, enc = encodeURIComponent, msg = SHARE.text + " " + SHARE.url;
-  var APPS = {
-    messenger: {name: "Messenger", href: "fb-messenger://share/?link=" + enc(SHARE.url), app: true},
-    whatsapp: {href: "https://wa.me/?text=" + enc(msg)},
-    viber: {name: "Viber", href: "viber://forward?text=" + enc(msg), app: true},
-    telegram: {href: "https://t.me/share/url?url=" + enc(SHARE.url) + "&text=" + enc(SHARE.text)},
-    facebook: {href: "https://www.facebook.com/sharer/sharer.php?u=" + enc(SHARE.url)},
-    email: {name: "your email app", href: "mailto:?subject=" + enc(SHARE.title) + "&body=" + enc(msg), app: true},
-    sms: {name: "your messages app", href: (ios ? "sms:&body=" : "sms:?body=") + enc(msg), app: true}
-  };
-  [].forEach.call(sh.querySelectorAll("a[data-app]"), function(a){ a.href = APPS[a.getAttribute("data-app")].href; });
+  var sh = $("shareSheet"), shOpener = null, shTimer = null, enc = encodeURIComponent;
+  var cur = {url: SHARE.url, text: SHARE.text};   /* what the sheet sends: the plain link, or with "Pray it with them" on, the link and one date */
+  var APPS = {messenger: {name: "Messenger", app: true}, whatsapp: {}, viber: {name: "Viber", app: true}, telegram: {}, facebook: {},
+              email: {name: "your email app", app: true}, sms: {name: "your messages app", app: true}};
+  function paintApps(){
+    var u = cur.url, t = cur.text, msg = t + " " + u, href = {
+      messenger: "fb-messenger://share/?link=" + enc(u),   /* Messenger and Facebook send the link alone, so the date rides in the link */
+      whatsapp: "https://wa.me/?text=" + enc(msg),
+      viber: "viber://forward?text=" + enc(msg),
+      telegram: "https://t.me/share/url?url=" + enc(u) + "&text=" + enc(t),
+      facebook: "https://www.facebook.com/sharer/sharer.php?u=" + enc(u),
+      email: "mailto:?subject=" + enc(SHARE.title) + "&body=" + enc(msg),
+      sms: (ios ? "sms:&body=" : "sms:?body=") + enc(msg)
+    };
+    [].forEach.call(sh.querySelectorAll("a[data-app]"), function(a){ a.href = href[a.getAttribute("data-app")]; });
+  }
+  paintApps();
+  /* "Pray it with them": off each time the sheet opens. The link carries the day this phone's novena lines up with
+     (its Day 1 at today's pace, a planned Day 1, or today), so the other phone can begin beside it. Hidden when it
+     can't help: all 9 prayed, or a dated novena, where everyone already shares the same days */
+  var withBtn = $("shWith");
+  function inviteDate(){
+    var f = facts(), t = f.today;
+    if (ENDS_ON || f.count === 9) return null;
+    return f.count ? addDays(t, (f.todayCount ? 1 : 0) - f.count) : (state.start && state.start > t ? state.start : t);   /* begun: the Day 1 that today's day lines up with */
+  }
+  function paintWith(){
+    var on = withBtn.getAttribute("aria-checked") === "true", d = inviteDate(), t = todayISO(), n = d ? daysBetween(d, t) + 1 : 0;
+    withBtn.hidden = !d;
+    if (!d){ on = false; withBtn.setAttribute("aria-checked", "false"); }
+    else $("shWithSub").textContent = d > t ? "Their Day 1 will be " + fmt(d) + ", like yours." : n > 1 ? "They\u2019ll see you\u2019re on Day " + n + "." : "Day 1 for you both: today, " + fmt(t) + ".";
+    cur = !on ? {url: SHARE.url, text: SHARE.text} : {url: SHARE.url + "?start=" + d,
+      text: (d > t ? "Let\u2019s pray this novena together, starting " + fmt(d) + ": " : n > 1 ? "I\u2019m on Day " + n + " of this novena. Pray it with me: " : "Let\u2019s pray this novena together, starting today: ")
+            + SHARE.title + ". 9 days of prayer, one day at a time."};
+    paintApps();
+  }
+  withBtn.addEventListener("click", function(){ withBtn.setAttribute("aria-checked", String(withBtn.getAttribute("aria-checked") !== "true")); paintWith(); });
   /* one wide row under the apps: the phone's own share menu where the page may open it; in Messenger's and Facebook's
      browsers on Android (no navigator.share) a link to Chrome instead, which Messenger lets through (tested Nov 2026) */
   if (navigator.share) $("shMore").hidden = false;
@@ -371,8 +432,9 @@
   }
   $("shMore").addEventListener("click", function(){
     sh.close();
-    navigator.share({title: SHARE.title, text: SHARE.text, url: SHARE.url})
-      .catch(function(e){ if (!e || e.name !== "AbortError") copyLink(); });
+    var c = cur;
+    navigator.share({title: SHARE.title, text: c.text, url: c.url})
+      .catch(function(e){ if (!e || e.name !== "AbortError") copyLink(c.url); });
   });
   function leftPage(){ clearTimeout(shTimer); }
   document.addEventListener("visibilitychange", function(){ if (document.hidden) leftPage(); });
@@ -382,10 +444,10 @@
     if (e.target === sh) return sh.close();
     var t = e.target.closest("[data-app]"); if (!t) return;
     var key = t.getAttribute("data-app"), app = APPS[key];
-    if (key === "copy"){ sh.close(); return copyLink(); }
+    if (key === "copy"){ sh.close(); return copyLink(cur.url); }
     /* an app link opens the app; if it can't (app missing, or the in-app browser won't hand it over), the link is already copied */
     if (app.app){
-      copyText(SHARE.url).then(function(){
+      copyText(cur.url).then(function(){
         clearTimeout(shTimer);
         shTimer = setTimeout(function(){ toast("Link copied. If " + app.name + " didn\u2019t open, paste it in a chat.", 5000); }, 1600);
       }, function(){});
@@ -394,7 +456,7 @@
   });
   $("shCancel").addEventListener("click", function(){ sh.close(); });
   sh.addEventListener("close", function(){ if (shOpener) shOpener.focus(); });
-  function openSheet(b){ shOpener = b; sh.showModal(); }
+  function openSheet(b){ shOpener = b; withBtn.setAttribute("aria-checked", "false"); paintWith(); sh.showModal(); }
   $("clShare").addEventListener("click", function(){ var o = clOpener || $("markBtn"); cl.close(); if (touch && sh.showModal) openSheet(o); else copyLink(); });
   [].forEach.call(document.querySelectorAll("[data-share]"), function(b){
     b.addEventListener("click", function(){ if (touch && sh.showModal) openSheet(b); else copyLink(); });
