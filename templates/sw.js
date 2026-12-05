@@ -21,27 +21,35 @@ function pageKey(u){
   else if (!/\.[a-z0-9]+$/i.test(p)) p += "/index.html";
   return u.origin + p;
 }
-/* save every listed file this cache doesn't hold yet; a file that fails is skipped, not fatal,
-   and is tried again the next time a page opens (see topUp), so one bad connection never throws the whole save away */
-function fill(c){
+/* pages and the shared styles and scripts they load must all be saved, or the install fails and the phone keeps its
+   previous complete copy (a page without its assets/ file would open bare offline). Everything else (pictures, fonts,
+   icons) is best effort: skipped when it fails, and filled in the next time a page opens (topUp). */
+function needed(p){ return /(^|\/)index\.html$/.test(p) || /^assets\//.test(p); }
+/* content-named files (img/, assets/) never change under the same name: reuse a copy from an older cache first */
+function named(p){ return /^(img|assets)\//.test(p); }
+function fill(c, strict){
   return c.keys().then(function(ks){
     var have = {};
     ks.forEach(function(k){ have[k.url] = true; });
     return Promise.all(FILES.map(function(p){
       var u = url(p);
       if (have[u]) return null;
-      return fetch(u, {cache: "no-cache"}).then(function(r){
-        if (!r.ok) return null;
-        return clean(r).then(function(cr){ return c.put(u, cr); });
-      }).catch(function(){ return null; });
+      var old = named(p) ? caches.match(u) : Promise.resolve(null);
+      return old.then(function(m){
+        if (m) return c.put(u, m);
+        return fetch(u, {cache: "no-cache"}).then(function(r){
+          if (!r.ok) throw new Error(p + " " + r.status);
+          return clean(r).then(function(cr){ return c.put(u, cr); });
+        });
+      }).catch(function(err){ if (strict && needed(p)) throw err; return null; });
     }));
   });
 }
 var toppedUp = false;
-function topUp(){ if (toppedUp) return Promise.resolve(); toppedUp = true; return caches.open(CACHE).then(fill); }
+function topUp(){ if (toppedUp) return Promise.resolve(); toppedUp = true; return caches.open(CACHE).then(function(c){ return fill(c, false); }); }
 
 self.addEventListener("install", function(e){
-  e.waitUntil(caches.open(CACHE).then(fill).then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function(c){ return fill(c, true); }).then(function(){ return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function(e){
