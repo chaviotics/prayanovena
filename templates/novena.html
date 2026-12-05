@@ -284,6 +284,56 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 }
 @keyframes light{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
 @keyframes rays{0%{opacity:0}100%{opacity:1}}
+/* after all 9 days: the ring of 9 around the candle, "See the closing blessing again" and a short "What now?" list */
+.after{margin:20px 0 0;text-align:center}
+.after[hidden]{display:none}
+.after .ringmark{display:block;width:64px;height:64px;margin:0 auto}
+.after .donenote{margin-top:6px}
+.tlink{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px;display:inline-flex;align-items:center}
+.after-h{margin:22px 0 2px;text-align:left;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(24px * min(var(--scale),1.15));line-height:1.2}
+ul.next{list-style:none;margin:0;padding:0;text-align:left}
+ul.next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+ul.next li:last-child{border-bottom:0}
+ul.next li>.i{flex:none;width:24px;height:24px;margin-top:2px;color:var(--gold)}
+ul.next b{font-weight:600;font-size:calc(18px * var(--scale))}
+ul.next p{margin:2px 0 0;font-size:calc(17px * var(--scale));line-height:1.45}
+ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+ul.next .next-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+ul.next .next-acts .inst-btn{white-space:normal}
+/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the closing blessing again") */
+dialog.closing{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
+.cl-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cl-x .i{width:22px;height:22px}
+.cl-in{max-width:440px;margin:0 auto;padding:calc(44px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center}
+.cl-in .ringmark{display:block;width:104px;height:104px;margin:0 auto}
+.cl-kick{margin:14px 0 0;color:var(--gold-text);font-weight:600;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.12em;text-transform:uppercase}
+.closing h2{margin:6px 0 0;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(34px * min(var(--scale),1.15));line-height:1.1;outline:none}
+.cl-thanks{margin:4px 0 0;font-family:var(--italic);font-style:italic;color:var(--muted);font-size:calc(20px * var(--scale))}
+.cl-intent{margin:16px 0 0;background:var(--wash);border-radius:12px;padding:10px 14px 12px}
+.cl-intent[hidden]{display:none}
+.cl-lbl{margin:0;color:var(--gold-text);font-weight:600;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.1em;text-transform:uppercase}
+#clIntentText{margin:2px 0 0;font-family:var(--italic);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.cl-trust{margin:14px 0 0;font-size:calc(17.5px * var(--scale));line-height:1.45}
+.cl-rule{width:48px;height:1px;background:var(--gold);margin:16px auto 14px}
+.cl-bless{margin:0;font-family:var(--italic);font-style:italic;font-size:calc(17.5px * var(--scale));line-height:1.45}
+.cl-bless .ln{display:block;text-wrap:balance}
+.cl-ref{margin:6px 0 0;color:var(--muted);font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.08em;text-transform:uppercase}
+.cl-amen{display:block;width:100%;margin:20px 0 0;min-height:52px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(19px * min(var(--scale),1.15));cursor:pointer}
+.cl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin:6px 0 0}
+.cl-links .tlink{font-weight:500;font-size:calc(15.5px * min(var(--scale),1.15))}
+@media (min-width:601px){dialog.closing{margin:auto;width:min(520px,92vw);height:auto;max-height:92vh;border-radius:20px;box-shadow:0 20px 50px rgb(0 0 0 / .25)}.cl-x{top:8px}.cl-in{padding:40px 32px 24px}}
+dialog.closing .seg{stroke-dasharray:12 30;stroke-dashoffset:12.5}
+dialog.closing .flame{transform-origin:32px 24px;opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  dialog.closing[open] .seg{animation:draw .4s ease-out forwards}
+  dialog.closing[open] .flame{animation:lightc 1s ease-out 1.75s both}
+  dialog.closing[open] .cl-rise{animation:rise .6s ease-out 1.9s both}
+}
+@media (prefers-reduced-motion:reduce){dialog.closing .seg{stroke-dashoffset:0}dialog.closing .flame{opacity:1}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes lightc{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
 .saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
 .saint .also .i{font-size:16px;margin-left:6px;vertical-align:-2px}
@@ -508,7 +558,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -670,6 +720,19 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
         <span class="litmark" id="litMark" hidden>{{CANDLE}}</span>
         <p class="donenote" id="doneNote" hidden></p>
         {{INSTALL_OFFER}}
+        <div class="after" id="after" hidden>
+          {{RING}}
+          <p class="donenote" id="afterNote">All 9 days prayed. Thanks be to God.</p>
+          <button class="tlink" type="button" id="seeBless">See the closing blessing again</button>
+          <h3 class="after-h">What now?</h3>
+          <ul class="next">
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, in a few simple words each day.</p></div></li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-church"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass, or ask your parish to offer a Mass for it.</p></div></li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg><div><b>Give thanks</b><p>When you see his hand at work, big or small, thank him.{{THANKS_LINK}}</p></div></li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
+              <p class="next-acts"><button class="inst-btn" type="button" id="againBtn">Begin a new round</button><a class="inst-btn" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
+          </ul>
+        </div>
         <div class="daynav">
           <button type="button" id="prevBtn"><span aria-hidden="true">‹ </span>Day 0</button>
           <button type="button" id="nextBtn">Day 2<span aria-hidden="true"> ›</span></button>
@@ -736,6 +799,24 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   <a class="sh-open" id="shOpen" hidden><svg aria-hidden="true" focusable="false"><use href="#i-arrow-square-out"/></svg><span><b>Open in Chrome</b><small>to share with any app on your phone</small></span></a>
   <p class="sh-note" id="shNote" hidden></p>
   <button class="sh-cancel" type="button" id="shCancel">Cancel</button>
+</dialog>
+<dialog class="closing" id="closing" aria-labelledby="clHead">
+  <button class="cl-x" type="button" id="clX" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+  <div class="cl-in">
+    {{RING}}
+    <div class="cl-rise">
+      <p class="cl-kick">{{BAR_TITLE}}</p>
+      <h2 id="clHead" tabindex="-1">You prayed all 9 days</h2>
+      <p class="cl-thanks">Thanks be to God.</p>
+      <div class="cl-intent" id="clIntent" hidden><p class="cl-lbl">Your intention</p><p id="clIntentText"></p></div>
+      <p class="cl-trust">God heard every day of your prayer. Trust him with the answer, in his time and in his way.</p>
+      <div class="cl-rule" aria-hidden="true"></div>
+      <p class="cl-bless">{{BLESS_TEXT}}</p>
+      <p class="cl-ref">{{BLESS_REF}}</p>
+      <button class="cl-amen" type="button" id="clAmen">Amen</button>
+      <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button><a class="tlink" href="{{LIBRARY_HREF}}">Find another novena</a></p>
+    </div>
+  </div>
 </dialog>
 {{ART_VIEWER}}
 <script>
@@ -953,9 +1034,11 @@ var NV = {
     $("resetAll").hidden = !count;
     if (!armT) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (done && count === 9) msg = "All 9 days prayed. Thanks be to God.";
-    else if (prayedToday && f.next) msg = "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = "Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
+    $("after").hidden = count < 9;
+    if (count === 9) $("afterNote").textContent = f.first && f.last ? "All 9 days prayed, " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ". Thanks be to God." : "All 9 days prayed. Thanks be to God.";
+    if (!armT) $("againBtn").textContent = "Begin a new round";
     /* the "Add to home screen" offer rides with "Come back tomorrow" (templates/install.js decides if this browser can add it) */
     var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
     chips.forEach(function(c){
@@ -1013,8 +1096,21 @@ var NV = {
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    toast(state.done.length === 9 ? "All 9 days prayed. Thanks be to God." : "Day " + sel + " prayed. God bless you.");
+    if (state.done.length === 9) openClosing($("markBtn")); else toast("Day " + sel + " prayed. God bless you.");
   });
+  /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
+  var cl = $("closing"), clOpener = null;
+  function openClosing(from){
+    var v = ($("intention").value || "").trim();
+    $("clIntent").hidden = !v; $("clIntentText").textContent = v;
+    clOpener = from;
+    if (!cl.showModal){ toast("All 9 days prayed. Thanks be to God."); return; }
+    cl.showModal(); cl.scrollTop = 0; try{ $("clHead").focus({preventScroll: true}); }catch(e){}
+  }
+  $("clX").addEventListener("click", function(){ cl.close(); });
+  $("clAmen").addEventListener("click", function(){ cl.close(); });
+  cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
+  $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
   $("startDate").addEventListener("change", function(e){
     var v = e.target.value, t = todayISO();
@@ -1036,12 +1132,14 @@ var NV = {
     clearTimeout(armR); armR = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
-  $("resetAll").addEventListener("click", function(){
-    var r = $("resetAll");
+  function clearAll(r){
     if (!armT){ r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; render(); }, 3500); return; }
     clearTimeout(armT); armT = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Progress cleared. Your intention is kept.");
-  });
+    if (r.id === "againBtn") goPrayer(false);   /* the button left with the list, so go to Day 1's prayer */
+  }
+  $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
+  $("againBtn").addEventListener("click", function(){ clearAll($("againBtn")); });
   var it = $("intention"); it.value = state.intention || "";
   it.addEventListener("input", function(){ state.intention = it.value; save(state); fitIntent(); });
   /* size the intention box to the taller of its placeholder and its text, so the placeholder is never cut off
@@ -1130,6 +1228,7 @@ var NV = {
   $("shCancel").addEventListener("click", function(){ sh.close(); });
   sh.addEventListener("close", function(){ if (shOpener) shOpener.focus(); });
   function openSheet(b){ shOpener = b; sh.showModal(); }
+  $("clShare").addEventListener("click", function(){ clOpener = $("markBtn"); cl.close(); if (touch && sh.showModal) openSheet($("markBtn")); else copyLink(); });
   [].forEach.call(document.querySelectorAll("[data-share]"), function(b){
     b.addEventListener("click", function(){ if (touch && sh.showModal) openSheet(b); else copyLink(); });
   });

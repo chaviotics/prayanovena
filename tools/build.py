@@ -45,6 +45,9 @@ CATEGORIES = [
     ("departed", "The departed"),
     ("seasons", "Seasons & feasts"),
 ]
+# the blessing on the closing screen after Day 9 (Chav, Dec 5 2026), on every novena page. RSV-CE word for word, the same
+# text check_verses.py passed in the unrequited-love novena (Day 9); " / " starts a new line as in a day's verse
+CLOSING_BLESSING = {"ref": "Numbers 6:24–26", "text": "The LORD bless you and keep you: / The LORD make his face to shine upon you, and be gracious to you: / The LORD lift up his countenance upon you, and give you peace."}
 START_HINT = "Begin on any day. Each day takes about 10 minutes."  # hero line before Day 1; "startHint" in novena.json overrides it
 CHIPS_MIN = 4    # show the filter chips once this many novenas are published
 # The search box's hint shows these one after another ("Try \u201cboard exam\u201d"), once, then rests on the plain hint;
@@ -92,6 +95,21 @@ def candle(cls="candle"):
             '<path style="stroke:var(--wine)" stroke-width="2.4" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="2.6" x="25" y="27.5" width="14" height="25" rx="2"/>'
             '<path style="stroke:var(--wine)" stroke-width="2.6" d="M18 56.5h28"/></svg>' % cls)
 
+
+# the 9 arcs of the app icon's ring (site/favicon.svg), clockwise from the top
+RING_ARCS = ["M35.05 7.19A25 25 0 0 1 45.62 11.03", "M50.28 14.95A25 25 0 0 1 55.91 24.69", "M56.97 30.69A25 25 0 0 1 55.01 41.77",
+             "M51.97 47.05A25 25 0 0 1 43.35 54.28", "M37.62 56.36A25 25 0 0 1 26.38 56.36", "M20.65 54.28A25 25 0 0 1 12.03 47.05",
+             "M8.99 41.77A25 25 0 0 1 7.03 30.69", "M8.09 24.69A25 25 0 0 1 13.72 14.95", "M18.38 11.03A25 25 0 0 1 28.95 7.19"]
+
+
+def ring_candle(cls="ringmark"):
+    """all 9 days prayed: the app icon's ring of 9 gold arcs around the lit candle. On the closing screen the arcs
+    draw in one by one and then the flame lights (dialog.closing in templates/novena.html; the delays ride on each arc)"""
+    arcs = "".join('<path class="seg" style="animation-delay:%.2fs" d="%s"/>' % (0.25 + i * 0.16, d) for i, d in enumerate(RING_ARCS))
+    return ('<svg class="%s" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            '<g style="stroke:var(--gold)" stroke-width="3.4">%s</g><g transform="translate(12.8 14.2) scale(.6)">'
+            '<path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/>'
+            '<path style="stroke:var(--wine)" stroke-width="3.6" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="3.8" x="25" y="27.5" width="14" height="25" rx="2"/></g></svg>' % (cls, arcs))
 
 def local_fonts(up):
     """the site's own copies of the fonts (site/fonts), so pages look right offline"""
@@ -581,9 +599,13 @@ def page(n, mode):
         "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CANDLE": candle("candle"), "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
         "CLOSE_REF": esc(n["closingVerse"]["ref"]),
+        # after Day 9: the closing screen (blessing) and the "What now?" list under the Day 9 button
+        "RING": ring_candle(), "BLESS_TEXT": verse_html(CLOSING_BLESSING["text"]), "BLESS_REF": esc(CLOSING_BLESSING["ref"]),
+        "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
+        "THANKS_LINK": "" if slug == "thanksgiving" else ' <a href="%s">Novena of Thanksgiving</a>' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
-        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else [])
+        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "church", "gift", "x"]
                          + (INSTALL_ICONS + ["bookmark-simple", "bookmark-simple-fill"] if mode == "site" else [])),
         "INSTALL_OFFER": INSTALL_OFFER if mode == "site" else "",
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
