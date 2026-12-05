@@ -297,7 +297,7 @@
   function openClosing(from){
     var v = ($("intention").value || "").trim();
     $("clIntent").hidden = !v; $("clIntentText").textContent = v;
-    clOpener = from;
+    clOpener = from; $("clBless").hidden = false; $("clNext").hidden = true;
     if (!cl.showModal){ toast("All 9 days prayed. Thanks be to God."); return; }
     cl.showModal(); cl.scrollTop = 0; try{ $("clHead").focus({preventScroll: true}); }catch(e){}
   }
@@ -308,15 +308,17 @@
   }
   cl.addEventListener("cancel", function(e){ e.preventDefault(); closeCl(); });
   $("clX").addEventListener("click", closeCl);
-  /* Amen: close and land on "What now?", the next steps (X and Esc go back to where they were) */
-  $("clAmen").addEventListener("click", function(){ clOpener = $("afterHead"); closeCl(); });
+  /* Amen: the same screen turns into "What now?", the next steps; Done, X and Esc close it */
+  function showNext(){
+    var a = $("clBless"), b = $("clNext");
+    function swap(){ a.classList.remove("out"); a.hidden = true; b.hidden = false; b.classList.remove("fresh"); void b.offsetWidth; b.classList.add("fresh");
+      cl.scrollTop = 0; try{ $("clNextHead").focus({preventScroll: true}); }catch(e){} }
+    if (reduce) swap(); else { a.classList.add("out"); setTimeout(swap, 180); }
+  }
+  $("clAmen").addEventListener("click", showNext);
+  $("clDone").addEventListener("click", closeCl);
   cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
-  cl.addEventListener("close", function(){
-    if (!clOpener || !clOpener.offsetParent) return;
-    if (clOpener.id !== "afterHead"){ clOpener.focus(); return; }
-    var af = $("after"); af.classList.remove("fresh"); void af.offsetWidth; af.classList.add("fresh");
-    clOpener.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); clOpener.focus({preventScroll: true});
-  });
+  cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
   $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
   $("startDate").addEventListener("change", function(e){
@@ -349,7 +351,7 @@
     if (!armT || armBtn !== r){ clearTimeout(armT); armBtn = r; render(); r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; armBtn = null; render(); }, 3500); return; }
     clearTimeout(armT); armT = null; armBtn = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Progress cleared. Your intention is kept.");
-    if (r.id === "againBtn") goPrayer(false); else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
+    if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
   $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
   $("againBtn").addEventListener("click", function(){ clearAll($("againBtn")); });

@@ -290,15 +290,18 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 .after .ringmark{display:block;width:64px;height:64px;margin:0 auto}
 .after .donenote{margin-top:6px}
 .tlink{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px;display:inline-flex;align-items:center}
-.after-h{margin:22px 0 2px;text-align:left;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(24px * min(var(--scale),1.15));line-height:1.2}
-.after-h{scroll-margin-top:24px}.after-h:focus{outline:none}
 ul.next{list-style:none;margin:0;padding:0;text-align:left}
-/* after Amen the page lands on "What now?" and its 4 steps come in one by one */
+/* step 2 of the closing screen: Amen turns it into "What now?", and the 4 steps come in one by one */
+.cl-next{text-align:left}
+.cl-next .cl-kick,.cl-next h2{text-align:center}
+.cl-next ul.next{margin-top:10px}
+.cl-in[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .after.fresh .after-h,.after.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
-  .after.fresh ul.next li:nth-child(1){animation-delay:.2s}.after.fresh ul.next li:nth-child(2){animation-delay:.3s}
-  .after.fresh ul.next li:nth-child(3){animation-delay:.4s}.after.fresh ul.next li:nth-child(4){animation-delay:.5s}
-  .after.fresh .after-h{animation-delay:.1s}
+  .cl-in.out{animation:clOut .18s ease-in forwards}
+  .cl-next.fresh>*,.cl-next.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  .cl-next.fresh ul.next{animation:none}
+  .cl-next.fresh>:nth-child(2){animation-delay:.06s}.cl-next.fresh ul.next li:nth-child(1){animation-delay:.14s}.cl-next.fresh ul.next li:nth-child(2){animation-delay:.24s}
+  .cl-next.fresh ul.next li:nth-child(3){animation-delay:.34s}.cl-next.fresh ul.next li:nth-child(4){animation-delay:.44s}.cl-next.fresh>:nth-child(4){animation-delay:.56s}.cl-next.fresh>:nth-child(5){animation-delay:.62s}
 }
 ul.next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
 ul.next li:last-child{border-bottom:0}
@@ -308,7 +311,7 @@ ul.next p{margin:2px 0 0;font-size:calc(17px * var(--scale));line-height:1.45}
 ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px}
 ul.next .next-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 ul.next .next-acts .inst-btn{white-space:normal}
-/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the closing blessing again") */
+/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the blessing and next steps") */
 dialog.closing{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
 .cl-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}

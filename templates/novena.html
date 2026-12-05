@@ -299,15 +299,18 @@ details.prayer .read{padding:0 14px 14px;font-size:calc(18px * var(--scale))}
 .after .ringmark{display:block;width:64px;height:64px;margin:0 auto}
 .after .donenote{margin-top:6px}
 .tlink{background:none;border:0;color:var(--wine);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 8px;display:inline-flex;align-items:center}
-.after-h{margin:22px 0 2px;text-align:left;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(24px * min(var(--scale),1.15));line-height:1.2}
-.after-h{scroll-margin-top:24px}.after-h:focus{outline:none}
 ul.next{list-style:none;margin:0;padding:0;text-align:left}
-/* after Amen the page lands on "What now?" and its 4 steps come in one by one */
+/* step 2 of the closing screen: Amen turns it into "What now?", and the 4 steps come in one by one */
+.cl-next{text-align:left}
+.cl-next .cl-kick,.cl-next h2{text-align:center}
+.cl-next ul.next{margin-top:10px}
+.cl-in[hidden]{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .after.fresh .after-h,.after.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
-  .after.fresh ul.next li:nth-child(1){animation-delay:.2s}.after.fresh ul.next li:nth-child(2){animation-delay:.3s}
-  .after.fresh ul.next li:nth-child(3){animation-delay:.4s}.after.fresh ul.next li:nth-child(4){animation-delay:.5s}
-  .after.fresh .after-h{animation-delay:.1s}
+  .cl-in.out{animation:clOut .18s ease-in forwards}
+  .cl-next.fresh>*,.cl-next.fresh ul.next li{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  .cl-next.fresh ul.next{animation:none}
+  .cl-next.fresh>:nth-child(2){animation-delay:.06s}.cl-next.fresh ul.next li:nth-child(1){animation-delay:.14s}.cl-next.fresh ul.next li:nth-child(2){animation-delay:.24s}
+  .cl-next.fresh ul.next li:nth-child(3){animation-delay:.34s}.cl-next.fresh ul.next li:nth-child(4){animation-delay:.44s}.cl-next.fresh>:nth-child(4){animation-delay:.56s}.cl-next.fresh>:nth-child(5){animation-delay:.62s}
 }
 ul.next li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
 ul.next li:last-child{border-bottom:0}
@@ -317,7 +320,7 @@ ul.next p{margin:2px 0 0;font-size:calc(17px * var(--scale));line-height:1.45}
 ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px}
 ul.next .next-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 ul.next .next-acts .inst-btn{white-space:normal}
-/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the closing blessing again") */
+/* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the blessing and next steps") */
 dialog.closing{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
 .cl-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -776,15 +779,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
         <div class="after" id="after" hidden>
           {{RING}}
           <p class="donenote" id="afterNote">All 9 days prayed. Thanks be to God.</p>
-          <button class="tlink" type="button" id="seeBless">See the closing blessing again</button>
-          <h3 class="after-h" id="afterHead" tabindex="-1">What now?</h3>
-          <ul class="next">
-            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, in a few simple words each day.</p></div></li>
-            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chalice"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass, or ask your parish to offer a Mass for it.</p></div></li>
-            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg><div><b>Give thanks</b><p>When you see his hand at work, big or small, thank him.{{THANKS_LINK}}</p></div></li>
-            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
-              <p class="next-acts"><button class="inst-btn" type="button" id="againBtn">Begin a new round</button><a class="inst-btn" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
-          </ul>
+          <button class="tlink" type="button" id="seeBless">See the blessing and next steps</button>
         </div>
         <div class="daynav">
           <button type="button" id="prevBtn"><span aria-hidden="true">‹ </span>Day 0</button>
@@ -856,7 +851,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 </dialog>
 <dialog class="closing" id="closing" aria-labelledby="clHead">
   <button class="cl-x" type="button" id="clX" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
-  <div class="cl-in">
+  <div class="cl-in" id="clBless">
     <span class="cl-mark">{{RING}}</span>
     <div class="cl-rise">
       <p class="cl-kick">{{BAR_TITLE}}</p>
@@ -868,8 +863,20 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
       <p class="cl-bless">{{BLESS_TEXT}}</p>
       <p class="cl-ref">{{BLESS_REF}}</p>
       <button class="cl-amen" type="button" id="clAmen"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg>Amen</button>
-      <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button><a class="tlink" href="{{LIBRARY_HREF}}">Find another novena</a></p>
     </div>
+  </div>
+  <div class="cl-in cl-next" id="clNext" hidden>
+    <p class="cl-kick">{{BAR_TITLE}}</p>
+    <h2 id="clNextHead" tabindex="-1">What now?</h2>
+    <ul class="next">
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, in a few simple words each day.</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chalice"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass, or ask your parish to offer a Mass for it.</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gift"/></svg><div><b>Give thanks</b><p>When you see his hand at work, big or small, thank him.{{THANKS_LINK}}</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
+        <p class="next-acts"><button class="inst-btn" type="button" id="againBtn">Begin a new round</button><a class="inst-btn" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
+    </ul>
+    <button class="cl-amen" type="button" id="clDone">Done</button>
+    <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button></p>
   </div>
 </dialog>
 {{ART_VIEWER}}
@@ -1186,7 +1193,7 @@ var NV = {
   function openClosing(from){
     var v = ($("intention").value || "").trim();
     $("clIntent").hidden = !v; $("clIntentText").textContent = v;
-    clOpener = from;
+    clOpener = from; $("clBless").hidden = false; $("clNext").hidden = true;
     if (!cl.showModal){ toast("All 9 days prayed. Thanks be to God."); return; }
     cl.showModal(); cl.scrollTop = 0; try{ $("clHead").focus({preventScroll: true}); }catch(e){}
   }
@@ -1197,15 +1204,17 @@ var NV = {
   }
   cl.addEventListener("cancel", function(e){ e.preventDefault(); closeCl(); });
   $("clX").addEventListener("click", closeCl);
-  /* Amen: close and land on "What now?", the next steps (X and Esc go back to where they were) */
-  $("clAmen").addEventListener("click", function(){ clOpener = $("afterHead"); closeCl(); });
+  /* Amen: the same screen turns into "What now?", the next steps; Done, X and Esc close it */
+  function showNext(){
+    var a = $("clBless"), b = $("clNext");
+    function swap(){ a.classList.remove("out"); a.hidden = true; b.hidden = false; b.classList.remove("fresh"); void b.offsetWidth; b.classList.add("fresh");
+      cl.scrollTop = 0; try{ $("clNextHead").focus({preventScroll: true}); }catch(e){} }
+    if (reduce) swap(); else { a.classList.add("out"); setTimeout(swap, 180); }
+  }
+  $("clAmen").addEventListener("click", showNext);
+  $("clDone").addEventListener("click", closeCl);
   cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
-  cl.addEventListener("close", function(){
-    if (!clOpener || !clOpener.offsetParent) return;
-    if (clOpener.id !== "afterHead"){ clOpener.focus(); return; }
-    var af = $("after"); af.classList.remove("fresh"); void af.offsetWidth; af.classList.add("fresh");
-    clOpener.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"}); clOpener.focus({preventScroll: true});
-  });
+  cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
   $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
   $("startDate").addEventListener("change", function(e){
@@ -1238,7 +1247,7 @@ var NV = {
     if (!armT || armBtn !== r){ clearTimeout(armT); armBtn = r; render(); r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; armBtn = null; render(); }, 3500); return; }
     clearTimeout(armT); armT = null; armBtn = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Progress cleared. Your intention is kept.");
-    if (r.id === "againBtn") goPrayer(false); else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
+    if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
   $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
   $("againBtn").addEventListener("click", function(){ clearAll($("againBtn")); });
