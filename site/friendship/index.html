@@ -360,6 +360,8 @@ ol.how li::marker{color:var(--gold-text);font-weight:600}
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
 .foot-nav span{color:var(--rule-strong)}
+/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
+@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
@@ -834,7 +836,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><span aria-hidden="true">·</span><a href="../about/index.html">About</a><span aria-hidden="true">·</span><a href="../privacy/index.html">Privacy</a></nav>
+    <nav class="foot-nav" aria-label="Site"><a href="../index.html">All novenas</a><span aria-hidden="true">·</span><a href="../learn/index.html">Learn</a><span aria-hidden="true">·</span><a href="../about/index.html">About</a><span aria-hidden="true">·</span><a href="../privacy/index.html">Privacy</a></nav>
     <div class="foot-acts"><span class="foot-inst" data-inst hidden><button type="button" data-install><img src="../icon-192.png" alt="" width="30" height="30"><span data-inst-label>Add to home screen</span></button></span><button type="button" class="foot-share" id="footShare" aria-label="Share Pray a Novena"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-paper-plane-tilt"/></svg><span>Share<span class="fs-long"> Pray a Novena</span></span></button></div>
     <p class="fs-note" id="footShareNote" role="status"></p>
 <script>

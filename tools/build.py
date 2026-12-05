@@ -2,7 +2,7 @@
 """Build the novena library.
 
   python3 tools/build.py                 # builds site/ (library + every published novena)
-  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/
+  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG learn or learn/dogma-and-doctrine: a Learn the Faith page)
 
 Each novena lives in novenas/<slug>/ as novena.json plus img/<id>.jpg (portrait, 480x600)
 and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image.
@@ -124,7 +124,7 @@ def sw_register(up):
 RSV_NOTICE = ("Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 "
               "National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved worldwide.")
 CCC_NOTICE = "Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana."
-FOOT_NAV = [("index.html", "All novenas"), ("about/index.html", "About"), ("privacy/index.html", "Privacy")]
+FOOT_NAV = [("index.html", "All novenas"), ("learn/index.html", "Learn"), ("about/index.html", "About"), ("privacy/index.html", "Privacy")]
 # one footer for every page (styles in FOOTER_CSS): site links, the offline note, a can't-save warning (novena pages), credits, and a closing line
 FOOTER_CSS = """
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
@@ -134,6 +134,8 @@ FOOTER_CSS = """
 .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
 .foot-nav span{color:var(--rule-strong)}
+/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
+@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
@@ -655,6 +657,7 @@ def build_seo(novenas, site):
     pages = [(SITE_URL + "/", last_changed(tmpl("library.html"), *[nov(n) for n in pub]))]
     pages += [("%s/%s/" % (SITE_URL, n["slug"]), last_changed(nov(n))) for n in pub]
     pages += [(SITE_URL + "/about/", last_changed(tmpl("about.html"), ABOUT_DIR)),
+              *[("%s/%s/" % (SITE_URL, path), last_changed(tmpl(name))) for path, (name, _, _) in LEARN_PAGES.items()],
               (SITE_URL + "/privacy/", last_changed(tmpl("privacy.html")))]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, mod in pages:
@@ -937,6 +940,51 @@ def build_about(novenas, site):
     print("built about")
 
 
+# Learn the Faith (Chav, Dec 2026): the Learn page (top bar "Learn") opens About's sections and the answer pages.
+# Chav chose "heart first" (plan: https://claude.ai/artifact/XeeZHPxsDmVUTmiUGoAX7T); a "Start here" page and the Creed come later.
+LEARN_PAGES = {
+    "learn": ("learn.html", "Learn the Faith", "Short answers about novenas and the Catholic faith, with Scripture and the Catechism."),
+    "learn/dogma-and-doctrine": ("learn-teaching.html", "Dogma, doctrine and devotion", "What never changes, what can, and where a novena fits."),
+}
+
+
+def learn(mode="site", path="learn"):
+    """a Learn the Faith page (LEARN_PAGES). No pictures, so the artifact preview is the same page with Google Fonts
+    and links to the live site"""
+    name, title, desc = LEARN_PAGES[path]
+    t = read(os.path.join(ROOT, "templates", name))
+    root = "../" * (path.count("/") + 1)   # from this page to the site's root
+    up = root if mode == "site" else SITE_URL + "/"
+    url = "%s/%s/" % (SITE_URL, path)
+    head = "\n".join([
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Pray a Novena">',
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:title" content="%s | Pray a Novena">' % title,
+        '<meta property="og:description" content="%s">' % desc,
+        '<meta property="og:image" content="%sog.jpg?v=%s">' % (SITE_URL + "/", og_ver(os.path.join(ROOT, "site", "og.jpg"))),
+        '<meta property="og:image:alt" content="Pray a Novena: Catholic novenas for every intention">',
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<link rel="canonical" href="%s">' % url,
+        '<link rel="icon" href="%sfavicon.svg" type="image/svg+xml">' % root,
+        '<link rel="apple-touch-icon" href="%sapple-touch-icon.png">' % root,
+        '<link rel="manifest" href="%smanifest.webmanifest">' % root,
+        breadcrumbs(title, url),
+    ]) if mode == "site" else ""
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")   # the top bar's search panel
+    t = t.replace("{{FONTS}}", local_fonts(root) if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register(root) if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="learn/index.html" if path == "learn" else None,
+                                                                                     credits=[CCC_NOTICE], install=mode == "site"))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt",
+                                         "anchor", "plant", "scales", "hands-praying"] + (INSTALL_ICONS if mode == "site" else [])))
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
 def privacy(mode="site"):
     """the privacy page: what is kept on the device, what is not collected, and a button to clear it all"""
     t = read(os.path.join(ROOT, "templates", "privacy.html"))
@@ -1008,6 +1056,11 @@ def build_site(search=None):
         json.dump(search_index(novenas), f, ensure_ascii=False, separators=(",", ":"))
     shutil.copy(os.path.join(ROOT, "templates", "search.js"), os.path.join(site, "search.js"))
     build_about(novenas, site)
+    for path in LEARN_PAGES:
+        os.makedirs(os.path.join(site, path), exist_ok=True)
+        with open(os.path.join(site, path, "index.html"), "w", encoding="utf-8") as f:
+            f.write(learn(path=path))
+    print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
     build_seo(novenas, site)
     build_sw(site)
@@ -1042,11 +1095,14 @@ def build_sw(site):
 
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--artifact":
-        n = [x for x in load_novenas() if x["slug"] == sys.argv[2]][0]
         os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
-        p = os.path.join(ROOT, "out", n["slug"] + ".html")
+        p = os.path.join(ROOT, "out", sys.argv[2].replace("/", "-") + ".html")
+        if sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
+            html_out = learn("artifact", sys.argv[2])
+        else:
+            html_out = page([x for x in load_novenas() if x["slug"] == sys.argv[2]][0], "artifact")
         with open(p, "w", encoding="utf-8") as f:
-            f.write(page(n, "artifact"))
+            f.write(html_out)
         print(p, os.path.getsize(p) // 1024, "KB")
     else:
         # --search / --no-search force the library search box on or off (default: on from SEARCH_MIN novenas)
