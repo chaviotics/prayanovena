@@ -106,6 +106,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .jump{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:calc(15.5px * var(--scale));text-decoration:none;color:var(--ink)}
 .jump a:hover{border-color:var(--gold)}
+/* phones: the 7 section links in one row you swipe, so the page starts sooner (they took 3 rows) */
+@media (max-width:600px){
+  .jump{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:none;margin:16px -20px 0;padding:6px 20px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent)}
+  .jump::-webkit-scrollbar{display:none}
+  .jump li{flex:none}
+}
 /* the door to Learn the Faith, under the hero */
 .learncard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;margin:26px 0 4px;padding:14px 16px;min-height:64px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;color:var(--ink);text-decoration:none}
 .learncard .lc-ic{grid-row:1 / span 2;font-size:28px;color:var(--gold)}
