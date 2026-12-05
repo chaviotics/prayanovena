@@ -5,7 +5,8 @@
   python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG learn or learn/dogma-and-doctrine: a Learn the Faith page)
 
 Each novena lives in novenas/<slug>/ as novena.json plus img/<id>.jpg (portrait, 480x600)
-and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image.
+and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image. Those JPGs stay the source (print and
+link previews use them); the site serves WebP copies from site/img/ (see site_img).
 """
 import base64, hashlib, html, json, os, re, shutil, sys
 
@@ -271,6 +272,45 @@ def install_kit(up):
             '<script>\n%s</script>') % (up, up, read(os.path.join(ROOT, "templates", "install.js")))
 
 
+# Saint portraits and faces on the site: WebP copies in site/img/, portraits 300 px wide (shown at 92x115 css px, so sharp
+# at 3x), faces as they are (112 px). Named <name>-<hash>.webp from the source bytes and these settings, so a saint shared by
+# several novenas is one file, a changed picture gets a new name, and a file already in site/img/ is never redone.
+PORTRAIT_W, IMG_Q = 300, 80
+SITE_IMGS = {}   # "img/<name>-<hash>.webp" -> source JPG, filled while pages are built, written by write_site_imgs()
+
+
+def site_img(slug, name):
+    """path under site/ of novenas/<slug>/img/<name>.jpg as the site serves it (see PORTRAIT_W)"""
+    src = os.path.join(ROOT, "novenas", slug, "img", name + ".jpg")
+    with open(src, "rb") as f:
+        h = hashlib.sha256(f.read() + ("%d %d" % (PORTRAIT_W, IMG_Q)).encode()).hexdigest()[:10]
+    rel = "img/%s-%s.webp" % (name, h)
+    SITE_IMGS[rel] = src
+    return rel
+
+
+def write_site_imgs(site):
+    """make the WebP copies the pages point at, and drop ones no page uses any more"""
+    from PIL import Image
+    d = os.path.join(site, "img")
+    os.makedirs(d, exist_ok=True)
+    made = 0
+    for rel, src in sorted(SITE_IMGS.items()):
+        out = os.path.join(site, rel)
+        if os.path.exists(out):
+            continue
+        im = Image.open(src).convert("RGB")
+        if im.width > PORTRAIT_W:
+            im = im.resize((PORTRAIT_W, round(im.height * PORTRAIT_W / im.width)), Image.LANCZOS)
+        im.save(out, "WEBP", quality=IMG_Q, method=6)
+        made += 1
+    keep = set(os.path.basename(r) for r in SITE_IMGS)
+    for f in os.listdir(d):
+        if f not in keep:
+            os.remove(os.path.join(d, f))
+    print("built img/: %d saint pictures (%d new)" % (len(keep), made))
+
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -434,7 +474,7 @@ def page(n, mode):
         if mode == "artifact":
             with open(os.path.join(imgdir, name + ".jpg"), "rb") as f:
                 return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-        return "img/%s.jpg" % name
+        return "../" + site_img(slug, name)
 
     faces = "".join('<img src="%s" alt="">' % src(s["id"] + "_face") for s in n["saints"])
     # the cover: the library card's painting across the top of the page, the saints' faces on its lower edge (app only)
@@ -724,7 +764,7 @@ def search_index(novenas):
                     "pic": n["slug"] + "/art/card.webp" if a and a.get("card") else "", "icon": n.get("icon", "cross"), "search": search_text(n, title)})
     icons = sorted(set([ic for _, _, ic in SEARCH_SUGGEST] + [x["icon"] for x in nov] + ["magnifying-glass", "x", "arrow-right"]))
     return {"sugg": [[l, v, ic] for l, v, ic in SEARCH_SUGGEST],
-            "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": "%s/img/%s_face.jpg" % (x["slug"], x["id"]),
+            "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": site_img(x["slug"], x["id"] + "_face"),
                         "slug": x["slug"], "pill": x["pill"]} for x in saint_list(pub)],
             "novenas": nov, "sprite": "".join(icon_symbol(i) for i in icons)}
 
@@ -736,7 +776,7 @@ def library(novenas, search=None):
     labels = {v["key"]: v["label"] for v in saint_list(pub)}
     for n in pub:
         icons.append(n.get("icon", "cross"))
-        faces = "".join('<img src="%s/img/%s_face.jpg" alt="" width="36" height="36">' % (n["slug"], s["id"]) for s in n["saints"])
+        faces = "".join('<img src="%s" alt="" width="36" height="36">' % site_img(n["slug"], s["id"] + "_face") for s in n["saints"])
         a = art_data(n["slug"])
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
@@ -781,8 +821,8 @@ def library(novenas, search=None):
             print("WARNING: the search hint/suggestion %r finds no novena" % w)
     sugg = "".join('<button type="button" class="pill" data-q="%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</button>'
                    % (esc(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
-    spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s/img/%s_face.jpg" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
-                     % (x["key"], esc(x["name"]), x["count"], x["slug"], x["id"], esc(x["label"]), x["count"]) for x in saint_list(pub) if x["pill"])
+    spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
+                     % (x["key"], esc(x["name"]), x["count"], site_img(x["slug"], x["id"] + "_face"), esc(x["label"]), x["count"]) for x in saint_list(pub) if x["pill"])
     if search:
         # the hint over the box (.ph) is drawn by the script; the real placeholder stays for screen readers, unseen
         box = ('<div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>'
@@ -855,7 +895,10 @@ def about(novenas, mode="site"):
                 os.path.join(ROOT, "novenas", rel.split("/")[0], "img", rel.split("/")[-1])
             with open(src, "rb") as f:
                 return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-        return rel[len("about/"):] if rel.startswith("about/") else "../" + rel
+        if rel.startswith("about/"):
+            return rel[len("about/"):]
+        slug, _, name = rel.split("/")
+        return "../" + site_img(slug, name[:-len(".jpg")])
 
     t = re.sub(r"\{\{IMG:([a-z0-9-]+)\}\}", lambda m: img("about/img/%s.jpg" % m.group(1)), t)
 
@@ -1030,9 +1073,7 @@ def build_site(search=None):
             shutil.rmtree(d)
         if n.get("status") not in ("published", "draft"):
             continue
-        os.makedirs(os.path.join(d, "img"))
-        for f in os.listdir(os.path.join(ROOT, "novenas", n["slug"], "img")):
-            shutil.copy(os.path.join(ROOT, "novenas", n["slug"], "img", f), os.path.join(d, "img", f))
+        os.makedirs(d)
         art = os.path.join(ROOT, "novenas", n["slug"], "art")
         if art_data(n["slug"]):
             os.makedirs(os.path.join(d, "art"))
@@ -1063,6 +1104,7 @@ def build_site(search=None):
     print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
     build_seo(novenas, site)
+    write_site_imgs(site)
     build_sw(site)
 
 
@@ -1084,8 +1126,6 @@ def build_sw(site):
             files.append(rel)
             with open(os.path.join(d, f), "rb") as fh:
                 h.update(rel.encode() + fh.read())
-            if f == "index.html":
-                files.append(rel[:-len("index.html")] or "./")
     t = read(os.path.join(ROOT, "templates", "sw.js"))
     t = t.replace("{{VERSION}}", h.hexdigest()[:12]).replace("{{FILES}}", json.dumps(files)).replace("{{TIMEOUT}}", str(PAGE_TIMEOUT_MS))
     with open(os.path.join(site, "sw.js"), "w", encoding="utf-8") as f:

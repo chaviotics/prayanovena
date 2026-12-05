@@ -34,6 +34,13 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Saint pictures (site/img/, made by build.py's write_site_imgs) are named by their content, so a changed picture gets a
+# new name: phones can keep each one for good.
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 [[headers]]
   for = "/*.jpg"
   [headers.values]
