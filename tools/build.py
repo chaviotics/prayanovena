@@ -599,7 +599,7 @@ def page(n, mode):
         "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CANDLE": candle("candle"), "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
         "CLOSE_REF": esc(n["closingVerse"]["ref"]),
-        # after Day 9: the closing screen (blessing) and the "What now?" list under the Day 9 button
+        # once all 9 days are prayed: the closing screen (blessing) and the "What now?" list under the Mark button
         "RING": ring_candle(), "BLESS_TEXT": verse_html(CLOSING_BLESSING["text"]), "BLESS_REF": esc(CLOSING_BLESSING["ref"]),
         "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
         "THANKS_LINK": "" if slug == "thanksgiving" else ' <a href="%s">Novena of Thanksgiving</a>' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),

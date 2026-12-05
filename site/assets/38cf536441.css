@@ -288,7 +288,7 @@ ul.next li:last-child{border-bottom:0}
 ul.next li>.i{flex:none;width:24px;height:24px;margin-top:2px;color:var(--gold)}
 ul.next b{font-weight:600;font-size:calc(18px * var(--scale))}
 ul.next p{margin:2px 0 0;font-size:calc(17px * var(--scale));line-height:1.45}
-ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+ul.next a{color:var(--wine);font-weight:600;text-underline-offset:3px}
 ul.next .next-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 ul.next .next-acts .inst-btn{white-space:normal}
 /* the closing screen: shown once, on the tap that completes all 9 days (and again from "See the closing blessing again") */

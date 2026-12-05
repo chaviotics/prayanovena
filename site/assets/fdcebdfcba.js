@@ -138,7 +138,7 @@
     $("viewer").addEventListener("close", function(){ if (artOpener) artOpener.focus(); });
   }
 
-  var unarm = null, armT = null, armR = null, picking = false, shownDay = 0;
+  var unarm = null, armT = null, armBtn = null, armR = null, picking = false, shownDay = 0;
   function render(){
     if (unarm){ clearTimeout(unarm); unarm = null; }
     var d = DAYS[sel-1], done = isDone(sel), f = facts(), n = f.now, count = f.count, st, plan = "", alt = "";
@@ -197,13 +197,13 @@
     $("beginNow").hidden = !(f.future && !picking);
     $("startDate").value = state.start || ""; $("startDate").min = f.today;
     $("resetAll").hidden = !count;
-    if (!armT) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
+    if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
     if (prayedToday && f.next && count < 9) msg = "Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     $("after").hidden = count < 9;
     if (count === 9) $("afterNote").textContent = f.first && f.last ? "All 9 days prayed, " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ". Thanks be to God." : "All 9 days prayed. Thanks be to God.";
-    if (!armT) $("againBtn").textContent = "Begin a new round";
+    if (armBtn !== $("againBtn")) $("againBtn").textContent = "Begin a new round";
     /* the "Add to home screen" offer rides with "Come back tomorrow" (templates/install.js decides if this browser can add it) */
     var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
     chips.forEach(function(c){
@@ -261,7 +261,7 @@
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    if (state.done.length === 9) openClosing($("markBtn")); else toast("Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) openClosing($("markBtn")); else toast("Day " + sel + " prayed. God bless you.");
   });
   /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
   var cl = $("closing"), clOpener = null;
@@ -274,6 +274,7 @@
   }
   $("clX").addEventListener("click", function(){ cl.close(); });
   $("clAmen").addEventListener("click", function(){ cl.close(); });
+  cl.addEventListener("click", function(e){ if (e.target === cl) cl.close(); });   /* the backdrop around the card on wider screens */
   cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
   $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */
@@ -297,11 +298,12 @@
     clearTimeout(armR); armR = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
+  /* two taps on the same button: the first arms it, the second clears (a tap on the other button arms that one instead) */
   function clearAll(r){
-    if (!armT){ r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; render(); }, 3500); return; }
-    clearTimeout(armT); armT = null;
+    if (!armT || armBtn !== r){ clearTimeout(armT); armBtn = r; render(); r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; armBtn = null; render(); }, 3500); return; }
+    clearTimeout(armT); armT = null; armBtn = null;
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast("Progress cleared. Your intention is kept.");
-    if (r.id === "againBtn") goPrayer(false);   /* the button left with the list, so go to Day 1's prayer */
+    if (r.id === "againBtn") goPrayer(false); else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
   $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
   $("againBtn").addEventListener("click", function(){ clearAll($("againBtn")); });
@@ -393,7 +395,7 @@
   $("shCancel").addEventListener("click", function(){ sh.close(); });
   sh.addEventListener("close", function(){ if (shOpener) shOpener.focus(); });
   function openSheet(b){ shOpener = b; sh.showModal(); }
-  $("clShare").addEventListener("click", function(){ clOpener = $("markBtn"); cl.close(); if (touch && sh.showModal) openSheet($("markBtn")); else copyLink(); });
+  $("clShare").addEventListener("click", function(){ var o = clOpener || $("markBtn"); cl.close(); if (touch && sh.showModal) openSheet(o); else copyLink(); });
   [].forEach.call(document.querySelectorAll("[data-share]"), function(b){
     b.addEventListener("click", function(){ if (touch && sh.showModal) openSheet(b); else copyLink(); });
   });
