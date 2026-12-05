@@ -106,7 +106,7 @@ RING_ARCS = ["M35.05 7.19A25 25 0 0 1 45.62 11.03", "M50.28 14.95A25 25 0 0 1 55
 def ring_candle(cls="ringmark"):
     """all 9 days prayed: the app icon's ring of 9 gold arcs around the lit candle. On the closing screen the arcs
     draw in one by one and then the flame lights (dialog.closing in templates/novena.html; the delays ride on each arc)"""
-    arcs = "".join('<path class="seg" style="animation-delay:%.2fs" d="%s"/>' % (0.25 + i * 0.16, d) for i, d in enumerate(RING_ARCS))
+    arcs = "".join('<path class="seg" style="animation-delay:%.2fs" d="%s"/>' % (0.15 + i * 0.09, d) for i, d in enumerate(RING_ARCS))
     return ('<svg class="%s" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">'
             '<g style="stroke:var(--gold)" stroke-width="3.4">%s</g><g transform="translate(12.8 14.2) scale(.6)">'
             '<path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/>'

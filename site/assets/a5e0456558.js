@@ -290,7 +290,7 @@
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    if (facts().count === 9) openClosing($("markBtn")); else toast("Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
   });
   /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
   var cl = $("closing"), clOpener = null;
@@ -301,9 +301,15 @@
     if (!cl.showModal){ toast("All 9 days prayed. Thanks be to God."); return; }
     cl.showModal(); cl.scrollTop = 0; try{ $("clHead").focus({preventScroll: true}); }catch(e){}
   }
-  $("clX").addEventListener("click", function(){ cl.close(); });
-  $("clAmen").addEventListener("click", function(){ cl.close(); });
-  cl.addEventListener("click", function(e){ if (e.target === cl) cl.close(); });   /* the backdrop around the card on wider screens */
+  /* a soft exit: fade, then close (Esc too); straight away when motion is reduced */
+  function closeCl(){
+    if (reduce || !cl.open || cl.classList.contains("leaving")){ if (cl.open && reduce) cl.close(); return; }
+    cl.classList.add("leaving"); setTimeout(function(){ cl.classList.remove("leaving"); cl.close(); }, 220);
+  }
+  cl.addEventListener("cancel", function(e){ e.preventDefault(); closeCl(); });
+  $("clX").addEventListener("click", closeCl);
+  $("clAmen").addEventListener("click", closeCl);
+  cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
   cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
   $("seeBless").addEventListener("click", function(){ openClosing($("seeBless")); });
   /* a date counts only once it's whole and from today to a year ahead (typing fires change on every part); the box closes when focus leaves it */

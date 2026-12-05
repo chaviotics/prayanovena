@@ -306,7 +306,9 @@ dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
 .cl-x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:8px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cl-x .i{width:22px;height:22px}
 .cl-in{max-width:440px;margin:0 auto;padding:calc(44px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));text-align:center}
-.cl-in .ringmark{display:block;width:104px;height:104px;margin:0 auto}
+.cl-mark{position:relative;display:block;width:104px;height:104px;margin:0 auto}
+.cl-mark::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 30%,transparent),transparent);opacity:.5}
+.cl-mark .ringmark{position:relative;display:block;width:100%;height:100%;transform-origin:50% 50%}
 .cl-kick{margin:14px 0 0;color:var(--gold-text);font-weight:600;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.12em;text-transform:uppercase}
 .closing h2{margin:6px 0 0;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(34px * min(var(--scale),1.15));line-height:1.1;outline:none}
 .cl-thanks{margin:4px 0 0;font-family:var(--italic);font-style:italic;color:var(--muted);font-size:calc(20px * var(--scale))}
@@ -319,20 +321,41 @@ dialog.closing::backdrop{background:rgb(8 10 16 / .55)}
 .cl-bless{margin:0;font-family:var(--italic);font-style:italic;font-size:calc(17.5px * var(--scale));line-height:1.45}
 .cl-bless .ln{display:block;text-wrap:balance}
 .cl-ref{margin:6px 0 0;color:var(--muted);font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.08em;text-transform:uppercase}
-.cl-amen{display:block;width:100%;margin:20px 0 0;min-height:52px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(19px * min(var(--scale),1.15));cursor:pointer}
+.cl-amen{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:20px 0 0;min-height:52px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(19px * min(var(--scale),1.15));cursor:pointer}
+.cl-amen .i{width:22px;height:22px}
 .cl-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 6px;margin:6px 0 0}
 .cl-links .tlink{font-weight:500;font-size:calc(15.5px * min(var(--scale),1.15))}
 @media (min-width:601px){dialog.closing{margin:auto;width:min(520px,92vw);height:auto;max-height:92vh;border-radius:20px;box-shadow:0 20px 50px rgb(0 0 0 / .25)}.cl-x{top:8px}.cl-in{padding:40px 32px 24px}}
 dialog.closing .seg{stroke-dasharray:12 30;stroke-dashoffset:12.5}
 dialog.closing .flame{transform-origin:32px 24px;opacity:0}
+/* the moment, in about 2 seconds and never a blank screen: the screen fades in, the 9 arcs draw round in turn while the
+   words rise beneath, the ring settles, a soft glow blooms and the flame lights and keeps a gentle flicker; the blessing
+   comes in line by line, as if spoken; closing fades out (closeCl). Reduced motion: no movement, everything shown at once */
 @media (prefers-reduced-motion:no-preference){
-  dialog.closing[open] .seg{animation:draw .4s ease-out forwards}
-  dialog.closing[open] .flame{animation:lightc 1s ease-out 1.75s both}
-  dialog.closing[open] .cl-rise{animation:rise .6s ease-out 1.9s both}
+  dialog.closing[open]{animation:clIn .35s ease-out}
+  dialog.closing[open]::backdrop{animation:clFade .35s ease-out}
+  dialog.closing.leaving{animation:clOut .22s ease-in forwards}
+  dialog.closing.leaving::backdrop{animation:clFade .22s ease-in reverse forwards}
+  dialog.closing[open] .seg{animation:draw .32s cubic-bezier(.3,.7,.4,1) forwards}
+  dialog.closing[open] .cl-mark .ringmark{animation:settle .7s ease-out 1.15s both}
+  dialog.closing[open] .cl-mark::before{animation:glow 1.8s ease-out 1.1s both}
+  dialog.closing[open] .flame{animation:lightc .8s ease-out 1.15s both,flicker 2.8s ease-in-out 2s infinite}
+  dialog.closing[open] .cl-rise>*,dialog.closing[open] .cl-bless .ln{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+  dialog.closing[open] .cl-bless{animation:none}
+  .cl-rise>:nth-child(1){animation-delay:.35s!important}.cl-rise>:nth-child(2){animation-delay:.45s!important}.cl-rise>:nth-child(3){animation-delay:.6s!important}
+  .cl-rise>:nth-child(4){animation-delay:.75s!important}.cl-rise>:nth-child(5){animation-delay:.85s!important}.cl-rise>:nth-child(6){animation-delay:1s!important}
+  .cl-bless .ln:nth-child(1){animation-delay:1.1s!important}.cl-bless .ln:nth-child(2){animation-delay:1.3s!important}.cl-bless .ln:nth-child(3){animation-delay:1.5s!important}
+  .cl-rise>:nth-child(8){animation-delay:1.65s!important}.cl-rise>:nth-child(9){animation-delay:1.75s!important}.cl-rise>:nth-child(10){animation-delay:1.85s!important}
 }
 @media (prefers-reduced-motion:reduce){dialog.closing .seg{stroke-dashoffset:0}dialog.closing .flame{opacity:1}}
 @keyframes draw{to{stroke-dashoffset:0}}
-@keyframes lightc{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes lightc{0%{opacity:0;transform:scale(.4,.2)}55%{opacity:1;transform:scale(1.06,1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes flicker{0%,100%{transform:scale(1)}30%{transform:scale(.96,1.05)}55%{transform:scale(1.03,.97)}80%{transform:scale(.99,1.02)}}
+@keyframes settle{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes glow{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.08)}100%{opacity:.5;transform:scale(1)}}
+@keyframes clIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes clOut{to{opacity:0;transform:translateY(10px)}}
+@keyframes clFade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
 .saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
