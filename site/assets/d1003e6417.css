@@ -328,12 +328,11 @@ ol.how li::marker{color:var(--gold-text);font-weight:600}
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
 .site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
 .site-foot .wrap{padding-top:22px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 8px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:4px;margin:0 0 8px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 9px;color:var(--wine);font-weight:600;font-size:calc(16px * var(--scale));text-underline-offset:3px}
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
-.foot-nav span{color:var(--rule-strong)}
-/* phones: the 4 links in 2 rows of 2, so no link sits alone on a line after a stray dot */
-@media (max-width:480px){.foot-nav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:4px}.foot-nav span{display:none}}
+.foot-gift{font-size:calc(14.5px * var(--scale));line-height:1.5;color:var(--muted);margin:2px auto 18px}
+.foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
