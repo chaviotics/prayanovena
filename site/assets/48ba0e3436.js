@@ -182,6 +182,7 @@
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
       else plan = "Ends " + fmt(f.finish) + ".";
     }
+    else if (count === 9 && f.first && f.last) plan = "Prayed " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ".";   /* the calendar stays as a record */
     if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
       var fin = addDays(f.today, 8), lag = daysBetween(addDays(inv, 8), fin);
       plan = ahead ? "" : "Ends " + fmt(fin) + (lag ? ", " + lag + (lag === 1 ? " day" : " days") + " after them." : ", the same day as them.");
@@ -197,6 +198,7 @@
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     document.documentElement.classList.toggle("begun", count > 0);   /* phones drop the cover once a day is prayed */
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
+    if ($("calv").open) paintCal();   /* the calendar, if it is open, follows */
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;
     $("beginLabel").textContent = done ? "Pray Day " + sel + " again" : "Pray Day " + sel;
     $("prayHeadText").textContent = "Pray Day " + sel;
@@ -316,6 +318,174 @@
     if (reduce) swap(); else { a.classList.add("out"); setTimeout(swap, 180); }
   }
   $("clAmen").addEventListener("click", showNext);
+
+  /* the calendar (Dec 2026): the plan line opens the weeks this novena covers, so you can see which day you prayed when,
+     and fix a date: a day tapped late ("I prayed Day 3 yesterday") or a prayer never tapped. It only edits the dates
+     already kept in state.on: never after today, and each day stays between the dates of the days before and after it */
+  var cv = $("calv"), cvPick = null, cvMsg = null, cvFocus = null;
+  var WK0 = (function(){ try{ var l = new Intl.Locale(navigator.language || "en-US"), w = l.getWeekInfo ? l.getWeekInfo() : l.weekInfo;
+    if (w && w.firstDay) return w.firstDay % 7; }catch(e){} return 0; })();   /* the phone's first day of the week (0 = Sunday) */
+  function dow(iso){ return new Date(iso + "T12:00:00").getDay(); }
+  function fmtLong(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"}); }catch(e){ return iso; } }
+  function relDay(iso){ var t = todayISO(); return iso === t ? "Today" : iso === addDays(t, -1) ? "Yesterday" : fmt(iso); }
+  function dated(k){ return isDone(k) && typeof state.on[k] === "string" ? state.on[k] : null; }
+  function daysOn(d){ var r = []; for (var k = 1; k <= 9; k++) if (dated(k) === d) r.push(k); return r; }
+  function cvBounds(k){
+    var lo = null, hi = todayISO(), j;
+    for (j = k - 1; j >= 1; j--) if (dated(j)){ lo = dated(j); break; }
+    for (j = k + 1; j <= 9; j++) if (dated(j)){ if (dated(j) < hi) hi = dated(j); break; }
+    return {lo: lo || addDays(hi, -13), hi: hi};
+  }
+  function canMove(k, d){ var b = cvBounds(k); return d >= b.lo && d <= b.hi; }
+  /* an empty past date: mark the next day there if it fits after the last prayed one (a prayer never tapped); otherwise
+     offer the prayed days that may move there, the one marked just after it first (prayed, then tapped a day late) */
+  function cvOffers(f, d){
+    var t = todayISO(), m = [];
+    if (f.future || d >= t || daysBetween(d, t) > 13) return {add: false, move: m};
+    if (f.count < 9 && f.next && (!f.last || d > f.last)) return {add: true, move: m};
+    for (var k = 1; k <= 9; k++) if (dated(k) && canMove(k, d)) m.push(k);
+    m.sort(function(a, b){ var da = daysBetween(d, dated(a)), db = daysBetween(d, dated(b)); return Math.abs(da) - Math.abs(db) || db - da; });
+    return {add: false, move: m.slice(0, 2)};
+  }
+  function cvLab(ks){ return ks.length === 1 ? "Day " + ks[0] : ks.length === 2 ? ks[0] + " & " + ks[1] : ks[0] + "–" + ks[ks.length - 1]; }
+  function paintCal(){
+    var f = facts(), t = f.today, html = "", live = [];
+    var lo = f.future ? state.start : (f.first || t), hi = f.finish || t;
+    if (!f.future && t > hi) hi = t;
+    if (f.future && daysBetween(t, state.start) <= 6) lo = t;
+    var a = addDays(lo, -((dow(lo) - WK0 + 7) % 7)), b = addDays(hi, 6 - ((dow(hi) - WK0 + 7) % 7));
+    var from = f.future ? state.start : (f.first || t);
+    $("cvRange").textContent = f.finish ? fmt(from) + " – " + fmt(f.finish) : fmt(from);
+    var wd = ""; for (var w = 0; w < 7; w++) wd += "<span>" + esc(new Date(2026, 10, 29 + (WK0 + w) % 7).toLocaleDateString(undefined, {weekday: "short"})) + "</span>";
+    $("cvWd").innerHTML = wd;
+    var pk = cvPick && cvPick.day, cells = [];
+    for (var d = a; d <= b; d = addDays(d, 1)){
+      var ks = daysOn(d), planK = f.open.filter(function(k){ return f.plan[k] === d; }), isT = d === t;
+      var first = d === a || +d.slice(8) === 1, target = pk && !ks.length && canMove(pk, d), o = ks.length ? null : cvOffers(f, d);
+      var on = ks.length || planK.length || isT || target || (o && (o.add || o.move.length)), cls = "cv-c", lab = "", say = [fmtLong(d)];
+      if (isT) say[0] = "Today, " + say[0];
+      if (ks.length){ cls += " cv-p"; lab = cvLab(ks); say.push((ks.length > 1 ? "Days " + ks.join(" and ") : "Day " + ks[0]) + " prayed"); }
+      else if (planK.length){ cls += " cv-plan"; lab = "Day " + planK[0]; say.push("Day " + planK[0] + " coming"); }
+      else if (target) say.push("Move Day " + pk + " here");
+      else if (on) say.push("Nothing marked");
+      if (isT) cls += " cv-now";
+      if (target) cls += " cv-to";
+      var picked = cvPick && cvPick.date === d; if (picked) cls += " cv-pick";
+      if (on) live.push(d);
+      cells.push('<li><button type="button" class="' + cls + '" data-d="' + d + '" tabindex="-1"' + (on ? "" : " disabled") + ' aria-label="' + esc(say.join(". ")) + '"'
+        + (ks.length ? ' aria-pressed="' + !!picked + '"' : "") + '><span class="mo">'
+        + (first ? esc(new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short"}).toUpperCase()) : "") + '</span><span class="n">' + (+d.slice(8))
+        + '</span><span class="lab">' + lab + "</span></button></li>");
+    }
+    for (var i = 0; i < cells.length; i += 7) html += '<li><ol class="cv-wk">' + cells.slice(i, i + 7).join("") + "</ol></li>";
+    $("cvCal").innerHTML = html;
+    /* one Tab stop for all the dates (roving tabindex): the picked date, else today, else the first that does something */
+    if (!cvFocus || live.indexOf(cvFocus) < 0) cvFocus = cvPick && live.indexOf(cvPick.date) >= 0 ? cvPick.date : live.indexOf(t) >= 0 ? t : live[0];
+    var fb = cv.querySelector('[data-d="' + cvFocus + '"]'); if (fb) fb.tabIndex = 0;
+    paintPane(f);
+    $("cvSumText").textContent = $("tPlanText").textContent;
+  }
+  function paintPane(f){
+    var h = "", t = f.today, undated = [];
+    for (var k = 1; k <= 9; k++) if (isDone(k) && !dated(k)) undated.push(k);
+    if (cvMsg) h = '<p tabindex="-1" id="cvMsg">' + esc(cvMsg.text) + "</p>" + (cvMsg.undo ? '<p><button type="button" class="tlink" id="cvUndo">Undo</button></p>' : "");
+    else if (!cvPick){
+      h = '<p class="cv-hint">' + (f.future ? "These are the dates if you begin as planned. Today is " + esc(fmt(t)) + "."
+        : f.count === 9 ? "Tap a gold day to change its date."
+        : f.count ? "Tap a gold day to change the date you prayed it, or an empty day to mark a prayer you forgot to tap."
+        : "Nothing prayed yet. The dashed days show when each day would fall.") + "</p>"
+        + (undated.length ? '<p class="cv-hint">' + (undated.length === 1 ? "Day " + undated[0] + " was" : "Days " + undated.join(", ") + " were") + " marked before dates were kept, so the calendar can’t show " + (undated.length === 1 ? "it" : "them") + ".</p>" : "")
+        + (f.future ? '<p><button type="button" class="tlink" id="cvStart">Change the start date</button></p>' : "");
+    }
+    else if (cvPick.day){
+      var kk = cvPick.day, ks = daysOn(cvPick.date), b = cvBounds(kk), opts = [];
+      if (ks.length > 1) h += '<div class="cv-days" role="group" aria-label="Which day to change">' + ks.map(function(j){ return '<button type="button" data-k="' + j + '" aria-pressed="' + (j === kk) + '">Day ' + j + "</button>"; }).join("") + "</div>";
+      h += "<p><b>Day " + kk + " · " + esc(DAYS[kk-1].title) + "</b><br>You marked it " + (dated(kk) === t ? "today" : "on " + esc(fmt(dated(kk)))) + ".</p>";
+      for (var d = b.hi; d >= b.lo && opts.length < 4; d = addDays(d, -1)) opts.push(d);
+      if (opts.length > 1) h += "<p>When did you pray it?</p>" + '<div class="cv-chips" role="group" aria-label="When did you pray Day ' + kk + '">'
+        + opts.reverse().map(function(d){ var cur = dated(kk) === d;
+            return '<button type="button" class="cv-chip" data-move="' + d + '" aria-pressed="' + cur + '">' + (cur ? '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>' : "") + esc(relDay(d)) + "</button>"; }).join("") + "</div>";
+      else h += '<p class="cv-hint">It sits between the days before and after it, so its date can’t move.</p>';
+    }
+    else {
+      var dd = cvPick.date, o = cvOffers(f, dd), pl = f.open.filter(function(k){ return f.plan[k] === dd; });
+      if (o.add) h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>" + '<button type="button" class="cv-act" data-add="' + f.next + '"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>I prayed Day ' + f.next + " on " + esc(fmtShort(dd)) + "</button>";
+      else if (o.move.length) h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>" + '<button type="button" class="cv-act" data-mv="' + o.move[0] + '">I prayed Day ' + o.move[0] + " on " + esc(fmtShort(dd)) + "</button>"
+        + (o.move[1] ? '<p class="cv-alt"><button type="button" class="tlink" data-mv="' + o.move[1] + '">It was Day ' + o.move[1] + "</button></p>" : "");
+      else if (dd === t && !f.future && f.next) h = "<p><b>Today</b> · Day " + f.next + '.</p><p class="cv-hint">Mark it at the end of the prayer, as usual.</p>';
+      else if (pl.length) h = "<p><b>" + esc(fmt(dd)) + "</b> · Day " + pl[0] + ' coming.</p><p class="cv-hint">If you pause, the later dates move with you.</p>';
+      else h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>";
+    }
+    $("cvPane").innerHTML = h;
+  }
+  function cvSay(s){ var l = $("cvLive"); l.textContent = ""; setTimeout(function(){ l.textContent = s; }, 40); }
+  function cvFlash(){ [$("cvSum"), $("tPlan")].forEach(function(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 1600); }); }
+  /* after a change: the start follows the earliest date (unless older undated days exist), the page and the 9 days update */
+  function cvApply(prevFinish, text, undo){
+    var und = false, e = null;
+    for (var k = 1; k <= 9; k++){ if (isDone(k) && !dated(k)) und = true; else if (dated(k) && (!e || dated(k) < e)) e = dated(k); }
+    if (e && (!und || !state.start || e < state.start)) state.start = e;
+    save(state); sel = suggested(); cvPick = null;
+    var f = facts();
+    cvMsg = {text: text + (f.count === 9 ? " All 9 days prayed. Thanks be to God." : f.finish !== prevFinish ? " Your novena ends " + fmt(f.finish) + "." : ""), undo: undo};
+    render(); if (f.finish !== prevFinish) cvFlash(); cvSay(cvMsg.text);
+    var u = $("cvUndo"); if (u) u.focus();
+  }
+  function snapshot(){ return {done: state.done.slice(), on: JSON.parse(JSON.stringify(state.on)), start: state.start}; }
+  function restore(s){ state.done = s.done; state.on = s.on; state.start = s.start; }
+  function cvMove(k, d){
+    if (dated(k) === d) return;
+    var was = snapshot(), prev = dated(k), pf = facts().finish; state.on[k] = d;
+    cvApply(pf, "Day " + k + " moved to " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is back on " + fmt(prev) + "."; });
+  }
+  function cvAdd(k, d){
+    var was = snapshot(), pf = facts().finish; state.done.push(k); state.on[k] = d;
+    cvApply(pf, "Day " + k + " marked as prayed on " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is unmarked again."; });
+  }
+  function cvFocusCell(d){ cvFocus = d; var c = cv.querySelector('[data-d="' + d + '"]');
+    if (c){ [].forEach.call(cv.querySelectorAll(".cv-c"), function(x){ x.tabIndex = -1; }); c.tabIndex = 0; c.focus(); } }
+  $("cvCal").addEventListener("click", function(e){
+    var b = e.target.closest(".cv-c"); if (!b || b.disabled) return;
+    var d = b.getAttribute("data-d"), ks = daysOn(d); cvMsg = null; cvFocus = d;
+    if (ks.length) cvPick = {date: d, day: ks[0]};
+    else if (cvPick && cvPick.day && canMove(cvPick.day, d)){ cvMove(cvPick.day, d); return; }
+    else cvPick = {date: d, day: null};
+    paintCal(); cvFocusCell(d);
+  });
+  /* arrow keys: a day left or right, a week up or down, skipping dates with nothing to do; Home and End */
+  $("cvCal").addEventListener("keydown", function(e){
+    var b = e.target.closest(".cv-c"); if (!b) return;
+    var all = [].slice.call(cv.querySelectorAll(".cv-c")), i = all.indexOf(b), j = -1, step = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key];
+    if (step){ for (var x = i + step; x >= 0 && x < all.length; x += step) if (!all[x].disabled){ j = x; break; } }
+    else if (e.key === "Home" || e.key === "End"){ var lv = all.filter(function(c){ return !c.disabled; }); j = all.indexOf(e.key === "Home" ? lv[0] : lv[lv.length - 1]); }
+    else return;
+    e.preventDefault(); if (j >= 0) cvFocusCell(all[j].getAttribute("data-d"));
+  });
+  $("cvPane").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "cvUndo"){ var back = cvMsg.undo(); save(state); sel = suggested(); cvMsg = {text: back}; render(); cvFlash(); cvSay(back); var m = $("cvMsg"); if (m) m.focus(); return; }
+    if (b.id === "cvStart"){ closeCal(function(){ picking = true; render(); try{ $("startDate").focus(); }catch(e){} }); return; }
+    if (b.getAttribute("data-add")){ cvAdd(+b.getAttribute("data-add"), cvPick.date); return; }
+    if (b.getAttribute("data-mv")){ cvMove(+b.getAttribute("data-mv"), cvPick.date); return; }
+    if (b.getAttribute("data-k")){ cvPick.day = +b.getAttribute("data-k"); paintCal(); var n = $("cvPane").querySelector('[data-k="' + cvPick.day + '"]'); if (n) n.focus(); return; }
+    if (b.getAttribute("data-move")) cvMove(cvPick.day, b.getAttribute("data-move"));
+  });
+  function openCal(){
+    if (!cv.showModal) return;
+    cvPick = null; cvMsg = null; cvFocus = null;
+    cv.showModal(); paintCal(); cv.scrollTop = 0; try{ $("cvHead").focus({preventScroll: true}); }catch(e){}
+  }
+  /* a soft exit like the closing screen's; then focus goes back to the plan line (or wherever "then" sends it) */
+  function closeCal(then){
+    function done(){ cv.classList.remove("leaving"); if (cv.open) cv.close(); if (typeof then === "function") then(); else $("tPlan").focus(); }
+    if (!cv.open || cv.classList.contains("leaving")) return;
+    if (reduce) done(); else { cv.classList.add("leaving"); setTimeout(done, 220); }
+  }
+  $("tPlan").addEventListener("click", openCal);
+  cv.addEventListener("cancel", function(e){ e.preventDefault(); closeCal(); });
+  cv.addEventListener("click", function(e){ if (e.target === cv){ var r = cv.getBoundingClientRect();   /* a tap on the backdrop */
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) closeCal(); } });
+  $("cvX").addEventListener("click", function(){ closeCal(); }); $("cvDone").addEventListener("click", function(){ closeCal(); });
   $("clDone").addEventListener("click", closeCl);
   cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
   cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });

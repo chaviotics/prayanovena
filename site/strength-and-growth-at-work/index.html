@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/b78d68351c.css">
+<link rel="stylesheet" href="../assets/6134b8db3e.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -81,7 +81,7 @@
         <p class="status" id="tStatus" aria-live="polite">Begin on any day. Each day takes about 10&nbsp;minutes.</p>
       </div>
     </div>
-    <p class="tplan" id="tPlan" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="tPlanText"></span></p>
+    <button class="tplan" type="button" id="tPlan" aria-haspopup="dialog" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="tPlanText"></span><span class="sr"> Open calendar</span><span class="go" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-caret-down"/></svg></span></button>
     <ol class="track grid9" id="track2" aria-label="The 9 days"></ol>
     <button class="cta" id="beginBtn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><span id="beginLabel">Pray Day 1</span></button>
     <button class="altbtn" id="altBtn" type="button" hidden></button>
@@ -337,6 +337,22 @@
     <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button></p>
   </div>
 </dialog>
+<dialog class="calv" id="calv" aria-labelledby="cvHead" aria-describedby="cvRange">
+  <div class="cv-grab" aria-hidden="true"></div>
+  <div class="cv-head">
+    <div><h2 id="cvHead" tabindex="-1">Your 9 days</h2><p class="cv-range" id="cvRange"></p></div>
+    <button class="cv-x" type="button" id="cvX" aria-label="Close calendar"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cv-wd" id="cvWd" aria-hidden="true"></div>
+  <ol class="cv-cal" id="cvCal" aria-label="Calendar. Use the arrow keys to move between dates."></ol>
+  <ul class="cv-key" aria-hidden="true"><li><i class="k1"></i>Prayed</li><li><i class="k2"></i>Coming</li><li><i class="k3"></i>Today</li></ul>
+  <div class="cv-room"><div class="cv-pane" id="cvPane"></div></div>
+  <p class="sr" id="cvLive" aria-live="polite"></p>
+  <div class="cv-foot">
+    <p class="cv-sum" id="cvSum"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="cvSumText"></span></p>
+    <button class="cta cv-done" type="button" id="cvDone">Done</button>
+  </div>
+</dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="vCap"><img id="vImg" alt=""><p class="vlook" id="vLook" hidden></p><div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>
 
 <script>
@@ -352,7 +368,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/1c648483d5.js"></script>
+<script src="../assets/48ba0e3436.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
