@@ -198,7 +198,7 @@
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     document.documentElement.classList.toggle("begun", count > 0);   /* phones drop the cover once a day is prayed */
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
-    if ($("calv").open) paintCal();   /* the calendar, if it is open, follows */
+    if ($("calv").open){ var hadF = $("cvCal").contains(document.activeElement); paintCal(); if (hadF) cvFocusCell(cvFocus); }   /* the calendar, if open, follows */
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;
     $("beginLabel").textContent = done ? "Pray Day " + sel + " again" : "Pray Day " + sel;
     $("prayHeadText").textContent = "Pray Day " + sel;
@@ -334,15 +334,15 @@
     var lo = null, hi = todayISO(), j;
     for (j = k - 1; j >= 1; j--) if (dated(j)){ lo = dated(j); break; }
     for (j = k + 1; j <= 9; j++) if (dated(j)){ if (dated(j) < hi) hi = dated(j); break; }
-    return {lo: lo || addDays(hi, -13), hi: hi};
+    return {lo: lo || addDays(todayISO(), -13), hi: hi};
   }
   function canMove(k, d){ var b = cvBounds(k); return d >= b.lo && d <= b.hi; }
-  /* an empty past date: mark the next day there if it fits after the last prayed one (a prayer never tapped); otherwise
+  /* an empty past date: mark the next day there if it fits between the days around it (a prayer never tapped); otherwise
      offer the prayed days that may move there, the one marked just after it first (prayed, then tapped a day late) */
   function cvOffers(f, d){
     var t = todayISO(), m = [];
     if (f.future || d >= t || daysBetween(d, t) > 13) return {add: false, move: m};
-    if (f.count < 9 && f.next && (!f.last || d > f.last)) return {add: true, move: m};
+    if (f.count < 9 && f.next){ var nb = cvBounds(f.next); if (d >= nb.lo && d <= nb.hi) return {add: true, move: m}; }
     for (var k = 1; k <= 9; k++) if (dated(k) && canMove(k, d)) m.push(k);
     m.sort(function(a, b){ var da = daysBetween(d, dated(a)), db = daysBetween(d, dated(b)); return Math.abs(da) - Math.abs(db) || db - da; });
     return {add: false, move: m.slice(0, 2)};
@@ -351,7 +351,8 @@
   function paintCal(){
     var f = facts(), t = f.today, html = "", live = [];
     var lo = f.future ? state.start : (f.first || t), hi = f.finish || t;
-    if (!f.future && t > hi) hi = t;
+    if (f.count === 9){ if (daysBetween(lo, hi) > 41) lo = addDays(hi, -41); if (daysBetween(hi, t) <= 13) hi = t; }   /* a record: its own weeks */
+    else if (!f.future){ if (daysBetween(lo, t) > 20) lo = addDays(t, -20); if (t > hi) hi = t; }   /* about 3 weeks back at most */
     if (f.future && daysBetween(t, state.start) <= 6) lo = t;
     var a = addDays(lo, -((dow(lo) - WK0 + 7) % 7)), b = addDays(hi, 6 - ((dow(hi) - WK0 + 7) % 7));
     var from = f.future ? state.start : (f.first || t);
@@ -431,8 +432,8 @@
     render(); if (f.finish !== prevFinish) cvFlash(); cvSay(cvMsg.text);
     var u = $("cvUndo"); if (u) u.focus();
   }
-  function snapshot(){ return {done: state.done.slice(), on: JSON.parse(JSON.stringify(state.on)), start: state.start}; }
-  function restore(s){ state.done = s.done; state.on = s.on; state.start = s.start; }
+  function snapshot(){ return {done: state.done.slice(), on: JSON.parse(JSON.stringify(state.on)), start: state.start, invite: INVITE}; }
+  function restore(s){ state.done = s.done; state.on = s.on; state.start = s.start; if (s.invite && !state.done.length) INVITE = s.invite; }   /* Undo brings back the invitation note too */
   function cvMove(k, d){
     if (dated(k) === d) return;
     var was = snapshot(), prev = dated(k), pf = facts().finish; state.on[k] = d;
@@ -477,11 +478,12 @@
   }
   /* a soft exit like the closing screen's; then focus goes back to the plan line (or wherever "then" sends it) */
   function closeCal(then){
-    function done(){ cv.classList.remove("leaving"); if (cv.open) cv.close(); if (typeof then === "function") then(); else $("tPlan").focus(); }
+    function done(){ cv.classList.remove("leaving"); if (cv.open) cv.close(); if (typeof then === "function") then(); else ($("tPlan").hidden ? $("beginBtn") : $("tPlan")).focus(); }
     if (!cv.open || cv.classList.contains("leaving")) return;
     if (reduce) done(); else { cv.classList.add("leaving"); setTimeout(done, 220); }
   }
-  $("tPlan").addEventListener("click", openCal);
+  if (cv.showModal) $("tPlan").addEventListener("click", openCal);
+  else { cv.hidden = true; $("tPlan").disabled = true; $("tPlan").classList.add("still"); $("tPlan").removeAttribute("aria-haspopup"); }   /* old browsers: the plain line, as before */
   cv.addEventListener("cancel", function(e){ e.preventDefault(); closeCal(); });
   cv.addEventListener("click", function(e){ if (e.target === cv){ var r = cv.getBoundingClientRect();   /* a tap on the backdrop */
     if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) closeCal(); } });

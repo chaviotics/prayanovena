@@ -164,7 +164,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .tplan .go{margin-left:auto;display:inline-flex;padding-left:8px}
 .tplan .go svg{color:var(--wine);transform:rotate(-90deg)}
 .tplan.flash{border-color:var(--gold)}
-.tplan[hidden]{display:none}
+.tplan[hidden],.tplan.still .go,.tplan.still .sr{display:none}
+.tplan.still{cursor:default;border-color:transparent}
 /* the invitation note: shown before Day 1 when the page was opened from a "Pray it with them" link (?start=) */
 .invite{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--wash);border-left:3px solid var(--gold);color:var(--ink);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
 .invite p{display:flex;gap:10px;align-items:flex-start;margin:0}
