@@ -158,9 +158,14 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .startrow .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1 1 100%}
 .startrow .pick[hidden]{display:none}
 /* when the novena ends: a forecast that moves with the person, never a deadline */
-.tplan{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--wash);color:var(--muted);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
-.tplan svg{color:var(--gold);font-size:18px;margin-top:1px}
-.tplan[hidden]{display:none}
+.tplan{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;margin:12px 0 0;padding:8px 10px 8px 12px;border:1px solid transparent;border-radius:10px;background:var(--wash);color:var(--muted);font:inherit;font-size:calc(15px * min(var(--scale),1.15));line-height:1.4;text-align:left;cursor:pointer;transition:border-color .15s}
+.tplan:hover{border-color:var(--rule-strong)}
+.tplan svg{color:var(--gold);font-size:18px}
+.tplan .go{margin-left:auto;display:inline-flex;padding-left:8px}
+.tplan .go svg{color:var(--wine);transform:rotate(-90deg)}
+.tplan.flash{border-color:var(--gold)}
+.tplan[hidden],.tplan.still .go,.tplan.still .sr{display:none}
+.tplan.still{cursor:default;border-color:transparent}
 /* the invitation note: shown before Day 1 when the page was opened from a "Pray it with them" link (?start=) */
 .invite{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--wash);border-left:3px solid var(--gold);color:var(--ink);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
 .invite p{display:flex;gap:10px;align-items:flex-start;margin:0}
@@ -369,6 +374,74 @@ dialog.closing .flame{transform-origin:32px 24px;opacity:0}
 @keyframes clIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes clOut{to{opacity:0;transform:translateY(10px)}}
 @keyframes clFade{from{opacity:0}to{opacity:1}}
+/* the calendar (Dec 2026): opened from the plan line. Phones: a bottom sheet; wider screens: a dialog near the top, so a
+   longer detail grows downwards. Only the weeks the novena covers; gold = prayed, dashed = coming, ring = today; a day
+   without prayer stays blank. Class names start "cv-" (a cell called "today" would pick up the today card's styles) */
+dialog.calv{border:0;margin:auto 0 0;width:100%;max-width:none;max-height:92svh;padding:6px 16px calc(18px + env(safe-area-inset-bottom));background:var(--sheet);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgb(0 0 0 / .2);overflow:auto;overscroll-behavior:contain}
+dialog.calv::backdrop{background:rgb(8 10 16 / .5)}
+.cv-grab{width:38px;height:4px;border-radius:4px;background:var(--rule-strong);opacity:.6;margin:4px auto 8px}
+.cv-head{display:flex;align-items:flex-start;gap:12px}
+.cv-head h2{margin:0;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(26px * min(var(--scale),1.15));line-height:1.1;outline:none}
+.cv-range{margin:2px 0 0;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15))}
+.cv-x{margin-left:auto;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:18px}
+.cv-wd,.cv-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cv-wd{margin:14px 0 4px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:center}
+.cv-cal{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.cv-wk{margin:0;padding:0;list-style:none}
+.cv-wk li{display:flex}
+.cv-c{position:relative;width:100%;min-height:calc(58px * min(var(--scale),1.15));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;padding:3px 0;cursor:pointer;line-height:1.1}
+.cv-c .mo,.cv-c .lab{display:block;min-height:1.1em;white-space:nowrap}
+.cv-c .mo{font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--gold-text)}
+.cv-c .n{font-size:calc(17px * min(var(--scale),1.15));font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.cv-c .lab{font-size:calc(11.5px * min(var(--scale),1.15));font-variant-numeric:lining-nums}
+.cv-c:disabled{color:var(--cv-faint);cursor:default}
+.cv-c.cv-p{background:var(--gold);border-color:var(--gold);color:var(--sheet)}
+.cv-c.cv-p .mo{color:var(--sheet)}
+.cv-c.cv-plan{border:1.5px dashed var(--rule-strong)}
+.cv-c.cv-plan .lab{color:var(--gold-text)}
+.cv-c.cv-now:not(.cv-p){border:2px solid var(--wine);color:var(--wine)}
+.cv-c.cv-now.cv-p{box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--wine)}
+.cv-c.cv-to{background:var(--wash);border:1.5px dashed var(--wine)}
+.cv-c.cv-pick.cv-pick{box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--sheet),0 0 0 4px var(--wine)}
+.cv-c:not(:disabled):not(.cv-p):not(.cv-now):not(.cv-to):hover{border-color:var(--rule-strong)}
+.cv-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.cv-key li{display:flex;align-items:center;gap:6px}
+.cv-key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.cv-key .k1{background:var(--gold)}.cv-key .k2{border:1.5px dashed var(--rule-strong)}.cv-key .k3{border:2px solid var(--wine)}
+.cv-room{margin-top:14px;min-height:calc(232px * min(var(--scale),1.15))}   /* room for the tallest detail, so the sheet keeps its height and the dates don't jump */
+.cv-pane{padding:12px 14px;border-radius:12px;background:var(--wash);font-size:calc(15.5px * min(var(--scale),1.15))}
+.cv-pane p{margin:0 0 8px}.cv-pane p:last-child{margin-bottom:0}
+.cv-pane b{font-weight:600}
+.cv-hint{color:var(--muted)}
+.cv-pane [tabindex="-1"]{outline:none}
+.cv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.cv-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--muted);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(15.5px * min(var(--scale),1.15));cursor:pointer}
+.cv-chip[aria-pressed="true"]{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.cv-days{display:inline-flex;margin:0 0 10px;border:1px solid var(--muted);border-radius:10px;overflow:hidden}
+.cv-days button{min-height:44px;min-width:76px;padding:0 14px;border:0;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(15px * min(var(--scale),1.15));cursor:pointer}
+.cv-days button+button{border-left:1px solid var(--muted)}
+.cv-days button[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:600;box-shadow:inset 0 -3px 0 var(--wine)}
+.cv-act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:4px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+.cv-alt{text-align:center;margin:6px 0 0}
+.cv-pane .tlink{font-weight:500}
+.cv-foot{margin-top:auto}
+.cv-sum{display:flex;gap:8px;align-items:center;margin:12px 0 0;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15))}
+.cv-sum svg{color:var(--gold);font-size:18px}
+.cv-sum.flash span{color:var(--ink);font-weight:600}
+.cv-done{margin-top:12px}
+:root{--cv-faint:#7A7067}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]){--cv-faint:#8790A3}}
+:root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{--cv-faint:#8790A3}
+@media (min-width:601px){dialog.calv{margin:6vh auto auto;width:min(460px,92vw);max-height:88vh;padding:18px 22px 22px;border-radius:18px;box-shadow:0 20px 50px rgb(0 0 0 / .25)}.cv-grab{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  dialog.calv[open]{animation:cvUp .28s cubic-bezier(.2,.8,.2,1)}
+  dialog.calv[open]::backdrop{animation:clFade .25s ease-out}
+  dialog.calv.leaving{animation:cvDown .22s ease-in forwards}
+  dialog.calv.leaving::backdrop{animation:clFade .22s ease-in reverse forwards}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:601px){dialog.calv[open]{animation:clIn .22s ease-out}dialog.calv.leaving{animation:clOut .2s ease-in forwards}}
+@keyframes cvUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cvDown{to{transform:translateY(100%)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
 .saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
@@ -680,7 +753,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */

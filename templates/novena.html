@@ -167,9 +167,14 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .startrow .pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:1 1 100%}
 .startrow .pick[hidden]{display:none}
 /* when the novena ends: a forecast that moves with the person, never a deadline */
-.tplan{display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--wash);color:var(--muted);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
-.tplan svg{color:var(--gold);font-size:18px;margin-top:1px}
-.tplan[hidden]{display:none}
+.tplan{display:flex;gap:8px;align-items:center;width:100%;min-height:44px;margin:12px 0 0;padding:8px 10px 8px 12px;border:1px solid transparent;border-radius:10px;background:var(--wash);color:var(--muted);font:inherit;font-size:calc(15px * min(var(--scale),1.15));line-height:1.4;text-align:left;cursor:pointer;transition:border-color .15s}
+.tplan:hover{border-color:var(--rule-strong)}
+.tplan svg{color:var(--gold);font-size:18px}
+.tplan .go{margin-left:auto;display:inline-flex;padding-left:8px}
+.tplan .go svg{color:var(--wine);transform:rotate(-90deg)}
+.tplan.flash{border-color:var(--gold)}
+.tplan[hidden],.tplan.still .go,.tplan.still .sr{display:none}
+.tplan.still{cursor:default;border-color:transparent}
 /* the invitation note: shown before Day 1 when the page was opened from a "Pray it with them" link (?start=) */
 .invite{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--wash);border-left:3px solid var(--gold);color:var(--ink);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
 .invite p{display:flex;gap:10px;align-items:flex-start;margin:0}
@@ -378,6 +383,74 @@ dialog.closing .flame{transform-origin:32px 24px;opacity:0}
 @keyframes clIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes clOut{to{opacity:0;transform:translateY(10px)}}
 @keyframes clFade{from{opacity:0}to{opacity:1}}
+/* the calendar (Dec 2026): opened from the plan line. Phones: a bottom sheet; wider screens: a dialog near the top, so a
+   longer detail grows downwards. Only the weeks the novena covers; gold = prayed, dashed = coming, ring = today; a day
+   without prayer stays blank. Class names start "cv-" (a cell called "today" would pick up the today card's styles) */
+dialog.calv{border:0;margin:auto 0 0;width:100%;max-width:none;max-height:92svh;padding:6px 16px calc(18px + env(safe-area-inset-bottom));background:var(--sheet);color:var(--ink);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgb(0 0 0 / .2);overflow:auto;overscroll-behavior:contain}
+dialog.calv::backdrop{background:rgb(8 10 16 / .5)}
+.cv-grab{width:38px;height:4px;border-radius:4px;background:var(--rule-strong);opacity:.6;margin:4px auto 8px}
+.cv-head{display:flex;align-items:flex-start;gap:12px}
+.cv-head h2{margin:0;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(26px * min(var(--scale),1.15));line-height:1.1;outline:none}
+.cv-range{margin:2px 0 0;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15))}
+.cv-x{margin-left:auto;flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:18px}
+.cv-wd,.cv-wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cv-wd{margin:14px 0 4px;font-size:12.5px;font-weight:600;color:var(--muted);text-align:center}
+.cv-cal{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.cv-wk{margin:0;padding:0;list-style:none}
+.cv-wk li{display:flex}
+.cv-c{position:relative;width:100%;min-height:calc(58px * min(var(--scale),1.15));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1.5px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font:inherit;padding:3px 0;cursor:pointer;line-height:1.1}
+.cv-c .mo,.cv-c .lab{display:block;min-height:1.1em;white-space:nowrap}
+.cv-c .mo{font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--gold-text)}
+.cv-c .n{font-size:calc(17px * min(var(--scale),1.15));font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.cv-c .lab{font-size:calc(11.5px * min(var(--scale),1.15));font-variant-numeric:lining-nums}
+.cv-c:disabled{color:var(--cv-faint);cursor:default}
+.cv-c.cv-p{background:var(--gold);border-color:var(--gold);color:var(--sheet)}
+.cv-c.cv-p .mo{color:var(--sheet)}
+.cv-c.cv-plan{border:1.5px dashed var(--rule-strong)}
+.cv-c.cv-plan .lab{color:var(--gold-text)}
+.cv-c.cv-now:not(.cv-p){border:2px solid var(--wine);color:var(--wine)}
+.cv-c.cv-now.cv-p{box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--wine)}
+.cv-c.cv-to{background:var(--wash);border:1.5px dashed var(--wine)}
+.cv-c.cv-pick.cv-pick{box-shadow:0 0 0 2px var(--sheet) inset,0 0 0 2px var(--sheet),0 0 0 4px var(--wine)}
+.cv-c:not(:disabled):not(.cv-p):not(.cv-now):not(.cv-to):hover{border-color:var(--rule-strong)}
+.cv-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.cv-key li{display:flex;align-items:center;gap:6px}
+.cv-key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.cv-key .k1{background:var(--gold)}.cv-key .k2{border:1.5px dashed var(--rule-strong)}.cv-key .k3{border:2px solid var(--wine)}
+.cv-room{margin-top:14px;min-height:calc(232px * min(var(--scale),1.15))}   /* room for the tallest detail, so the sheet keeps its height and the dates don't jump */
+.cv-pane{padding:12px 14px;border-radius:12px;background:var(--wash);font-size:calc(15.5px * min(var(--scale),1.15))}
+.cv-pane p{margin:0 0 8px}.cv-pane p:last-child{margin-bottom:0}
+.cv-pane b{font-weight:600}
+.cv-hint{color:var(--muted)}
+.cv-pane [tabindex="-1"]{outline:none}
+.cv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.cv-chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--muted);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(15.5px * min(var(--scale),1.15));cursor:pointer}
+.cv-chip[aria-pressed="true"]{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.cv-days{display:inline-flex;margin:0 0 10px;border:1px solid var(--muted);border-radius:10px;overflow:hidden}
+.cv-days button{min-height:44px;min-width:76px;padding:0 14px;border:0;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(15px * min(var(--scale),1.15));cursor:pointer}
+.cv-days button+button{border-left:1px solid var(--muted)}
+.cv-days button[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:600;box-shadow:inset 0 -3px 0 var(--wine)}
+.cv-act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:4px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+.cv-alt{text-align:center;margin:6px 0 0}
+.cv-pane .tlink{font-weight:500}
+.cv-foot{margin-top:auto}
+.cv-sum{display:flex;gap:8px;align-items:center;margin:12px 0 0;color:var(--muted);font-size:calc(15px * min(var(--scale),1.15))}
+.cv-sum svg{color:var(--gold);font-size:18px}
+.cv-sum.flash span{color:var(--ink);font-weight:600}
+.cv-done{margin-top:12px}
+:root{--cv-faint:#7A7067}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]){--cv-faint:#8790A3}}
+:root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{--cv-faint:#8790A3}
+@media (min-width:601px){dialog.calv{margin:6vh auto auto;width:min(460px,92vw);max-height:88vh;padding:18px 22px 22px;border-radius:18px;box-shadow:0 20px 50px rgb(0 0 0 / .25)}.cv-grab{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  dialog.calv[open]{animation:cvUp .28s cubic-bezier(.2,.8,.2,1)}
+  dialog.calv[open]::backdrop{animation:clFade .25s ease-out}
+  dialog.calv.leaving{animation:cvDown .22s ease-in forwards}
+  dialog.calv.leaving::backdrop{animation:clFade .22s ease-in reverse forwards}
+}
+@media (prefers-reduced-motion:no-preference) and (min-width:601px){dialog.calv[open]{animation:clIn .22s ease-out}dialog.calv.leaving{animation:clOut .2s ease-in forwards}}
+@keyframes cvUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cvDown{to{transform:translateY(100%)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* an intercessor who prays in other novenas: one quiet link to the library showing theirs */
 .saint .also{display:inline-block;padding:10px 0 2px;font-weight:600;font-size:calc(15.5px * var(--scale));color:var(--wine);text-underline-offset:3px}
@@ -612,7 +685,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .days9 a:hover{background:var(--wash)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -676,7 +749,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
         <p class="status" id="tStatus" aria-live="polite">{{START_HINT}}</p>
       </div>
     </div>
-    <p class="tplan" id="tPlan" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="tPlanText"></span></p>
+    <button class="tplan" type="button" id="tPlan" aria-haspopup="dialog" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="tPlanText"></span><span class="sr"> Open calendar</span><span class="go" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-caret-down"/></svg></span></button>
     <ol class="track grid9" id="track2" aria-label="The 9 days"></ol>
     <button class="cta" id="beginBtn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><span id="beginLabel">Pray Day 1</span></button>
     <button class="altbtn" id="altBtn" type="button" hidden></button>
@@ -880,6 +953,22 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
     <p class="cl-links"><button class="tlink" type="button" id="clShare">Share this novena</button></p>
   </div>
 </dialog>
+<dialog class="calv" id="calv" aria-labelledby="cvHead" aria-describedby="cvRange">
+  <div class="cv-grab" aria-hidden="true"></div>
+  <div class="cv-head">
+    <div><h2 id="cvHead" tabindex="-1">Your 9 days</h2><p class="cv-range" id="cvRange"></p></div>
+    <button class="cv-x" type="button" id="cvX" aria-label="Close calendar"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="cv-wd" id="cvWd" aria-hidden="true"></div>
+  <ol class="cv-cal" id="cvCal" aria-label="Calendar. Use the arrow keys to move between dates."></ol>
+  <ul class="cv-key" aria-hidden="true"><li><i class="k1"></i>Prayed</li><li><i class="k2"></i>Coming</li><li><i class="k3"></i>Today</li></ul>
+  <div class="cv-room"><div class="cv-pane" id="cvPane"></div></div>
+  <p class="sr" id="cvLive" aria-live="polite"></p>
+  <div class="cv-foot">
+    <p class="cv-sum" id="cvSum"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="cvSumText"></span></p>
+    <button class="cta cv-done" type="button" id="cvDone">Done</button>
+  </div>
+</dialog>
 {{ART_VIEWER}}
 <script>
 /* this novena's words and settings; the code below is the same for every novena (one shared file on the site, see build.py externalize) */
@@ -1079,6 +1168,7 @@ var NV = {
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
       else plan = "Ends " + fmt(f.finish) + ".";
     }
+    else if (count === 9 && f.first && f.last) plan = "Prayed " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ".";   /* the calendar stays as a record */
     if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
       var fin = addDays(f.today, 8), lag = daysBetween(addDays(inv, 8), fin);
       plan = ahead ? "" : "Ends " + fmt(fin) + (lag ? ", " + lag + (lag === 1 ? " day" : " days") + " after them." : ", the same day as them.");
@@ -1094,6 +1184,7 @@ var NV = {
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     document.documentElement.classList.toggle("begun", count > 0);   /* phones drop the cover once a day is prayed */
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
+    if ($("calv").open){ var hadF = $("cvCal").contains(document.activeElement); paintCal(); if (hadF) cvFocusCell(cvFocus); }   /* the calendar, if open, follows */
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;
     $("beginLabel").textContent = done ? "Pray Day " + sel + " again" : "Pray Day " + sel;
     $("prayHeadText").textContent = "Pray Day " + sel;
@@ -1213,6 +1304,176 @@ var NV = {
     if (reduce) swap(); else { a.classList.add("out"); setTimeout(swap, 180); }
   }
   $("clAmen").addEventListener("click", showNext);
+
+  /* the calendar (Dec 2026): the plan line opens the weeks this novena covers, so you can see which day you prayed when,
+     and fix a date: a day tapped late ("I prayed Day 3 yesterday") or a prayer never tapped. It only edits the dates
+     already kept in state.on: never after today, and each day stays between the dates of the days before and after it */
+  var cv = $("calv"), cvPick = null, cvMsg = null, cvFocus = null;
+  var WK0 = (function(){ try{ var l = new Intl.Locale(navigator.language || "en-US"), w = l.getWeekInfo ? l.getWeekInfo() : l.weekInfo;
+    if (w && w.firstDay) return w.firstDay % 7; }catch(e){} return 0; })();   /* the phone's first day of the week (0 = Sunday) */
+  function dow(iso){ return new Date(iso + "T12:00:00").getDay(); }
+  function fmtLong(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"long", month:"long", day:"numeric"}); }catch(e){ return iso; } }
+  function relDay(iso){ var t = todayISO(); return iso === t ? "Today" : iso === addDays(t, -1) ? "Yesterday" : fmt(iso); }
+  function dated(k){ return isDone(k) && typeof state.on[k] === "string" ? state.on[k] : null; }
+  function daysOn(d){ var r = []; for (var k = 1; k <= 9; k++) if (dated(k) === d) r.push(k); return r; }
+  function cvBounds(k){
+    var lo = null, hi = todayISO(), j;
+    for (j = k - 1; j >= 1; j--) if (dated(j)){ lo = dated(j); break; }
+    for (j = k + 1; j <= 9; j++) if (dated(j)){ if (dated(j) < hi) hi = dated(j); break; }
+    return {lo: lo || addDays(todayISO(), -13), hi: hi};
+  }
+  function canMove(k, d){ var b = cvBounds(k); return d >= b.lo && d <= b.hi; }
+  /* an empty past date: mark the next day there if it fits between the days around it (a prayer never tapped); otherwise
+     offer the prayed days that may move there, the one marked just after it first (prayed, then tapped a day late) */
+  function cvOffers(f, d){
+    var t = todayISO(), m = [];
+    if (f.future || d >= t || daysBetween(d, t) > 13) return {add: false, move: m};
+    if (f.count < 9 && f.next){ var nb = cvBounds(f.next); if (d >= nb.lo && d <= nb.hi) return {add: true, move: m}; }
+    for (var k = 1; k <= 9; k++) if (dated(k) && canMove(k, d)) m.push(k);
+    m.sort(function(a, b){ var da = daysBetween(d, dated(a)), db = daysBetween(d, dated(b)); return Math.abs(da) - Math.abs(db) || db - da; });
+    return {add: false, move: m.slice(0, 2)};
+  }
+  function cvLab(ks){ return ks.length === 1 ? "Day " + ks[0] : ks.length === 2 ? ks[0] + " & " + ks[1] : ks[0] + "–" + ks[ks.length - 1]; }
+  function paintCal(){
+    var f = facts(), t = f.today, html = "", live = [];
+    var lo = f.future ? state.start : (f.first || t), hi = f.finish || t;
+    if (f.count === 9){ if (daysBetween(lo, hi) > 41) lo = addDays(hi, -41); if (daysBetween(hi, t) <= 13) hi = t; }   /* a record: its own weeks */
+    else if (!f.future){ if (daysBetween(lo, t) > 20) lo = addDays(t, -20); if (t > hi) hi = t; }   /* about 3 weeks back at most */
+    if (f.future && daysBetween(t, state.start) <= 6) lo = t;
+    var a = addDays(lo, -((dow(lo) - WK0 + 7) % 7)), b = addDays(hi, 6 - ((dow(hi) - WK0 + 7) % 7));
+    var from = f.future ? state.start : (f.first || t);
+    $("cvRange").textContent = f.finish ? fmt(from) + " – " + fmt(f.finish) : fmt(from);
+    var wd = ""; for (var w = 0; w < 7; w++) wd += "<span>" + esc(new Date(2026, 10, 29 + (WK0 + w) % 7).toLocaleDateString(undefined, {weekday: "short"})) + "</span>";
+    $("cvWd").innerHTML = wd;
+    var pk = cvPick && cvPick.day, cells = [];
+    for (var d = a; d <= b; d = addDays(d, 1)){
+      var ks = daysOn(d), planK = f.open.filter(function(k){ return f.plan[k] === d; }), isT = d === t;
+      var first = d === a || +d.slice(8) === 1, target = pk && !ks.length && canMove(pk, d), o = ks.length ? null : cvOffers(f, d);
+      var on = ks.length || planK.length || isT || target || (o && (o.add || o.move.length)), cls = "cv-c", lab = "", say = [fmtLong(d)];
+      if (isT) say[0] = "Today, " + say[0];
+      if (ks.length){ cls += " cv-p"; lab = cvLab(ks); say.push((ks.length > 1 ? "Days " + ks.join(" and ") : "Day " + ks[0]) + " prayed"); }
+      else if (planK.length){ cls += " cv-plan"; lab = "Day " + planK[0]; say.push("Day " + planK[0] + " coming"); }
+      else if (target) say.push("Move Day " + pk + " here");
+      else if (on) say.push("Nothing marked");
+      if (isT) cls += " cv-now";
+      if (target) cls += " cv-to";
+      var picked = cvPick && cvPick.date === d; if (picked) cls += " cv-pick";
+      if (on) live.push(d);
+      cells.push('<li><button type="button" class="' + cls + '" data-d="' + d + '" tabindex="-1"' + (on ? "" : " disabled") + ' aria-label="' + esc(say.join(". ")) + '"'
+        + (ks.length ? ' aria-pressed="' + !!picked + '"' : "") + '><span class="mo">'
+        + (first ? esc(new Date(d + "T12:00:00").toLocaleDateString(undefined, {month: "short"}).toUpperCase()) : "") + '</span><span class="n">' + (+d.slice(8))
+        + '</span><span class="lab">' + lab + "</span></button></li>");
+    }
+    for (var i = 0; i < cells.length; i += 7) html += '<li><ol class="cv-wk">' + cells.slice(i, i + 7).join("") + "</ol></li>";
+    $("cvCal").innerHTML = html;
+    /* one Tab stop for all the dates (roving tabindex): the picked date, else today, else the first that does something */
+    if (!cvFocus || live.indexOf(cvFocus) < 0) cvFocus = cvPick && live.indexOf(cvPick.date) >= 0 ? cvPick.date : live.indexOf(t) >= 0 ? t : live[0];
+    var fb = cv.querySelector('[data-d="' + cvFocus + '"]'); if (fb) fb.tabIndex = 0;
+    paintPane(f);
+    $("cvSumText").textContent = $("tPlanText").textContent;
+  }
+  function paintPane(f){
+    var h = "", t = f.today, undated = [];
+    for (var k = 1; k <= 9; k++) if (isDone(k) && !dated(k)) undated.push(k);
+    if (cvMsg) h = '<p tabindex="-1" id="cvMsg">' + esc(cvMsg.text) + "</p>" + (cvMsg.undo ? '<p><button type="button" class="tlink" id="cvUndo">Undo</button></p>' : "");
+    else if (!cvPick){
+      h = '<p class="cv-hint">' + (f.future ? "These are the dates if you begin as planned. Today is " + esc(fmt(t)) + "."
+        : f.count === 9 ? "Tap a gold day to change its date."
+        : f.count ? "Tap a gold day to change the date you prayed it, or an empty day to mark a prayer you forgot to tap."
+        : "Nothing prayed yet. The dashed days show when each day would fall.") + "</p>"
+        + (undated.length ? '<p class="cv-hint">' + (undated.length === 1 ? "Day " + undated[0] + " was" : "Days " + undated.join(", ") + " were") + " marked before dates were kept, so the calendar can’t show " + (undated.length === 1 ? "it" : "them") + ".</p>" : "")
+        + (f.future ? '<p><button type="button" class="tlink" id="cvStart">Change the start date</button></p>' : "");
+    }
+    else if (cvPick.day){
+      var kk = cvPick.day, ks = daysOn(cvPick.date), b = cvBounds(kk), opts = [];
+      if (ks.length > 1) h += '<div class="cv-days" role="group" aria-label="Which day to change">' + ks.map(function(j){ return '<button type="button" data-k="' + j + '" aria-pressed="' + (j === kk) + '">Day ' + j + "</button>"; }).join("") + "</div>";
+      h += "<p><b>Day " + kk + " · " + esc(DAYS[kk-1].title) + "</b><br>You marked it " + (dated(kk) === t ? "today" : "on " + esc(fmt(dated(kk)))) + ".</p>";
+      for (var d = b.hi; d >= b.lo && opts.length < 4; d = addDays(d, -1)) opts.push(d);
+      if (opts.length > 1) h += "<p>When did you pray it?</p>" + '<div class="cv-chips" role="group" aria-label="When did you pray Day ' + kk + '">'
+        + opts.reverse().map(function(d){ var cur = dated(kk) === d;
+            return '<button type="button" class="cv-chip" data-move="' + d + '" aria-pressed="' + cur + '">' + (cur ? '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>' : "") + esc(relDay(d)) + "</button>"; }).join("") + "</div>";
+      else h += '<p class="cv-hint">It sits between the days before and after it, so its date can’t move.</p>';
+    }
+    else {
+      var dd = cvPick.date, o = cvOffers(f, dd), pl = f.open.filter(function(k){ return f.plan[k] === dd; });
+      if (o.add) h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>" + '<button type="button" class="cv-act" data-add="' + f.next + '"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>I prayed Day ' + f.next + " on " + esc(fmtShort(dd)) + "</button>";
+      else if (o.move.length) h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>" + '<button type="button" class="cv-act" data-mv="' + o.move[0] + '">I prayed Day ' + o.move[0] + " on " + esc(fmtShort(dd)) + "</button>"
+        + (o.move[1] ? '<p class="cv-alt"><button type="button" class="tlink" data-mv="' + o.move[1] + '">It was Day ' + o.move[1] + "</button></p>" : "");
+      else if (dd === t && !f.future && f.next) h = "<p><b>Today</b> · Day " + f.next + '.</p><p class="cv-hint">Mark it at the end of the prayer, as usual.</p>';
+      else if (pl.length) h = "<p><b>" + esc(fmt(dd)) + "</b> · Day " + pl[0] + ' coming.</p><p class="cv-hint">If you pause, the later dates move with you.</p>';
+      else h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>";
+    }
+    $("cvPane").innerHTML = h;
+  }
+  function cvSay(s){ var l = $("cvLive"); l.textContent = ""; setTimeout(function(){ l.textContent = s; }, 40); }
+  function cvFlash(){ [$("cvSum"), $("tPlan")].forEach(function(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 1600); }); }
+  /* after a change: the start follows the earliest date (unless older undated days exist), the page and the 9 days update */
+  function cvApply(prevFinish, text, undo){
+    var und = false, e = null;
+    for (var k = 1; k <= 9; k++){ if (isDone(k) && !dated(k)) und = true; else if (dated(k) && (!e || dated(k) < e)) e = dated(k); }
+    if (e && (!und || !state.start || e < state.start)) state.start = e;
+    save(state); sel = suggested(); cvPick = null;
+    var f = facts();
+    cvMsg = {text: text + (f.count === 9 ? " All 9 days prayed. Thanks be to God." : f.finish !== prevFinish ? " Your novena ends " + fmt(f.finish) + "." : ""), undo: undo};
+    render(); if (f.finish !== prevFinish) cvFlash(); cvSay(cvMsg.text);
+    var u = $("cvUndo"); if (u) u.focus();
+  }
+  function snapshot(){ return {done: state.done.slice(), on: JSON.parse(JSON.stringify(state.on)), start: state.start, invite: INVITE}; }
+  function restore(s){ state.done = s.done; state.on = s.on; state.start = s.start; if (s.invite && !state.done.length) INVITE = s.invite; }   /* Undo brings back the invitation note too */
+  function cvMove(k, d){
+    if (dated(k) === d) return;
+    var was = snapshot(), prev = dated(k), pf = facts().finish; state.on[k] = d;
+    cvApply(pf, "Day " + k + " moved to " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is back on " + fmt(prev) + "."; });
+  }
+  function cvAdd(k, d){
+    var was = snapshot(), pf = facts().finish; state.done.push(k); state.on[k] = d;
+    cvApply(pf, "Day " + k + " marked as prayed on " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is unmarked again."; });
+  }
+  function cvFocusCell(d){ cvFocus = d; var c = cv.querySelector('[data-d="' + d + '"]');
+    if (c){ [].forEach.call(cv.querySelectorAll(".cv-c"), function(x){ x.tabIndex = -1; }); c.tabIndex = 0; c.focus(); } }
+  $("cvCal").addEventListener("click", function(e){
+    var b = e.target.closest(".cv-c"); if (!b || b.disabled) return;
+    var d = b.getAttribute("data-d"), ks = daysOn(d); cvMsg = null; cvFocus = d;
+    if (ks.length) cvPick = {date: d, day: ks[0]};
+    else if (cvPick && cvPick.day && canMove(cvPick.day, d)){ cvMove(cvPick.day, d); return; }
+    else cvPick = {date: d, day: null};
+    paintCal(); cvFocusCell(d);
+  });
+  /* arrow keys: a day left or right, a week up or down, skipping dates with nothing to do; Home and End */
+  $("cvCal").addEventListener("keydown", function(e){
+    var b = e.target.closest(".cv-c"); if (!b) return;
+    var all = [].slice.call(cv.querySelectorAll(".cv-c")), i = all.indexOf(b), j = -1, step = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key];
+    if (step){ for (var x = i + step; x >= 0 && x < all.length; x += step) if (!all[x].disabled){ j = x; break; } }
+    else if (e.key === "Home" || e.key === "End"){ var lv = all.filter(function(c){ return !c.disabled; }); j = all.indexOf(e.key === "Home" ? lv[0] : lv[lv.length - 1]); }
+    else return;
+    e.preventDefault(); if (j >= 0) cvFocusCell(all[j].getAttribute("data-d"));
+  });
+  $("cvPane").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "cvUndo"){ var back = cvMsg.undo(); save(state); sel = suggested(); cvMsg = {text: back}; render(); cvFlash(); cvSay(back); var m = $("cvMsg"); if (m) m.focus(); return; }
+    if (b.id === "cvStart"){ closeCal(function(){ picking = true; render(); try{ $("startDate").focus(); }catch(e){} }); return; }
+    if (b.getAttribute("data-add")){ cvAdd(+b.getAttribute("data-add"), cvPick.date); return; }
+    if (b.getAttribute("data-mv")){ cvMove(+b.getAttribute("data-mv"), cvPick.date); return; }
+    if (b.getAttribute("data-k")){ cvPick.day = +b.getAttribute("data-k"); paintCal(); var n = $("cvPane").querySelector('[data-k="' + cvPick.day + '"]'); if (n) n.focus(); return; }
+    if (b.getAttribute("data-move")) cvMove(cvPick.day, b.getAttribute("data-move"));
+  });
+  function openCal(){
+    if (!cv.showModal) return;
+    cvPick = null; cvMsg = null; cvFocus = null;
+    cv.showModal(); paintCal(); cv.scrollTop = 0; try{ $("cvHead").focus({preventScroll: true}); }catch(e){}
+  }
+  /* a soft exit like the closing screen's; then focus goes back to the plan line (or wherever "then" sends it) */
+  function closeCal(then){
+    function done(){ cv.classList.remove("leaving"); if (cv.open) cv.close(); if (typeof then === "function") then(); else ($("tPlan").hidden ? $("beginBtn") : $("tPlan")).focus(); }
+    if (!cv.open || cv.classList.contains("leaving")) return;
+    if (reduce) done(); else { cv.classList.add("leaving"); setTimeout(done, 220); }
+  }
+  if (cv.showModal) $("tPlan").addEventListener("click", openCal);
+  else { cv.hidden = true; $("tPlan").disabled = true; $("tPlan").classList.add("still"); $("tPlan").removeAttribute("aria-haspopup"); }   /* old browsers: the plain line, as before */
+  cv.addEventListener("cancel", function(e){ e.preventDefault(); closeCal(); });
+  cv.addEventListener("click", function(e){ if (e.target === cv){ var r = cv.getBoundingClientRect();   /* a tap on the backdrop */
+    if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) closeCal(); } });
+  $("cvX").addEventListener("click", function(){ closeCal(); }); $("cvDone").addEventListener("click", function(){ closeCal(); });
   $("clDone").addEventListener("click", closeCl);
   cl.addEventListener("click", function(e){ if (e.target === cl) closeCl(); });   /* the backdrop around the card on wider screens */
   cl.addEventListener("close", function(){ if (clOpener && clOpener.offsetParent) clOpener.focus(); });
