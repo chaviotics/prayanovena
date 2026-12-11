@@ -1,20 +1,21 @@
 /* The painting viewer (dialog.viewer, markup from viewer_dialog() in tools/build.py): the whole picture, and a closer
    look at it (Chav, Dec 12 2026). Used by the day pictures on novena pages and the paintings on About.
    - Pinch, or double-tap (double-click), to zoom in on that spot; drag to look around; double-tap again to see it whole.
-   - The round button zooms in or out for anyone who can't pinch (computers, keyboards, screen readers);
-     ctrl + wheel and a trackpad pinch zoom too; arrow keys move around a zoomed picture, + and - zoom, 0 resets.
+   - The + and − buttons zoom in small steps (1.5x each: 1.5, 2.25, 3x; the pictures are about 900px, so 3x is as far as they stay clear) for anyone who can't pinch (computers, keyboards,
+     screen readers), like a map; ctrl + wheel and a trackpad pinch zoom too; arrow keys move around a zoomed
+     picture, + and - step, 0 resets.
    - Only the picture takes these gestures (touch-action), so the rest of the site keeps the phone's own pinch-zoom.
    - A small "Pinch or double-tap to zoom" hint shows when the viewer opens, fades after a few seconds, and rests
      for good once this device has zoomed once (novenas-zoomed). Every opening starts at the whole picture. */
 (function(){
-  var MAX = 4, STEP = 2.5, KEY = "novenas-zoomed";
+  var MAX = 3, STEP = 1.5, TAP = 2.25, KEY = "novenas-zoomed";
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
   function seen(){ try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return true; } }
 
   [].forEach.call(document.querySelectorAll("dialog.viewer"), function(dlg){
     var stage = dlg.querySelector(".vstage"), img = stage && stage.querySelector("img"),
-        btn = dlg.querySelector(".vzoom"), hint = dlg.querySelector(".vhint");
+        zin = dlg.querySelector(".vin"), zout = dlg.querySelector(".vout"), hint = dlg.querySelector(".vhint");
     if (!img) return;
     var s = 1, tx = 0, ty = 0, pts = {}, g = null, tap = null, lastType = "", hintT = null;
     if (hint) hint.textContent = coarse ? "Pinch or double-tap to zoom" : "Double-click or use + to zoom";
@@ -28,10 +29,11 @@
       img.style.transition = anim && !still ? "transform .25s ease" : "none";
       img.style.transform = s > 1 ? "translate(" + tx + "px," + ty + "px) scale(" + s + ")" : "";
       stage.classList.toggle("zoomed", s > 1);
-      if (btn){
-        var z = s > 1;
-        btn.setAttribute("aria-label", z ? "Zoom out" : "Zoom in"); btn.title = z ? "Zoom out" : "Zoom in";
-        btn.querySelector("use").setAttribute("href", z ? "#i-magnifying-glass-minus" : "#i-magnifying-glass-plus");
+      if (zin){
+        var f = document.activeElement;
+        zin.disabled = s >= MAX; zout.disabled = s <= 1;
+        if (f === zin && zin.disabled) zout.focus();   /* never leave focus on a button that just switched off */
+        if (f === zout && zout.disabled) zin.focus();
       }
     }
     function hideHint(){ if (hint){ hint.classList.remove("on"); clearTimeout(hintT); } }
@@ -47,7 +49,13 @@
       if (s > 1){ hideHint(); try{ localStorage.setItem(KEY, "1"); }catch(e){} }
     }
     function centre(){ var r = stage.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
-    function toggle(px, py){ if (s > 1) zoomAt(1, px, py, true); else zoomAt(STEP, px, py, true); }
+    function toggle(px, py){ if (s > 1) zoomAt(1, px, py, true); else zoomAt(TAP, px, py, true); }
+    /* the buttons and keys walk one ladder, so in and out stop at the same sizes, even after a pinch */
+    var LADDER = [1, 1.5, 2.25, MAX];
+    function step(k){
+      var c = centre(), to = k > 1 ? LADDER.filter(function(v){ return v > s + 0.01; })[0] : LADDER.filter(function(v){ return v < s - 0.01; }).pop();
+      zoomAt(to === undefined ? s : to, c[0], c[1], true);
+    }
     function reset(){ s = 1; tx = ty = 0; pts = {}; g = null; tap = null; stage.classList.remove("dragging"); paint(false); }
     function two(){ var k = Object.keys(pts); return [pts[k[0]], pts[k[1]]]; }
     function gap(a){ return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1; }
@@ -104,12 +112,12 @@
       zoomAt(s * Math.exp(-e.deltaY / 120), e.clientX, e.clientY, false);
     }, {passive: false});
     img.addEventListener("dragstart", function(e){ e.preventDefault(); });
-    if (btn) btn.addEventListener("click", function(){ var c = centre(); toggle(c[0], c[1]); });
+    if (zin){ zin.addEventListener("click", function(){ step(STEP); }); zout.addEventListener("click", function(){ step(1 / STEP); }); }
     dlg.addEventListener("keydown", function(e){
       if (e.altKey || e.metaKey || e.ctrlKey) return;
       var c = centre(), k = e.key, d = 48;
-      if (k === "+" || k === "="){ zoomAt(s * 1.5, c[0], c[1], true); }
-      else if (k === "-" || k === "_"){ zoomAt(s / 1.5, c[0], c[1], true); }
+      if (k === "+" || k === "="){ step(STEP); }
+      else if (k === "-" || k === "_"){ step(1 / STEP); }
       else if (k === "0"){ zoomAt(1, c[0], c[1], true); }
       else if (s > 1 && /^Arrow/.test(k)){
         if (k === "ArrowLeft") tx += d; else if (k === "ArrowRight") tx -= d; else if (k === "ArrowUp") ty += d; else ty -= d;

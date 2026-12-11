@@ -428,8 +428,13 @@ dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
 .vstage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vstage.zoomed img{cursor:grab}
 .vstage.dragging img{cursor:grabbing}
-.vzoom{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);cursor:pointer}
-.vzoom .i{font-size:22px}
+.vzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);overflow:hidden}
+.vzoom button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--wine);cursor:pointer}
+.vzoom button+button{border-top:1px solid var(--rule)}
+.vzoom button:disabled{color:var(--rule-strong);cursor:default}
+.vzoom button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px;border-radius:999px}
+@media (hover:hover){.vzoom button:not(:disabled):hover{background:var(--wash)}}
+.vzoom .i{font-size:20px}
 .vhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
 .vhint.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.vhint{transition:none}}
@@ -438,14 +443,15 @@ dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
 .viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
 .viewer .vcap cite{color:var(--ink)}
 .viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}"""
-VIEWER_ICONS = ["magnifying-glass-plus", "magnifying-glass-minus"]
+VIEWER_ICONS = ["plus", "minus"]
 
 
 def viewer_dialog(look):
     """the viewer's markup and script; look: room for a novena day's "Look again" line above the caption"""
     return ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vstage"><img id="vImg" alt="" draggable="false">'
-            '<p class="vhint" aria-hidden="true"></p><button class="vzoom" type="button" aria-label="Zoom in" title="Zoom in">'
-            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass-plus"/></svg></button></div>'
+            '<p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom">'
+            '<button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>'
+            '<button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div>'
             + ('<p class="vlook" id="vLook" hidden></p>' if look else '')
             + '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n'
             '<script>\n%s</script>\n' % read(os.path.join(ROOT, "templates", "viewer.js")))
