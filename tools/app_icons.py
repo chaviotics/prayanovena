@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""App icons: the "9 days" mark (wine cross inside a ring of 9 gold segments, one per day) on cream.
+"""App icons: the "9 days" mark (wine cross inside a ring of 9 gold segments, one per day) on cream;
+the home-screen icons use the navy colours (see below).
 
 Writes into site/:
   favicon.svg            tab icon; switches to navy and pale gold when the browser is in dark mode
