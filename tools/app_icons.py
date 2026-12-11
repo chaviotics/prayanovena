@@ -7,6 +7,8 @@ Writes into site/:
   apple-touch-icon.png   180 px, square (iOS rounds the corners)
   icon-192.png, icon-512.png
   icon-maskable-512.png  the mark at 80% so Android's circle or squircle crop never cuts the ring
+The home-screen icons (the last four) are navy with pale gold: a home-screen icon can't follow dark mode, and gold on
+navy holds up on light and dark wallpapers (Chav, Dec 2026). The tab icons keep cream, switching to navy in dark mode.
 
 Run once after changing the design (python3 tools/app_icons.py), then tools/build.py.
 PNGs are drawn by Chromium through Playwright: Python Playwright if installed, otherwise Node's.
@@ -68,10 +70,10 @@ def favicon_svg():
 # name -> (svg, pixel size, transparent corners?)
 def pngs():
     return {
-        "apple-touch-icon.png": (svg(LIGHT), 180),
-        "icon-192.png": (svg(LIGHT), 192),
-        "icon-512.png": (svg(LIGHT), 512),
-        "icon-maskable-512.png": (svg(LIGHT, scale=0.8), 512),
+        "apple-touch-icon.png": (svg(DARK), 180),
+        "icon-192.png": (svg(DARK), 192),
+        "icon-512.png": (svg(DARK), 512),
+        "icon-maskable-512.png": (svg(DARK, scale=0.8), 512),
         "ico-16.png": (svg(LIGHT, rx=14), 16),
         "ico-32.png": (svg(LIGHT, rx=14), 32),
         "ico-48.png": (svg(LIGHT, rx=14), 48),
