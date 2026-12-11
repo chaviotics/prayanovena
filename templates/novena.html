@@ -30,6 +30,7 @@
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
   --scale:1;            /* text size: 1, 1.15 or 1.35, shared across the site */
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
   color-scheme:light;
 }
@@ -47,7 +48,7 @@
 /* ---- base ---- */
 *{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-padding-top:124px}
+html{scroll-padding-top:calc(72px + 52px * var(--bs))}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.55;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);text-rendering:optimizeLegibility;
 .epi,.resp,.rubric,.passage,.art-cap cite,.viewer cite,.viewer .vlook,.donenote,.saint .pat,em,i{font-family:var(--italic)}
   font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1} /* modern numerals, so "1" never reads as Roman "I" */
@@ -57,15 +58,15 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 section{padding:30px 0 8px}
-#prayer{scroll-margin-top:124px}
+#prayer{scroll-margin-top:calc(72px + 52px * var(--bs))}
 /* small gold caps labels */
 .kicker,.ref,.sub-h,.intent label,.tip h3,.h2 .n,.daynum small,.dayicon,.toc-h,.todaystep .tslabel{font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
 .daynum,.track button,.step .num,.h2 .n,.dcap,.daynum small,.toc .num{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
 
 /* ---- top bar ---- */
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.bar .wrap{position:relative;display:flex;align-items:center;gap:12px;height:52px}
-.home{display:flex;align-items:center;gap:12px;flex:none;min-width:0;text-decoration:none;min-height:44px}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:12px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:12px;flex:none;min-width:0;text-decoration:none;min-height:calc(44px * var(--bs))}
 .barshare{margin-left:auto}
 /* Save (site only): keeps this novena first in the library. Filled bookmark and a gold ring once saved */
 .barsave{margin-left:auto}
@@ -75,11 +76,11 @@ section{padding:30px 0 8px}
 .barsave[aria-pressed="true"] span{font-weight:600}
 /* tablets (to 1023px, where the sidebar layout starts): Save and Share go icon-only (a bookmark and a paper plane read without words; "Aa" doesn't), so the title keeps its room */
 @media (min-width:601px) and (max-width:1023px){.barsave>span,.barshare>span{display:none}.barsave,.barshare{width:44px;padding:0}}
-.home .back-ic{font-size:16px;color:var(--gold);margin-right:-6px}
-.bar .mark{color:var(--wine);font-size:28px;line-height:1}
-.bar .name{font-family:var(--display);font-weight:600;font-size:18px;color:var(--wine);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-6px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs));line-height:1}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(18px * var(--bs));color:var(--wine);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .name .short{display:none}
-.home .lbl{font-family:var(--display);font-weight:600;font-size:18px;color:var(--wine);white-space:nowrap}
+.home .lbl{font-family:var(--display);font-weight:600;font-size:calc(18px * var(--bs));color:var(--wine);white-space:nowrap}
 .bar .name{color:var(--muted);min-width:0}
 .bar .name::before{content:"›";margin:0 10px 0 2px;color:var(--rule-strong)}
 @media (max-width:899px){.name .long{display:none}.name .short{display:inline}}
@@ -89,8 +90,8 @@ section{padding:30px 0 8px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #prayHead:focus{outline:none}
 #prayHead:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:15px}
-.iconbtn svg{font-size:19px;color:var(--gold)}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
 @media (hover:hover){.iconbtn:hover{border-color:var(--gold)}}  /* no sticky gold ring after a tap on phones */
 
 /* ---- hero ---- */
@@ -189,7 +190,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 
 
 /* ---- the 9 day buttons: a strip under the bar (tablet), a bottom bar (phone), a grid in the sidebar (desktop) ---- */
-.days{position:sticky;top:53px;z-index:4;background:var(--paper);border-bottom:1px solid var(--rule)}
+.days{position:sticky;top:calc(52px * var(--bs) + 1px);z-index:4;background:var(--paper);border-bottom:1px solid var(--rule)}
 .dcap{display:none;margin:0;padding-top:7px;font-size:calc(13px * min(var(--scale),1.15));letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .dcap b{color:var(--gold-text);font-weight:600;letter-spacing:.14em}
 .track{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:18px 0 4px;padding:0;list-style:none}
@@ -247,14 +248,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .lookbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 0 -4px;padding:0 4px;border:0;background:none;color:var(--wine);font:inherit;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer;text-align:left}
 .lookbtn .i{font-size:19px;color:var(--gold);flex:none}
 .lookbtn span{text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:4px}
-dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
-dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
-.viewer img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto}
-.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
-.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
-.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
-.viewer .vcap cite{color:var(--ink)}
-.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+{{VIEWER_CSS}}
 @media (max-width:420px){.lookagain{padding:14px 16px 8px}}
 .litany p{position:relative;margin:0 0 .25em;padding-left:calc(38px * var(--scale))}
 .litany .resp{white-space:nowrap}
@@ -504,7 +498,7 @@ ol.how li::marker{color:var(--gold-text);font-weight:600}
 {{FOOTER_CSS}}
 
 /* ---- overlays: text size popover, toast ---- */
-.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
@@ -556,16 +550,16 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 
 /* ---- phones ---- */
 @media (max-width:600px){
-  html{scroll-padding-top:64px;scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  html{scroll-padding-top:calc(12px + 52px * var(--bs));scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  #prayer{scroll-margin-top:64px}
+  #prayer{scroll-margin-top:calc(12px + 52px * var(--bs))}
   .bar .wrap{gap:8px}
   .home{gap:10px}
   .bar .name{display:none}
-  .bar .mark{font-size:30px}
+  .bar .mark{font-size:calc(30px * var(--bs))}
   #sizeBtn>span,#themeLabel,.barshare>span,.barsave>span{display:none}
-  .bar .iconbtn{width:44px;min-width:44px;padding:0}
-  .bar .iconbtn svg{font-size:21px}
+  .bar .iconbtn{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
+  .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
   /* a shorter hero, so today's card and its button come into view sooner; the bar's arrow leads back */
   .hero{padding-top:22px}
   .hero .cross{display:none}
@@ -581,7 +575,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .toast{bottom:calc(108px + env(safe-area-inset-bottom))}
   /* the install bar (site footer): at the bottom it would cover "Pray Day N" and crowd the 9 days, so here it hangs under
      the top bar, over the cover and title, and leaves once the prayer comes into view (templates/install.js) */
-  .ibar{top:53px;bottom:auto;z-index:4;padding-bottom:8px;border-top:0;border-bottom:1px solid var(--rule);box-shadow:0 6px 18px rgb(0 0 0 / .08);animation-name:ibDown}
+  .ibar{top:calc(52px * var(--bs) + 1px);bottom:auto;z-index:4;padding-bottom:8px;border-top:0;border-bottom:1px solid var(--rule);box-shadow:0 6px 18px rgb(0 0 0 / .08);animation-name:ibDown}
   .ibar.out{transform:translateY(-100%);opacity:0;transition:transform .25s ease-in,opacity .2s}
   .ibar-space{display:none}
   @keyframes ibDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
@@ -610,8 +604,8 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 
 /* ---- desktop: a prayer column with a sidebar ---- */
 @media (min-width:1024px){
-  html{scroll-padding-top:80px}
-  #prayer{scroll-margin-top:80px;padding-top:0}
+  html{scroll-padding-top:calc(28px + 52px * var(--bs))}
+  #prayer{scroll-margin-top:calc(28px + 52px * var(--bs));padding-top:0}
   .wrap{max-width:1120px;padding:0 40px}
   .days,.flow,.today .cta,.hero .cross{display:none}
   /* the page is a grid: the sidebar on the left, and the title opens the prayer column like a book page */
@@ -690,7 +684,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
 /* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
 .bar .iconbtn{border-color:transparent;background:transparent}
 .bar .iconbtn+.iconbtn{margin-left:-6px}

@@ -33,6 +33,7 @@
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
   --scale:1;
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --card-shadow:0 1px 2px rgb(42 37 33 / .05),0 4px 14px rgb(42 37 33 / .05);
   --art-shadow:0 2px 6px rgb(42 37 33 / .10),0 14px 34px rgb(42 37 33 / .12);
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
@@ -54,7 +55,7 @@
 /* ---- base (same as the library) ---- */
 *{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-padding-top:68px}
+html{scroll-padding-top:calc(16px + 52px * var(--bs))}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 em,i,q,.q,.honor .la{font-family:var(--italic)}
 a{color:var(--wine);text-underline-offset:3px}
@@ -67,15 +68,15 @@ em{font-style:italic}
 
 /* ---- top bar: back to the library, then the 2 reading controls ---- */
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
-.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
-.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
-.bar .mark{color:var(--wine);font-size:28px}
-.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
-.iconbtn svg{font-size:19px;color:var(--gold)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:calc(44px * var(--bs));text-decoration:none}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs))}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(19px * var(--bs));color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
 .iconbtn:hover{border-color:var(--gold)}
-.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
@@ -90,9 +91,9 @@ em{font-style:italic}
 .sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
-  .iconbtn{padding:0;width:44px}
-  .bar .mark{font-size:30px}
-  .bar .name{font-size:18px}
+  .iconbtn{padding:0;width:calc(44px * var(--bs))}
+  .bar .mark{font-size:calc(30px * var(--bs))}
+  .bar .name{font-size:calc(18px * var(--bs))}
   .sizer{right:16px}
 }
 
@@ -209,6 +210,7 @@ q,.q{font-style:italic}
 .stories .pray{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;font-weight:600;font-size:calc(15.5px * var(--scale));text-decoration:none}
 .stories .pray .i{font-size:16px}
 .stories .by{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.stories .by a{color:inherit}
 .after{margin:26px auto 0;text-align:center;font-family:var(--display);font-style:italic;font-size:calc(23px * var(--scale));line-height:1.35;color:var(--wine);max-width:28ch;text-wrap:balance}
 @media (max-width:759px){.art{max-width:300px}.art.wide{max-width:none}}
 @media (max-width:480px){.stories li{grid-template-columns:1fr}.stories img{width:100%;height:auto;aspect-ratio:2/1}.stories .ph{width:64px;height:64px;font-size:28px}
@@ -221,6 +223,31 @@ q,.q{font-style:italic}
 .cite{display:block;font-style:normal;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-top:8px;text-transform:uppercase}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;font-size:calc(17px * var(--scale));text-decoration:none}
 .cta:hover{filter:brightness(1.08)}
+/* tap a painting for the whole picture, with zoom (the viewer: VIEWER_CSS and templates/viewer.js) */
+dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
+dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
+/* the picture in a stage that clips it when zoomed; only the stage takes pinch and drag (templates/viewer.js) */
+.vstage{position:relative;overflow:hidden;touch-action:pan-y}
+.vstage.zoomed{touch-action:none}
+.vstage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vstage.zoomed img{cursor:grab}
+.vstage.dragging img{cursor:grabbing}
+.vzoom{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);cursor:pointer}
+.vzoom .i{font-size:22px}
+.vhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.vhint.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.vhint{transition:none}}
+.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
+.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
+.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
+.viewer .vcap cite{color:var(--ink)}
+.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.art .frame img{cursor:zoom-in}
+.art-open{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);cursor:zoom-in}
+.art-open .i{font-size:20px}
+.stories .pic{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;overflow:hidden;cursor:zoom-in}
+.stories .pic .badge{position:absolute;right:6px;bottom:6px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);font-size:16px}
+.art-open:focus-visible,.stories .pic:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
 .site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
@@ -334,7 +361,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
 /* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
 .bar .iconbtn{border-color:transparent;background:transparent}
 .bar .iconbtn+.iconbtn{margin-left:-6px}
@@ -343,7 +370,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-logo" viewBox="0 0 64 64"><path fill="none" style="stroke:var(--gold,#94702A)" stroke-width="4" stroke-linecap="round" d="M35.05 7.19A25 25 0 0 1 45.62 11.03M50.28 14.95A25 25 0 0 1 55.91 24.69M56.97 30.69A25 25 0 0 1 55.01 41.77M51.97 47.05A25 25 0 0 1 43.35 54.28M37.62 56.36A25 25 0 0 1 26.38 56.36M20.65 54.28A25 25 0 0 1 12.03 47.05M8.99 41.77A25 25 0 0 1 7.03 30.69M8.09 24.69A25 25 0 0 1 13.72 14.95M18.38 11.03A25 25 0 0 1 28.95 7.19"/><path d="M28.25 16.5h7.5v7.0h6.75v7.5h-6.75v16.5h-7.5v-16.5h-6.75v-7.5h6.75z"/></symbol><symbol id="i-cross" viewBox="0 0 256 256"><path d="M200,72H160V32a16,16,0,0,0-16-16H112A16,16,0,0,0,96,32V72H56A16,16,0,0,0,40,88v32a16,16,0,0,0,16,16H96v88a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16V136h40a16,16,0,0,0,16-16V88A16,16,0,0,0,200,72Zm0,48H152a8,8,0,0,0-8,8v96H112V128a8,8,0,0,0-8-8H56V88h48a8,8,0,0,0,8-8V32h32V80a8,8,0,0,0,8,8h48Z"/></symbol><symbol id="i-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M40 80h96M184 80h32M40 176h32M120 176h96"/><circle fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" cx="160" cy="80" r="24"/><circle fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" cx="96" cy="176" r="24"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-paper-plane-tilt" viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol><symbol id="i-book-open" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol><symbol id="i-export" viewBox="0 0 256 256"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></symbol><symbol id="i-plus-square" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Zm-32-80a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z"/></symbol><symbol id="i-dots-three" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol><symbol id="i-dots-three-vertical" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-arrow-square-out" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-logo" viewBox="0 0 64 64"><path fill="none" style="stroke:var(--gold,#94702A)" stroke-width="4" stroke-linecap="round" d="M35.05 7.19A25 25 0 0 1 45.62 11.03M50.28 14.95A25 25 0 0 1 55.91 24.69M56.97 30.69A25 25 0 0 1 55.01 41.77M51.97 47.05A25 25 0 0 1 43.35 54.28M37.62 56.36A25 25 0 0 1 26.38 56.36M20.65 54.28A25 25 0 0 1 12.03 47.05M8.99 41.77A25 25 0 0 1 7.03 30.69M8.09 24.69A25 25 0 0 1 13.72 14.95M18.38 11.03A25 25 0 0 1 28.95 7.19"/><path d="M28.25 16.5h7.5v7.0h6.75v7.5h-6.75v16.5h-7.5v-16.5h-6.75v-7.5h6.75z"/></symbol><symbol id="i-cross" viewBox="0 0 256 256"><path d="M200,72H160V32a16,16,0,0,0-16-16H112A16,16,0,0,0,96,32V72H56A16,16,0,0,0,40,88v32a16,16,0,0,0,16,16H96v88a16,16,0,0,0,16,16h32a16,16,0,0,0,16-16V136h40a16,16,0,0,0,16-16V88A16,16,0,0,0,200,72Zm0,48H152a8,8,0,0,0-8,8v96H112V128a8,8,0,0,0-8-8H56V88h48a8,8,0,0,0,8-8V32h32V80a8,8,0,0,0,8,8h48Z"/></symbol><symbol id="i-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" d="M40 80h96M184 80h32M40 176h32M120 176h96"/><circle fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" cx="160" cy="80" r="24"/><circle fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" cx="96" cy="176" r="24"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-paper-plane-tilt" viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol><symbol id="i-book-open" viewBox="0 0 256 256"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol><symbol id="i-arrows-out-simple" viewBox="0 0 256 256"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32Z"/></symbol><symbol id="i-magnifying-glass-plus" viewBox="0 0 256 256"><path d="M152,112a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol><symbol id="i-magnifying-glass-minus" viewBox="0 0 256 256"><path d="M152,112a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h64A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol><symbol id="i-export" viewBox="0 0 256 256"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></symbol><symbol id="i-plus-square" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Zm-32-80a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z"/></symbol><symbol id="i-dots-three" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></symbol><symbol id="i-dots-three-vertical" viewBox="0 0 256 256"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM128,72a12,12,0,1,0-12-12A12,12,0,0,0,128,72Zm0,112a12,12,0,1,0,12,12A12,12,0,0,0,128,184Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-arrow-square-out" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol></svg>
 <header class="bar">
   <div class="wrap">
     <a class="home" href="../index.html"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
@@ -370,7 +397,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">About novenas</p>
     <h1>What is a novena?</h1>
-    <p class="lede">A short guide to the 9&nbsp;days, and to the saints who pray with us.</p>
+    <p class="lede">9&nbsp;days of prayer to God for one intention, with the saints praying beside us.</p>
     <ul class="jump" aria-label="On this page">
       <li><a href="#novena">9 days</a></li>
       <li><a href="#began">Where it began</a></li>
@@ -433,7 +460,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
           <p>A novena does not work by its number of days or by getting every word right. Jesus warned against heaping up empty phrases <span class="ref">(Matthew 6:7)</span>, and the Church calls it superstition to expect prayers to work by their outward form alone <span class="ref">(CCC 2111)</span>. So no novena comes with a guarantee, and chain messages that promise a result if you pass them on are not Catholic prayer. A novena’s worth comes from God’s love, met by a heart that trusts Him.</p>
         </div>
         <h3 class="h3">More than 1 novena at a time?</h3>
-        <p>Yes. A novena is a devotion, not an obligation, so nothing stops you from praying 2 side by side, say one for healing and one for a money worry. Each novena here keeps its own progress. Keep to what you can pray with attention: 10 quiet minutes with God are worth more than 20 rushed ones. Or pray one novena and bring both intentions to it. God hears them all.</p>
+        <p>Yes. A novena is a devotion, not an obligation, so nothing stops you from praying 2 or more side by side, say one for healing and one for a money worry. Each novena here keeps its own progress. Keep to what you can pray with attention: 10 quiet minutes with God are worth more than 20 rushed ones. Or pray one novena and bring all your intentions to it. God hears them all.</p>
       </div>
     </div>
   </section>
@@ -521,7 +548,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       <li><img src="img/cupertino.jpg" width="720" height="480" alt="Detail of an oil sketch of St. Joseph of Cupertino, a bearded friar looking upward." loading="lazy"><div class="txt"><span class="lbl">The misfit</span><h3>St. Joseph of Cupertino</h3><p>Slow at his studies and so clumsy that the Capuchins sent him away. The Conventual Franciscans took him in as a servant. He became a priest anyway, and was known for ecstasies in prayer so deep that witnesses said he rose off the ground.</p><p class="by">Placido Costanzi, oil sketch, 1750</p></div></li>
       <li><img src="img/bosco.jpg" width="582" height="388" alt="Painted portrait of St. John Bosco, a smiling priest in a black cassock." loading="lazy"><div class="txt"><span class="lbl">The juggler</span><h3>St. John Bosco</h3><p>A poor farm boy who lost his father as a toddler, he learned juggling and conjuring tricks to gather other children, then led them in prayer. As a priest in Turin he gave his life to abandoned young people and founded the Salesians.</p><p class="by">Portrait painting, via ius-sdb.com</p></div></li>
       <li><img src="img/savio.jpg" width="479" height="319" alt="Devotional painting of St. Dominic Savio as a boy in a black suit and bow tie, looking upward, with a halo." loading="lazy"><div class="txt"><span class="lbl">The schoolboy</span><h3>St. Dominic Savio</h3><p>No dramatic conversion and no great deeds: a cheerful student at Don Bosco’s school in Turin who did ordinary things well. At his First Communion he resolved that he would rather die than sin. He died at 14, one of the youngest saints who were not martyrs.</p><p class="by">Devotional painting, via anastpaul.com</p></div></li>
-      <li><div class="ph" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></div><div class="txt"><span class="lbl">The gamer</span><h3>St. Carlo Acutis</h3><p>A teenager from Milan who loved video games and computers. He went to Mass every day and used his computer skills to build a website about Eucharistic miracles. He died of leukemia at 15 and was canonized in 2025.</p></div></li>
+      <li><img src="img/acutis.jpg" width="720" height="480" alt="Detail of a carved and painted shrine of St. Carlo Acutis: a smiling teenager with curly hair and a golden halo, in a red shirt." loading="lazy"><div class="txt"><span class="lbl">The gamer</span><h3>St. Carlo Acutis</h3><p>A teenager from Milan who loved video games and computers. He went to Mass every day and used his computer skills to build a website about Eucharistic miracles. He died of leukemia at 15 and was canonized in 2025.</p><p class="by">Shrine at Corpus Christi Church, Covent Garden, London. Photo: AndyScott, <a href="https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped</p></div></li>
     </ul>
     <p class="after">If God could make saints of them, He is not finished with any of us.</p>
   </section>
@@ -627,7 +654,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </script>
     <p class="foot-gift">Every novena is free. <a href="../support/index.html">Ways to support this site</a></p>
     <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>
-    <p class="fnote credits">Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-François Millet, <i>The Angelus</i>, Musée d’Orsay; Hubert and Jan van Eyck, <i>Ghent Altarpiece</i>, St. Bavo’s Cathedral; Rembrandt, <i>The Apostle Paul</i>, Kunsthistorisches Museum, Vienna; Philippe de Champaigne, <i>Saint Augustine</i>, Los Angeles County Museum of Art; Carlo Crivelli, <i>Saint Thomas Aquinas</i>, National Gallery, London; Cristóbal Lozano, <i>Ecstasy of Saint Camillus de Lellis</i>; Placido Costanzi, <i>A Miracle of Saint Joseph of Cupertino</i>, Metropolitan Museum of Art; photograph of Bartolo Longo; El Greco, <i>Saint Peter in Tears</i>, Bowes Museum; Peter Paul Rubens, <i>Saint Ignatius of Loyola</i>, Norton Simon Museum; Sassoferrato, <i>The Virgin in Prayer</i>. Public domain, via Wikimedia Commons. Portrait of St. John Bosco via ius-sdb.com; painting of St. Dominic Savio via anastpaul.com (artists unknown).</p>
+    <p class="fnote credits">Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-François Millet, <i>The Angelus</i>, Musée d’Orsay; Hubert and Jan van Eyck, <i>Ghent Altarpiece</i>, St. Bavo’s Cathedral; Rembrandt, <i>The Apostle Paul</i>, Kunsthistorisches Museum, Vienna; Philippe de Champaigne, <i>Saint Augustine</i>, Los Angeles County Museum of Art; Carlo Crivelli, <i>Saint Thomas Aquinas</i>, National Gallery, London; Cristóbal Lozano, <i>Ecstasy of Saint Camillus de Lellis</i>; Placido Costanzi, <i>A Miracle of Saint Joseph of Cupertino</i>, Metropolitan Museum of Art; photograph of Bartolo Longo; El Greco, <i>Saint Peter in Tears</i>, Bowes Museum; Peter Paul Rubens, <i>Saint Ignatius of Loyola</i>, Norton Simon Museum; Sassoferrato, <i>The Virgin in Prayer</i>. Public domain, via Wikimedia Commons. Portrait of St. John Bosco via ius-sdb.com; painting of St. Dominic Savio via anastpaul.com (artists unknown). Shrine of St. Carlo Acutis, Corpus Christi Church, Covent Garden: photo by AndyScott via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p>
     <p class="fnote credits">Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana.</p>
     <p class="fnote credits">Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved worldwide.</p>
     <p class="amdg">To God be the glory</p>
@@ -645,7 +672,69 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 <div class="ibar-space" id="ibarSpace" hidden></div>
 <aside class="ibar" id="ibar" aria-label="Add to home screen" hidden><button class="ib-x" type="button" id="ibarX" aria-label="Not now"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><img src="../icon-192.png" alt="" width="40" height="40"><p class="ib-txt"><span class="ib-t">Pray a Novena, one tap away</span><span class="ib-s">Add it to your home screen.</span></p><button class="inst-btn" type="button" data-install>Add</button></aside>
 <script src="../assets/428441e0ee.js"></script>
-<script src="../assets/9c7dd45da4.js"></script>
+<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vstage"><img id="vImg" alt="" draggable="false"><p class="vhint" aria-hidden="true"></p><button class="vzoom" type="button" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass-plus"/></svg></button></div><div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>
+<script src="../assets/25f679c182.js"></script>
+
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  /* text size, shared with every page */
+  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function paintScale(){
+    var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
+    root.style.setProperty("--scale", sc);
+    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-scale") === sc)); });
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); set(SCALEKEY, b.getAttribute("data-scale")); paintScale(); }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  /* light or dark, shared with every page */
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+
+  /* the paintings open in the viewer (whole picture, caption, zoom): a corner button on the large paintings, and each
+     unlikely saint's picture is itself the button. Pictures stay plain images if this script never runs. */
+  var viewer = document.getElementById("viewer"), vImg = document.getElementById("vImg"), vCap = document.getElementById("vCap"), opener = null;
+  var EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrows-out-simple"/></svg>';
+  function open(img, cap, from){
+    opener = from; vImg.src = img.currentSrc || img.src; vImg.alt = img.alt; vCap.innerHTML = cap;
+    viewer.showModal(); document.getElementById("vClose").focus();
+  }
+  [].forEach.call(document.querySelectorAll(".art .frame img"), function(img){
+    var fig = img.closest("figure"), cap = fig.querySelector("figcaption"), b = document.createElement("button");
+    b.type = "button"; b.className = "art-open"; b.setAttribute("aria-label", "See the whole picture"); b.title = "See the whole picture"; b.innerHTML = EXPAND;
+    img.parentNode.appendChild(b);
+    function go(){ open(img, cap ? cap.innerHTML : "", b); }
+    b.addEventListener("click", go); img.addEventListener("click", go);
+  });
+  [].forEach.call(document.querySelectorAll(".stories li > img"), function(img){
+    var li = img.parentNode, by = li.querySelector(".by"), h = li.querySelector("h3"), b = document.createElement("button");
+    b.type = "button"; b.className = "pic"; b.setAttribute("aria-label", "See the whole picture" + (h ? " of " + h.textContent : ""));
+    li.insertBefore(b, img); b.appendChild(img); b.insertAdjacentHTML("beforeend", '<span class="badge" aria-hidden="true">' + EXPAND + '</span>');
+    b.addEventListener("click", function(){ open(img, by ? by.innerHTML : "", b); });
+  });
+  document.getElementById("vClose").addEventListener("click", function(){ viewer.close(); });
+  viewer.addEventListener("click", function(e){ if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", function(){ if (opener) opener.focus(); });
+})();
+</script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
