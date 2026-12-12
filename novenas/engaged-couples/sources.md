@@ -6,7 +6,7 @@ All texts RSV-CE, copied from `out/brief/engaged-couples/verses.json` (checked b
 
 | Where | Ref |
 |---|---|
-| Epigraph | Song of Solomon 8:7a |
+| Epigraph | Colossians 3:14 (changed from Song of Solomon 8:7a at Chav’s request, Dec 12) |
 | Closing verse | Ecclesiastes 4:12 (the "threefold cord" read as God binding the couple is a traditional application, not the verse's literal sense; the novena does not claim it) |
 | Days 1–9 | Psalm 127:1 · Matthew 1:20–21 · John 2:1–2 · Mark 10:7–9 · John 15:12–13 · Tobit 8:7 · James 1:19–20 · Luke 14:28 · Philippians 1:6 |
 
