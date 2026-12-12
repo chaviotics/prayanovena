@@ -29,6 +29,7 @@
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
   --scale:1;
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
   color-scheme:light;
 }
@@ -54,15 +55,15 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 
 /* ---- top bar ---- */
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
-.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
-.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
-.bar .mark{color:var(--wine);font-size:28px}
-.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
-.iconbtn svg{font-size:19px;color:var(--gold)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:calc(44px * var(--bs));text-decoration:none}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs))}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(19px * var(--bs));color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
 .iconbtn:hover{border-color:var(--gold)}
-.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
@@ -77,9 +78,9 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 .sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
-  .iconbtn{padding:0;width:44px}
-  .bar .mark{font-size:30px}
-  .bar .name{font-size:18px}
+  .iconbtn{padding:0;width:calc(44px * var(--bs))}
+  .bar .mark{font-size:calc(30px * var(--bs))}
+  .bar .name{font-size:calc(18px * var(--bs))}
   .sizer{right:16px}
 }
 
@@ -190,7 +191,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
 /* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
 .bar .iconbtn{border-color:transparent;background:transparent}
 .bar .iconbtn+.iconbtn{margin-left:-6px}

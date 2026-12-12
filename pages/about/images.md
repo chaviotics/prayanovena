@@ -19,7 +19,13 @@
 | bosco.jpg | https://ius-sdb.com/about-us/don-bosco/ | Painted portrait of St. John Bosco, artist unknown (modern, based on his photographs) | Credited, not public domain; cropped to 3:2 (582×388) |
 | savio.jpg | https://anastpaul.com/2022/03/09/saint-of-the-day-9-march-st-dominic-savio-1842-1857-the-little-giant/ | Devotional painting of St. Dominic Savio with halo, artist unknown | Credited, not public domain; cropped to 3:2 (479×319) |
 
-Public-domain alternatives, if ever needed: Commons `Don_Bosco_@_Torino,_1880_(original).jpg` (photograph, Turin, 1880) and `Life_of_Dominic_Savio_(page_6_crop).jpg` (oval portrait from an early printed Life). Carlo Acutis: no openly licensed portrait exists on Commons. The red polo photograph (taken from britannica.com) was removed on 2026-11-22: Britannica credits it to Independent Photo Agency Srl/Alamy. The same photo is on the official site of the Associazione Amici di Carlo Acutis ("Chi è Carlo Acutis" gallery, img03.jpg); Chav emailed info@carloacutis.com for permission on 2026-11-22. Gold cross until they say yes; then use their exact credit.
+Public-domain alternatives, if ever needed: Commons `Don_Bosco_@_Torino,_1880_(original).jpg` (photograph, Turin, 1880) and `Life_of_Dominic_Savio_(page_6_crop).jpg` (oval portrait from an early printed Life). Carlo Acutis: the red polo photograph (taken from britannica.com) was removed on 2026-11-22: Britannica credits it to Independent Photo Agency Srl/Alamy. Chav emailed info@carloacutis.com for permission on 2026-11-22. Since 2026-12-12 the card uses a photo of a carved shrine instead (below), so no photograph of Carlo himself is used.
+
+**Acutis (added 2026-12-12): NOT public domain, openly licensed.**
+
+| File here | Commons file | Work | Licence |
+|---|---|---|---|
+| acutis.jpg | Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg (960px thumb) | Carved and painted relief shrine of St. Carlo Acutis (with a relic), Corpus Christi Church, Maiden Lane, Covent Garden, London; photo by Commons user AndyScott, 2023-04-29 | CC BY-SA 4.0: credit the photographer, link the licence, say it was cropped (done on the card and in the footer credits); our crop is shared under the same licence. The relief itself is a sculpture permanently in a church open to the public, which UK freedom of panorama (CDPA s.62) allows photographing and publishing. Cropped 720×480 on the face and halo |
 
 **Peter and Ignatius (stored here since 2026-11-22):** first hotlinked from Wikimedia (2026-11-21), but the pictures did not show on the live site, so Chav uploaded the 960px files and they are now local.
 

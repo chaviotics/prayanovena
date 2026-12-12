@@ -418,6 +418,44 @@ def check_art(slug, a):
 
 EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrows-out-simple"/></svg>'
 
+# the painting viewer: day pictures on novena pages, paintings on About. Zoom (pinch, double-tap, the + button) is in
+# templates/viewer.js; the hint's words are set there too, by device.
+VIEWER_CSS = """dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
+dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
+/* the picture in a stage that clips it when zoomed; only the stage takes pinch and drag (templates/viewer.js) */
+.vstage{position:relative;overflow:hidden;touch-action:pan-y}
+.vstage.zoomed{touch-action:none}
+.vstage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vstage.zoomed img{cursor:grab}
+.vstage.dragging img{cursor:grabbing}
+.vzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);overflow:hidden}
+.vzoom button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--wine);cursor:pointer}
+.vzoom button+button{border-top:1px solid var(--rule)}
+.vzoom button:disabled{color:var(--rule-strong);cursor:default}
+.vzoom button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px;border-radius:999px}
+@media (hover:hover){.vzoom button:not(:disabled):hover{background:var(--wash)}}
+.vzoom .i{font-size:20px}
+.vhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.vhint.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.vhint{transition:none}}
+.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
+.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
+.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
+.viewer .vcap cite{color:var(--ink)}
+.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}"""
+VIEWER_ICONS = ["plus", "minus"]
+
+
+def viewer_dialog(look):
+    """the viewer's markup and script; look: room for a novena day's "Look again" line above the caption"""
+    return ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vstage"><img id="vImg" alt="" draggable="false">'
+            '<p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom">'
+            '<button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>'
+            '<button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div>'
+            + ('<p class="vlook" id="vLook" hidden></p>' if look else '')
+            + '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n'
+            '<script>\n%s</script>\n' % read(os.path.join(ROOT, "templates", "viewer.js")))
+
 
 def art_parts(n, mode):
     """the day picture's figure, the "Look again" callout, the viewer and the data the page script reads"""
@@ -445,8 +483,7 @@ def art_parts(n, mode):
               '<figcaption class="art-cap" id="dArtCap"></figcaption></figure>\n' % EXPAND)
     look = ('        <div class="lookagain" id="dLook" hidden><p class="rubric" id="dLookText"></p>'
             '<button class="lookbtn" id="dLookBtn" type="button">%s<span>See the whole picture</span></button></div>\n' % EXPAND)
-    viewer = ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><img id="vImg" alt=""><p class="vlook" id="vLook" hidden></p>'
-              '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n')
+    viewer = viewer_dialog(look=True)
     how = " If the day has a picture, take a moment to look at it; it is there to help you see the passage."
     return {"ART": json.dumps(data, ensure_ascii=False).replace("</script", "<\\/script"), "ART_FIGURE": figure, "ART_LOOK": look,
             "ART_VIEWER": viewer, "HOW_PICTURE": how}
@@ -606,9 +643,10 @@ def page(n, mode):
         "THANKS_LINK": "" if slug == "thanksgiving" else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
-        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
+        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] + VIEWER_ICONS if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
                          + (INSTALL_ICONS + ["bookmark-simple", "bookmark-simple-fill"] if mode == "site" else [])),
         "INSTALL_OFFER": INSTALL_OFFER if mode == "site" else "",
+        "VIEWER_CSS": VIEWER_CSS,
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
         "SW": sw_register("../") if mode == "site" else "",
         "SHARE": json.dumps(share(n), ensure_ascii=False),
@@ -905,7 +943,8 @@ ABOUT_IMAGES = ("Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-Fran√
                 "Placido Costanzi, <i>A Miracle of Saint Joseph of Cupertino</i>, Metropolitan Museum of Art; photograph of Bartolo Longo; El Greco, <i>Saint Peter in Tears</i>, Bowes Museum; "
                 "Peter Paul Rubens, <i>Saint Ignatius of Loyola</i>, Norton Simon Museum; Sassoferrato, <i>The Virgin in Prayer</i>. "
                 "Public domain, via Wikimedia Commons. Portrait of St. John Bosco via ius-sdb.com; painting of St. Dominic Savio via "
-                "anastpaul.com (artists unknown).")
+                "anastpaul.com (artists unknown). Shrine of St. Carlo Acutis, Corpus Christi Church, Covent Garden: photo by AndyScott via Wikimedia Commons, "
+                "<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, cropped.")
 
 
 def about(novenas, mode="site"):
@@ -991,7 +1030,9 @@ def about(novenas, mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt", "book-open"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt", "book-open",
+                                         "arrows-out-simple"] + VIEWER_ICONS + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{VIEWER_CSS}}", VIEWER_CSS).replace("{{VIEWER}}", viewer_dialog(look=False))   # the paintings open in the viewer
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
