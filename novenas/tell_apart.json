@@ -24,6 +24,10 @@
    {
     "slug": "unrequited-love",
     "ask": "Do you already love someone who does not love you back?"
+   },
+   {
+    "slug": "engaged-couples",
+    "ask": "Engaged and preparing for marriage?"
    }
   ]
  },
@@ -144,6 +148,28 @@
    {
     "slug": "habitual-sin",
     "ask": "Is it a sin you keep falling back into?"
+   }
+  ]
+ },
+ "engaged-couples": {
+  "for": "For couples who are engaged or preparing for marriage.",
+  "see": [
+   {
+    "slug": "finding-love",
+    "ask": "Still hoping to meet someone?"
+   },
+   {
+    "slug": "rekindling-love",
+    "ask": "Has your love grown tired or distant?"
+   }
+  ]
+ },
+ "rekindling-love": {
+  "for": "For couples whose love has grown tired or distant.",
+  "see": [
+   {
+    "slug": "engaged-couples",
+    "ask": "Engaged, with your love still strong, and preparing for marriage?"
    }
   ]
  }
