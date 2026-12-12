@@ -2,21 +2,23 @@
 """Build the novena library.
 
   python3 tools/build.py                 # builds site/ (library + every published novena)
-  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG learn or learn/dogma-and-doctrine: a Learn the Faith page)
+  python3 tools/build.py --artifact SLUG # one self-contained HTML file (images inlined) in out/ (SLUG about: the About page; learn or learn/dogma-and-doctrine: a Learn the Faith page; 404: the wrong-address page)
 
 Each novena lives in novenas/<slug>/ as novena.json plus img/<id>.jpg (portrait, 480x600)
-and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image.
+and img/<id>_face.jpg (round avatar, 112x112) for every saint and litany image. Those JPGs stay the source (print and
+link previews use them); the site serves WebP copies from site/img/ (see site_img).
 """
 import base64, hashlib, html, json, os, re, shutil, sys
 
 import datetime
 import subprocess
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://prayanovena.com"
 ICON_DIRS = [os.path.join(ROOT, "tools", "icons")]
 BASE_ICONS = ["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "check", "calendar-check", "caret-down", "footprints", "hands-praying", "arrow-left", "arrow-right", "book-open", "paper-plane-tilt", "printer",
-              "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out"]   # the share sheet
+              "brand-messenger", "brand-whatsapp", "brand-viber", "brand-telegram", "brand-facebook", "envelope-simple", "chat-circle-text", "link-simple", "share-network", "arrow-square-out", "users"]   # the share sheet (users: the "Pray it with them" note)
 NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors"}
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
 MARIAN_MEMORARE = PRAYERS["memorare"]
@@ -44,6 +46,9 @@ CATEGORIES = [
     ("departed", "The departed"),
     ("seasons", "Seasons & feasts"),
 ]
+# the blessing on the closing screen after Day 9 (Chav, Dec 5 2026), on every novena page. RSV-CE word for word, the same
+# text check_verses.py passed in the unrequited-love novena (Day 9); " / " starts a new line as in a day's verse
+CLOSING_BLESSING = {"ref": "Numbers 6:24–26", "text": "The LORD bless you and keep you: / The LORD make his face to shine upon you, and be gracious to you: / The LORD lift up his countenance upon you, and give you peace."}
 START_HINT = "Begin on any day. Each day takes about 10 minutes."  # hero line before Day 1; "startHint" in novena.json overrides it
 CHIPS_MIN = 4    # show the filter chips once this many novenas are published
 # The search box's hint shows these one after another ("Try \u201cboard exam\u201d"), once, then rests on the plain hint;
@@ -92,6 +97,21 @@ def candle(cls="candle"):
             '<path style="stroke:var(--wine)" stroke-width="2.6" d="M18 56.5h28"/></svg>' % cls)
 
 
+# the 9 arcs of the app icon's ring (site/favicon.svg), clockwise from the top
+RING_ARCS = ["M35.05 7.19A25 25 0 0 1 45.62 11.03", "M50.28 14.95A25 25 0 0 1 55.91 24.69", "M56.97 30.69A25 25 0 0 1 55.01 41.77",
+             "M51.97 47.05A25 25 0 0 1 43.35 54.28", "M37.62 56.36A25 25 0 0 1 26.38 56.36", "M20.65 54.28A25 25 0 0 1 12.03 47.05",
+             "M8.99 41.77A25 25 0 0 1 7.03 30.69", "M8.09 24.69A25 25 0 0 1 13.72 14.95", "M18.38 11.03A25 25 0 0 1 28.95 7.19"]
+
+
+def ring_candle(cls="ringmark"):
+    """all 9 days prayed: the app icon's ring of 9 gold arcs around the lit candle. On the closing screen the arcs
+    draw in one by one and then the flame lights (dialog.closing in templates/novena.html; the delays ride on each arc)"""
+    arcs = "".join('<path class="seg" style="animation-delay:%.2fs" d="%s"/>' % (0.15 + i * 0.09, d) for i, d in enumerate(RING_ARCS))
+    return ('<svg class="%s" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            '<g style="stroke:var(--gold)" stroke-width="3.4">%s</g><g transform="translate(12.8 14.2) scale(.6)">'
+            '<path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/>'
+            '<path style="stroke:var(--wine)" stroke-width="3.6" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="3.8" x="25" y="27.5" width="14" height="25" rx="2"/></g></svg>' % (cls, arcs))
+
 def local_fonts(up):
     """the site's own copies of the fonts (site/fonts), so pages look right offline"""
     return ('<link rel="preload" href="{0}fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>\n'
@@ -124,7 +144,7 @@ def sw_register(up):
 RSV_NOTICE = ("Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 "
               "National Council of the Churches of Christ in the United States of America. Used by permission. All rights reserved worldwide.")
 CCC_NOTICE = "Catechism quotations are from the <i>Catechism of the Catholic Church</i>, 2nd edition, © Libreria Editrice Vaticana."
-FOOT_NAV = [("index.html", "All novenas"), ("learn/index.html", "Learn"), ("about/index.html", "About"), ("privacy/index.html", "Privacy")]
+FOOT_NAV = [("index.html", "All novenas"), ("about/index.html", "About"), ("learn/index.html", "Learn"), ("privacy/index.html", "Privacy")]
 # one footer for every page (styles in FOOTER_CSS): site links, the offline note, a can't-save warning (novena pages), credits, and a closing line
 FOOTER_CSS = """
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
@@ -273,6 +293,45 @@ def install_kit(up):
             '<script>\n%s</script>') % (up, up, read(os.path.join(ROOT, "templates", "install.js")))
 
 
+# Saint portraits and faces on the site: WebP copies in site/img/, portraits 300 px wide (shown at 92x115 css px, so sharp
+# at 3x), faces as they are (112 px). Named <name>-<hash>.webp from the source bytes and these settings, so a saint shared by
+# several novenas is one file, a changed picture gets a new name, and a file already in site/img/ is never redone.
+PORTRAIT_W, IMG_Q = 300, 80
+SITE_IMGS = {}   # "img/<name>-<hash>.webp" -> source JPG, filled while pages are built, written by write_site_imgs()
+
+
+def site_img(slug, name):
+    """path under site/ of novenas/<slug>/img/<name>.jpg as the site serves it (see PORTRAIT_W)"""
+    src = os.path.join(ROOT, "novenas", slug, "img", name + ".jpg")
+    with open(src, "rb") as f:
+        h = hashlib.sha256(f.read() + ("%d %d" % (PORTRAIT_W, IMG_Q)).encode()).hexdigest()[:10]
+    rel = "img/%s-%s.webp" % (name, h)
+    SITE_IMGS[rel] = src
+    return rel
+
+
+def write_site_imgs(site):
+    """make the WebP copies the pages point at, and drop ones no page uses any more"""
+    from PIL import Image
+    d = os.path.join(site, "img")
+    os.makedirs(d, exist_ok=True)
+    made = 0
+    for rel, src in sorted(SITE_IMGS.items()):
+        out = os.path.join(site, rel)
+        if os.path.exists(out):
+            continue
+        im = Image.open(src).convert("RGB")
+        if im.width > PORTRAIT_W:
+            im = im.resize((PORTRAIT_W, round(im.height * PORTRAIT_W / im.width)), Image.LANCZOS)
+        im.save(out, "WEBP", quality=IMG_Q, method=6)
+        made += 1
+    keep = set(os.path.basename(r) for r in SITE_IMGS)
+    for f in os.listdir(d):
+        if f not in keep:
+            os.remove(os.path.join(d, f))
+    print("built img/: %d saint pictures (%d new)" % (len(keep), made))
+
+
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
@@ -359,6 +418,44 @@ def check_art(slug, a):
 
 EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrows-out-simple"/></svg>'
 
+# the painting viewer: day pictures on novena pages, paintings on About. Zoom (pinch, double-tap, the + button) is in
+# templates/viewer.js; the hint's words are set there too, by device.
+VIEWER_CSS = """dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
+dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
+/* the picture in a stage that clips it when zoomed; only the stage takes pinch and drag (templates/viewer.js) */
+.vstage{position:relative;overflow:hidden;touch-action:pan-y}
+.vstage.zoomed{touch-action:none}
+.vstage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.vstage.zoomed img{cursor:grab}
+.vstage.dragging img{cursor:grabbing}
+.vzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);overflow:hidden}
+.vzoom button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--wine);cursor:pointer}
+.vzoom button+button{border-top:1px solid var(--rule)}
+.vzoom button:disabled{color:var(--rule-strong);cursor:default}
+.vzoom button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px;border-radius:999px}
+@media (hover:hover){.vzoom button:not(:disabled):hover{background:var(--wash)}}
+.vzoom .i{font-size:20px}
+.vhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.vhint.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.vhint{transition:none}}
+.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
+.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
+.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
+.viewer .vcap cite{color:var(--ink)}
+.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}"""
+VIEWER_ICONS = ["plus", "minus"]
+
+
+def viewer_dialog(look):
+    """the viewer's markup and script; look: room for a novena day's "Look again" line above the caption"""
+    return ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vstage"><img id="vImg" alt="" draggable="false">'
+            '<p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom">'
+            '<button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>'
+            '<button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div>'
+            + ('<p class="vlook" id="vLook" hidden></p>' if look else '')
+            + '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n'
+            '<script>\n%s</script>\n' % read(os.path.join(ROOT, "templates", "viewer.js")))
+
 
 def art_parts(n, mode):
     """the day picture's figure, the "Look again" callout, the viewer and the data the page script reads"""
@@ -386,8 +483,7 @@ def art_parts(n, mode):
               '<figcaption class="art-cap" id="dArtCap"></figcaption></figure>\n' % EXPAND)
     look = ('        <div class="lookagain" id="dLook" hidden><p class="rubric" id="dLookText"></p>'
             '<button class="lookbtn" id="dLookBtn" type="button">%s<span>See the whole picture</span></button></div>\n' % EXPAND)
-    viewer = ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><img id="vImg" alt=""><p class="vlook" id="vLook" hidden></p>'
-              '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n')
+    viewer = viewer_dialog(look=True)
     how = " If the day has a picture, take a moment to look at it; it is there to help you see the passage."
     return {"ART": json.dumps(data, ensure_ascii=False).replace("</script", "<\\/script"), "ART_FIGURE": figure, "ART_LOOK": look,
             "ART_VIEWER": viewer, "HOW_PICTURE": how}
@@ -436,7 +532,7 @@ def page(n, mode):
         if mode == "artifact":
             with open(os.path.join(imgdir, name + ".jpg"), "rb") as f:
                 return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-        return "img/%s.jpg" % name
+        return "../" + site_img(slug, name)
 
     faces = "".join('<img src="%s" alt="">' % src(s["id"] + "_face") for s in n["saints"])
     # the cover: the library card's painting across the top of the page, the saints' faces on its lower edge (app only)
@@ -541,11 +637,16 @@ def page(n, mode):
         "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CANDLE": candle("candle"), "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
         "CLOSE_REF": esc(n["closingVerse"]["ref"]),
+        # once all 9 days are prayed: the closing screen (blessing) and the "What now?" list under the Mark button
+        "RING": ring_candle(), "BLESS_TEXT": verse_html(CLOSING_BLESSING["text"]), "BLESS_REF": esc(CLOSING_BLESSING["ref"]),
+        "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
+        "THANKS_LINK": "" if slug == "thanksgiving" else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
-        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else [])
+        "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] + VIEWER_ICONS if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
                          + (INSTALL_ICONS + ["bookmark-simple", "bookmark-simple-fill"] if mode == "site" else [])),
         "INSTALL_OFFER": INSTALL_OFFER if mode == "site" else "",
+        "VIEWER_CSS": VIEWER_CSS,
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
         "SW": sw_register("../") if mode == "site" else "",
         "SHARE": json.dumps(share(n), ensure_ascii=False),
@@ -597,7 +698,8 @@ def print_link(n, mode):
 
 def share(n):
     """what the Share button sends: the novena's public link (never the page's own address, so no day, intention
-    or progress can ride along), its title and a short message"""
+    or progress can ride along), its title and a short message. The one exception is opt-in: the share sheet's
+    "Pray it with them" switch adds ?start=<Day 1> and its own message (templates/novena.html)"""
     return {"url": "%s/%s/" % (SITE_URL, n["slug"]), "title": n["title"],
             "text": "Sharing this novena with you: %s. 9 days of prayer, one day at a time." % n["title"]}
 
@@ -726,7 +828,7 @@ def search_index(novenas):
                     "pic": n["slug"] + "/art/card.webp" if a and a.get("card") else "", "icon": n.get("icon", "cross"), "search": search_text(n, title)})
     icons = sorted(set([ic for _, _, ic in SEARCH_SUGGEST] + [x["icon"] for x in nov] + ["magnifying-glass", "x", "arrow-right"]))
     return {"sugg": [[l, v, ic] for l, v, ic in SEARCH_SUGGEST],
-            "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": "%s/img/%s_face.jpg" % (x["slug"], x["id"]),
+            "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": site_img(x["slug"], x["id"] + "_face"),
                         "slug": x["slug"], "pill": x["pill"]} for x in saint_list(pub)],
             "novenas": nov, "sprite": "".join(icon_symbol(i) for i in icons)}
 
@@ -738,7 +840,7 @@ def library(novenas, search=None):
     labels = {v["key"]: v["label"] for v in saint_list(pub)}
     for n in pub:
         icons.append(n.get("icon", "cross"))
-        faces = "".join('<img src="%s/img/%s_face.jpg" alt="" width="36" height="36">' % (n["slug"], s["id"]) for s in n["saints"])
+        faces = "".join('<img src="%s" alt="" width="36" height="36">' % site_img(n["slug"], s["id"] + "_face") for s in n["saints"])
         a = art_data(n["slug"])
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
@@ -783,8 +885,8 @@ def library(novenas, search=None):
             print("WARNING: the search hint/suggestion %r finds no novena" % w)
     sugg = "".join('<button type="button" class="pill" data-q="%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</button>'
                    % (esc(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
-    spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s/img/%s_face.jpg" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
-                     % (x["key"], esc(x["name"]), x["count"], x["slug"], x["id"], esc(x["label"]), x["count"]) for x in saint_list(pub) if x["pill"])
+    spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
+                     % (x["key"], esc(x["name"]), x["count"], site_img(x["slug"], x["id"] + "_face"), esc(x["label"]), x["count"]) for x in saint_list(pub) if x["pill"])
     if search:
         # the hint over the box (.ph) is drawn by the script; the real placeholder stays for screen readers, unseen
         box = ('<div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg>'
@@ -841,7 +943,8 @@ ABOUT_IMAGES = ("Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-Fran�
                 "Placido Costanzi, <i>A Miracle of Saint Joseph of Cupertino</i>, Metropolitan Museum of Art; photograph of Bartolo Longo; El Greco, <i>Saint Peter in Tears</i>, Bowes Museum; "
                 "Peter Paul Rubens, <i>Saint Ignatius of Loyola</i>, Norton Simon Museum; Sassoferrato, <i>The Virgin in Prayer</i>. "
                 "Public domain, via Wikimedia Commons. Portrait of St. John Bosco via ius-sdb.com; painting of St. Dominic Savio via "
-                "anastpaul.com (artists unknown).")
+                "anastpaul.com (artists unknown). Shrine of St. Carlo Acutis, Corpus Christi Church, Covent Garden: photo by AndyScott via Wikimedia Commons, "
+                "<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>, cropped.")
 
 
 def about(novenas, mode="site"):
@@ -857,7 +960,10 @@ def about(novenas, mode="site"):
                 os.path.join(ROOT, "novenas", rel.split("/")[0], "img", rel.split("/")[-1])
             with open(src, "rb") as f:
                 return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
-        return rel[len("about/"):] if rel.startswith("about/") else "../" + rel
+        if rel.startswith("about/"):
+            return rel[len("about/"):]
+        slug, _, name = rel.split("/")
+        return "../" + site_img(slug, name[:-len(".jpg")])
 
     t = re.sub(r"\{\{IMG:([a-z0-9-]+)\}\}", lambda m: img("about/img/%s.jpg" % m.group(1)), t)
 
@@ -924,7 +1030,9 @@ def about(novenas, mode="site"):
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="about/index.html", credits=[ABOUT_IMAGES, CCC_NOTICE], install=mode == "site"))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt"] + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt", "book-open",
+                                         "arrows-out-simple"] + VIEWER_ICONS + (INSTALL_ICONS if mode == "site" else [])))
+    t = t.replace("{{VIEWER_CSS}}", VIEWER_CSS).replace("{{VIEWER}}", viewer_dialog(look=False))   # the paintings open in the viewer
     left = re.findall(r"\{\{[A-Z0-9_:a-z-]+\}\}", t)
     assert not left, left
     return t
@@ -942,7 +1050,7 @@ def build_about(novenas, site):
     print("built about")
 
 
-# Learn the Faith (Chav, Dec 2026): the Learn page (top bar "Learn") opens About's sections and the answer pages.
+# Learn the Faith (Chav, Dec 2026): the Learn page (footer; About opens with a card to it) opens About's sections and the answer pages.
 # Chav chose "heart first" (plan: https://claude.ai/artifact/XeeZHPxsDmVUTmiUGoAX7T); a "Start here" page and the Creed come later.
 LEARN_PAGES = {
     "learn": ("learn.html", "Learn the Faith", "Short answers about novenas and the Catholic faith, with Scripture and the Catechism."),
@@ -1059,6 +1167,47 @@ def build_support(site):
     print("built support")
 
 
+def not_found(mode="site"):
+    """site/404.html: the page Netlify shows (with a 404 status) for any address the site doesn't have, and the one the
+    service worker shows offline for a page it never saved. It can open at any depth, so every path is from the root (/).
+    Candle and a short line, a guess at the novena the address meant (from search.json), the intentions, a search box.
+    noindex and not in the sitemap. mode 'artifact': links to the live site, the novenas inlined, and a row of sample
+    addresses to try (the preview's own address can't be changed)"""
+    t = read(os.path.join(ROOT, "templates", "404.html"))
+    up = "/" if mode == "site" else SITE_URL + "/"
+    head = "\n".join([
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+        '<link rel="manifest" href="/manifest.webmanifest">',
+    ]) if mode == "site" else ""
+    chips = "".join('<li><a href="%sindex.html?q=%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</a></li>'
+                    % (up, quote(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
+    data, preview = "null", ""
+    if mode == "artifact":
+        nov = search_index(load_novenas())["novenas"]
+        for n in nov:
+            if n["pic"]:
+                with open(os.path.join(ROOT, "site", n["pic"]), "rb") as f:
+                    n["pic"] = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
+        data = json.dumps(nov, ensure_ascii=False)
+        tries = ["grieveing", "iloveyoulord", "healng", "relief-from", "finding-a-jbo"]
+        preview = ('<p style="max-width:520px;margin:0 auto 40px;padding:0 20px;text-align:center;font-size:15px;color:var(--muted)">'
+                   'Preview only: try an address. %s</p>\n<script>addEventListener("hashchange", function(){ location.reload(); });</script>'
+                   % " · ".join('<a href="#%s">/%s</a>' % (x, x) for x in tries))
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{UP_JS}}", json.dumps(up)).replace("{{DATA}}", data).replace("{{CHIPS}}", chips).replace("{{CANDLE}}", candle())
+    t = t.replace("{{PATH_JS}}", "location.pathname" if mode == "site" else '(location.hash.slice(1) || "grieveing")')
+    t = t.replace("{{SEARCH_JS}}", '<script src="/search.js" defer></script>' if mode == "site" else "").replace("{{PREVIEW}}", preview)
+    t = t.replace("{{FONTS}}", local_fonts("/") if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register("/") if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, scripture=False))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"]
+                                       + sorted(set(ic for _, _, ic in SEARCH_SUGGEST))))
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
 def build_site(search=None):
     novenas = load_novenas()
     site = os.path.join(ROOT, "site")
@@ -1068,9 +1217,7 @@ def build_site(search=None):
             shutil.rmtree(d)
         if n.get("status") not in ("published", "draft"):
             continue
-        os.makedirs(os.path.join(d, "img"))
-        for f in os.listdir(os.path.join(ROOT, "novenas", n["slug"], "img")):
-            shutil.copy(os.path.join(ROOT, "novenas", n["slug"], "img", f), os.path.join(d, "img", f))
+        os.makedirs(d)
         art = os.path.join(ROOT, "novenas", n["slug"], "art")
         if art_data(n["slug"]):
             os.makedirs(os.path.join(d, "art"))
@@ -1101,8 +1248,59 @@ def build_site(search=None):
     print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
     build_support(site)
+    with open(os.path.join(site, "404.html"), "w", encoding="utf-8") as f:
+        f.write(not_found())
+    print("built 404.html")
     build_seo(novenas, site)
+    write_site_imgs(site)
+    externalize(site)
     build_sw(site)
+
+
+def externalize(site):
+    """move every inline <style> or <script> block (2 KB or more) that two or more pages repeat word for word into one
+    shared file, site/assets/<hash>.css or .js, so a phone downloads it once instead of in every page. Named by content:
+    a changed block gets a new name, so a new page never meets an old saved copy. Artifact previews stay self-contained
+    (they never pass through here)."""
+    d = os.path.join(site, "assets")
+    if os.path.isdir(d):
+        shutil.rmtree(d)
+    pages = []
+    for dp, _, fs in sorted(os.walk(site)):
+        if "index.html" in fs:
+            pages.append(os.path.join(dp, "index.html"))
+    block = re.compile(r"<(style|script)>(.*?)</\1>", re.S)
+    seen = {}
+    texts = {}
+    for p in pages:
+        texts[p] = read(p)
+        for m in block.finditer(texts[p]):
+            if len(m.group(2)) >= 2048:
+                seen[m.group(0)] = seen.get(m.group(0), 0) + 1
+    shared = {}
+    for whole, k in seen.items():
+        if k < 2:
+            continue
+        m = block.match(whole)
+        ext = "css" if m.group(1) == "style" else "js"
+        body = m.group(2).strip("\n") + "\n"
+        name = "assets/%s.%s" % (hashlib.sha256(body.encode()).hexdigest()[:10], ext)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(site, name), "w", encoding="utf-8") as f:
+            f.write(body)
+        shared[whole] = name
+    for p in pages:
+        up = "../" * (os.path.relpath(p, site).count("/"))
+        def swap(m):
+            name = shared.get(m.group(0))
+            if not name:
+                return m.group(0)
+            return ('<link rel="stylesheet" href="%s%s">' % (up, name)) if name.endswith(".css") else ('<script src="%s%s"></script>' % (up, name))
+        out = block.sub(swap, texts[p])
+        if out != texts[p]:
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(out)
+    print("built assets/: %d shared style and script files" % len(shared))
 
 
 def build_sw(site):
@@ -1123,8 +1321,6 @@ def build_sw(site):
             files.append(rel)
             with open(os.path.join(d, f), "rb") as fh:
                 h.update(rel.encode() + fh.read())
-            if f == "index.html":
-                files.append(rel[:-len("index.html")] or "./")
     t = read(os.path.join(ROOT, "templates", "sw.js"))
     t = t.replace("{{VERSION}}", h.hexdigest()[:12]).replace("{{FILES}}", json.dumps(files)).replace("{{TIMEOUT}}", str(PAGE_TIMEOUT_MS))
     with open(os.path.join(site, "sw.js"), "w", encoding="utf-8") as f:
@@ -1136,8 +1332,12 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--artifact":
         os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
         p = os.path.join(ROOT, "out", sys.argv[2].replace("/", "-") + ".html")
-        if sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
+        if sys.argv[2] == "404":   # the page for a wrong address
+            html_out = not_found("artifact")
+        elif sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
             html_out = learn("artifact", sys.argv[2])
+        elif sys.argv[2] == "about":
+            html_out = about(load_novenas(), "artifact")
         else:
             html_out = page([x for x in load_novenas() if x["slug"] == sys.argv[2]][0], "artifact")
         with open(p, "w", encoding="utf-8") as f:

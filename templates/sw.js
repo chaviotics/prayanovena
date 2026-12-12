@@ -1,6 +1,7 @@
 /* Pray a Novena service worker: keeps the whole library on this device so it opens without signal.
-   Pages: network first (corrections arrive right away), the saved copy when offline or after {{TIMEOUT}} ms.
-   Everything else (images, fonts, icons): saved once and reused. Built by tools/build.py; do not edit site/sw.js. */
+   Pages: network first (corrections arrive right away), the saved copy when offline or after {{TIMEOUT}} ms. Offline, an
+   address with no saved copy gets the saved 404 page (it uses root paths, so it opens whole at any depth).
+   Everything else (images, fonts, icons): saved once and reused. Each page is saved once, under <dir>/index.html. Built by tools/build.py; do not edit site/sw.js. */
 var VERSION = "{{VERSION}}";
 var CACHE = "novenas-" + VERSION;
 var FILES = {{FILES}};
@@ -14,15 +15,42 @@ function clean(r){
 }
 function isPage(req){ return req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") >= 0; }
 
-self.addEventListener("install", function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){
+/* one cache key per page: /grieving/ and /grieving/index.html are the same page, saved once */
+function pageKey(u){
+  var p = u.pathname;
+  if (/\/$/.test(p)) p += "index.html";
+  else if (!/\.[a-z0-9]+$/i.test(p)) p += "/index.html";
+  return u.origin + p;
+}
+/* pages and the shared styles and scripts they load must all be saved, or the install fails and the phone keeps its
+   previous complete copy (a page without its assets/ file would open bare offline). Everything else (pictures, fonts,
+   icons) is best effort: skipped when it fails, and filled in the next time a page opens (topUp). */
+function needed(p){ return /(^|\/)index\.html$/.test(p) || p === "404.html" || /^assets\//.test(p); }
+/* content-named files (img/, assets/) never change under the same name: reuse a copy from an older cache first */
+function named(p){ return /^(img|assets)\//.test(p); }
+function fill(c, strict){
+  return c.keys().then(function(ks){
+    var have = {};
+    ks.forEach(function(k){ have[k.url] = true; });
     return Promise.all(FILES.map(function(p){
-      return fetch(url(p), {cache: "no-cache"}).then(function(r){
-        if (!r.ok) throw new Error(p + " " + r.status);
-        return clean(r).then(function(cr){ return c.put(url(p), cr); });
-      });
+      var u = url(p);
+      if (have[u]) return null;
+      var old = named(p) ? caches.match(u) : Promise.resolve(null);
+      return old.then(function(m){
+        if (m) return c.put(u, m);
+        return fetch(u, {cache: "no-cache"}).then(function(r){
+          if (!r.ok) throw new Error(p + " " + r.status);
+          return clean(r).then(function(cr){ return c.put(u, cr); });
+        });
+      }).catch(function(err){ if (strict && needed(p)) throw err; return null; });
     }));
-  }).then(function(){ return self.skipWaiting(); }));
+  });
+}
+var toppedUp = false;
+function topUp(){ if (toppedUp) return Promise.resolve(); toppedUp = true; return caches.open(CACHE).then(function(c){ return fill(c, false); }); }
+
+self.addEventListener("install", function(e){
+  e.waitUntil(caches.open(CACHE).then(function(c){ return fill(c, true); }).then(function(){ return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function(e){
@@ -35,19 +63,16 @@ self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   if (isPage(req)){
+    e.waitUntil(topUp());
     e.respondWith(caches.open(CACHE).then(function(c){
-      var u = new URL(req.url), key = u.origin + u.pathname;
+      var key = pageKey(new URL(req.url));
       var net = fetch(req).then(clean).then(function(r){ if (r && r.ok) c.put(key, r.clone()); return r; });
-      var saved = c.match(key).then(function(m){
-        if (m) return m;
-        var dir = /\/$/.test(u.pathname) ? u.pathname : (/\.html$/.test(u.pathname) ? null : u.pathname + "/");
-        return dir ? c.match(u.origin + dir + "index.html") : null;
-      }).then(function(m){ return m || c.match(url("index.html")); });
+      var saved = c.match(key);   /* no saved copy: wait for the network (a slow answer beats a wrong page) */
       return new Promise(function(resolve){
         var done = false;
         function give(r){ if (!done && r){ done = true; resolve(r); } }
         var t = setTimeout(function(){ saved.then(give); }, TIMEOUT);
-        net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ give(m || Response.error()); }); });
+        net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ return m || c.match(url("404.html")); }).then(function(m){ give(m || Response.error()); }); });
       });
     }));
     return;

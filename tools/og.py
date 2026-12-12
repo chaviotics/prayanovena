@@ -37,27 +37,28 @@ def font_css():
                        % (fam, st, w, base64.b64encode(fh.read()).decode()))
     return "".join(out)
 
-# Colors: the site's Wine & Gold palette, on its cream page color (wine as a full background read too red)
+# Colors: the site's dark theme, navy with pale gold and gold (Chav, Dec 2026: stands out in white feeds and matches the
+# navy home-screen icon; cream came before it, and wine as a full background read too red)
 CSS = """
 *{box-sizing:border-box}html,body{margin:0}
 body{width:1200px;height:630px;overflow:hidden;font-family:'Cormorant Garamond',Garamond,Georgia,serif;
-  background:radial-gradient(ellipse 75% 95% at 50% 45%,#FFFDF9 0%,#FBF6EC 65%,#F3EADA 100%);color:#6E1F2B;
-  border-top:14px solid #94702A}
-.frame{position:absolute;inset:34px 22px 22px;border:2px solid #94702A;border-radius:6px}
-.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(148,112,42,.4);border-radius:3px}
+  background:radial-gradient(ellipse 75% 95% at 50% 45%,#1A2640 0%,#121B2E 60%,#0B111E 100%);color:#EBCF95;
+  border-top:14px solid #C9A45A}
+.frame{position:absolute;inset:34px 22px 22px;border:2px solid #C9A45A;border-radius:6px}
+.frame:after{content:"";position:absolute;inset:8px;border:1px solid rgba(201,164,90,.4);border-radius:3px}
 .arch{position:absolute;top:100px;width:236px;height:430px;border-radius:118px 118px 8px 8px;overflow:hidden;
-  border:4px solid #94702A;box-shadow:0 0 0 6px rgba(148,112,42,.14),0 12px 30px rgba(60,40,20,.28)}
+  border:4px solid #C9A45A;box-shadow:0 0 0 6px rgba(201,164,90,.14),0 12px 30px rgba(0,0,0,.5)}
 .arch img{width:100%;height:100%;object-fit:cover}
 .l{left:52px}.r{right:52px}
-/* text column 520px wide: at least 44px of clear cream between the words and each arch */
+/* text column 520px wide: at least 44px of clear ground between the words and each arch */
 .mid{position:absolute;left:340px;width:520px;top:0;bottom:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;padding:30px 0 34px}
 .cross{line-height:0;margin-bottom:10px}.cross svg{display:block}
 .pre{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:34px;letter-spacing:.2em;
-  text-transform:uppercase;color:#94702A;margin:6px 0 0}
-h1{font-weight:700;font-size:150px;line-height:.9;margin:4px 0 0;letter-spacing:-.005em;color:#6E1F2B;max-width:520px;text-wrap:balance}
-.rule{width:120px;height:2px;background:#94702A;margin:26px 0 20px}
-.sub{font-style:italic;font-weight:600;font-size:44px;line-height:1.1;color:#4A3F38;margin:0;max-width:520px;white-space:nowrap}
+  text-transform:uppercase;color:#C9A45A;margin:6px 0 0}
+h1{font-weight:700;font-size:150px;line-height:.9;margin:4px 0 0;letter-spacing:-.005em;color:#EBCF95;max-width:520px;text-wrap:balance}
+.rule{width:120px;height:2px;background:#C9A45A;margin:26px 0 20px}
+.sub{font-style:italic;font-weight:600;font-size:44px;line-height:1.1;color:#D5DBE6;margin:0;max-width:520px;white-space:nowrap}
 .sub.wrap{white-space:normal;text-wrap:balance}
 """
 
@@ -91,9 +92,9 @@ def data(p):
         return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
-# the site's icon (the "9 days" mark from tools/app_icons.py) without its cream tile, so the two never drift apart
-from app_icons import LIGHT, mark  # noqa: E402
-MARK = '<svg width="124" height="124" viewBox="0 0 64 64">%s</svg>' % mark(LIGHT)
+# the site's icon (the "9 days" mark from tools/app_icons.py) without its navy tile, so the two never drift apart
+from app_icons import DARK, mark  # noqa: E402
+MARK = '<svg width="124" height="124" viewBox="0 0 64 64">%s</svg>' % mark(DARK)
 
 
 def card_html(pre, title, sub, left, right):

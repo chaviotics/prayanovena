@@ -1,0 +1,222 @@
+{
+  "slug": "engaged-couples",
+  "storageKey": "novena-engaged-couples",
+  "status": "published",
+  "order": 31,
+  "category": "love-friendship",
+  "title": "Novena for Engaged Couples",
+  "cardTitle": "Engaged Couples",
+  "icon": "link-simple",
+  "barTitle": "Engaged Couples",
+  "barShort": "Engaged Novena",
+  "kicker": "9 days of preparing for marriage",
+  "card": "For anyone engaged or preparing for marriage: 9 days asking God to build the marriage on Him, with courage, pure love and wise plans.",
+  "ogDescription": "9 days of prayer for engaged couples, through Our Lady of Cana, St. Joseph and Sts. Louis and Zélie Martin.",
+  "description": "A 9-day Catholic novena for engaged couples preparing for marriage, through Our Lady of Cana, St. Joseph and Sts. Louis and Zélie Martin.",
+  "keywords": [
+    "engaged",
+    "engagement",
+    "engaged couple",
+    "fiancé",
+    "fiancée",
+    "preparing for marriage",
+    "marriage preparation",
+    "pre-cana",
+    "wedding",
+    "getting married",
+    "cold feet",
+    "chastity",
+    "st. joseph",
+    "our lady of cana",
+    "wedding at cana",
+    "louis and zelie martin",
+    "zelie martin",
+    "louis martin",
+    "tobias and sarah",
+    "kasal",
+    "ikakasal",
+    "magkasintahan"
+  ],
+  "ogSaints": ["louis", "joseph"],
+  "epigraph": {
+    "text": "And above all these put on love, which binds everything together in perfect harmony.",
+    "ref": "Colossians 3:14"
+  },
+  "closingVerse": {
+    "text": "And though a man might prevail against one who is alone, two will withstand him. A threefold cord is not quickly broken.",
+    "ref": "Ecclesiastes 4:12"
+  },
+  "printTitle": [
+    "Novena for",
+    "Engaged Couples"
+  ],
+  "printClosing": [
+    "And though a man might prevail against one who is alone, two will withstand him.",
+    "A threefold cord is not quickly broken."
+  ],
+  "saints": [
+    {
+      "id": "joseph",
+      "name": "St. Joseph",
+      "dates": "1st century",
+      "feast": "Feasts · Mar 19 & May 1",
+      "patron": "Spouse of the Virgin Mary",
+      "bio": "Betrothed to Mary, he found she was with child and, being “a just man,” planned to part quietly. When an angel in a dream told him not to fear, he took Mary as his wife.",
+      "alt": "Painting: St. Joseph holding the Infant Jesus, by Guido Reni",
+      "openingRole": "who did not fear to take Mary as his wife"
+    },
+    {
+      "id": "louis",
+      "name": "St. Louis Martin",
+      "dates": "1823–1894",
+      "feast": "Feast · Jul 12 (with St. Zélie)",
+      "patron": "Husband & father, canonized 2015",
+      "bio": "Watchmaker of Alençon, France. Turned away by the Great St. Bernard Hospice because he lacked Latin, he met Zélie Guérin in 1858 and married her about three months later. Father of St. Thérèse.",
+      "alt": "Photograph: Louis Martin, 19th century",
+      "openingRole": "who sought God’s will and found it in marriage"
+    },
+    {
+      "id": "zelie",
+      "name": "St. Zélie Martin",
+      "dates": "1831–1877",
+      "feast": "Feast · Jul 12 (with St. Louis)",
+      "patron": "Wife, mother & lacemaker, canonized 2015",
+      "bio": "Lacemaker of Alençon who ran her own lace business. Turned away by the Daughters of Charity, she married Louis Martin in 1858. In 2015 they became the first spouses canonized together.",
+      "alt": "Photograph: Zélie Martin, 19th century",
+      "openingRole": "who loved her family with a brave heart"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Our Lady of Cana"
+    },
+    {
+      "img": "joseph",
+      "text": "St. Joseph"
+    },
+    {
+      "img": "louis",
+      "text": "St. Louis Martin"
+    },
+    {
+      "img": "zelie",
+      "text": "St. Zélie Martin"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, You created marriage and You call us to it. As we prepare to marry, we bring You our love, our hopes and our fears. Build our life together on You. Give us courage, a pure and self-giving love, honest hearts and wise plans. Today we ask Our Lady of Cana, who brought the couple’s need to her Son; St. Joseph, who did not fear to take Mary as his wife; St. Louis Martin, who sought God’s will and found it in marriage; and St. Zélie Martin, who loved her family with a brave heart, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, You came as a guest to the wedding at Cana. Stay with us as we prepare for marriage. Make our love true and self-giving, and let our home always be a place where You are welcome.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If you can, go to Confession before the wedding and attend Mass together during these 9 days. Take your parish’s marriage preparation (such as a Pre-Cana program) to heart, and meet your priest early. Talk openly about faith, children, money and family (Day&nbsp;7). Don’t go into debt for a lavish wedding (Day&nbsp;8); a simple wedding can be just as beautiful."
+    },
+    {
+      "h": "Together, alone or for a friend",
+      "p": "You can pray this novena together, or one of you can pray it for you both, keeping the “we”. If only one of you is Catholic, pray it for you both, with no pressure. To pray it for an engaged friend or relative, say “N. and N.” and “they” where the prayers say “we”, and name the couple at “Name your intention.”"
+    }
+  ],
+  "intentionPlaceholder": "Write your names, or the couple you are praying for, and the graces you ask for your marriage.",
+  "icons": [
+    "house-line",
+    "moon",
+    "wine",
+    "link-simple",
+    "hand-heart",
+    "flower-lotus",
+    "ear",
+    "hand-coins",
+    "sun-horizon"
+  ],
+  "credits": "Images: Guido Reni, <em>St Joseph with the Infant Jesus</em>, c. 1635, Hermitage Museum · Louis Martin and Zélie Martin, photographs, 19th century, via the Carmel of Lisieux archives · Giotto, <em>The Wedding at Cana</em>, about 1305, Scrovegni Chapel, Padua. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "Unless the Lord Builds",
+      "ref": "Psalm 127:1",
+      "verse": "Unless the LORD builds the house, / those who build it labor in vain. / Unless the LORD watches over the city, / the watchman stays awake in vain.",
+      "refl": "Psalm 127 is honest about our plans: unless the LORD builds the house, those who build it labor in vain. Engagement is full of building. We choose a date and a church, find a place to live and begin to shape a life together. Along with the joy come fears we may not say aloud: Are we ready? Will our love last? Can we afford this? We begin these nine days by bringing all of it to God and asking Him to lay the foundation.",
+      "more": "The psalm does not tell us to stop building. The builders and the watchmen still work; they simply do not work alone. Marriage preparation still needs honest talks, careful plans and real effort. But a marriage is more than two people’s hard work. In the Sacrament of Matrimony, God Himself joins husband and wife and gives them the grace to love. We can begin by asking Him into every plan we make.",
+      "prayer": "Heavenly Father, You know our joy and our fears as we prepare for marriage. We give You our hopes, our plans and our worries about the future. Be the builder of our life together. Where we are proud, make us humble; where we are anxious, give us peace. Let every choice we make in these months rest on You, so that our home is built on rock and not on sand.",
+      "step": "Write one hope and one fear about your marriage, offer both to God, and share them with each other if you can."
+    },
+    {
+      "title": "Courage to Say Yes",
+      "ref": "Matthew 1:20–21",
+      "verse": "But as he considered this, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, do not fear to take Mary your wife, for that which is conceived in her is of the Holy Spirit; she will bear a son, and you shall call his name Jesus, for he will save his people from their sins.”",
+      "refl": "Joseph was betrothed to Mary when he learned she was with child, and he did not yet understand. The angel’s first words to him were “do not fear.” Many engaged people know fear too: cold feet, the weight of “forever,” the worry of choosing wrongly. Fear is not a sign that we have failed. It is a reason to pray, to listen and to talk honestly. God does not ask us to pretend we are unafraid. He meets us in our fears and gives us courage to say yes.",
+      "more": "St. Joseph did not rush. Matthew says that, being “a just man,” he had resolved to part from Mary quietly, and he was still considering it when the angel came (Matthew 1:19–20). When he woke, he took Mary as his wife (1:24). Ordinary nerves can be brought to God like this. Real doubts that keep returning deserve an honest talk with a priest or a counselor before the wedding.",
+      "prayer": "Lord God, You spoke to St. Joseph in his uncertainty and told him not to fear. Speak to us in our fears about marriage. Calm the worries that are only nerves, and bring into the light any doubt we need to face honestly. Give us the courage to say yes to Your will, freely and with joy, and to trust You with what we cannot see. St. Joseph, pray for us.",
+      "step": "Name one fear about marriage to God. If a doubt keeps returning, arrange to talk it over with a priest or counselor."
+    },
+    {
+      "title": "Inviting Jesus to the Wedding",
+      "ref": "John 2:1–2",
+      "verse": "On the third day there was a marriage at Cana in Galilee, and the mother of Jesus was there; Jesus also was invited to the marriage, with his disciples.",
+      "refl": "John notes simply that Jesus was invited to the marriage at Cana, with his disciples. Someone thought to ask Him, and it made all the difference. A wedding brings a long list of guests and plans, and it is easy to give most of our attention to the day itself. The invitation that matters most is the one we give to Jesus: not only to the ceremony, but to the marriage that follows, with its ordinary days, its joys and its hard seasons.",
+      "more": "Mary was there too. When the wine ran out, she noticed and brought the need to her Son, and He worked His first sign. The Church sees in Christ’s presence at Cana a confirmation that marriage is good, and a promise that marriage will be a sign of His presence (CCC 1613). A Mass of the Blessed Virgin Mary honors her as Our Lady of Cana. We can ask her to notice what we lack.",
+      "prayer": "Lord Jesus, You were invited to the wedding at Cana. We invite You into our marriage, not only for one day but for every day to come. When our wine runs out, when patience or joy runs low, stay with us and fill what is empty. Our Lady of Cana, notice what we lack and bring it to your Son, as you did for the couple at Cana.",
+      "step": "Choose together one small way to welcome Jesus into your days, such as a short prayer together each evening."
+    },
+    {
+      "title": "No Longer Two, but One",
+      "ref": "Mark 10:7–9",
+      "verse": "‘For this reason a man shall leave his father and mother and be joined to his wife, and the two shall become one.’ So they are no longer two but one. What therefore God has joined together, let not man put asunder.”",
+      "refl": "Jesus goes back to the beginning: a man leaves his father and mother and is joined to his wife, and the two become one. Leaving and joining both take work. We bring two families, two sets of habits and two ways of handling money and time. Becoming one does not erase who we are. It means asking “what is good for us?” before “what do I want?” What God joins together, He also holds together, if we let Him.",
+      "more": "Sts. Louis and Zélie Martin each had a trade in Alençon, France: he was a watchmaker, and she ran her own lace business. Later, Louis gave up his own watchmaking shop to help with Zélie’s business. He let their shared life matter more than his own workshop. Becoming one often looks like that: not one grand gesture, but real, practical choices made for the good of both.",
+      "prayer": "Lord, You join a man and a woman so that they are no longer two but one. Teach us to think and plan as “we.” Help us to leave behind whatever would divide us, and to honor both our families with love. Through the prayers of Sts. Louis and Zélie Martin, make us generous in the small choices that build a shared life, and keep You at its center.",
+      "step": "Name one area, like money, time or family visits, where you still think “mine,” and talk about making it “ours.”"
+    },
+    {
+      "title": "Love That Gives Itself",
+      "ref": "John 15:12–13",
+      "verse": "This is my commandment, that you love one another as I have loved you. Greater love has no man than this, that a man lay down his life for his friends.",
+      "refl": "On the night before He died, Jesus gave His friends one command: love one another as I have loved you. Then He showed what that means by laying down His life. Married love is meant to look like His. Most days it will not ask for anything dramatic, but for many quiet gifts of self: listening when we are tired, giving way when we would rather win, putting the other’s good ahead of our own comfort.",
+      "more": "St. Joseph’s love looked like this. When an angel warned him in a dream that Herod would search for the Child, he rose, took the Child and his mother by night, and went to Egypt (Matthew 2:13–14). He set out at once for a foreign land to keep them safe. Scripture records no word he spoke; his love was hidden, practical and costly. Self-giving love in marriage often looks the same.",
+      "prayer": "Lord Jesus, You loved us to the end and gave Your life for us. Teach us to love each other as You love us. Free us from selfishness and from the need to win. Make us ready to give, to serve and to protect one another, in small things and in great. Through the prayers of St. Joseph, who rose by night to keep his family safe, make our love generous.",
+      "step": "Do one quiet act of service for the one you will marry today, without mentioning it."
+    },
+    {
+      "title": "A Pure and Sincere Love",
+      "ref": "Tobit 8:7",
+      "verse": "And now, O Lord, I am not taking this sister of mine because of lust, but with sincerity. Grant that I may find mercy and may grow old together with her.”",
+      "refl": "When Tobias and Sarah were alone on their wedding night, Tobias asked her to pray with him first. He told God he was not taking her “because of lust, but with sincerity,” and asked that they might grow old together. Sincere love wants the good of the other person, not only what they can give us. Chastity is not a cold rule. It is the shape love takes when it seeks the other’s good, now and for a lifetime.",
+      "more": "The Church calls engaged couples to live chastity in continence. She sees it as a time of testing, of learning respect and fidelity, and of hoping to receive one another from God (CCC 2350). Many couples find this hard, and some have already fallen. There is no need to hide in shame or to despair. Confession is mercy, not punishment, and we can begin again today, helping each other along the way.",
+      "prayer": "Lord God, Tobias and Sarah turned to You before anything else. Give us a love that is pure, sincere and patient, that seeks the other’s good and not only our own. Where we have fallen, forgive us and heal us, and lead us to Your mercy in Confession. Help us to protect each other, so that we may receive one another from You as a gift, now and for the rest of our lives.",
+      "step": "Agree together on one practical boundary that helps you stay chaste, and go to Confession this week if you need to."
+    },
+    {
+      "title": "Quick to Listen",
+      "ref": "James 1:19–20",
+      "verse": "Know this, my beloved brethren. Let every man be quick to hear, slow to speak, slow to anger, for the anger of man does not work the righteousness of God.",
+      "refl": "St. James gives advice every couple can use: be quick to hear, slow to speak, slow to anger. Many arguments grow worse because each of us is busy preparing an answer instead of listening. Engagement is a good time to learn to disagree well: to let the other finish, to ask what they mean, to say what we feel without blaming. The habits we build now will follow us into marriage, so it is worth building good ones.",
+      "more": "Some topics are easy to avoid: faith, children, money, where to live, how we were raised and how we handle conflict. Yet these are exactly what couples need to talk through before the wedding. The Church treats preparation for marriage as very important, so that each can give their consent freely and responsibly (see CCC 1632). Talking about hard things is not a sign of trouble. It is how we take each other seriously.",
+      "prayer": "Lord, You listen to us before we speak. Make us quick to hear and slow to anger with one another. When we disagree, give us patience to listen to the end, humility to admit when we are wrong and courage to speak the truth with kindness. Help us talk honestly about the things that matter, and let every conversation draw us closer to You and to each other.",
+      "step": "Choose one topic you have avoided, like money or children, and talk about it calmly, each listening before answering."
+    },
+    {
+      "title": "Counting the Cost",
+      "ref": "Luke 14:28",
+      "verse": "For which of you, desiring to build a tower, does not first sit down and count the cost, whether he has enough to complete it?",
+      "refl": "Jesus asks who would build a tower without first sitting down to count the cost. He was speaking of discipleship, but the wisdom fits marriage too. A wedding is one day; a marriage is a lifetime. Counting the cost means making honest plans about money, work, family and faith. It also means resisting the pressure to spend more than we have on a single day. Beginning married life in debt for a lavish wedding can weigh on a couple for years.",
+      "more": "Sts. Louis and Zélie Martin did not choose marriage lightly. Each first sought religious life. Louis asked to join the Great St. Bernard Hospice in the Alps and was told he needed to learn Latin; Zélie was turned away by the Daughters of Charity. Only after that searching did each choose marriage. They met in Alençon in 1858 and married that July. Their discernment was part of their love story, not a detour from it.",
+      "prayer": "Lord, You know the cost of everything we plan. Give us wisdom to plan our wedding and our life together honestly, free from pride, envy and fear of what others think. Keep us from debts we cannot carry, and help us take our marriage preparation to heart. Through the prayers of Sts. Louis and Zélie Martin, who sought Your will with care, make our choices wise and free.",
+      "step": "Look at your wedding budget together, and cut any expense you would need to borrow for."
+    },
+    {
+      "title": "Gratitude & Trust in God’s Will",
+      "ref": "Philippians 1:6",
+      "verse": "And I am sure that he who began a good work in you will bring it to completion at the day of Jesus Christ.",
+      "refl": "St. Paul is sure that God, who began a good work in us, will bring it to completion. Our love for each other is part of that good work, and God is not finished with it. We end these nine days with thanks: for the one we will marry, for the families who raised us and for every grace of these days. We do not know all that lies ahead, but we know who holds it, and we place our future in His hands.",
+      "more": "Looking back, we may notice small graces: an honest conversation, a fear that eased, a moment of prayer together, a decision made more wisely. The wedding is not the finish line but the start of a lifelong vocation, in which husband and wife help each other toward heaven. With Our Lady of Cana, St. Joseph and Sts. Louis and Zélie Martin, we trust God to complete what He has begun in us.",
+      "prayer": "Lord, on this ninth day we thank You for the gift of each other and for every grace of this novena. Thank you, Our Lady of Cana, St. Joseph, St. Louis Martin and St. Zélie Martin, for praying with us. We place our wedding, our marriage and our whole future in Your hands. Finish the good work You have begun in us, and let Your will be done.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}

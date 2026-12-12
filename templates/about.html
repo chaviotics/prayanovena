@@ -18,6 +18,7 @@
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
   --scale:1;
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --card-shadow:0 1px 2px rgb(42 37 33 / .05),0 4px 14px rgb(42 37 33 / .05);
   --art-shadow:0 2px 6px rgb(42 37 33 / .10),0 14px 34px rgb(42 37 33 / .12);
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
@@ -39,7 +40,7 @@
 /* ---- base (same as the library) ---- */
 *{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-padding-top:68px}
+html{scroll-padding-top:calc(16px + 52px * var(--bs))}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 em,i,q,.q,.honor .la{font-family:var(--italic)}
 a{color:var(--wine);text-underline-offset:3px}
@@ -52,15 +53,15 @@ em{font-style:italic}
 
 /* ---- top bar: back to the library, then the 2 reading controls ---- */
 .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
-.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:52px}
-.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px;text-decoration:none}
-.home .back-ic{font-size:16px;color:var(--gold);margin-right:-4px}
-.bar .mark{color:var(--wine);font-size:28px}
-.bar .name{font-family:var(--display);font-weight:600;font-size:19px;color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:15px}
-.iconbtn svg{font-size:19px;color:var(--gold)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:calc(44px * var(--bs));text-decoration:none}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs))}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(19px * var(--bs));color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
 .iconbtn:hover{border-color:var(--gold)}
-.sizer{display:none;position:absolute;right:20px;top:56px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
 .sizer.open{display:flex}
 .sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
 .sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
@@ -75,9 +76,9 @@ em{font-style:italic}
 .sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
-  .iconbtn{padding:0;width:44px}
-  .bar .mark{font-size:30px}
-  .bar .name{font-size:18px}
+  .iconbtn{padding:0;width:calc(44px * var(--bs))}
+  .bar .mark{font-size:calc(30px * var(--bs))}
+  .bar .name{font-size:calc(18px * var(--bs))}
   .sizer{right:16px}
 }
 
@@ -91,6 +92,20 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .jump{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
 .jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:calc(15.5px * var(--scale));text-decoration:none;color:var(--ink)}
 .jump a:hover{border-color:var(--gold)}
+/* phones: the 7 section links in one row you swipe, so the page starts sooner (they took 3 rows) */
+@media (max-width:600px){
+  .jump{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:none;margin:16px -20px 0;padding:6px 20px;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 32px),transparent)}
+  .jump::-webkit-scrollbar{display:none}
+  .jump li{flex:none}
+}
+/* the door to Learn the Faith, under the hero */
+.learncard{display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center;margin:26px 0 4px;padding:14px 16px;min-height:64px;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;color:var(--ink);text-decoration:none}
+.learncard .lc-ic{grid-row:1 / span 2;font-size:28px;color:var(--gold)}
+.learncard .lc-h{font-family:var(--display);font-weight:700;font-size:calc(21px * var(--scale));line-height:1.2;color:var(--wine)}
+.learncard .lc-a{grid-column:2;color:var(--muted);font-size:calc(15.5px * var(--scale));line-height:1.4}
+.learncard .go{grid-column:3;grid-row:1 / span 2;color:var(--gold);font-size:22px;line-height:1}
+@media (hover:hover){.learncard:hover{border-color:var(--gold)}.learncard:hover .lc-h{text-decoration:underline;text-underline-offset:3px}}
 
 /* ---- sections ---- */
 section{padding-top:8px}
@@ -180,6 +195,7 @@ q,.q{font-style:italic}
 .stories .pray{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:6px;font-weight:600;font-size:calc(15.5px * var(--scale));text-decoration:none}
 .stories .pray .i{font-size:16px}
 .stories .by{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.4}
+.stories .by a{color:inherit}
 .after{margin:26px auto 0;text-align:center;font-family:var(--display);font-style:italic;font-size:calc(23px * var(--scale));line-height:1.35;color:var(--wine);max-width:28ch;text-wrap:balance}
 @media (max-width:759px){.art{max-width:300px}.art.wide{max-width:none}}
 @media (max-width:480px){.stories li{grid-template-columns:1fr}.stories img{width:100%;height:auto;aspect-ratio:2/1}.stories .ph{width:64px;height:64px;font-size:28px}
@@ -192,6 +208,14 @@ q,.q{font-style:italic}
 .cite{display:block;font-style:normal;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-top:8px;text-transform:uppercase}
 .cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;font-size:calc(17px * var(--scale));text-decoration:none}
 .cta:hover{filter:brightness(1.08)}
+/* tap a painting for the whole picture, with zoom (the viewer: VIEWER_CSS and templates/viewer.js) */
+{{VIEWER_CSS}}
+.art .frame img{cursor:zoom-in}
+.art-open{position:absolute;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);cursor:zoom-in}
+.art-open .i{font-size:20px}
+.stories .pic{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;background:none;overflow:hidden;cursor:zoom-in}
+.stories .pic .badge{position:absolute;right:6px;bottom:6px;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--wine);font-size:16px}
+.art-open:focus-visible,.stories .pic:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 {{FOOTER_CSS}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -201,7 +225,7 @@ q,.q{font-style:italic}
   .hero{padding:56px 0 12px}
   .lede{max-width:34ch}
   .jump{max-width:720px}
-  .textonly{max-width:66ch;margin-left:auto;margin-right:auto}
+  .textonly,.learncard{max-width:66ch;margin-left:auto;margin-right:auto}
   .body{max-width:66ch}
   .h2{margin-top:64px}
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:56px;align-items:start}
@@ -228,7 +252,7 @@ q,.q{font-style:italic}
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
 #sizeBtn>span,#themeLabel{display:none}
-#sizeBtn,.barsearch{width:44px;min-width:44px;padding:0}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
 /* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
 .bar .iconbtn{border-color:transparent;background:transparent}
 .bar .iconbtn+.iconbtn{margin-left:-6px}
@@ -264,7 +288,7 @@ q,.q{font-style:italic}
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">About novenas</p>
     <h1>What is a novena?</h1>
-    <p class="lede">A short guide to the 9&nbsp;days, and to the saints who pray with us.</p>
+    <p class="lede">9&nbsp;days of prayer to God for one intention, with the saints praying beside us.</p>
     <ul class="jump" aria-label="On this page">
       <li><a href="#novena">9 days</a></li>
       <li><a href="#began">Where it began</a></li>
@@ -275,6 +299,7 @@ q,.q{font-style:italic}
       <li><a href="#site">This site</a></li>
     </ul>
   </div>
+  <a class="learncard" href="{{UP}}learn/index.html"><svg class="i lc-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><span class="lc-h">Learn the Faith</span><span class="lc-a">Short answers about the Catholic faith, with Scripture and the Catechism.</span><span class="go" aria-hidden="true">›</span></a>
 
   <section id="novena" class="textonly">
     <h2 class="h2">9&nbsp;days, 1&nbsp;intention</h2>
@@ -326,7 +351,7 @@ q,.q{font-style:italic}
           <p>A novena does not work by its number of days or by getting every word right. Jesus warned against heaping up empty phrases <span class="ref">(Matthew 6:7)</span>, and the Church calls it superstition to expect prayers to work by their outward form alone <span class="ref">(CCC 2111)</span>. So no novena comes with a guarantee, and chain messages that promise a result if you pass them on are not Catholic prayer. A novena’s worth comes from God’s love, met by a heart that trusts Him.</p>
         </div>
         <h3 class="h3">More than 1 novena at a time?</h3>
-        <p>Yes. A novena is a devotion, not an obligation, so nothing stops you from praying 2 side by side, say one for healing and one for a money worry. Each novena here keeps its own progress. Keep to what you can pray with attention: 10 quiet minutes with God are worth more than 20 rushed ones. Or pray one novena and bring both intentions to it. God hears them all.</p>
+        <p>Yes. A novena is a devotion, not an obligation, so nothing stops you from praying 2 or more side by side, say one for healing and one for a money worry. Each novena here keeps its own progress. Keep to what you can pray with attention: 10 quiet minutes with God are worth more than 20 rushed ones. Or pray one novena and bring all your intentions to it. God hears them all.</p>
       </div>
     </div>
   </section>
@@ -414,7 +439,7 @@ q,.q{font-style:italic}
       <li><img src="{{IMG:cupertino}}" width="720" height="480" alt="Detail of an oil sketch of St. Joseph of Cupertino, a bearded friar looking upward." loading="lazy"><div class="txt"><span class="lbl">The misfit</span><h3>St. Joseph of Cupertino</h3><p>Slow at his studies and so clumsy that the Capuchins sent him away. The Conventual Franciscans took him in as a servant. He became a priest anyway, and was known for ecstasies in prayer so deep that witnesses said he rose off the ground.</p>{{PRAY:cupertino}}<p class="by">Placido Costanzi, oil sketch, 1750</p></div></li>
       <li><img src="{{IMG:bosco}}" width="582" height="388" alt="Painted portrait of St. John Bosco, a smiling priest in a black cassock." loading="lazy"><div class="txt"><span class="lbl">The juggler</span><h3>St. John Bosco</h3><p>A poor farm boy who lost his father as a toddler, he learned juggling and conjuring tricks to gather other children, then led them in prayer. As a priest in Turin he gave his life to abandoned young people and founded the Salesians.</p>{{PRAY:bosco}}<p class="by">Portrait painting, via ius-sdb.com</p></div></li>
       <li><img src="{{IMG:savio}}" width="479" height="319" alt="Devotional painting of St. Dominic Savio as a boy in a black suit and bow tie, looking upward, with a halo." loading="lazy"><div class="txt"><span class="lbl">The schoolboy</span><h3>St. Dominic Savio</h3><p>No dramatic conversion and no great deeds: a cheerful student at Don Bosco’s school in Turin who did ordinary things well. At his First Communion he resolved that he would rather die than sin. He died at 14, one of the youngest saints who were not martyrs.</p>{{PRAY:savio}}<p class="by">Devotional painting, via anastpaul.com</p></div></li>
-      <li><div class="ph" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></div><div class="txt"><span class="lbl">The gamer</span><h3>St. Carlo Acutis</h3><p>A teenager from Milan who loved video games and computers. He went to Mass every day and used his computer skills to build a website about Eucharistic miracles. He died of leukemia at 15 and was canonized in 2025.</p>{{PRAY:acutis}}</div></li>
+      <li><img src="{{IMG:acutis}}" width="720" height="480" alt="Detail of a carved and painted shrine of St. Carlo Acutis: a smiling teenager with curly hair and a golden halo, in a red shirt." loading="lazy"><div class="txt"><span class="lbl">The gamer</span><h3>St. Carlo Acutis</h3><p>A teenager from Milan who loved video games and computers. He went to Mass every day and used his computer skills to build a website about Eucharistic miracles. He died of leukemia at 15 and was canonized in 2025.</p>{{PRAY:acutis}}<p class="by">Shrine at Corpus Christi Church, Covent Garden, London. Photo: AndyScott, <a href="https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_Carlo_Acutis_memorial_(cropped).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped</p></div></li>
     </ul>
     <p class="after">If God could make saints of them, He is not finished with any of us.</p>
   </section>
@@ -452,6 +477,7 @@ q,.q{font-style:italic}
   </div>
 </main>
 {{FOOTER}}
+{{VIEWER}}
 <script>
 (function(){
   var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
@@ -485,6 +511,31 @@ q,.q{font-style:italic}
   }); });
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
   paint();
+
+  /* the paintings open in the viewer (whole picture, caption, zoom): a corner button on the large paintings, and each
+     unlikely saint's picture is itself the button. Pictures stay plain images if this script never runs. */
+  var viewer = document.getElementById("viewer"), vImg = document.getElementById("vImg"), vCap = document.getElementById("vCap"), opener = null;
+  var EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrows-out-simple"/></svg>';
+  function open(img, cap, from){
+    opener = from; vImg.src = img.currentSrc || img.src; vImg.alt = img.alt; vCap.innerHTML = cap;
+    viewer.showModal(); document.getElementById("vClose").focus();
+  }
+  [].forEach.call(document.querySelectorAll(".art .frame img"), function(img){
+    var fig = img.closest("figure"), cap = fig.querySelector("figcaption"), b = document.createElement("button");
+    b.type = "button"; b.className = "art-open"; b.setAttribute("aria-label", "See the whole picture"); b.title = "See the whole picture"; b.innerHTML = EXPAND;
+    img.parentNode.appendChild(b);
+    function go(){ open(img, cap ? cap.innerHTML : "", b); }
+    b.addEventListener("click", go); img.addEventListener("click", go);
+  });
+  [].forEach.call(document.querySelectorAll(".stories li > img"), function(img){
+    var li = img.parentNode, by = li.querySelector(".by"), h = li.querySelector("h3"), b = document.createElement("button");
+    b.type = "button"; b.className = "pic"; b.setAttribute("aria-label", "See the whole picture" + (h ? " of " + h.textContent : ""));
+    li.insertBefore(b, img); b.appendChild(img); b.insertAdjacentHTML("beforeend", '<span class="badge" aria-hidden="true">' + EXPAND + '</span>');
+    b.addEventListener("click", function(){ open(img, by ? by.innerHTML : "", b); });
+  });
+  document.getElementById("vClose").addEventListener("click", function(){ viewer.close(); });
+  viewer.addEventListener("click", function(e){ if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", function(){ if (opener) opener.focus(); });
 })();
 </script>
 {{SW}}
