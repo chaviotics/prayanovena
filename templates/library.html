@@ -69,6 +69,12 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 .navlink:hover{background:var(--wash)}
 .h2row h2{font:inherit;color:inherit;margin:0}
 .h2 .more{display:inline-flex;align-items:center;min-height:44px;margin:-10px 0;font-family:var(--body);font-size:calc(15.5px * var(--scale));font-weight:600;white-space:nowrap;text-underline-offset:3px}
+/* "Prayed 4" on the first heading (Continue praying, or Choose a novena when nothing is in progress): opens the Prayed filter */
+.h2 .prl{gap:5px;color:var(--wine);text-decoration:none}
+.h2 .prl:hover{text-decoration:underline}
+.h2 .prl .i{font-size:22px;color:var(--gold)}
+.h2 .prl .c{color:var(--gold-text);font-variant-numeric:tabular-nums}
+.h2 .prl[hidden]{display:none}
 .faq-h{font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));color:var(--ink);margin:48px 0 8px}
 /* two short groups under small gold labels, like the search panel's "What are you praying for?" (Chav, Dec 2 2026) */
 .faq-k{margin:24px 0 8px;padding-left:2px;font-size:calc(13px * var(--scale));font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
@@ -124,6 +130,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .card .prog{margin:0;font-size:calc(15.5px * var(--scale));font-weight:600;letter-spacing:.02em;color:var(--gold-text)}
 .card .go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:calc(16.5px * var(--scale));color:var(--wine);white-space:nowrap}
 .card .go .i{font-size:18px}
+/* prayed through at least once: the ring of 9 (as on the closing screen) with a flame, before the progress line */
+.card .prog{display:flex;align-items:center}
+.card .prog .pr{font-size:1.45em;color:var(--gold);margin:-4px 5px -4px -2px}
 /* Save: a bookmark at the foot's left, across from Pray, beside (not inside) the card's link. Its 44px circle is
    centred on the foot's line (16.5px text x 1.55 line height) and reaches up into the foot's top padding */
 .card{position:relative}
@@ -200,6 +209,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .chip[hidden]{display:none}
 .chip-saved>svg{font-size:17px;color:var(--wine)}
 .chip-saved[aria-pressed="true"]>svg{color:inherit}
+.chip-prayed>svg{font-size:20px;color:var(--gold)}
+.chip-prayed[aria-pressed="true"]>svg{color:inherit}
 .search{position:relative;margin-bottom:12px}
 .search>svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--gold)}
 .search input{width:100%;height:50px;padding:0 48px 0 46px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:calc(17px * var(--scale));-webkit-appearance:none;appearance:none}
@@ -215,8 +226,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 :root[data-mode="dark"] .hero .search input:not(:focus){box-shadow:none}
 /* "Choose a novena" shows only under Continue praying, to part the two lists; on a first visit (and while searching)
    the cards follow the search with just a space, and the heading stays for screen readers and the skip link */
-.cont[hidden] + #listHead,.searching #listHead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:26px}
+.cont[hidden] + #listRow:not(.keep),.searching #listRow{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cont[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:26px}
 .searching .cont{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
@@ -298,8 +309,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .lib .chip:hover{background:var(--wash)}
   .lib .chip[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:700}
   .lib .chip[aria-pressed="true"] .n{color:var(--gold-text);opacity:1}
-  .lib .chip-saved{justify-content:flex-start}
-  .lib .chip-saved .n{margin-left:auto}
+  .lib .chip-saved,.lib .chip-prayed{justify-content:flex-start}
+  .lib .chip-saved .n,.lib .chip-prayed .n{margin-left:auto}
+  .lib .chip-prayed[aria-pressed="true"]>svg{color:var(--gold)}
   .lib .tools{grid-column:2;grid-row:1;margin:0 0 14px}
   .lib .count{grid-column:2;grid-row:2;margin:-6px 0 14px}
   .lib .cards{grid-column:2;grid-row:3;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
@@ -325,6 +337,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .opts .n{font-size:.86em;font-weight:600;color:var(--gold-text);font-variant-numeric:tabular-nums}
 .opts .ck{font-size:22px;color:var(--wine);visibility:hidden}
 .opts .bm{font-size:18px;color:var(--wine)}
+.opts .pr{font-size:21px;color:var(--gold)}
 .opts [aria-checked="true"] .t{font-weight:700;color:var(--wine)}
 .opts [aria-checked="true"] .ck{visibility:visible}
 .opts button:focus-visible{outline-offset:-3px;border-radius:0}
@@ -388,7 +401,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .sg-live .sg-sec{padding-left:0;padding-right:0}
   .sg-row{padding:6px 20px}
   .sg-foot{margin:4px 20px 0}
-  .cont[hidden] + #listHead + .lib,.searching #listHead + .lib{margin-top:44px}
+  .cont[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
   .h2{margin-top:52px}
@@ -472,11 +485,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
-    <h2 class="h2" id="contHead">Continue praying</h2>
+    <div class="h2 h2row"><h2 id="contHead">Continue praying</h2></div>
     <ul class="cc-list" id="ccList"></ul>
   </section>
 
-  <h2 class="h2" id="listHead" tabindex="-1">Choose a novena</h2>
+  <div class="h2 h2row" id="listRow"><h2 id="listHead" tabindex="-1">Choose a novena</h2><a class="more prl" id="prLink" href="#prayed" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-prayed"/></svg>Prayed <span class="c" id="prN">0</span></a></div>
   <div class="lib">
   {{FILTERS}}
   <ul class="cards" id="cards" aria-labelledby="listHead">
@@ -506,6 +519,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <h4 class="faq-k">Using the app</h4>
   <div class="faq">
     <details><summary>How do I keep my novenas at the top?</summary><p>A novena you are praying shows at the top, under Continue praying. To keep others at hand, tap the bookmark on a novena’s card, or Save at the top of its page: saved novenas come first in the list, and Saved at the top of the page shows just those. Like your progress, they are kept only on this device.</p></details>
+    <details><summary>Where do the novenas I finished go?</summary><p>Once all 9 days are prayed, a novena leaves Continue praying. Its card in the list shows a ring and the date you finished, and Prayed (beside Saved) shows just those. You can pray any of them again; the record stays. Like your progress, it is kept only on this device.</p></details>
     <details><summary>Where is my intention saved?</summary><p>Only on your phone or computer. Your progress, start date and intention are never uploaded, and there are no accounts. <a href="privacy/index.html">Privacy</a></p></details>
   </div>
   </div>
@@ -573,7 +587,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     var words = q ? norm(q.value).split(/\s+/).filter(Boolean) : [], shown = 0, saved = savedList();
     cards.forEach(function(c){
       var hay = norm(c.getAttribute("data-search"));
-      var inCat = cat === "all" || (cat === "saved" ? saved.indexOf(c.getAttribute("data-slug")) >= 0 : c.getAttribute("data-cat") === cat);
+      var inCat = cat === "all" || (cat === "saved" ? saved.indexOf(c.getAttribute("data-slug")) >= 0 : cat === "prayed" ? c.classList.contains("prayed") : c.getAttribute("data-cat") === cat);
       var ok = inCat && words.every(function(w){ return hay.indexOf(w) >= 0; })
         && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
       c.hidden = !ok; if (ok) shown++;
@@ -584,7 +598,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     if (empty){ empty.hidden = shown > 0; document.getElementById("emptyQ").textContent = q ? q.value : ""; }
     if (status && announce){
       var noun = shown === 1 ? "1 novena" : shown + " novenas";
-      status.textContent = saint ? noun + " with " + saint.name : cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : noun + (cat === "all" ? "" : " for " + chipName(cat));
+      status.textContent = saint ? noun + " with " + saint.name : cat === "saved" ? (shown === 1 ? "1 saved novena" : shown + " saved novenas") : cat === "prayed" ? noun + " prayed" : noun + (cat === "all" ? "" : " for " + chipName(cat));
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
     if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
@@ -626,7 +640,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     if (!count) return;
     count.hidden = !((cat !== "all" || qv || saint) && shown > 0);
     if (count.hidden) return;
-    count.innerHTML = "<span><b>" + (shown === 1 ? "1 novena" : shown + " novenas") + "</b>" + (saint ? " with " + esc(saint.name) : cat === "saved" ? " saved" : cat !== "all" ? " for " + esc(name) : "")
+    count.innerHTML = "<span><b>" + (shown === 1 ? "1 novena" : shown + " novenas") + "</b>" + (saint ? " with " + esc(saint.name) : cat === "saved" ? " saved" : cat === "prayed" ? " prayed" : cat !== "all" ? " for " + esc(name) : "")
       + (qv ? " matching \u201c" + esc(qv) + "\u201d" : "") + '</span><button type="button" class="linkbtn" data-all>Show all</button>';
   }
   if (count) count.addEventListener("click", function(e){
@@ -817,7 +831,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     opts.innerHTML = chips.filter(function(b){ return !b.hidden; }).map(function(b){
       var c = b.getAttribute("data-cat"), on = c === cat, n = (b.querySelector(".cnt") || b.querySelector(".n")).textContent.replace(/\D/g, "");
       return '<li><button type="button" role="radio" data-cat="' + c + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">'
-        + (c === "saved" ? icon("i-bookmarks-simple").replace('class="i"', 'class="i bm"') : "")
+        + (c === "saved" ? icon("i-bookmarks-simple").replace('class="i"', 'class="i bm"') : c === "prayed" ? icon("i-prayed").replace('class="i"', 'class="i pr"') : "")
         + '<span class="t">' + esc(c === "all" ? "All novenas" : chipName(c)) + '</span><span class="n"><span class="sr">, </span>' + n + '<span class="sr"> novenas</span></span>'
         + icon("i-check").replace('class="i"', 'class="i ck"') + "</button></li>";
     }).join("");
@@ -897,11 +911,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function gapDays(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
   var STALE = 30;   /* a novena left untouched this many days leaves Continue praying (its card keeps the progress) */
+  function fmtShort(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString("en-US", {month:"short", day:"numeric"}); }catch(e){ return iso; } }
+  function ordinal(k){ return k + (k % 100 > 10 && k % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th"); }
   function paintCards(){
-    var cont = [], t = today();
+    var cont = [], t = today(), nPrayed = 0;
     cards.forEach(function(c){
       var p = c.querySelector(".prog"), go = c.querySelector(".go span");
-      c.classList.remove("started"); if (p) p.textContent = ""; if (go) go.textContent = "Pray";
+      c.classList.remove("started", "prayed"); if (p) p.textContent = ""; if (go) go.textContent = "Pray";
       var s = null; try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
       if (!s || !p) return;
       var list = Array.isArray(s.done) ? s.done : [], done = list.length, n = null, next = 9;
@@ -910,27 +926,35 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       /* the date each day was prayed, where the novena page keeps it ("on"); older progress has none */
       var on = s.on && typeof s.on === "object" ? s.on : null, last = null;
       if (on) for (var j in on) if (list.indexOf(+j) >= 0 && (!last || on[j] > last)) last = on[j];
-      if (done >= 9){
-        p.textContent = "All 9 days prayed"; go.textContent = "Pray again";
-        if (last === t) cont.push({c: c, kind: "finished", rank: 1});   /* stays for the rest of the day it ends */
+      /* rounds prayed through: the ones kept when a new round began ("prayed", the date each ended), plus this one if
+         all 9 are done. A finished novena leaves Continue praying at once: the closing screen marked the end */
+      var past = Array.isArray(s.prayed) ? s.prayed.filter(function(x){ return typeof x === "string"; }) : [],
+          rounds = past.length + (done >= 9 ? 1 : 0), mark = rounds ? icon("i-prayed").replace('class="i"', 'class="i pr"') : "";
+      function prog(text){ p.innerHTML = mark + esc(text); }
+      if (rounds){ c.classList.add("prayed"); nPrayed++; }
+      if (done >= 9 || (rounds && done === 0 && !s.start)){
+        var end = done >= 9 ? last : past[past.length - 1];
+        prog(end ? "Prayed " + fmtShort(end) + (rounds > 1 ? " \u00b7 " + rounds + " times" : "") : "All 9 days prayed");
+        go.textContent = "Pray again";
         return;
       }
       if (n !== null && n > 9 && done === 0) return;
-      if (n !== null && n < 1){ p.textContent = "Begins " + fmt(s.start); cont.push({c: c, kind: "soon", rank: 2, start: s.start, when: s.start}); return; }
+      if (n !== null && n < 1){ prog("Begins " + fmt(s.start)); cont.push({c: c, kind: "soon", rank: 2, start: s.start, when: s.start}); return; }
       if (done === 0 && n === null) return;
       c.classList.add("started");
       /* progress, not the calendar: the novena page opens the next unprayed day, however many days have passed */
       var day = next, prayedToday = last === t, todayDay = 0;
       if (prayedToday) for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0 && +d > todayDay) todayDay = +d;
-      p.textContent = done ? done + " of 9 prayed" : "Day 1 today";
+      prog(done ? done + " of 9 prayed" : "Day 1 today");
       go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + next;
       /* untouched: judged from the last prayed date (older progress has none, so it stays) */
       var seen = last || s.start || t;
       if (last && gapDays(last, t) > STALE) return;
-      cont.push({c: c, kind: prayedToday ? "today" : "due", rank: prayedToday ? 1 : 0, list: list, done: done, day: day,
+      cont.push({c: c, kind: prayedToday ? "today" : "due", rank: prayedToday ? 1 : 0, list: list, done: done, day: day, again: rounds ? rounds + 1 : 0,
                  todayDay: todayDay, tomorrow: next, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
     });
     paintContinue(cont);
+    paintPrayed(nPrayed);
     /* the list: saved novenas first (newest saved first), then the rest in the library's order. Novenas in progress
        stay in their place here, since Continue praying above already brings them to the top */
     var saved = savedList(), ul = document.getElementById("cards");
@@ -956,7 +980,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       var c = x.c, slug = c.getAttribute("data-slug"), a = c.querySelector("a"), title = c.querySelector("h3").textContent,
           ic = "i-" + c.getAttribute("data-icon"), st, sub = "", btn, quiet = false, segs = "";
       for (var k = 1; k <= 9; k++){
-        var cls = x.kind === "finished" || (x.list && x.list.indexOf(k) >= 0) ? "on" : (x.kind === "due" && k === x.day ? "now" : "");
+        var cls = x.list && x.list.indexOf(k) >= 0 ? "on" : (x.kind === "due" && k === x.day ? "now" : "");
         segs += "<i" + (cls ? ' class="' + cls + '"' : "") + "></i>";
       }
       if (x.kind === "due"){
@@ -968,16 +992,13 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         st = CANDLE + "Day " + x.todayDay + " prayed today";
         sub = x.tomorrow <= 9 ? "Day " + x.tomorrow + " tomorrow, " + fmt(addDays(today(), 1)) : "";
         btn = "Open"; quiet = true;
-      } else if (x.kind === "finished"){
-        st = CANDLE + "All 9 days prayed";
-        sub = "Thanks be to God.";
-        btn = "Open"; quiet = true;
       } else {
         var inD = gapDays(today(), x.start);
         st = "Begins " + fmt(x.start);
         sub = inD === 1 ? "Tomorrow" : "In " + inD + " days";
         btn = "Open"; quiet = true;
       }
+      if (x.again) st += " \u00b7 " + ordinal(x.again) + " time";   /* praying it again: the earlier rounds stay on the card below */
       /* a day to pray opens on that day (#day-N), so the card and the page always agree */
       var href = a.getAttribute("href") + (x.kind === "due" ? "#day-" + x.day : "");
       return '<li class="cc"><a href="' + esc(href) + '" data-slug="' + slug + '" aria-labelledby="ct-' + slug + ' cs-' + slug + ' cx-' + slug + ' cg-' + slug + '">'
@@ -991,6 +1012,25 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     contSec.hidden = cont.length === 0;
     if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
+  /* Prayed: the chip beside Saved and "Prayed N" on the first heading show once a novena has been prayed through */
+  var prChip = document.querySelector(".chip-prayed"), prLink = document.getElementById("prLink"), listRow = document.getElementById("listRow");
+  function paintPrayed(n){
+    if (prChip){ prChip.querySelector(".cnt").textContent = n; prChip.hidden = n === 0 && cat !== "prayed"; }
+    if (!prLink) return;
+    prLink.hidden = n === 0;
+    prLink.setAttribute("aria-label", "Prayed novenas, " + n);
+    document.getElementById("prN").textContent = n;
+    var home = contSec && !contSec.hidden ? contSec.querySelector(".h2row") : listRow;
+    if (prLink.parentNode !== home) home.appendChild(prLink);
+    listRow.classList.toggle("keep", n > 0 && contSec && contSec.hidden);
+  }
+  if (prLink) prLink.addEventListener("click", function(e){
+    e.preventDefault();
+    if (q && q.value) q.value = "";
+    setCat("prayed", true);
+    var h = document.getElementById("listHead"), sm = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try{ h.scrollIntoView({block:"start", behavior: sm ? "smooth" : "auto"}); h.focus({preventScroll:true}); }catch(err){ h.focus(); }
+  });
   paintCards();
   paintSaved();
   /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
