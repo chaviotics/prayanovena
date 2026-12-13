@@ -874,6 +874,10 @@ def library(novenas, search=None):
         saved = ('<button type="button" class="chip chip-saved" data-cat="saved" aria-pressed="false" hidden>'
                  '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmarks-simple"/></svg>'
                  '<span class="lbl">Saved</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button>')
+        # "Prayed" likewise, once a novena has been prayed through on this device (the ring of 9 from the closing screen)
+        saved += ('<button type="button" class="chip chip-prayed" data-cat="prayed" aria-pressed="false" hidden>'
+                  '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-prayed"/></svg>'
+                  '<span class="lbl">Prayed</span><span class="n"><span class="sr">, </span><span class="cnt">0</span><span class="sr"> novenas</span></span></button>')
         chips = ('<div class="chips" id="chips" role="group" aria-label="Filter by intention"><span class="ch" aria-hidden="true">Intentions</span>' + btn % ("all", "true", "All", len(pub)) + saved
                  + "".join(btn % (k, "false", esc(v), used.count(k)) for k, v in CATEGORIES if k in used) + "</div>")
     if search is None:
@@ -928,7 +932,7 @@ def library(novenas, search=None):
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "check",
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "prayed", "check",
                                          "sliders-horizontal", "caret-down", "rows", "list-thumbs", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
