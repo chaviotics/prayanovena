@@ -523,7 +523,7 @@
     if (!armT || armBtn !== r){ clearTimeout(armT); armBtn = r; render(); r.textContent = "Tap again to clear"; toast("Tap again to clear your progress.", 3500); armT = setTimeout(function(){ armT = null; armBtn = null; render(); }, 3500); return; }
     clearTimeout(armT); armT = null; armBtn = null;
     /* a finished round is kept as the date it ended, so the library can still show it was prayed ("prayed") */
-    var f = facts(); if (f.count === 9){ state.prayed = (Array.isArray(state.prayed) ? state.prayed : []).concat([f.last || todayISO()]); }
+    var f = facts(); if (f.count === 9){ state.prayed = (Array.isArray(state.prayed) ? state.prayed : []).concat([f.last || ""]); }   /* "": older progress kept no dates */
     state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast(f.count === 9 ? "A new round begins at Day 1. Your intention is kept." : "Progress cleared. Your intention is kept.");
     if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
