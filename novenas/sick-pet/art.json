@@ -73,22 +73,23 @@
       "license": "Artist died 1660; faithful photo of a 2D work (Commons: public domain)"
     },
     {
-      "file": "Angelico, predella dei santi cosma e damiano da pala di san marco, guarigione di palladia.jpg",
-      "width": 960,
+      "file": "Christ and leper man.jpg",
+      "width": 0,
       "crop": [
         0.0,
-        0.1,
-        0.6,
-        0.68
+        0.2,
+        1.0,
+        0.7316
       ],
-      "kind": "practice",
-      "artist": "Fra Angelico",
-      "title": "The Healing of Palladia by Saint Cosmas and Saint Damian",
-      "year": "1438",
-      "place": "National Gallery of Art, Washington",
-      "alt": "The physician saints Cosmas and Damian stand beside a sick woman resting in bed, tending her.",
-      "look": "Look again at the two healers leaning over the bed, close and attentive. Whose skilled hands are caring for your animal, and how can you thank them?",
-      "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+      "kind": "stretch",
+      "passage": "Matthew 8",
+      "artist": "Byzantine mosaic workshop",
+      "title": "Christ Heals a Leper",
+      "year": "12th century",
+      "place": "Monreale Cathedral, Sicily",
+      "alt": "Christ reaches out his hand toward a leper, his skin covered in spots, who stands before him with an outstretched hand.",
+      "look": "Look again at Jesus reaching toward the leper. The man had said, “Lord, if you will, you can make me clean,” and trusted Jesus with the answer. What will you ask Him plainly today?",
+      "license": "12th-century mosaic; photo released into the public domain by its author (Commons)"
     },
     {
       "file": "Brooklyn Museum - The Good Samaritan (Le bon samaritain) - James Tissot.jpg",
@@ -127,22 +128,23 @@
       "license": "Artist died 1911; faithful photo of a 2D work (Commons: public domain)"
     },
     {
-      "file": "Giotto di Bondone - Scenes from the Life of Saint Francis - 4. Death and Ascension of St Francis - WGA09307.jpg",
-      "width": 960,
+      "file": "Millais - Die Rückkehr der Taube zur Arche Noah.jpg",
+      "width": 1280,
       "crop": [
-        0.05,
-        0.0,
-        0.93,
-        1.0
+        0.13,
+        0.085,
+        0.85,
+        0.4196
       ],
-      "kind": "saint",
-      "artist": "Giotto",
-      "title": "Death and Ascension of Saint Francis",
-      "year": "c. 1325",
-      "place": "",
-      "alt": "Friars gather close around the body of Saint Francis laid out on his bier, some bending over him in sorrow.",
-      "look": "Look again at the friars bent close over Francis, none of them hurrying away. Who has stayed beside you in your sorrow, and who might you stay beside?",
-      "license": "Artist died 1337; faithful photo of a 2D work (Commons: public domain)"
+      "kind": "stretch",
+      "passage": "Genesis 8",
+      "artist": "John Everett Millais",
+      "title": "The Return of the Dove to the Ark",
+      "year": "1851",
+      "place": "Ashmolean Museum, Oxford",
+      "alt": "Two young women in the ark hold the dove that has come back; one kisses it and holds up the olive leaf.",
+      "look": "Look again at the olive leaf the dove brought back. Noah had sent it out to see if the flood had gone down, and here was new life. What small sign of hope can you thank God for today?",
+      "license": "Artist died 1896; faithful photo of a 2D work (Commons: public domain)"
     },
     {
       "file": "Edward Hicks - The Peaceable Kingdom - 1973.5 - Dallas Museum of Art.jpg",
