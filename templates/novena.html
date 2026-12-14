@@ -1270,10 +1270,22 @@ var NV = {
       state.done.splice(state.done.indexOf(sel), 1); delete state.on[sel]; save(state); render(); return;
     }
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
-    save(state); render();
+    tally(); save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
     if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
   });
+  /* one anonymous count when a round begins (its first day marked) and when all 9 are marked: a hidden frame opens
+     /tally/started|finished/<slug>/ and Cloudflare counts that address like a page (tally_page in tools/build.py). Only
+     the novena goes, never the intention, dates or days. Once per round (state.ts / state.tf, cleared when a round starts
+     over); offline it is simply skipped */
+  function tally(){
+    var c = facts().count, k = c === 9 && !state.tf ? "finished" : c === 1 && !state.ts ? "started" : "";
+    if (!k) return;
+    if (k === "finished") state.tf = true; else state.ts = true;
+    if (navigator.onLine === false || !SLUG || location.protocol !== "https:") return;
+    try{ var fr = document.createElement("iframe"); fr.hidden = true; fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true");
+      fr.src = "/tally/" + k + "/" + encodeURIComponent(SLUG) + "/"; document.body.appendChild(fr); }catch(e){}
+  }
   /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
   var cl = $("closing"), clOpener = null;
   function openClosing(from){
@@ -1420,7 +1432,7 @@ var NV = {
     cvApply(pf, "Day " + k + " moved to " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is back on " + fmt(prev) + "."; });
   }
   function cvAdd(k, d){
-    var was = snapshot(), pf = facts().finish; state.done.push(k); state.on[k] = d;
+    var was = snapshot(), pf = facts().finish; state.done.push(k); state.on[k] = d; tally();
     cvApply(pf, "Day " + k + " marked as prayed on " + fmt(d) + ".", function(){ restore(was); return "Day " + k + " is unmarked again."; });
   }
   function cvFocusCell(d){ cvFocus = d; var c = cv.querySelector('[data-d="' + d + '"]');
@@ -1496,7 +1508,7 @@ var NV = {
     if (!(f.gap >= 8 && sel === f.next)){ choose(f.next); focusDay(); return; }
     if (!armR){ armR = setTimeout(function(){ armR = null; render(); }, 3500); render(); toast("Tap again to start from Day 1.", 3500); return; }
     clearTimeout(armR); armR = null;
-    state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
+    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
   /* two taps on the same button: the first arms it, the second clears (a tap on the other button arms that one instead) */
   function clearAll(r){
@@ -1504,7 +1516,7 @@ var NV = {
     clearTimeout(armT); armT = null; armBtn = null;
     /* a finished round is kept as the date it ended, so the library can still show it was prayed ("prayed") */
     var f = facts(); if (f.count === 9){ state.prayed = (Array.isArray(state.prayed) ? state.prayed : []).concat([f.last || ""]); }   /* "": older progress kept no dates */
-    state.done = []; state.on = {}; state.start = null; save(state); sel = 1; render(); toast(f.count === 9 ? "A new round begins at Day 1. Your intention is kept." : "Progress cleared. Your intention is kept.");
+    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; save(state); sel = 1; render(); toast(f.count === 9 ? "A new round begins at Day 1. Your intention is kept." : "Progress cleared. Your intention is kept.");
     if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
   $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });
