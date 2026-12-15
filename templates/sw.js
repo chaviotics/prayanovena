@@ -62,6 +62,7 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  if (/^\/tally\//.test(new URL(req.url).pathname)) return;   /* the anonymous begun/finished count: network only, never saved */
   if (isPage(req)){
     e.waitUntil(topUp());
     e.respondWith(caches.open(CACHE).then(function(c){

@@ -134,6 +134,17 @@ def analytics():
             'data-cf-beacon=\'{"token": "%s", "spa": false}\'></script>' % CF_ANALYTICS_TOKEN)
 
 
+# Finished novenas (Chav, 2026-12-15): marking Day 1 and marking all 9 days each count once, anonymously. The novena page
+# (tally() in templates/novena.html) opens /tally/started/<slug>/ or /tally/finished/<slug>/ in a hidden frame; _redirects
+# serves every such address from site/tally/index.html, whose beacon reports that path like any page view. Cloudflare
+# keeps paths but not query strings, so the novena rides in the path. Never precached, and the service worker leaves it alone.
+def tally_page():
+    """site/tally/index.html: a near-empty page that only carries the beacon (no service worker, not for search)"""
+    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            '<title>Pray a Novena</title></head>\n<body><p>This address counts one novena begun or finished, '
+            'with nothing about who. See <a href="/privacy/#counts">Privacy</a>.</p>%s\n</body></html>\n' % analytics())
+
+
 def sw_register(up):
     """register the service worker, and say so once the library is saved on this device; then the analytics beacon"""
     return ('<script>\nif ("serviceWorker" in navigator && window.isSecureContext){\n'
@@ -786,7 +797,8 @@ def build_seo(novenas, site):
     with open(os.path.join(site, "_redirects"), "w", encoding="utf-8") as f:
         f.write("# Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,\n"
                 "# and renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json).\n"
-                "https://prayanovena.netlify.app/* %s/:splat 301!\n" % SITE_URL + "".join(m + "\n" for m in moves))
+                "https://prayanovena.netlify.app/* %s/:splat 301!\n" % SITE_URL + "".join(m + "\n" for m in moves) +
+                "# one anonymous count of a novena begun or finished (tally_page)\n/tally/* /tally/index.html 200\n")
     print("built sitemap.xml (%d pages), robots.txt, _headers, _redirects" % len(pages))
 
 
@@ -1255,6 +1267,9 @@ def build_site(search=None):
     with open(os.path.join(site, "404.html"), "w", encoding="utf-8") as f:
         f.write(not_found())
     print("built 404.html")
+    os.makedirs(os.path.join(site, "tally"), exist_ok=True)
+    with open(os.path.join(site, "tally", "index.html"), "w", encoding="utf-8") as f:
+        f.write(tally_page())
     build_seo(novenas, site)
     write_site_imgs(site)
     externalize(site)
@@ -1314,7 +1329,7 @@ def build_sw(site):
     for d, _, fs in sorted(os.walk(site)):
         for f in sorted(fs):
             rel = os.path.relpath(os.path.join(d, f), site).replace(os.sep, "/")
-            if f in ("sw.js", "og.png", "og.jpg", "_headers", "_redirects", "robots.txt", "sitemap.xml"):
+            if f in ("sw.js", "og.png", "og.jpg", "_headers", "_redirects", "robots.txt", "sitemap.xml") or rel.startswith("tally/"):
                 continue
             # PDFs and the day pictures (<slug>/art/) are not precached: a phone keeps each one once it is opened or
             # seen, so the offline download stays small. They still count in the version, so a changed file reaches phones.
