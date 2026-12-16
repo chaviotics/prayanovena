@@ -158,12 +158,16 @@
     if (unarm){ clearTimeout(unarm); unarm = null; }
     var d = DAYS[sel-1], done = isDone(sel), f = facts(), n = f.now, count = f.count, st, plan = "", alt = "";
     var prayedToday = done && state.on[sel] === f.today;
+    var left = f.target ? daysBetween(f.today, f.target) + (f.todayCount ? 0 : 1) : 0;   /* days left to pray in, today included */
+    /* a dated novena (Christmas) still behind after today's prayer: offer the next day now, tomorrow just as fine */
+    var catchUp = prayedToday && f.next && count < 9 && f.behind > 0 && f.behind <= left ? "To end on " + fmt(f.target) + ", you can pray Day " + f.next + " now too, or come back tomorrow." : "";
     if (INVITE && (count || state.start === INVITE)) dropInvite();   /* begun, or joined them: the page is back to normal */
     var inv = INVITE, ahead = inv && inv > f.today, mine = inv && f.future;   /* mine: they planned their own later start, which keeps its lines */
     $("tNum").firstChild.nodeValue = sel;
     $("tTitle").textContent = d.title;
     $("dCap").innerHTML = "<b>DAY " + sel + "</b> · " + esc(d.title) + (done ? " · prayed" : (sel === n ? " · today" : ""));
     if (count === 9) st = f.first && f.last ? "All 9 days prayed, from " + fmt(f.first) + " to " + fmt(f.last) + ". Thanks be to God." : "All 9 days prayed. Thanks be to God.";
+    else if (catchUp){ st = "Day " + sel + " prayed. " + catchUp; alt = "Pray Day " + f.next + " now"; }
     else if (prayedToday) st = f.next ? "Today’s prayer is done. Come back tomorrow for Day " + f.next + "." : "Today’s prayer is done.";
     else if (sel !== f.next) st = done ? (state.on[sel] ? "Prayed on " + fmt(state.on[sel]) + ". " : "Prayed. ") + "Your next day is Day " + f.next + "."
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
@@ -177,7 +181,6 @@
     else st = count ? "Today is Day " + sel + ". " + count + " of 9 days prayed." : "Today is Day 1. Your novena begins today.";
     if (sel !== f.next && f.next && !prayedToday && !alt) alt = "Back to Day " + f.next;
     if (count < 9 && (count || state.start)){
-      var left = f.target ? daysBetween(f.today, f.target) + (f.todayCount ? 0 : 1) : 0;   /* days left to pray in, today included */
       if (f.future) plan = "Day 9 falls on " + fmt(f.finish) + ".";
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
       else plan = "Ends " + fmt(f.finish) + ".";
@@ -230,13 +233,14 @@
     $("resetAll").hidden = !count;
     if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (prayedToday && f.next && count < 9) msg = "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + " Both are fine." : "Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
+    $("nowBtn").hidden = !catchUp; $("nowBtn").textContent = catchUp ? "Pray Day " + f.next + " now" : "";
     $("after").hidden = count < 9;
     if (count === 9) $("afterNote").textContent = f.first && f.last ? "All 9 days prayed, " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ". Thanks be to God." : "All 9 days prayed. Thanks be to God.";
     if (armBtn !== $("againBtn")) $("againBtn").textContent = "Begin a new round";
     /* the "Add to home screen" offer rides with "Come back tomorrow" (templates/install.js decides if this browser can add it) */
-    var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
+    var io = $("instOffer"); if (io){ io.setAttribute("data-on", prayedToday && f.next && count < 9 && !catchUp ? "1" : ""); if (window.novenaInstall) novenaInstall.paint(); }
     chips.forEach(function(c){
       var k = +c.getAttribute("data-day"), j = k - 1, dn = isDone(k);
       c.classList.toggle("done", dn); c.classList.toggle("sel", k === sel); c.classList.toggle("now", k === n);
@@ -282,6 +286,7 @@
     toast("You can add it any time from the bottom of the page.", 3600);
     try{ $("markBtn").focus({preventScroll: true}); }catch(e){}
   });
+  $("nowBtn").addEventListener("click", function(){ var f = facts(); if (f.next){ choose(f.next); goPrayer(true); } });
   $("prevBtn").addEventListener("click", function(){ if (sel > 1){ choose(sel-1); goPrayer(false); } });
   $("nextBtn").addEventListener("click", function(){ if (sel < 9){ choose(sel+1); goPrayer(false); } });
   $("markBtn").addEventListener("click", function(){
@@ -334,7 +339,7 @@
   /* the calendar (Dec 2026): the plan line opens the weeks this novena covers, so you can see which day you prayed when,
      and fix a date: a day tapped late ("I prayed Day 3 yesterday") or a prayer never tapped. It only edits the dates
      already kept in state.on: never after today, and each day stays between the dates of the days before and after it */
-  var cv = $("calv"), cvPick = null, cvMsg = null, cvFocus = null;
+  var cv = $("calv"), cvPick = null, cvMsg = null, cvFocus = null, cvRoomH = 0;
   var WK0 = (function(){ try{ var l = new Intl.Locale(navigator.language || "en-US"), w = l.getWeekInfo ? l.getWeekInfo() : l.weekInfo;
     if (w && w.firstDay) return w.firstDay % 7; }catch(e){} return 0; })();   /* the phone's first day of the week (0 = Sunday) */
   function dow(iso){ return new Date(iso + "T12:00:00").getDay(); }
@@ -419,6 +424,10 @@
         + opts.reverse().map(function(d){ var cur = dated(kk) === d;
             return '<button type="button" class="cv-chip" data-move="' + d + '" aria-pressed="' + cur + '">' + (cur ? '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>' : "") + esc(relDay(d)) + "</button>"; }).join("") + "</div>";
       else h += '<p class="cv-hint">It sits between the days before and after it, so its date can’t move.</p>';
+      /* prayed two days that date but tapped only one: the next day may join it, if it fits between its neighbours */
+      var nx = f.count < 9 && f.next, nb = nx ? cvBounds(nx) : null;
+      if (nx && cvPick.date < t && daysBetween(cvPick.date, t) <= 13 && cvPick.date >= nb.lo && cvPick.date <= nb.hi)
+        h += '<button type="button" class="cv-act cv-also" data-add="' + nx + '"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>I also prayed Day ' + nx + " on " + esc(fmtShort(cvPick.date)) + "</button>";
     }
     else {
       var dd = cvPick.date, o = cvOffers(f, dd), pl = f.open.filter(function(k){ return f.plan[k] === dd; });
@@ -430,6 +439,11 @@
       else h = "<p><b>" + esc(fmt(dd)) + "</b> · nothing marked.</p>";
     }
     $("cvPane").innerHTML = h;
+    /* the sheet fits what it shows (no empty room below). On phones it sits on the bottom edge, so while open it only
+       grows: a shorter detail keeps the height already reached and the dates move at most once (the computer dialog
+       hangs from the top, so it simply fits) */
+    var room = $("cvPane").parentNode; room.style.minHeight = "";
+    if (!matchMedia("(min-width:601px)").matches){ cvRoomH = Math.max(cvRoomH, room.offsetHeight); room.style.minHeight = cvRoomH + "px"; }
   }
   function cvSay(s){ var l = $("cvLive"); l.textContent = ""; setTimeout(function(){ l.textContent = s; }, 40); }
   function cvFlash(){ [$("cvSum"), $("tPlan")].forEach(function(el){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 1600); }); }
@@ -486,7 +500,7 @@
   function openCal(){
     if (!cv.showModal) return;
     cvPick = null; cvMsg = null; cvFocus = null;
-    cv.showModal(); paintCal(); cv.scrollTop = 0; try{ $("cvHead").focus({preventScroll: true}); }catch(e){}
+    cvRoomH = 0; cv.showModal(); paintCal(); cv.scrollTop = 0; try{ $("cvHead").focus({preventScroll: true}); }catch(e){}
   }
   /* a soft exit like the closing screen's; then focus goes back to the plan line (or wherever "then" sends it) */
   function closeCal(then){
