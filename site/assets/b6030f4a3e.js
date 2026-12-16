@@ -160,7 +160,8 @@
     var prayedToday = done && state.on[sel] === f.today;
     var left = f.target ? daysBetween(f.today, f.target) + (f.todayCount ? 0 : 1) : 0;   /* days left to pray in, today included */
     /* a dated novena (Christmas) still behind after today's prayer: offer the next day now, tomorrow just as fine */
-    var catchUp = prayedToday && f.next && count < 9 && f.behind > 0 && f.behind <= left ? "To end on " + fmt(f.target) + ", you can pray Day " + f.next + " now too, or come back tomorrow." : "";
+    var catchUp = prayedToday && f.next && count < 9 && f.todayCount < 2 && f.behind > 0 && f.behind <= left + 1   /* today can take one more */
+      ? "To end on " + fmt(f.target) + ", you can pray Day " + f.next + " now too" + (left ? ", or come back tomorrow." : ". Ending tomorrow is also fine.") : "";
     if (INVITE && (count || state.start === INVITE)) dropInvite();   /* begun, or joined them: the page is back to normal */
     var inv = INVITE, ahead = inv && inv > f.today, mine = inv && f.future;   /* mine: they planned their own later start, which keeps its lines */
     $("tNum").firstChild.nodeValue = sel;
@@ -233,7 +234,7 @@
     $("resetAll").hidden = !count;
     if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + " Both are fine." : "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     $("nowBtn").hidden = !catchUp; $("nowBtn").textContent = catchUp ? "Pray Day " + f.next + " now" : "";
     $("after").hidden = count < 9;
@@ -364,7 +365,7 @@
     m.sort(function(a, b){ var da = daysBetween(d, dated(a)), db = daysBetween(d, dated(b)); return Math.abs(da) - Math.abs(db) || db - da; });
     return {add: false, move: m.slice(0, 2)};
   }
-  function cvLab(ks){ return ks.length === 1 ? "Day " + ks[0] : ks.length === 2 ? ks[0] + " & " + ks[1] : ks[0] + "–" + ks[ks.length - 1]; }
+  function cvLab(ks){ return ks.length === 1 ? "Day " + ks[0] : ks.length === 2 ? ks[0] + " & " + ks[1] : ks[ks.length - 1] - ks[0] === ks.length - 1 ? ks[0] + "–" + ks[ks.length - 1] : ks.join(", "); }
   function paintCal(){
     var f = facts(), t = f.today, html = "", live = [];
     var lo = f.future ? state.start : (f.first || t), hi = f.finish || t;
@@ -440,7 +441,7 @@
     }
     $("cvPane").innerHTML = h;
     /* the sheet fits what it shows (no empty room below). On phones it sits on the bottom edge, so while open it only
-       grows: a shorter detail keeps the height already reached and the dates move at most once (the computer dialog
+       grows: a shorter detail keeps the height already reached, so the dates move only when a taller detail appears (the computer dialog
        hangs from the top, so it simply fits) */
     var room = $("cvPane").parentNode; room.style.minHeight = "";
     if (!matchMedia("(min-width:601px)").matches){ cvRoomH = Math.max(cvRoomH, room.offsetHeight); room.style.minHeight = cvRoomH + "px"; }
@@ -539,7 +540,7 @@
   /* "Start again from Day 1" (after a long gap) or "Back to Day N" (when another day is open) */
   $("altBtn").addEventListener("click", function(){
     var f = facts();
-    if (!(f.gap >= 8 && sel === f.next)){ choose(f.next); focusDay(); return; }
+    if (!(f.gap >= 8 && sel === f.next)){ var now = isDone(sel) && state.on[sel] === f.today; choose(f.next); if (now) goPrayer(true); else focusDay(); return; }   /* "Pray Day N now" goes to the prayer */
     if (!armR){ armR = setTimeout(function(){ armR = null; render(); }, 3500); render(); toast("Tap again to start from Day 1.", 3500); return; }
     clearTimeout(armR); armR = null;
     state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
