@@ -424,7 +424,7 @@ dialog.calv::backdrop{background:rgb(8 10 16 / .5)}
 .cv-key li{display:flex;align-items:center;gap:6px}
 .cv-key i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .cv-key .k1{background:var(--gold)}.cv-key .k2{border:1.5px dashed var(--rule-strong)}.cv-key .k3{border:2px solid var(--wine)}
-.cv-room{margin-top:14px;min-height:calc(232px * min(var(--scale),1.15))}   /* room for the tallest detail, so the sheet keeps its height and the dates don't jump */
+.cv-room{margin-top:14px}   /* fits its detail; paintPane only lets it grow while open (cvRoomH), so the dates don't jump back */
 .cv-pane{padding:12px 14px;border-radius:12px;background:var(--wash);font-size:calc(15.5px * min(var(--scale),1.15))}
 .cv-pane p{margin:0 0 8px}.cv-pane p:last-child{margin-bottom:0}
 .cv-pane b{font-weight:600}
@@ -438,6 +438,7 @@ dialog.calv::backdrop{background:rgb(8 10 16 / .5)}
 .cv-days button+button{border-left:1px solid var(--muted)}
 .cv-days button[aria-pressed="true"]{background:var(--wash);color:var(--wine);font-weight:600;box-shadow:inset 0 -3px 0 var(--wine)}
 .cv-act{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:4px;border:0;border-radius:12px;background:var(--cta);color:var(--on-cta);font:inherit;font-weight:600;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+.cv-also{margin-top:14px}
 .cv-alt{text-align:center;margin:6px 0 0}
 .cv-pane .tlink{font-weight:500}
 .cv-foot{margin-top:auto}

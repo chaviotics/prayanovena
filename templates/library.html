@@ -511,7 +511,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <h4 class="faq-k">Praying a novena</h4>
   <div class="faq">
     <details><summary>Can I pray more than 1 novena at a time?</summary><p>Yes. You can pray 2 or more novenas side by side, say one for healing and one for finances, and each keeps its own progress here. Keep to what you can pray with attention. Or pray one novena and bring all your intentions to it.</p></details>
-    <details><summary>What if I miss a day?</summary><p>Simply pick up where you left off. A novena is a devotion, not a test.</p></details>
+    <details><summary>What if I miss a day?</summary><p>Simply pick up where you left off. You can also pray two days together if you like; both are kept on that date. A novena is a devotion, not a test.</p></details>
     <details><summary>Do Catholics have to pray novenas?</summary><p>No. A novena is a devotion: the Church welcomes it but asks it of no one, and it never takes the place of Sunday Mass. <a href="learn/dogma-and-doctrine/index.html#novena">Where a novena fits</a></p></details>
     <details><summary>Are we praying to the saints instead of God?</summary><p>No. We worship God alone. When we pray to a saint, we are asking that saint to pray for us, the way we ask a friend, because the saints are alive with God. <a href="about/index.html#saints">Why we ask the saints</a></p></details>
     <details><summary>Does a novena guarantee an answer?</summary><p>No novena comes with a guarantee. We bring our intention to God and trust His answer, which may be yes, not yet, or a grace we did not expect.</p></details>
@@ -943,15 +943,15 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       if (done === 0 && n === null) return;
       c.classList.add("started");
       /* progress, not the calendar: the novena page opens the next unprayed day, however many days have passed */
-      var day = next, prayedToday = last === t, todayDay = 0;
-      if (prayedToday) for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0 && +d > todayDay) todayDay = +d;
+      var day = next, prayedToday = last === t, todayDay = 0, todayDays = [];
+      if (prayedToday) for (var d in on) if (on[d] === t && list.indexOf(+d) >= 0){ todayDays.push(+d); if (+d > todayDay) todayDay = +d; }
       prog(done ? done + " of 9 prayed" : "Day 1 today");
       go.textContent = prayedToday ? "Done for today" : (done ? "Continue Day " : "Pray Day ") + next;
       /* untouched: judged from the last prayed date (older progress has none, so it stays) */
       var seen = last || s.start || t;
       if (last && gapDays(last, t) > STALE) return;
       cont.push({c: c, kind: prayedToday ? "today" : "due", rank: prayedToday ? 1 : 0, list: list, done: done, day: day, again: rounds ? rounds + 1 : 0,
-                 todayDay: todayDay, tomorrow: next, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
+                 todayDay: todayDay, todayDays: todayDays.sort(function(a, b){ return a - b; }), tomorrow: next, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
     });
     paintContinue(cont);
     paintPrayed(nPrayed);
@@ -989,7 +989,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
         sub = x.gap >= 2 ? "Last prayed " + fmt(x.last) : "Day 9 on " + fmt(addDays(today(), 9 - x.day));
         btn = (x.done ? "Continue Day " : "Pray Day ") + x.day;
       } else if (x.kind === "today"){
-        st = CANDLE + "Day " + x.todayDay + " prayed today";
+        /* two or more days prayed today: name them all, as the calendar does ("3 & 4", "3–5") */
+        var td = x.todayDays || [], run = td.length > 2 && td[td.length - 1] - td[0] === td.length - 1;
+        st = CANDLE + (td.length < 2 ? "Day " + x.todayDay : "Days " + (td.length === 2 ? td.join(" & ") : run ? td[0] + "–" + td[td.length - 1] : td.join(", "))) + " prayed today";
         sub = x.tomorrow <= 9 ? "Day " + x.tomorrow + " tomorrow, " + fmt(addDays(today(), 1)) : "";
         btn = "Open"; quiet = true;
       } else {
