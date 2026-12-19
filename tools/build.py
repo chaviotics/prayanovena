@@ -467,8 +467,7 @@ dialog.viewer::backdrop{background:rgb(6 8 12 / calc(.86 * (1 - var(--d,0))));-w
   .vstage{padding:36px}
   .vzoom{bottom:calc(10px + env(safe-area-inset-bottom))}
   .vtext{max-height:none;display:flex;flex-direction:column;padding:72px 24px calc(72px + env(safe-area-inset-bottom)) 8px}
-  .vtext>:first-child{margin-top:auto}
-  .vtext>:last-child{margin-bottom:auto}
+  .vtext::before,.vtext::after{content:"";flex:1 0 0}   /* centred, with or without a "Look again" line; long words scroll from the top */
 }
 @media (prefers-reduced-motion:reduce){.vhint,.vx,.vzoom{transition:none}}"""
 VIEWER_ICONS = ["plus", "minus", "x"]
