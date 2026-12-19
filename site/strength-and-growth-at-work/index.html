@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/c64e6a5a3b.css">
+<link rel="stylesheet" href="../assets/3c121ef94f.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -38,18 +38,18 @@
     <a class="iconbtn barsearch" href="../index.html?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
     <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
-      <p class="sz-h" id="szSize">Text size</p>
-      <div class="sz-row" role="group" aria-labelledby="szSize">
-        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
-        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
-        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
+        <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
       </div>
-      <p class="sz-h" id="szMode">Theme</p>
-      <div class="sz-row" role="group" aria-labelledby="szMode">
-        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
-        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      <span class="sz-sep" aria-hidden="true"></span>
+      <div class="sz-theme" role="group" aria-label="Theme">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
     </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
 </header>
 <nav class="days" aria-label="The 9 days">
@@ -370,7 +370,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/b6030f4a3e.js"></script>
+<script src="../assets/d4a3ef862d.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

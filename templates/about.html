@@ -63,17 +63,24 @@ em{font-style:italic}
 .iconbtn:hover{border-color:var(--gold)}
 .sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
 .sizer.open{display:flex}
-.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
-.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+.sizer button{height:44px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);cursor:pointer;color:var(--wine)}
 
-/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
-.sizer{flex-direction:column;min-width:232px}
-.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sz-row{display:flex;gap:6px}
-.sz-row button{flex:1}
-.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
-.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
-.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+/* text size and theme in one row (Chav, Dec 19 2026): A−, 4 dots, A+ | sun, moon */
+.sizer{align-items:center;gap:10px;border-radius:16px}
+.sz-size,.sz-theme{display:flex;align-items:center;gap:6px}
+.sz-step{width:52px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1}
+.sz-step[data-step="1"]{font-size:22px}
+.sz-step[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (hover:hover){.sz-step:not([aria-disabled="true"]):hover{border-color:var(--gold)}}
+.sz-dots{display:flex;gap:5px;padding:0 2px}
+.sz-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
+.sz-dots i.on{background:var(--gold)}
+.sz-sep{width:1px;align-self:stretch;background:var(--rule)}
+.sz-theme{gap:2px;border-radius:12px;background:var(--wash)}
+.sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.sz-mode svg.i{width:20px;height:20px;fill:currentColor}
+.sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
   .iconbtn{padding:0;width:calc(44px * var(--bs))}
@@ -268,18 +275,18 @@ q,.q{font-style:italic}
     <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
     <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
-      <p class="sz-h" id="szSize">Text size</p>
-      <div class="sz-row" role="group" aria-labelledby="szSize">
-        <button type="button" data-scale="1" aria-label="Normal text" style="font-size:15px">A</button>
-        <button type="button" data-scale="1.15" aria-label="Larger text" style="font-size:19px">A</button>
-        <button type="button" data-scale="1.35" aria-label="Largest text" style="font-size:24px">A</button>
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
+        <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
       </div>
-      <p class="sz-h" id="szMode">Theme</p>
-      <div class="sz-row" role="group" aria-labelledby="szMode">
-        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>Light</button>
-        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>Dark</button>
+      <span class="sz-sep" aria-hidden="true"></span>
+      <div class="sz-theme" role="group" aria-label="Theme">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
     </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
 </header>
 
@@ -486,15 +493,22 @@ q,.q{font-style:italic}
   function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
   function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
   /* text size, shared with every page */
-  var sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]")), sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i")),
+      sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function level(){ var i = SCALES.indexOf(parseFloat(get(SCALEKEY))); return i < 0 ? 0 : i; }
   function paintScale(){
-    var sc = parseFloat(get(SCALEKEY)); if ([1, 1.15, 1.35].indexOf(sc) < 0) sc = 1;
-    root.style.setProperty("--scale", sc);
-    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-scale") === sc)); });
+    var i = level();
+    root.style.setProperty("--scale", SCALES[i]);
+    steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
+    dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
+    document.getElementById("szSize").setAttribute("aria-label", "Text size, " + (i + 1) + " of " + SCALES.length);
   }
   function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
   sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
-  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); set(SCALEKEY, b.getAttribute("data-scale")); paintScale(); }); });
+  steps.forEach(function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
+    set(SCALEKEY, SCALES[i]); paintScale(); document.getElementById("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
+  }); });
   document.addEventListener("click", closeSizer);
   document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });

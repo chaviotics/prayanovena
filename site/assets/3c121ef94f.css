@@ -20,7 +20,7 @@
   --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
-  --scale:1;            /* text size: 1, 1.15 or 1.35, shared across the site */
+  --scale:1;            /* text size: 1, 1.15, 1.35 or 1.5, shared across the site */
   --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
   color-scheme:light;
@@ -607,17 +607,24 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* ---- overlays: text size popover, toast ---- */
 .sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
 .sizer.open{display:flex}
-.sizer button{min-width:48px;height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);cursor:pointer;font-family:var(--display);font-weight:700;color:var(--wine)}
-.sizer button[aria-pressed="true"]{border-color:var(--wine);box-shadow:0 0 0 1px var(--wine) inset}
+.sizer button{height:44px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);cursor:pointer;color:var(--wine)}
 
-/* the Aa panel: text size and theme together (Chav, Dec 1: one button instead of two) */
-.sizer{flex-direction:column;min-width:232px}
-.sz-h{margin:2px 4px 0;font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sz-row{display:flex;gap:6px}
-.sz-row button{flex:1}
-.sizer .sz-mode{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-family:var(--body);font-weight:600;font-size:15.5px;color:var(--ink)}
-.sz-mode svg.i{width:17px;height:17px;fill:currentColor;color:var(--gold)}
-.sizer .sz-mode[aria-pressed="true"]{color:var(--wine)}
+/* text size and theme in one row (Chav, Dec 19 2026): A−, 4 dots, A+ | sun, moon */
+.sizer{align-items:center;gap:10px;border-radius:16px}
+.sz-size,.sz-theme{display:flex;align-items:center;gap:6px}
+.sz-step{width:52px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1}
+.sz-step[data-step="1"]{font-size:22px}
+.sz-step[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (hover:hover){.sz-step:not([aria-disabled="true"]):hover{border-color:var(--gold)}}
+.sz-dots{display:flex;gap:5px;padding:0 2px}
+.sz-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
+.sz-dots i.on{background:var(--gold)}
+.sz-sep{width:1px;align-self:stretch;background:var(--rule)}
+.sz-theme{gap:2px;border-radius:12px;background:var(--wash)}
+.sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.sz-mode svg.i{width:20px;height:20px;fill:currentColor}
+.sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
 .toast{position:fixed;z-index:21;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:calc(15px * min(var(--scale),1.15));width:max-content;max-width:calc(100vw - 32px);text-align:center;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 /* share sheet: our own on every phone; "More apps" opens the phone's menu (or Open in Chrome inside Messenger's and Facebook's browsers on Android) */
