@@ -96,6 +96,7 @@ em{font-style:italic}
 .sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
 .sz-mode svg.i{width:20px;height:20px;fill:currentColor}
 .sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
   .iconbtn{padding:0;width:calc(44px * var(--bs))}
@@ -266,7 +267,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <a class="iconbtn barsearch" href="../index.html?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
     <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
-      <div class="sz-size" role="group" aria-label="Text size">
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
         <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
         <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
@@ -276,8 +277,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
         <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
         <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
-      <span class="sr" id="szSay" aria-live="polite"></span>
     </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
 </header>
 
@@ -357,7 +358,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 <div class="ibar-space" id="ibarSpace" hidden></div>
 <aside class="ibar" id="ibar" aria-label="Add to home screen" hidden><button class="ib-x" type="button" id="ibarX" aria-label="Not now"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><img src="../icon-192.png" alt="" width="40" height="40"><p class="ib-txt"><span class="ib-t">Pray a Novena, one tap away</span><span class="ib-s">Add it to your home screen.</span></p><button class="inst-btn" type="button" data-install>Add</button></aside>
 <script src="../assets/428441e0ee.js"></script>
-<script src="../assets/0747530dd1.js"></script>
+<script src="../assets/7a28b94f75.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

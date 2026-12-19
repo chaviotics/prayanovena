@@ -82,6 +82,7 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 .sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
 .sz-mode svg.i{width:20px;height:20px;fill:currentColor}
 .sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
 @media (max-width:600px){
   #themeLabel,#sizeBtn>span{display:none}
   .iconbtn{padding:0;width:calc(44px * var(--bs))}
@@ -218,7 +219,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <a class="iconbtn barsearch" href="../index.html?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
     <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
     <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
-      <div class="sz-size" role="group" aria-label="Text size">
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
         <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
         <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
@@ -228,8 +229,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
         <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
         <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
-      <span class="sr" id="szSay" aria-live="polite"></span>
     </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
 </header>
 
@@ -310,6 +311,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     root.style.setProperty("--scale", SCALES[i]);
     steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
     dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
+    document.getElementById("szSize").setAttribute("aria-label", "Text size, " + (i + 1) + " of " + SCALES.length);
   }
   function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
   sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
