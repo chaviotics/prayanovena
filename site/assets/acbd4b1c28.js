@@ -6,8 +6,8 @@
    - Double-tap (double-click) zooms until the picture fills the screen with no bands (a wide painting on an upright phone
      fills its height), then drag to look around; double-tap again to see it whole. Pinch zooms too.
    - The + and − buttons walk a ladder (1.5, 2.25, 3, 4x and the fill size, at most 4x or 1.5x the fill size; Chav asked for a bit more than 3x on Dec 19 2026. The pictures are about 900px, so the deepest steps are soft)
-     for anyone who can't pinch (computers, keyboards, screen readers); ctrl + wheel and a trackpad pinch zoom, a plain
-     wheel moves a zoomed picture; arrow keys move around, + and - step, 0 resets.
+     for anyone who can't pinch (computers, keyboards, screen readers); scrolling the mouse wheel up or down zooms in or
+     out at the pointer (Chav, Dec 19 2026), as do ctrl + wheel and a trackpad pinch; drag to move around; arrow keys move around, + and - step, 0 resets.
    - One tap on the picture hides the words and buttons (and brings them back). One tap or click on the dark around the
      picture closes it, as does swiping the whole picture down, the X, Esc and the phone's Back button.
    - Only the viewer takes these gestures (touch-action), so the rest of the site keeps the phone's own pinch-zoom.
@@ -25,7 +25,7 @@
     if (!img || !box) return;
     var s = 1, tx = 0, ty = 0, pts = {}, g = null, multi = false, tap = null, tapT = null, lastType = "", hintT = null,
         MAX = 3, FILL = 2.25, LADDER = [1, 1.5, 2.25, 3];
-    if (hint) hint.textContent = coarse ? "Pinch or double-tap to zoom" : "Double-click or use + to zoom";
+    if (hint) hint.textContent = coarse ? "Pinch or double-tap to zoom" : "Scroll or double-click to zoom";
 
     /* size the whole picture to the stage, and work out the zoom that fills the stage (double-tap goes there) */
     function fit(){
@@ -163,8 +163,9 @@
     stage.addEventListener("dblclick", function(e){ if (lastType === "mouse") toggle(e.clientX, e.clientY); });
     stage.addEventListener("wheel", function(e){
       e.preventDefault();
-      if (e.ctrlKey){ zoomAt(s * Math.exp(-e.deltaY / 120), e.clientX, e.clientY, false); return; }   /* ctrl + wheel, or a trackpad pinch */
-      if (s > 1){ tx -= e.deltaX; ty -= e.deltaY; clamp(); paint(false); }                          /* a plain wheel moves a zoomed picture */
+      var dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);   /* lines or pages (Firefox) to pixels */
+      /* ctrl + wheel and a trackpad pinch send small steps, so they move faster; one mouse-wheel notch (~100px) is about 1.3x */
+      zoomAt(s * Math.exp(-dy / (e.ctrlKey ? 120 : 380)), e.clientX, e.clientY, false);
     }, {passive: false});
     img.addEventListener("dragstart", function(e){ e.preventDefault(); });
     img.addEventListener("load", fit);
