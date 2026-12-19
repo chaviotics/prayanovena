@@ -39,17 +39,25 @@
   try{ new MutationObserver(paintTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]}); }catch(e){}
 
   /* text size */
-  var SCALES = [1, 1.15, 1.35], sizeBtns = [].slice.call(document.querySelectorAll("#sizer button[data-scale]"));
-  function paintScale(){
+  var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i"));
+  function level(){
     var gs = null; try{ gs = parseFloat(localStorage.getItem("novenas-scale")); }catch(e){}
-    var s = SCALES.indexOf(gs) >= 0 ? gs : (SCALES.indexOf(state.scale) >= 0 ? state.scale : 1);
-    root.style.setProperty("--scale", s);
-    sizeBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.scale === s)); });
+    var i = SCALES.indexOf(gs); if (i < 0) i = SCALES.indexOf(state.scale); return i < 0 ? 0 : i;
+  }
+  function paintScale(){
+    var i = level();
+    root.style.setProperty("--scale", SCALES[i]);
+    steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
+    dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
     if (typeof fitIntent === "function") fitIntent();
   }
   function closeSizer(){ $("sizer").classList.remove("open"); $("sizeBtn").setAttribute("aria-expanded", "false"); }
   $("sizeBtn").addEventListener("click", function(e){ e.stopPropagation(); var o = $("sizer").classList.toggle("open"); $("sizeBtn").setAttribute("aria-expanded", String(o)); });
-  sizeBtns.forEach(function(b){ b.addEventListener("click", function(e){ e.stopPropagation(); state.scale = +b.dataset.scale; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale(); }); });
+  steps.forEach(function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
+    state.scale = SCALES[i]; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale();
+    $("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
+  }); });
   document.addEventListener("click", closeSizer);
   document.addEventListener("focusin", function(e){ if (e.target !== $("sizeBtn") && !$("sizer").contains(e.target)) closeSizer(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && $("sizer").classList.contains("open")){ closeSizer(); $("sizeBtn").focus(); } });
