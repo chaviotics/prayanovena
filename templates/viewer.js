@@ -5,7 +5,7 @@
      under it on tall screens and beside it on wide ones (VIEWER_CSS).
    - Double-tap (double-click) zooms until the picture fills the screen with no bands (a wide painting on an upright phone
      fills its height), then drag to look around; double-tap again to see it whole. Pinch zooms too.
-   - The + and − buttons walk a ladder (1.5, 2.25, 3x and the fill size; the pictures are about 900px, so deeper is soft)
+   - The + and − buttons walk a ladder (1.5, 2.25, 3, 4x and the fill size, at most 4x or 1.5x the fill size; Chav asked for a bit more than 3x on Dec 19 2026. The pictures are about 900px, so the deepest steps are soft)
      for anyone who can't pinch (computers, keyboards, screen readers); ctrl + wheel and a trackpad pinch zoom, a plain
      wheel moves a zoomed picture; arrow keys move around, + and - step, 0 resets.
    - One tap on the picture hides the words and buttons (and brings them back). One tap or click on the dark around the
@@ -38,8 +38,8 @@
       img.style.width = w + "px"; img.style.height = h + "px";
       var cover = Math.max(sw / w, sh / h);
       FILL = cover > 1.3 ? cover : 2.25;
-      MAX = Math.max(3, cover * 1.25);
-      LADDER = [1, 1.5, 2.25, 3, cover, MAX].filter(function(v){ return v <= MAX + 0.01; }).sort(function(a, b){ return a - b; })
+      MAX = Math.max(4, cover * 1.5);
+      LADDER = [1, 1.5, 2.25, 3, 4, cover, MAX].filter(function(v){ return v <= MAX + 0.01; }).sort(function(a, b){ return a - b; })
         .filter(function(v, i, a){ return i === 0 || v - a[i - 1] > 0.2; });
       LADDER[LADDER.length - 1] = MAX;   /* so + always has somewhere to go until the end */
       if (s > MAX) s = MAX;
