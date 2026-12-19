@@ -1,0 +1,229 @@
+{
+ "slug": "priests",
+ "storageKey": "novena-priests",
+ "status": "draft",
+ "order": 32,
+ "title": "Novena for Our Priests",
+ "cardTitle": "Our Priests",
+ "icon": "church",
+ "category": "spiritual-life",
+ "barTitle": "Novena for Our Priests",
+ "barShort": "Priests Novena",
+ "kicker": "9 days of prayer for our priests",
+ "card": "For your parish priest, your confessor, or a priest who is tired, struggling, sick or old: 9 days praying for our priests.",
+ "ogDescription": "9 days of prayer for our priests, through Mary, St. John Vianney, St. Peter and St. Thérèse.",
+ "description": "A 9-day Catholic novena for your parish priest and all priests, for holiness, rest and faithfulness, through St. John Vianney, St. Peter and St. Thérèse.",
+ "keywords": [
+  "priests",
+  "priest",
+  "prayer for priests",
+  "parish priest",
+  "pastor",
+  "confessor",
+  "priesthood",
+  "holy orders",
+  "vocations",
+  "clergy",
+  "seminarians",
+  "sanctification of priests",
+  "burnout",
+  "struggling priests",
+  "sick priests",
+  "retired priests",
+  "pari",
+  "mga pari",
+  "panalangin para sa mga pari",
+  "bokasyon",
+  "kura paroko",
+  "st. john vianney",
+  "curé of ars",
+  "st. peter",
+  "st. therese",
+  "mother of priests"
+ ],
+ "epigraph": {
+  "text": "For every high priest chosen from among men is appointed to act on behalf of men in relation to God, to offer gifts and sacrifices for sins. He can deal gently with the ignorant and wayward, since he himself is beset with weakness.",
+  "ref": "Hebrews 5:1–2"
+ },
+ "closingVerse": {
+  "text": "Then he said to the disciple, “Behold, your mother!” And from that hour the disciple took her to his own home.",
+  "ref": "John 19:27"
+ },
+ "printTitle": [
+  "Novena for",
+  "Our Priests"
+ ],
+ "printClosing": [
+  "Then he said to the disciple, “Behold, your mother!”",
+  "And from that hour the disciple took her to his own home."
+ ],
+ "ogSaints": [
+  "vianney",
+  "therese"
+ ],
+ "saints": [
+  {
+   "id": "vianney",
+   "name": "St. John Vianney",
+   "dates": "1786–1859",
+   "feast": "Feast · Aug 4",
+   "patron": "Patron of parish priests",
+   "bio": "The Curé of Ars, a French village priest who struggled with Latin in the seminary. For 41 years he served one parish, and in his last years heard confessions up to 16 hours a day.",
+   "alt": "Portrait print: St. John Vianney, hands folded",
+   "openingRole": "who gave his whole life to one parish and its people"
+  },
+  {
+   "id": "peter",
+   "name": "St. Peter",
+   "dates": "1st century",
+   "feast": "Feast · Jun 29 (with St. Paul)",
+   "patron": "Apostle & first Pope",
+   "bio": "A Galilean fisherman whom Jesus called from his boat. He denied Jesus three times and wept; the risen Lord restored him: “Feed my sheep.” He later wrote to elders as “a fellow elder.”",
+   "alt": "Painting: The Tears of St. Peter, by El Greco",
+   "openingRole": "whom Jesus forgave and made a shepherd"
+  },
+  {
+   "id": "therese",
+   "name": "St. Thérèse of Lisieux",
+   "dates": "1873–1897",
+   "feast": "Feast · Oct 1",
+   "patron": "Patron of missions",
+   "bio": "A French Carmelite of the “little way.” She said she came to Carmel to save souls and above all to pray for priests, and by letter she was a spiritual sister to two young missionaries.",
+   "alt": "Photograph: Thérèse Martin at 13, in 1886",
+   "openingRole": "who gave her hidden life to pray for priests"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Mary, Mother of Priests"
+  },
+  {
+   "img": "vianney",
+   "text": "St. John Vianney"
+  },
+  {
+   "img": "peter",
+   "text": "St. Peter"
+  },
+  {
+   "img": "therese",
+   "text": "St. Thérèse of Lisieux"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You sent Your Son to be our Shepherd, and He still shepherds us through the priests He calls. We thank You for them: for the hands that baptized us, absolved us and gave us the Body of Christ. Many are tired or struggling, carrying burdens we never see. Today we ask Mary, Mother of Priests; St. John Vianney, who gave his whole life to one parish and its people; St. Peter, whom Jesus forgave and made a shepherd; and St. Thérèse of Lisieux, who gave her hidden life to pray for priests, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, Good Shepherd, You chose our priests and called them Your friends. Keep them close to Your heart, make them holy and joyful, strengthen them in weakness, and bring them, with all those they serve, safely home to You.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If you can, go to Confession and attend Mass during these 9 days, and ask for a Mass to be offered for a priest you love. You may pray for one priest by name at “Name your intention” (for example, “Fr.&nbsp;N.”). And thank him: a note, a meal, or simply asking how he is (Day&nbsp;4)."
+  },
+  {
+   "h": "If you know of abuse",
+   "p": "Prayer never replaces justice. If you know or suspect that a priest, or anyone serving in the Church, has abused someone, report it to the police or civil authorities and to the diocese. Those who were harmed deserve to be heard and protected."
+  }
+ ],
+ "intentionPlaceholder": "Write the name of the priest you are praying for, or your intention for all priests.",
+ "icons": [
+  "plant",
+  "handshake",
+  "path",
+  "mountains",
+  "sparkle",
+  "chalice",
+  "ear",
+  "anchor",
+  "hands-praying"
+ ],
+ "credits": "Images: <em>Portrait authentique du Saint Curé d’Ars</em>, print, Bibliothèque nationale de France · El Greco, <em>The Tears of St Peter</em> (detail), c. 1580s · Thérèse Martin at 13, photograph, 1886 · Rogier van der Weyden, <em>Christ on the Cross with Mary and Saint John</em> (detail), c. 1460. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "The Laborers Are Few",
+   "ref": "Matthew 9:36–38",
+   "verse": "When he saw the crowds, he had compassion for them, because they were harassed and helpless, like sheep without a shepherd. Then he said to his disciples, “The harvest is plentiful, but the laborers are few; pray therefore the Lord of the harvest to send out laborers into his harvest.”",
+   "refl": "Jesus looked at the crowds and was moved with compassion, because they were like sheep without a shepherd. He did not first send more workers; He told His disciples to pray. Today many parishes share one priest, and many priests carry more than one man can carry: Masses, sick calls, funerals, meetings, and people at the door at every hour. We begin these nine days by obeying this simple command. We ask the Lord of the harvest for laborers, and for strength for those already in the field.",
+   "more": "St. Thérèse of Lisieux never left her convent, yet she knew why she was there. When she was examined before her profession, she said she had come to Carmel to save souls and above all to pray for priests. She spent her short life doing exactly that, quietly, every day. Our prayer for priests can be just as hidden, and just as real.",
+   "prayer": "Lord of the harvest, You see Your people like sheep without a shepherd, and You see the priests stretched thin to care for them. Send laborers into Your harvest, and give strength, health and joy to those already at work in it. Bless the priests of our parish and of our diocese. With St. Thérèse, who gave her life to pray for priests, we ask You to care for them as they care for us.",
+   "step": "Learn the name of every priest who serves your parish, and pray for each of them by name today."
+  },
+  {
+   "title": "Chosen and Called Friends",
+   "ref": "John 15:15–16",
+   "verse": "No longer do I call you servants, for the servant does not know what his master is doing; but I have called you friends, for all that I have heard from my Father I have made known to you. You did not choose me, but I chose you and appointed you that you should go and bear fruit and that your fruit should abide; so that whatever you ask the Father in my name, he may give it to you.",
+   "refl": "Jesus spoke these words to His apostles at the Last Supper, on the night He gave them the Eucharist: “I have called you friends.” Before a priest is a minister, he is a friend of Jesus, chosen by Him: “You did not choose me, but I chose you.” His work grows out of that friendship, and it withers when there is no time left for prayer. Today we thank God for calling our priests, and we pray that they stay close to the One who called them.",
+   "more": "The Catechism recalls a peasant of Ars, in the days of St. John Vianney, who prayed before the tabernacle and described his prayer simply: “I look at him and he looks at me” (CCC 2715). That is friendship with Jesus: few words, just being together. A priest busy from morning to night needs that quiet gaze more than anyone, and so do we.",
+   "prayer": "Lord Jesus, You chose our priests and called them Your friends. Thank You for every priest who has brought You to us. Draw them each day into quiet prayer, so that they look at You and know that You look at them with love. Keep them from becoming busy servants who forget the Friend they serve. St. John Vianney, pastor of Ars, pray for them, and pray for us.",
+   "step": "Thank God by name for one priest who brought you closer to Him, at your baptism, in Confession or in a homily."
+  },
+  {
+   "title": "Shepherds After His Heart",
+   "ref": "1 Peter 5:1–4",
+   "verse": "So I exhort the elders among you, as a fellow elder and a witness of the sufferings of Christ as well as a partaker in the glory that is to be revealed. Tend the flock of God that is your charge, not by constraint but willingly, not for shameful gain but eagerly, not as domineering over those in your charge but being examples to the flock. And when the chief Shepherd is manifested you will obtain the unfading crown of glory.",
+   "refl": "St. Peter, first among the apostles, wrote to the elders of the Church not as their master but as “a fellow elder.” He asks them to tend the flock willingly and eagerly, not for gain, not domineering, but as examples. It is a portrait of the priest we hope for: humble, generous, close to his people. No priest lives it perfectly, any more than we live our own calling perfectly. Today we pray that our priests grow into shepherds after the heart of Christ, the chief Shepherd.",
+   "more": "Peter had been a fisherman on the Sea of Galilee when Jesus called to him: “Follow me, and I will make you fishers of men” (Matthew 4:19). He left his nets at once. Years later, writing to other shepherds, he does not boast of his rank; he calls himself a fellow elder and points to the chief Shepherd. A good shepherd never forgets that he too was called.",
+   "prayer": "Lord Jesus, chief Shepherd, make our priests shepherds after Your own heart. Give them humble and willing hearts, free from the love of money and the wish to dominate, and make them gentle examples to the flock. Bless especially the priests who care for us. Give us grateful hearts too, slow to criticize and quick to help. St. Peter, fellow elder and shepherd of the Church, pray for our priests.",
+   "step": "Pray today for your bishop and for the Pope by name, the shepherds who care for our priests."
+  },
+  {
+   "title": "Come Away and Rest",
+   "ref": "Mark 6:30–31",
+   "verse": "The apostles returned to Jesus, and told him all that they had done and taught. And he said to them, “Come away by yourselves to a lonely place, and rest a while.” For many were coming and going, and they had no leisure even to eat.",
+   "refl": "The apostles came back from their mission full of news, and Jesus saw how worn out they were: “they had no leisure even to eat.” So He said, “Come away by yourselves to a lonely place, and rest a while.” Many priests know that crowd well. They are on call day and night, often living alone, and they carry other people’s burdens with no one to carry theirs. Today we pray for rest, good friendships and real support for our priests, especially those who are tired or lonely.",
+   "more": "St. John Vianney knew this weariness. More than once he tried to leave Ars for a life of quiet prayer, the last time in 1853, when his parishioners brought him back. He stayed with them until his death in 1859. His tiredness was real, and so was his faithfulness. A priest who is worn out is not failing; he is a man who needs our prayer and our care.",
+   "prayer": "Lord Jesus, You saw Your tired apostles and called them to rest with You. Look with love on our priests who are worn out, overworked or lonely. Give them time to rest, to pray and to laugh with good friends. Send them brother priests and families who stand by them, and someone to share their own burdens with. St. John Vianney, who knew this weariness, pray for them.",
+   "step": "Do one kind thing for a priest this week: write a note, share a meal, or simply ask how he is."
+  },
+  {
+   "title": "Treasure in Earthen Vessels",
+   "ref": "2 Corinthians 4:7–10",
+   "verse": "But we have this treasure in earthen vessels, to show that the transcendent power belongs to God and not to us. We are afflicted in every way, but not crushed; perplexed, but not driven to despair; persecuted, but not forsaken; struck down, but not destroyed; always carrying in the body the death of Jesus, so that the life of Jesus may also be manifested in our bodies.",
+   "refl": "St. Paul calls the gospel a treasure carried in “earthen vessels,” ordinary clay jars that crack and chip. Priests are such vessels: men chosen from among us, tempted as we are. They made promises before God, and they need grace to keep them every day. Some have failed gravely, even abusing those in their care, and that harm must never be hidden. We pray for all who were wounded, for truth and justice, and for every priest to stay faithful, so that the power is clearly God’s.",
+   "more": "Before her pilgrimage to Rome in 1887, St. Thérèse thought of priests as almost without fault. Traveling with many of them, she saw that they were weak, fragile men like everyone else. That did not make her bitter. It showed her why Carmel prays for priests: if even good priests are weak, they need prayer all the more. Seeing our priests’ everyday faults can lead us there too: not to gossip, but to prayer.",
+   "prayer": "Lord, You placed the treasure of Your grace in fragile hands. Strengthen our priests in weakness and temptation, and help them keep the promises they made to You. Where any have done grave harm, bring truth and justice, and heal those who were wounded. Keep us from gossip and contempt, and teach us to pray for them. St. Thérèse, who saw that priests are weak men and prayed for them all the more, pray for us.",
+   "step": "Say a Hail Mary for those wounded by priests, and another for a priest you find hard to like."
+  },
+  {
+   "title": "Do This in Remembrance",
+   "ref": "1 Corinthians 11:23–25",
+   "verse": "For I received from the Lord what I also delivered to you, that the Lord Jesus on the night when he was betrayed took bread, and when he had given thanks, he broke it, and said, “This is my body which is for you. Do this in remembrance of me.” In the same way also the cup, after supper, saying, “This cup is the new covenant in my blood. Do this, as often as you drink it, in remembrance of me.”",
+   "refl": "St. Paul hands on what he himself received: on the night He was betrayed, Jesus took bread and the cup and said, “Do this in remembrance of me.” The Church has kept that command for two thousand years, and she keeps it today at every altar where a priest says the same words over bread and wine. Without priests there is no Mass. Each time we receive Communion, we receive it through a man who said yes to God’s call. Today we thank God for that gift.",
+   "more": "The Church teaches that in the ministry of the ordained, “it is Christ himself who is present to his Church” as Head of His Body and Shepherd of His flock (CCC 1548). When a priest says, “This is my body,” he does not speak in his own name; Christ speaks and acts through him. We pray that our priests celebrate each Mass with faith and love, never as a routine.",
+   "prayer": "Lord Jesus, on the night You were betrayed You gave us Your Body and Blood, and You told Your apostles, “Do this in remembrance of me.” Thank You for every priest who stands at the altar in Your name and gives You to us. Let them never grow used to this mystery. Renew their wonder and love at every Mass, and help us to receive You with grateful, attentive hearts.",
+   "step": "Go to one extra Mass this week, and offer it for the priest who celebrates it."
+  },
+  {
+   "title": "Ministers of Mercy",
+   "ref": "John 20:21–23",
+   "verse": "Jesus said to them again, “Peace be with you. As the Father has sent me, even so I send you.” And when he had said this, he breathed on them, and said to them, “Receive the Holy Spirit. If you forgive the sins of any, they are forgiven; if you retain the sins of any, they are retained.”",
+   "refl": "On the evening of Easter, the risen Jesus breathed on His apostles and gave them the power to forgive sins in His name. Every Confession goes back to that room. A priest in the confessional hears hard things, carries what he hears in silence, and may never repeat it. He speaks Christ’s mercy to people who thought they were beyond it. Today we pray for our priests as confessors: for patience, wisdom and gentleness, and for the joy of seeing people set free.",
+   "more": "St. John Vianney is remembered above all in the confessional at Ars. In the last years of his life he heard confessions for up to sixteen hours a day. He gave his strength, hour after hour, so that people could hear that they were forgiven. Our priests are still waiting in the confessional, and one of the best gifts we can give them is to come.",
+   "prayer": "Lord Jesus, You gave Your apostles the power to forgive sins in Your name. Bless our priests in the confessional with patience, wisdom and gentleness. Give them words that heal, the strength to keep every secret, and joy in seeing sinners come home. When they need mercy themselves, as we all do, send them a good and gentle confessor. St. John Vianney, who heard confessions hour after hour, pray for them.",
+   "step": "Go to Confession during this novena, and afterward pray for the priest who heard yours."
+  },
+  {
+   "title": "That Faith May Not Fail",
+   "ref": "Luke 22:31–32",
+   "verse": "“Simon, Simon, behold, Satan demanded to have you, that he might sift you like wheat, but I have prayed for you that your faith may not fail; and when you have turned again, strengthen your brethren.”",
+   "refl": "At the Last Supper, Jesus warned Peter that Satan would sift him like wheat, and then added, “I have prayed for you that your faith may not fail.” Jesus prays for His priests, and we can join Him. Today we remember priests who are struggling: those tempted to give up, those who have fallen, those who have left priestly ministry, and those who are sick, old or forgotten. We do not judge what we do not know. We pray, as Jesus did, that their faith not fail.",
+   "more": "That same night Peter denied Jesus three times. The Lord turned and looked at him, and Peter went out and wept bitterly (Luke 22:61–62). It was not the end. After the Resurrection, by the lake, Jesus asked him three times, “Do you love me?” and gave him His sheep to feed (John 21:15–17). Peter’s fall became the place where he learned mercy. No priest is beyond that look of Jesus.",
+   "prayer": "Lord Jesus, You prayed for Peter that his faith would not fail. Pray now for our priests who are struggling, discouraged or tempted to give up. Lift up those who have fallen, and hold in Your love those who have left, wherever they are. Comfort the sick and elderly priests who once served us so faithfully, and do not let them feel forgotten. St. Peter, who wept and was restored, pray for them all.",
+   "step": "Pray for a priest who is sick, retired or far away, and if you can, call or visit one."
+  },
+  {
+   "title": "Gratitude & Surrender",
+   "ref": "Philippians 1:3–6",
+   "verse": "I thank my God in all my remembrance of you, always in every prayer of mine for you all making my prayer with joy, thankful for your partnership in the gospel from the first day until now. And I am sure that he who began a good work in you will bring it to completion at the day of Jesus Christ.",
+   "refl": "St. Paul thanks God every time he remembers the Philippians, and he is sure that God, who began a good work in them, will complete it. We end these nine days in the same spirit, with thanks for the priests who baptized us, absolved us, married us, buried our loved ones and fed us with the Eucharist. We do not know how God will answer our prayers for them, or for new vocations. With Mary, Mother of Priests, St. John Vianney, St. Peter and St. Thérèse, we place them in His hands.",
+   "more": "At the Cross, Jesus gave His mother to the beloved disciple, and the disciple took her into his home. We call her Mary, Mother of Priests, and we entrust every priest to her care as a son. As we end, we keep praying for our priests long after these nine days are over. Let us keep praying, and tell our priests that we do.",
+   "prayer": "Lord, on this ninth day we thank You for every priest You have given us, for their yes, their labor and their faithfulness. Thank you, Mary, Mother of Priests, St. John Vianney, St. Peter and St. Thérèse, for carrying our prayers to Jesus. We place our priests, and those You are calling, in Your hands. Finish the good work You have begun in them, and let Your will be done.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}
