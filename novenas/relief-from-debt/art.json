@@ -19,22 +19,23 @@
    "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
   },
   {
-   "file": "Fra Angelico - The Annunciation - WGA0455.jpg",
-   "width": 0,
+   "file": "Op advies van Elisa vult de weduwe geleende kruiken met olie, RP-P-OB-45.900.jpg",
+   "width": 1280,
    "crop": [
-    0.28,
-    0.08,
-    1.0,
-    0.76211
+    0.18,
+    0.19,
+    0.97,
+    0.973
    ],
+   "full": [0.025, 0.025, 0.975, 0.975],
    "kind": "scene",
-   "artist": "Fra Angelico",
-   "title": "The Annunciation",
-   "year": "c. 1426",
-   "place": "Museo del Prado, Madrid",
-   "alt": "Mary sits with her arms crossed over her chest and an open book on her knee, as a rose-robed angel bows before her.",
-   "look": "Look again at Mary’s folded arms. What would it cost you to say yes without seeing the way?",
-   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+   "artist": "Jan Luyken",
+   "title": "The Widow Fills Borrowed Jars with Oil",
+   "year": "1712",
+   "place": "Rijksmuseum, Amsterdam",
+   "alt": "In an etching, in a stone room with the door shut, a widow pours oil from a jug into a tall jar while her two sons carry more empty jars to her.",
+   "look": "Look again at the widow pouring out the little oil she had. What could you place in God’s hands today?",
+   "license": "Artist died 1712; Rijksmuseum CC0 (Commons: public domain)"
   },
   {
    "file": "Georges de La Tour 048.jpg",
