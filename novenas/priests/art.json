@@ -1,0 +1,182 @@
+{
+ "days": [
+  {
+   "file": "Pieter Bruegel the Elder - The Corn Harvest (August) - WGA03451.jpg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.42,
+    0.54,
+    1.0
+   ],
+   "kind": "names",
+   "artist": "Pieter Bruegel the Elder",
+   "title": "The Harvesters",
+   "year": "1565",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "Harvesters swing their scythes and bundle sheaves in a field of golden wheat.",
+   "look": "Look again at how few reapers there are in so much wheat. Who are the priests you know, and how stretched are they?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Jaume Huguet - Last Supper - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0.1,
+    0.05,
+    0.9,
+    0.626
+   ],
+   "kind": "scene",
+   "artist": "Jaume Huguet",
+   "title": "The Last Supper",
+   "year": "c. 1463–1475",
+   "place": "",
+   "alt": "Jesus sits at the centre of the table with his apostles close around him.",
+   "look": "Look again at how near the apostles sit to Jesus. What would it mean for your priest to be His friend, not only His servant?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "V&A - Raphael, Christ's Charge to Peter (1515).jpg",
+   "width": 0,
+   "crop": [
+    0.0,
+    0.1,
+    0.68,
+    0.9
+   ],
+   "kind": "stretch",
+   "artist": "Raphael",
+   "title": "Christ’s Charge to Peter",
+   "year": "1515",
+   "place": "Royal Collection, on loan to the Victoria and Albert Museum, London",
+   "passage": "John 21",
+   "alt": "Christ stands beside a flock of sheep and points toward Peter, who kneels before him.",
+   "look": "Look again at the sheep gathered at Christ’s feet. Risen, He told Peter, who had denied Him, to feed them. How does your shepherd need that trust today?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Brooklyn Museum - Jesus Commands the Apostles to Rest (Jésus engage les apôtres à se reposer) - James Tissot.jpg",
+   "width": 500,
+   "crop": [
+    0.06,
+    0.03,
+    0.98352,
+    0.97
+   ],
+   "kind": "scene",
+   "artist": "James Tissot",
+   "title": "Jesus Commands the Apostles to Rest",
+   "year": "1886–94",
+   "place": "Brooklyn Museum, New York",
+   "alt": "Jesus stands on a quiet hillside among olive trees while the tired apostles lie on the grass and rocks, resting.",
+   "look": "Look again at the apostles lying in the grass, and at Jesus watching over them. When did your priest last get to rest?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)",
+   "full": [
+    0.014,
+    0.022,
+    0.986,
+    0.975
+   ]
+  },
+  {
+   "file": "Zurbarán - Bodegón (Museo del Prado, c. 1650).jpg",
+   "width": 1280,
+   "crop": [
+    0.33,
+    0.08,
+    0.995,
+    1.0
+   ],
+   "kind": "names",
+   "artist": "Francisco de Zurbarán",
+   "title": "Still Life with Pots",
+   "year": "c. 1650",
+   "place": "Museo del Prado, Madrid",
+   "alt": "Plain white and red clay jugs and jars stand in a row on a ledge against a dark background.",
+   "look": "Look again at these plain clay jars, made for everyday use and easily broken. God trusts His treasure to vessels like these. Which priest’s weakness can you carry to God in prayer today?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Joan de Joanes - The Last Supper - WGA12058.jpg",
+   "width": 1280,
+   "crop": [
+    0.3,
+    0.08,
+    0.7,
+    0.554
+   ],
+   "kind": "scene",
+   "artist": "Juan de Juanes",
+   "title": "The Last Supper",
+   "year": "c. 1562",
+   "place": "Museo del Prado, Madrid",
+   "alt": "Jesus holds up the bread at the centre of the table while his apostles lean toward him.",
+   "look": "Look again at the bread raised in Christ’s hand. What do you feel when you see your priest lift it at Mass?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Duccio di Buoninsegna - Appearance Behind Locked Doors - WGA06734.jpg",
+   "width": 960,
+   "crop": [
+    0.0075,
+    0.0,
+    0.9925,
+    1.0
+   ],
+   "kind": "scene",
+   "artist": "Duccio di Buoninsegna",
+   "title": "Appearance Behind Locked Doors",
+   "year": "1308–11",
+   "place": "Museo dell’Opera del Duomo, Siena",
+   "alt": "The risen Christ stands before the closed door of a house, blessing the apostles gathered on both sides.",
+   "look": "Look again at the shut door behind the risen Jesus. He came through it to give His peace and the power to forgive. What locked door could you bring to Confession?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Rembrandt Harmensz. van Rijn 012.jpg",
+   "width": 960,
+   "crop": [
+    0.1,
+    0.0,
+    0.9,
+    0.66
+   ],
+   "kind": "stretch",
+   "artist": "Rembrandt",
+   "title": "The Denial of Saint Peter",
+   "year": "1660",
+   "place": "Rijksmuseum, Amsterdam",
+   "passage": "Luke 22:54–62",
+   "alt": "Peter, lit by a candle, is pointed out by a servant girl among soldiers by the fire, his hand raised as if to deny it.",
+   "look": "Look again at Peter caught in the candlelight. He denied Jesus three times, yet Jesus had prayed for him. Which priest do you need to carry in prayer?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Valentin de Boulogne - Saint Paul Writing His Epistles - BF.1991.4 - Museum of Fine Arts.jpg",
+   "width": 960,
+   "crop": [
+    0.01042,
+    0.0,
+    0.99062,
+    1.0
+   ],
+   "kind": "saint",
+   "artist": "Valentin de Boulogne",
+   "title": "Saint Paul Writing His Epistles",
+   "year": "c. 1620",
+   "place": "Museum of Fine Arts, Houston",
+   "alt": "St. Paul, bearded and wrapped in a red cloak, bends over a table of books and papers, writing with a quill.",
+   "look": "Look again at Paul writing in thanks to friends. Whose name will you give thanks for today, and what will you say to him?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ],
+ "card": {
+  "day": 6,
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "zoom": 1
+ }
+}
