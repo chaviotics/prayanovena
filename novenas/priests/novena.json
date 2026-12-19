@@ -1,7 +1,7 @@
 {
  "slug": "priests",
  "storageKey": "novena-priests",
- "status": "draft",
+ "status": "published",
  "order": 32,
  "title": "Novena for Our Priests",
  "cardTitle": "Our Priests",
@@ -69,7 +69,7 @@
    "feast": "Feast · Aug 4",
    "patron": "Patron of parish priests",
    "bio": "The Curé of Ars, a French village priest who struggled with Latin in the seminary. For 41 years he served one parish, and in his last years heard confessions up to 16 hours a day.",
-   "alt": "Portrait print: St. John Vianney, hands folded",
+   "alt": "Photograph of a statue: St. John Vianney kneeling in prayer, hands folded",
    "openingRole": "who gave his whole life to one parish and its people"
   },
   {
@@ -142,7 +142,7 @@
   "anchor",
   "hands-praying"
  ],
- "credits": "Images: <em>Portrait authentique du Saint Curé d’Ars</em>, print, Bibliothèque nationale de France · El Greco, <em>The Tears of St Peter</em> (detail), c. 1580s · Thérèse Martin at 13, photograph, 1886 · Rogier van der Weyden, <em>Christ on the Cross with Mary and Saint John</em> (detail), c. 1460. Public domain, via Wikimedia Commons.",
+ "credits": "Images: Statue of St. John Vianney, photograph, c. 1870–1890, Rijksmuseum, Amsterdam · El Greco, <em>The Tears of St Peter</em> (detail), c. 1580s · Thérèse Martin at 13, photograph, 1886 · Rogier van der Weyden, <em>Christ on the Cross with Mary and Saint John</em> (detail), c. 1460. Public domain, via Wikimedia Commons.",
  "days": [
   {
    "title": "The Laborers Are Few",

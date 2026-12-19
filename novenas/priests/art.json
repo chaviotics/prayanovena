@@ -80,21 +80,21 @@
    ]
   },
   {
-   "file": "Rembrandt St. Paul in Prison.jpg",
-   "width": 960,
+   "file": "Zurbarán - Bodegón (Museo del Prado, c. 1650).jpg",
+   "width": 1280,
    "crop": [
-    0.0,
-    0.12,
-    1.0,
-    0.736
+    0.33,
+    0.08,
+    0.995,
+    1.0
    ],
-   "kind": "saint",
-   "artist": "Rembrandt",
-   "title": "Saint Paul in Prison",
-   "year": "1627",
-   "place": "Staatsgalerie Stuttgart",
-   "alt": "St. Paul, old and bearded, sits in a prison cell with a book on his knees as light falls through the window.",
-   "look": "Look again at the light falling on the aged Paul in his cell. Where does the power of God show through a priest’s weakness?",
+   "kind": "names",
+   "artist": "Francisco de Zurbarán",
+   "title": "Still Life with Pots",
+   "year": "c. 1650",
+   "place": "Museo del Prado, Madrid",
+   "alt": "Plain white and red clay jugs and jars stand in a row on a ledge against a dark background.",
+   "look": "Look again at these plain clay jars, made for everyday use and easily broken. God trusts His treasure to vessels like these. Which priest’s weakness can you carry to God in prayer today?",
    "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
   },
   {
@@ -116,22 +116,21 @@
    "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
   },
   {
-   "file": "The-Maesta-Altarpiece-The-Incredulity-of-Saint-Thomas-1461 Duccio.jpg",
-   "width": 1280,
+   "file": "Duccio di Buoninsegna - Appearance Behind Locked Doors - WGA06734.jpg",
+   "width": 960,
    "crop": [
-    0.1,
-    0.26,
-    0.9,
-    0.813
+    0.0075,
+    0.0,
+    0.9925,
+    1.0
    ],
-   "kind": "stretch",
+   "kind": "scene",
    "artist": "Duccio di Buoninsegna",
-   "title": "The Incredulity of Saint Thomas",
+   "title": "Appearance Behind Locked Doors",
    "year": "1308–11",
    "place": "Museo dell’Opera del Duomo, Siena",
-   "passage": "John 20:24–29",
-   "alt": "The risen Christ stands among the apostles with one hand raised, and Thomas reaches toward his side.",
-   "look": "Look again at the risen Christ among the apostles. Thomas doubted, and Jesus showed him His wounds. Who needs the mercy a priest brings in Confession?",
+   "alt": "The risen Christ stands before the closed door of a house, blessing the apostles gathered on both sides.",
+   "look": "Look again at the shut door behind the risen Jesus. He came through it to give His peace and the power to forgive. What locked door could you bring to Confession?",
    "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)"
   },
   {
