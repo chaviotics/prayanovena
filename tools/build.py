@@ -431,40 +431,56 @@ EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arro
 
 # the painting viewer: day pictures on novena pages, paintings on About. Zoom (pinch, double-tap, the + button) is in
 # templates/viewer.js; the hint's words are set there too, by device.
-VIEWER_CSS = """dialog.viewer{border:0;padding:0;margin:auto;max-width:min(96vw,760px);max-height:94vh;background:var(--paper);color:var(--ink);border-radius:14px;overflow:auto}
-dialog.viewer::backdrop{background:rgb(8 10 16 / .82)}
-/* the picture in a stage that clips it when zoomed; only the stage takes pinch and drag (templates/viewer.js) */
-.vstage{position:relative;overflow:hidden;touch-action:pan-y}
-.vstage.zoomed{touch-action:none}
-.vstage img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+VIEWER_CSS = """/* a lightbox (Chav, Dec 19 2026): the whole screen, the page dimmed and blurred behind it; the dark around the picture
+   closes it. Always dark, like a museum wall. Words under the picture on tall screens, beside it on wide ones. */
+html.viewing{overflow:hidden}
+dialog.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#ECE6DA;overflow:hidden;--d:0}
+dialog.viewer::backdrop{background:rgb(6 8 12 / calc(.86 * (1 - var(--d,0))));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vbox{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+/* the stage is all the room the picture has; only it takes pinch, drag and swipe (templates/viewer.js) */
+.vstage{position:relative;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;padding:14px;cursor:pointer}
+.vstage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;flex:none;transform-origin:50% 50%;cursor:zoom-in;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vstage.zoomed img{cursor:grab}
 .vstage.dragging img{cursor:grabbing}
-.vzoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);overflow:hidden}
-.vzoom button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--wine);cursor:pointer}
-.vzoom button+button{border-top:1px solid var(--rule)}
-.vzoom button:disabled{color:var(--rule-strong);cursor:default}
-.vzoom button:focus-visible{outline:2px solid var(--wine);outline-offset:-3px;border-radius:999px}
-@media (hover:hover){.vzoom button:not(:disabled):hover{background:var(--wash)}}
-.vzoom .i{font-size:20px}
-.vhint{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.vx,.vzoom{position:absolute;z-index:2;border:1px solid rgb(255 255 255 / .22);border-radius:999px;background:rgb(10 13 20 / .62);transition:opacity .2s,visibility .2s}
+.vx{top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;padding:0;color:#fff;cursor:pointer}
+.vzoom{right:10px;bottom:10px;display:flex;flex-direction:column;overflow:hidden}
+.vzoom button{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:#EBCF95;cursor:pointer}
+.vzoom button+button{border-top:1px solid rgb(255 255 255 / .18)}
+.vzoom button:disabled{color:rgb(255 255 255 / .3);cursor:default}
+.vx:focus-visible,.vzoom button:focus-visible{outline:2px solid #EBCF95;outline-offset:-3px}
+@media (hover:hover){.vx:hover,.vzoom button:not(:disabled):hover{background:rgb(255 255 255 / .1)}}
+.vx .i,.vzoom .i{font-size:20px}
+.vhint{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 128px);margin:0;padding:6px 14px;border-radius:999px;background:rgb(20 16 14 / .74);color:#fff;font-size:14.5px;line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;z-index:2}
 .vhint.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.vhint{transition:none}}
-.viewer .vlook{margin:0;padding:14px 16px 0;color:var(--wine);font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
-.viewer .vcap{display:flex;align-items:flex-start;gap:12px;padding:12px 16px 14px;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:var(--muted)}
-.viewer .vcap p{margin:0;padding-top:10px;flex:1;min-width:0}
-.viewer .vcap cite{color:var(--ink)}
-.viewer .close{flex:none;min-width:44px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--sheet);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}"""
-VIEWER_ICONS = ["plus", "minus"]
+.vtext{max-height:40vh;max-height:40dvh;overflow:auto;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}
+.viewer .vlook{margin:0 0 8px;color:#EBCF95;font-style:italic;font-size:calc(17px * var(--scale));line-height:1.5}
+.viewer .vcap{margin:0;font-size:calc(15.5px * min(var(--scale),1.15));line-height:1.4;color:#A7B0C2}
+.viewer .vcap cite{color:#ECE6DA}
+/* one tap on the picture hides the words and buttons, for the picture alone */
+.vbox.bare .vtext{display:none}
+.vbox.bare .vx,.vbox.bare .vzoom{opacity:0;visibility:hidden;pointer-events:none}
+/* wide screens (computers, tablets and phones held sideways): the words beside the picture, centred */
+@media (min-width:640px) and (min-aspect-ratio:1/1){
+  .vbox{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(260px,28vw,360px)}
+  .vbox.bare{grid-template-columns:minmax(0,1fr)}
+  .vstage{padding:36px}
+  .vzoom{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .vtext{max-height:none;display:flex;flex-direction:column;padding:72px 24px calc(72px + env(safe-area-inset-bottom)) 8px}
+  .vtext::before,.vtext::after{content:"";flex:1 0 0}   /* centred, with or without a "Look again" line; long words scroll from the top */
+}
+@media (prefers-reduced-motion:reduce){.vhint,.vx,.vzoom{transition:none}}"""
+VIEWER_ICONS = ["plus", "minus", "x"]
 
 
 def viewer_dialog(look):
     """the viewer's markup and script; look: room for a novena day's "Look again" line above the caption"""
-    return ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vstage"><img id="vImg" alt="" draggable="false">'
+    return ('<dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vbox"><div class="vstage"><img id="vImg" alt="" draggable="false">'
             '<p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom">'
             '<button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>'
             '<button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div>'
-            + ('<p class="vlook" id="vLook" hidden></p>' if look else '')
-            + '<div class="vcap"><p id="vCap"></p><button class="close" type="button" id="vClose">Close</button></div></dialog>\n'
+            '<div class="vtext">' + ('<p class="vlook" id="vLook" hidden></p>' if look else '') + '<p class="vcap" id="vCap"></p></div>'
+            '<button class="vx" type="button" id="vClose" aria-label="Close" title="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></dialog>\n'
             '<script>\n%s</script>\n' % read(os.path.join(ROOT, "templates", "viewer.js")))
 
 
