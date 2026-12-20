@@ -523,6 +523,7 @@ def tell_apart(n, mode):
     t = TELL_APART.get(n["slug"])
     if not t:
         return ""
+    assert t["for"].startswith("For "), (n["slug"], "tell_apart: a 'for' line starts with 'For '")
     alts = []
     for a in t["see"]:
         other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
@@ -542,7 +543,6 @@ def tell_apart(n, mode):
         alts.append('<a class="fit-alt" href="%s">%s<span class="fit-txt"><span class="fit-ask">%s</span> <span class="fit-name">%s</span></span>'
                     '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>'
                     % (href, pic, esc(a["ask"]), esc(other["title"])))
-    assert t["for"].startswith("For "), (n["slug"], "tell_apart: a 'for' line starts with 'For '")
     head = "Another novena may fit better" if len(alts) == 1 else "Other novenas may fit better"
     return ('\n  <div class="fit" id="fit"><p class="fit-for">This novena is f%s</p><p class="fit-h">%s</p>%s</div>'
             % (esc(t["for"][1:]), head, "".join(alts)))

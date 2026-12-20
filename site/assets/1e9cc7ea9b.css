@@ -139,12 +139,12 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .fit .fit-h{margin-top:16px;font-size:calc(12px * var(--scale))}
 /* each other novena is a small card (its library picture, the question, its title), so it reads as a different novena */
 .fit-alt{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px 12px 10px 10px;min-height:64px;background:var(--sheet);border:1px solid var(--rule-strong);border-radius:10px;color:var(--ink);text-decoration:none}
-.fit-alt:focus-visible{border-radius:10px}
 .fit-alt img{width:60px;height:60px;object-fit:cover;border-radius:8px;flex:none}
-.fit-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.fit-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;overflow-wrap:anywhere}  /* a long word ("Reconciliation") at Larger text on a 320px phone */
 .fit-ask{color:var(--muted);font-size:calc(15px * var(--scale));line-height:1.35}
-.fit-name{font-family:var(--display);font-weight:600;font-size:calc(20px * var(--scale));line-height:1.15;color:var(--wine)}
+.fit-name{font-family:var(--display);font-weight:600;hyphens:auto;font-size:calc(20px * var(--scale));line-height:1.15;color:var(--wine)}
 .fit-alt .i{font-size:18px;color:var(--gold);flex:none}
+@media (max-width:360px){.fit-alt{gap:10px}.fit-alt img{width:44px;height:44px}}
 
 /* ---- today card ---- */
 .today{margin:24px 0 8px;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:20px 20px 18px}
