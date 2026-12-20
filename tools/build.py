@@ -517,8 +517,9 @@ def art_parts(n, mode):
 
 
 def tell_apart(n, mode):
-    """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and a link to the other one
-    (after the today card on phones and tablets, under the title on desktop)"""
+    """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, then each other novena as a small
+    card (its library picture, the question that sends a reader there, its title), so it reads as a different novena and not
+    as a step on this page (Dec 2026). After the today card on phones and tablets, under the title on desktop."""
     t = TELL_APART.get(n["slug"])
     if not t:
         return ""
@@ -527,11 +528,24 @@ def tell_apart(n, mode):
         other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
         back = any(b["slug"] == n["slug"] for b in TELL_APART.get(a["slug"], {}).get("see", []))
         assert other.get("status") == "published" and back, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
-        name = "Novena for " + (other.get("cardTitle") or re.sub(r"^Novena for (the )?", "", other["title"]))
         href = ("../%s/index.html" if mode == "site" else SITE_URL + "/%s/") % a["slug"]
-        alts.append('<p class="fit-alt">%s <a href="%s"><span>%s</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></p>'
-                    % (esc(a["ask"]), href, esc(name)))
-    return '\n  <div class="fit" id="fit"><p class="fit-for">%s</p>%s</div>' % (esc(t["for"]), "".join(alts))
+        card = os.path.join(ROOT, "novenas", a["slug"], "art", "card.webp")
+        pic = ""
+        if os.path.exists(card):
+            if mode == "artifact":
+                with open(card, "rb") as f:
+                    csrc = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
+            else:
+                csrc = "../%s/art/card.webp" % a["slug"]  # the library card's picture, so usually already cached
+            pic = '<img src="%s" alt="" width="60" height="60" decoding="async">' % csrc
+        # the space between the two spans keeps the link's spoken name "question? Novena for ..." apart
+        alts.append('<a class="fit-alt" href="%s">%s<span class="fit-txt"><span class="fit-ask">%s</span> <span class="fit-name">%s</span></span>'
+                    '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>'
+                    % (href, pic, esc(a["ask"]), esc(other["title"])))
+    assert t["for"].startswith("For "), (n["slug"], "tell_apart: a 'for' line starts with 'For '")
+    head = "Another novena may fit better" if len(alts) == 1 else "Other novenas may fit better"
+    return ('\n  <div class="fit" id="fit"><p class="fit-for">This novena is f%s</p><p class="fit-h">%s</p>%s</div>'
+            % (esc(t["for"][1:]), head, "".join(alts)))
 
 
 def scripture(t):
