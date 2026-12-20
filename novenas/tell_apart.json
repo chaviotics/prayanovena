@@ -1,5 +1,5 @@
 {
- "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line and a link to the other (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
+ "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line (starts 'For ', shown as 'This novena is for ...') and a small card for the other, with its picture, the 'ask' question and its title (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
  "peace-in-the-family": {
   "for": "For a family under strain, where people still talk but keep clashing.",
   "see": [
@@ -111,7 +111,7 @@
   "see": [
    {
     "slug": "hearts-desire",
-    "ask": "Hoping for something good, not weighed down by debt?"
+    "ask": "Not in debt, but hoping for something good?"
    }
   ]
  },
