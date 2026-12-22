@@ -46,6 +46,10 @@
    {
     "slug": "feeling-lost",
     "ask": "No particular choice to make, but feeling lost or adrift?"
+   },
+   {
+    "slug": "priests",
+    "ask": "Praying for priests, not discerning a call yourself?"
    }
   ]
  },
@@ -86,6 +90,10 @@
    {
     "slug": "serving-in-ministry",
     "ask": "Nervous or stretched before a big event?"
+   },
+   {
+    "slug": "priests",
+    "ask": "Praying for a priest rather than for yourself?"
    }
   ]
  },
@@ -170,6 +178,19 @@
    {
     "slug": "engaged-couples",
     "ask": "Engaged, with your love still strong, and preparing for marriage?"
+   }
+  ]
+ },
+ "priests": {
+  "for": "For anyone praying for priests: a parish priest, a confessor, priests who struggle, and all priests.",
+  "see": [
+   {
+    "slug": "weary-servants",
+    "ask": "A priest or servant who is worn out yourself?"
+   },
+   {
+    "slug": "life-decisions",
+    "ask": "Discerning whether God is calling you to be a priest?"
    }
   ]
  }
