@@ -63,6 +63,10 @@
    {
     "slug": "spiritual-dryness",
     "ask": "Is it your prayer that feels empty, more than your life?"
+   },
+   {
+    "slug": "drawn-to-the-catholic-faith",
+    "ask": "Finding yourself drawn to the Catholic faith?"
    }
   ]
  },
@@ -191,6 +195,15 @@
    {
     "slug": "life-decisions",
     "ask": "Discerning whether God is calling you to be a priest?"
+   }
+  ]
+ },
+ "drawn-to-the-catholic-faith": {
+  "for": "For anyone drawn to the Catholic faith, from another church, another religion or none.",
+  "see": [
+   {
+    "slug": "feeling-lost",
+    "ask": "Is it your whole life that feels adrift, more than a question of faith?"
    }
   ]
  }

@@ -10,5 +10,6 @@
  "impossible-cases": ["scared", "afraid", "desperate", "no way out"],
  "spiritual-dryness": ["doubt", "doubting"],
  "habitual-sin": ["ashamed", "shame", "guilt", "guilty"],
- "thanksgiving": ["grateful", "gratitude", "thankful", "thank you", "thanks", "blessed", "praise", "answered prayer"]
+ "thanksgiving": ["grateful", "gratitude", "thankful", "thank you", "thanks", "blessed", "praise", "answered prayer"],
+ "drawn-to-the-catholic-faith": ["convert to catholic", "join the church", "become catholic", "curious", "searching for god", "doubt", "doubting", "not catholic", "iglesia", "hindu", "agnostic"]
 }
