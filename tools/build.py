@@ -23,6 +23,8 @@ NUMWORD = {1: "The Intercessor", 2: "The 2 Intercessors", 3: "The 3 Intercessors
 PRAYERS = json.load(open(os.path.join(ROOT, "novenas", "prayers.json"), encoding="utf-8"))  # fixed prayers every novena shares (see its "_how")
 MARIAN_MEMORARE = PRAYERS["memorare"]
 TELL_APART = json.load(open(os.path.join(ROOT, "novenas", "tell_apart.json"), encoding="utf-8"))  # similar novenas told apart (see its "_how")
+SEASONS = json.load(open(os.path.join(ROOT, "novenas", "seasons.json"), encoding="utf-8"))  # novenas tied to a time of year (see its "_how")
+SEASON_JS = open(os.path.join(ROOT, "templates", "season.js"), encoding="utf-8").read().rstrip("\n")
 SEARCH_WORDS = json.load(open(os.path.join(ROOT, "novenas", "search_words.json"), encoding="utf-8"))  # extra words search matches (see its "_how")
 
 
@@ -671,6 +673,7 @@ def page(n, mode):
         # "startHint": a novena tied to dates (Christmas, Dec 16–24) says when to begin instead of "Begin on any day."
         "START_HINT": esc(n.get("startHint", START_HINT)).replace(" 10 minutes", " 10&nbsp;minutes"),
         "START_HINT_JS": json.dumps(n.get("startHint", START_HINT), ensure_ascii=False),
+        "SEASON": json.dumps({k: v for k, v in SEASONS.get(slug, {}).items() if k not in ("pic", "crop")} or None, ensure_ascii=False), "SEASON_JS": SEASON_JS,
         "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
         "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips, "HERO_NOTE": hero_note,
@@ -963,6 +966,13 @@ def library(novenas, search=None):
     # the search box sits in the hero, under the tagline (its suggestions open under it); the filters stay with the cards
     t = t.replace("{{SEARCH}}", '<div class="finder">%s</div>' % box if box else "")
     t = t.replace("{{FILTERS}}", tools)
+    seasons = {}
+    for n in pub:
+        s = SEASONS.get(n["slug"])
+        assert bool(n.get("endsOn")) == bool(s and s.get("end")), (n["slug"], "a dated novena needs endsOn in novena.json and an 'end' in novenas/seasons.json")
+        if s:
+            seasons[n["slug"]] = dict({k: v for k, v in s.items() if k not in ("pic", "after")}, img="%s/art/%s.webp" % (n["slug"], s.get("pic", "card")))
+    t = t.replace("{{SEASONS}}", json.dumps(seasons, ensure_ascii=False)).replace("{{SEASON_JS}}", SEASON_JS)
     names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
     t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg if search else "").replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))
     t = t.replace("{{SAINT_NAMES}}", json.dumps(names, ensure_ascii=False, sort_keys=True))
