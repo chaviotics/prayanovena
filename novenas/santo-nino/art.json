@@ -164,11 +164,16 @@
   }
  ],
  "card": {
-  "day": 9,
+  "file": "Original Image of the Santo Niño de Cebu.jpg",
+  "width": 960,
   "focus": [
-   0.7,
-   0.74
+   0.39,
+   0.37
   ],
-  "zoom": 1.3
+  "zoom": 1.4,
+  "artist": "Angelo Bacani (Cofradiabsn), photograph",
+  "title": "The Santo Niño de Cebu",
+  "year": "2014",
+  "license": "CC BY-SA 4.0, via Wikimedia Commons (credited in the novena's footer)"
  }
 }
