@@ -1,0 +1,217 @@
+{
+ "slug": "santo-nino",
+ "storageKey": "novena-santo-nino",
+ "status": "draft",
+ "order": 33,
+ "category": "seasons",
+ "title": "Novena to the Santo Niño",
+ "cardTitle": "Santo Niño",
+ "icon": "baby",
+ "barTitle": "Novena to the Santo Niño",
+ "barShort": "Santo Niño",
+ "kicker": "9 days with the Holy Child Jesus",
+ "card": "For Jan 8–16, before the Feast of the Santo Niño, or any time: bring every need to the Child Jesus and ask for a trusting, childlike faith.",
+ "ogDescription": "9 days of prayer with the Holy Child Jesus, through Our Lady, St. Joseph and St. Thérèse.",
+ "description": "A 9-day Catholic novena to the Santo Niño, the Holy Child Jesus, for Jan 8 to 16 before the feast or any time, through Our Lady, St. Joseph and St. Thérèse.",
+ "keywords": [
+  "santo niño",
+  "santo nino",
+  "sto. niño",
+  "señor santo niño",
+  "pit señor",
+  "pit senyor",
+  "sinulog",
+  "fiesta señor",
+  "holy child",
+  "child jesus",
+  "infant jesus",
+  "infant of prague",
+  "niño jesús",
+  "batang hesus",
+  "santo niño de cebu",
+  "cebu",
+  "basilica del santo niño",
+  "kaplag",
+  "hubo",
+  "childlike faith",
+  "trust",
+  "children",
+  "st. joseph",
+  "st. thérèse",
+  "little way",
+  "nobena"
+ ],
+ "ogSaints": [
+  "joseph",
+  "therese"
+ ],
+ "epigraph": {
+  "text": "And the child grew and became strong, filled with wisdom; and the favor of God was upon him.",
+  "ref": "Luke 2:40"
+ },
+ "closingVerse": {
+  "text": "Jesus Christ is the same yesterday and today and for ever.",
+  "ref": "Hebrews 13:8"
+ },
+ "printTitle": [
+  "Novena to the",
+  "Santo Niño"
+ ],
+ "printClosing": [
+  "Jesus Christ is the same yesterday",
+  "and today and for ever."
+ ],
+ "saints": [
+  {
+   "id": "joseph",
+   "name": "St. Joseph",
+   "dates": "1st century",
+   "feast": "Feasts · Mar 19 & May 1",
+   "patron": "Patron of the Universal Church",
+   "bio": "Husband of Mary and guardian of the Child Jesus. Warned in a dream, he rose by night and took the Child and His mother to Egypt. In Nazareth, Jesus grew up as “the carpenter’s son.”",
+   "alt": "Painting: St. Joseph holding the Infant Jesus, by Guido Reni",
+   "openingRole": "who guarded Him"
+  },
+  {
+   "id": "therese",
+   "name": "St. Thérèse of Lisieux",
+   "dates": "1873–1897",
+   "feast": "Feast · Oct 1",
+   "patron": "Patron of missions",
+   "bio": "A French Carmelite who took the name Sister Thérèse of the Child Jesus and of the Holy Face. Her “little way” is to come to God with a small child’s trust. She died at 24.",
+   "alt": "Photograph: Thérèse Martin at 13, in 1886",
+   "openingRole": "who took His name as a child of God"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Holy Mary, Mother of God"
+  },
+  {
+   "img": "joseph",
+   "text": "St. Joseph"
+  },
+  {
+   "img": "therese",
+   "text": "St. Thérèse of the Child Jesus"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You gave us Your Son as a little child, born of Mary and laid in a manger. Five centuries ago the faith reached the Philippines, and with it a small image of that Child, still honored today. Thank You for this gift and all who handed it on. We bring You every need we carry, and we ask for hearts that trust You as a child trusts. Today we ask Holy Mary, Mother of God, who held Him first; St. Joseph, who guarded Him; and St. Thérèse, who took His name as a child of God, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Señor Santo Niño, Holy Child Jesus, You became small for love of us. Keep us close to You, make our hearts humble and trusting, and teach us to run to Your Father with every need, as a little child does.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "heroNote": {
+  "q": "Is this the Basilica’s traditional novena?",
+  "a": "No. It is newly written for Pray a Novena, not the traditional novena prayed at the Basilica del Santo Niño in Cebu, and you can pray it alongside the novena Masses. It prays to Jesus Himself, and to the Father through Him. The image of the Holy Child helps us remember that God became a child for us; the honor we give an image passes to the One it shows (CCC&nbsp;2132)."
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If you can, go to Confession before the feast, join the novena Masses where you are able, and go to Mass on the Feast of the Santo Niño (the 3rd Sunday of January in the Philippines). Do one kindness for a child who has less (Day&nbsp;7). Honor images of the Holy Child as reminders of Jesus Himself, never as lucky charms."
+  }
+ ],
+ "endsOn": "01-16",
+ "startHint": "Begin on January 8 to end on January 16, the eve of the Feast of the Santo Niño (Sunday, January 17, 2027). Each day takes about 10 minutes.",
+ "intentionPlaceholder": "Write what you bring to the Child Jesus, or the people you are praying for.",
+ "icons": [
+  "gift",
+  "star",
+  "flame",
+  "moon",
+  "hammer",
+  "magnifying-glass",
+  "hand-heart",
+  "baby",
+  "music-notes"
+ ],
+ "credits": "Images: Guido Reni, <em>St Joseph with the Infant Jesus</em>, c. 1635, Hermitage Museum · Thérèse Martin at 13, photograph, 1886 · Bartolomé Esteban Murillo, <em>The Rest on the Flight into Egypt</em> (detail), 17th century. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "To Us a Child Is Born",
+   "ref": "Isaiah 9:6",
+   "verse": "For to us a child is born, / to us a son is given; / and the government will be upon his shoulder, / and his name will be called / “Wonderful Counselor, Mighty God, / Everlasting Father, Prince of Peace.”",
+   "refl": "Isaiah spoke to a people in a dark time and promised them light: a child born, a son given, “to us.” The Church hears in these words the birth of Jesus. God did not save the world from a distance. He came as a child, small enough to be held, and He came as a gift. We begin these nine days by receiving Him again, and by thanking God for the faith we have and for everyone, long ago and today, who handed it on to us.",
+   "more": "In April 1521, at Cebu, Rajah Humabon, his wife Hara Humamay and many of their people were baptized by Magellan’s expedition; the queen took the name Juana. Antonio Pigafetta, who was there, wrote that she wept and asked for baptism. She was given a small wooden image of the Child Jesus. The faith came with soldiers and ships, yet the Child Himself was a gift, given to her as He is given to us.",
+   "prayer": "Heavenly Father, You gave us Your Son as a little child, and through Him You gave us faith. Thank You for all who handed it on to us: parents and grandparents, catechists and priests, and the first believers in every land. Forgive us where we have taken this gift for granted. Make our faith alive again, and help us hand it on with joy to those who come after us.",
+   "step": "Thank God by name for one person who handed the faith on to you, and, if you can, tell them."
+  },
+  {
+   "title": "No Place in the Inn",
+   "ref": "Luke 2:6–7",
+   "verse": "And while they were there, the time came for her to be delivered. And she gave birth to her first-born son and wrapped him in swaddling cloths, and laid him in a manger, because there was no place for them in the inn.",
+   "refl": "The Son of God was born where there was no room. Mary wrapped Him in cloths and laid Him in a manger, a feeding trough for animals. He who made the world began His life among the poor, with nothing to shelter Him but His mother’s arms. We often look for God in what is impressive. Bethlehem tells us to look lower: in the poor and the overlooked, in people for whom there is still no place, and in our own small, hidden lives.",
+   "more": "In Cebu the Santo Niño is dressed as a king. After the feast comes the Hubo, a quiet rite of unvesting: priests remove the image’s robes and regalia, wash it in scented water and dress it again. The rite points to what the manger already shows. The King of glory set aside His glory and became poor for our sake, so that nothing in our lives is too low for Him to enter.",
+   "prayer": "Lord Jesus, You were laid in a manger because there was no room for You. Give us humble hearts that do not need to be important to be at peace. Open our eyes to find You in the poor and the overlooked, and make room for You in our homes, our plans and our days. Through the prayers of Holy Mary, who laid You in the manger, help us welcome You as she did.",
+   "step": "Quietly give something useful to someone who has less, without waiting to be thanked."
+  },
+  {
+   "title": "Anna Never Left",
+   "ref": "Luke 2:36–38",
+   "verse": "And there was a prophetess, Anna, the daughter of Phanuel, of the tribe of Asher; she was of a great age, having lived with her husband seven years from her virginity, and as a widow till she was eighty-four. She did not depart from the temple, worshiping with fasting and prayer night and day. And coming up at that very hour she gave thanks to God, and spoke of him to all who were looking for the redemption of Jerusalem.",
+   "refl": "Anna had been a widow for most of her long life, and she spent it in the Temple, fasting and praying night and day. Nothing about her looked important. Yet when Mary and Joseph brought the Child, she was there, and she knew Him. She gave thanks and spoke of Him to everyone waiting for God’s promise. Years of faithful, unseen prayer had prepared her eyes. Our own small, steady prayers, for ourselves and for others, are never wasted either.",
+   "more": "Outside the Basilica del Santo Niño in Cebu, candle sellers, most of them older women, pray for the people who buy their candles. Holding a lit candle, they dance the sinulog, a prayer of petition or thanks whose step moves forward and back like a river’s current (sulog in Cebuano). The beat of the great Sinulog festival grew from this humble prayer. Like Anna, they spend their days near God’s house, praying for others.",
+   "prayer": "Lord Jesus, Anna waited and prayed for years, and at last she saw You. Make us faithful in prayer when nothing seems to change, and teach us to pray for others as gladly as for ourselves. Bless the elderly who pray unseen for the world, and all who have no one to pray for them. Let our hearts, like hers, know You when You come, and give thanks.",
+   "step": "Pray today for three people by name, including someone who may have no one praying for them."
+  },
+  {
+   "title": "Into Egypt by Night",
+   "ref": "Matthew 2:14–15",
+   "verse": "And he rose and took the child and his mother by night, and departed to Egypt, and remained there until the death of Herod. This was to fulfil what the Lord had spoken by the prophet, “Out of Egypt have I called my son.”",
+   "refl": "Herod wanted the Child dead. Warned in a dream, Joseph did not wait for morning. He rose, took the Child and His mother by night, and set out for a foreign land. The Holy Family knew what it is to flee, to live far from home and to depend on strangers. Jesus stands with every family that is apart today: workers abroad sending their earnings home, migrants and refugees, and children raised by grandparents while a parent works far away. He knows the road.",
+   "more": "St. Joseph speaks no word in the Gospels. He simply got up in the dark and kept the Child safe. Many Filipinos now work and live abroad, and many have carried the Santo Niño with them, into rented rooms and parish churches far from home. At a Mass in 2021 for five hundred years of Christianity in the Philippines, Pope Francis said, “I have often said that here in Rome Filipino women are ‘smugglers’ of faith!”",
+   "prayer": "Lord Jesus, You were carried by night into a strange land. Watch over all who are far from home: those working abroad, migrants and refugees, and the families they left behind. Keep them safe on every road, keep their love strong across the distance, and bring them home when it is time. Through the prayers of St. Joseph, who rose in the night to guard You, protect us in every danger.",
+   "step": "Call or message someone who lives far from home, and pray for them by name."
+  },
+  {
+   "title": "Growing Up in Nazareth",
+   "ref": "Luke 2:51–52",
+   "verse": "And he went down with them and came to Nazareth, and was obedient to them; and his mother kept all these things in her heart. And Jesus increased in wisdom and in stature, and in favor with God and man.",
+   "refl": "After the Temple, Jesus went home to Nazareth and was obedient to Mary and Joseph. For many years He lived a hidden life of meals, chores, prayer, work and neighbors, and Luke says He grew in wisdom and in stature, and in favor with God and man. The Son of God did not skip childhood. By living ordinary days, He made them a way to meet Him (CCC 533). Our school days, workdays and days at home are where we grow too, slowly and often without noticing.",
+   "more": "The neighbors in Nazareth knew Jesus as “the carpenter’s son” (Matthew 13:55), and later called Him “the carpenter” Himself (Mark 6:3). So Jesus learned a trade, most likely at Joseph’s side. The Gospels record no word of Joseph and no deed of those years. What they leave us is a workshop, a home and years of faithful, ordinary work. That was the life God chose for raising His Son.",
+   "prayer": "Lord Jesus, You grew up in Nazareth, obedient to Mary and Joseph, and You grew in wisdom and in favor with God. Bless our ordinary days: our studies, our work, our homes. Help the children we love grow strong in body, mind and faith. Through the prayers of St. Joseph, the carpenter of Nazareth, make us patient with slow growth, and faithful in the small things we do each day.",
+   "step": "Do one ordinary task today slowly and carefully, and offer it to God."
+  },
+  {
+   "title": "Lost and Found",
+   "ref": "Luke 2:48–49",
+   "verse": "And when they saw him they were astonished; and his mother said to him, “Son, why have you treated us so? Behold, your father and I have been looking for you anxiously.” And he said to them, “How is it that you sought me? Did you not know that I must be in my Father’s house?”",
+   "refl": "For three days Mary and Joseph searched for Jesus. When they found Him in the Temple, Mary told Him honestly how anxious they had been, and Jesus answered that He had to be in His Father’s house. Even the holiest parents knew the fear of losing Him. Many of us know it too: we have drifted from God, or we love someone who has. This Gospel holds out hope. The search is worth it, and Jesus is found where the Father is.",
+   "more": "The Santo Niño has a finding story too. Forty-four years after 1521, in April 1565, a Spanish fleet under Legazpi bombarded the village of Cebu, and fire swept through it. In a burned house, a sailor named Juan Camus found the image in a pine box. That day is remembered as the Kaplag, “the finding.” Cebuanos have long seen the image’s survival as a sign that the Child never left them.",
+   "prayer": "Lord Jesus, Mary and Joseph searched for You with aching hearts until they found You. We pray for all who have drifted from You, and for those we love who no longer pray. Do not let them stay lost. Give us patience in searching and gentleness in speaking. Through the prayers of Mary and Joseph, who knew the pain of losing You and the joy of finding You, bring us all home to Your Father’s house.",
+   "step": "Pray for someone who has drifted from the faith, and be especially kind to them today, without lecturing."
+  },
+  {
+   "title": "Let the Children Come",
+   "ref": "Mark 10:13–16",
+   "verse": "And they were bringing children to him, that he might touch them; and the disciples rebuked them. But when Jesus saw it he was indignant, and said to them, “Let the children come to me, do not hinder them; for to such belongs the kingdom of God. Truly, I say to you, whoever does not receive the kingdom of God like a child shall not enter it.” And he took them in his arms and blessed them, laying his hands upon them.",
+   "refl": "The disciples thought the children were a distraction, but Jesus was indignant. He took them in His arms and blessed them. In a world that often treats children as a burden or a cost, Jesus treats them as His own, and He holds them up as a model for us all: the kingdom belongs to those who receive it like a child. Today we bring Him every child: the unborn, the poor, the hurt, the neglected, and those growing up without enough love.",
+   "more": "On the Feast of the Santo Niño in 2015, Pope Francis celebrated Mass in Rizal Park, Manila. He said that the image of the Holy Child had accompanied the spread of the Gospel in the Philippines from the beginning. Then he turned to children today: “we need to see each child as a gift to be welcomed, cherished and protected.” Honoring the Child Jesus and caring for children belong together.",
+   "prayer": "Lord Jesus, You took the children in Your arms and blessed them. Bless every child today: the unborn, the poor, the sick, the hurt and the forgotten. Protect them from harm, and heal those wounded by the adults meant to keep them safe. Give wisdom and patience to parents, grandparents, teachers and all who care for children, and make us a people who welcome every child as You do.",
+   "step": "Do one concrete kindness for a child who has less: a gift, a meal, school supplies, or your time."
+  },
+  {
+   "title": "Quiet Like a Child",
+   "ref": "Psalm 131:1–2",
+   "verse": "O LORD, my heart is not lifted up, / my eyes are not raised too high; / I do not occupy myself with things / too great and too marvelous for me. / But I have calmed and quieted my soul, / like a child quieted at its mother’s breast; / like a child that is quieted is my soul.",
+   "refl": "This short psalm is a picture of peace. The psalmist has stopped reaching for things too great for him. He has calmed his soul like a child resting at its mother’s breast, no longer crying out, simply content to be held. Jesus asks this trust of us. Childlike faith is not childish: it knows its limits and knows whose arms hold it. We may still ask for everything we need, and then rest, the way a child rests.",
+   "more": "St. Thérèse of Lisieux wrote that she wanted a little way to heaven, short and straight, and that she found it in letting Jesus carry her in His arms like a small child. Her name in religion was Sister Thérèse of the Child Jesus. Her little way asks nothing grand: only to trust God as a small child does, and to love Him in little things.",
+   "prayer": "Lord Jesus, You became a little child, and You ask us to become like little children. Quiet our restless hearts. Free us from reaching for things too great for us, and from the worry that we must carry everything alone. Teach us to ask for what we need as a child asks, and then to rest in Your Father’s love. Through the prayers of St. Thérèse of the Child Jesus, give us her trusting heart.",
+   "step": "Sit in silence for five minutes, and pray slowly, “Jesus, I trust in You.”"
+  },
+  {
+   "title": "Glorifying and Praising God",
+   "ref": "Luke 2:20",
+   "verse": "And the shepherds returned, glorifying and praising God for all they had heard and seen, as it had been told them.",
+   "refl": "The shepherds went back to their fields: the same sheep, the same cold nights. Nothing around them had changed, but they had. They went back glorifying and praising God for all they had heard and seen. On this last day, we too go back to ordinary life. Whatever God has given, or not yet given, in these nine days, we thank Him for the Child who came to us, and we place our intentions in His hands, trusting His will.",
+   "more": "On the Feast of the Santo Niño, crowds in Cebu and wherever the feast is kept cry out “Pit Señor!”, short for Sangpit sa Señor, “call on the Lord.” It is a plea, but also a shout of thanks: many come to say thank you, some in tears. Like the shepherds, they come to see the Child and go home praising God. We end our novena the same way: “Viva Pit Señor!”",
+   "prayer": "Heavenly Father, we thank You for these nine days and for every grace, seen and unseen. Thank You for Your Son, who became a child for us and is the same yesterday, today and for ever. We place our intentions in Your hands and trust Your will. We thank Holy Mary, St. Joseph and St. Thérèse for praying with us. Like the shepherds, send us home glorifying and praising You.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}
