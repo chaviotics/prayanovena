@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make lent` from `novenas/lent/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (saint) | Michelangelo, *The Prophet Joel (Sistine Chapel ceiling)*, 1508–12, Sistine Chapel, Vatican Museums. Commons `Joel (Michelangelo).jpg`, 1280px thumbnail; day crop [0.12, 0.0, 0.88, 0.477] | Artist died 1564; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (scene) | El Greco, *Christ Carrying the Cross*, 1590–95, Museu Nacional d'Art de Catalunya, Barcelona. Commons `El Greco - Christ Carrying the Cross - Google Art Project.jpg`, 960px thumbnail; day crop [0.02, 0.079, 0.98, 0.541] | Artist died 1614; faithful photo of a 2D work (Commons: public domain, Google Art Project) |
+| day3.webp, day3_full.webp | Day 3 (practice) | Master of Alkmaar, *The Seven Works of Mercy: Feeding the Hungry*, 1504, Rijksmuseum. Commons `De zeven werken van barmhartigheid Rijksmuseum SK-A-2815-1.jpeg`, 960px thumbnail; day crop [0.0, 0.404, 1.0, 0.796] | Painted 1504; faithful photo of a 2D work (Commons: public domain, Rijksmuseum) |
+| day4.webp, day4_full.webp | Day 4 (scene) | Caravaggio, *The Calling of Saint Matthew*, 1599–1600, San Luigi dei Francesi, Rome. Commons `The Calling of Saint Matthew-Caravaggo (1599-1600).jpg`, 1280px thumbnail; day crop [0.01, 0.285, 0.99, 1.0] | Artist died 1610; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (scene) | Moretto da Brescia, *Christ in the Wilderness*, c. 1515, The Metropolitan Museum of Art, New York. Commons `Christ in the Wilderness MET DT200983.jpg`, 1280px thumbnail; day crop [0.0, 0.05, 1.0, 0.95] | Artist died 1554; faithful photo of a 2D work (Commons: public domain, Metropolitan Museum of Art) |
+| day6.webp, day6_full.webp | Day 6 (scene) | Master of Alkmaar, *The Seven Works of Mercy: Giving Drink to the Thirsty*, 1504, Rijksmuseum. Commons `De zeven werken van barmhartigheid Rijksmuseum SK-A-2815-2.jpeg`, 960px thumbnail; day crop [0.0, 0.299, 1.0, 0.701] | Painted 1504; faithful photo of a 2D work (Commons: public domain, Rijksmuseum) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Domenico Fetti, *The Parable of the Unforgiving Servant*, c. 1619–21 (Matthew 18:23–35). Commons `Domenico Fetti 001.jpg`, 960px thumbnail; day crop [0.32, 0.665, 0.91, 0.983] | Artist died 1623; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (scene) | Gustave Doré, *Jonah Calls Nineveh to Repentance*, 1866. Commons `Dore jonah.jpg`, 1280px thumbnail; day crop [0.02, 0.384, 0.98, 0.956] | Artist died 1883; engraving published 1866 (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (stretch) | Eugène Burnand, *The Disciples Peter and John Running to the Sepulchre*, 1898, Musée d’Orsay (John 20:3–4). Commons `BurnandJeanPierre.jpg`, original file; day crop [0.01, 0.004, 0.83, 0.996] | Artist died 1921; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Eugène Burnand, *The Disciples Peter and John Running to the Sepulchre*, 1898 (this novena's Day 9) | Artist died 1921; faithful photo of a 2D work (Commons: public domain) |

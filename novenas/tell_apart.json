@@ -151,6 +151,10 @@
    {
     "slug": "discipline",
     "ask": "Not a sin, but a habit like putting things off, poor sleep or too much screen time?"
+   },
+   {
+    "slug": "lent",
+    "ask": "Want to begin Lent, or start over with God in all of life?"
    }
   ]
  },
@@ -195,6 +199,15 @@
    {
     "slug": "life-decisions",
     "ask": "Discerning whether God is calling you to be a priest?"
+   }
+  ]
+ },
+ "lent": {
+  "for": "For anyone who wants to begin again with God this Lent, from Ash Wednesday on.",
+  "see": [
+   {
+    "slug": "habitual-sin",
+    "ask": "Fighting one sin or habit you can’t seem to break?"
    }
   ]
  },
