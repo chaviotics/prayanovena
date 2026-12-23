@@ -1,0 +1,182 @@
+{
+ "days": [
+  {
+   "file": "Joel (Michelangelo).jpg",
+   "width": 1280,
+   "crop": [
+    0.12,
+    0.0,
+    0.88,
+    0.477
+   ],
+   "kind": "saint",
+   "artist": "Michelangelo",
+   "title": "The Prophet Joel (Sistine Chapel ceiling)",
+   "year": "1508–12",
+   "place": "Sistine Chapel, Vatican Museums",
+   "alt": "The prophet Joel, an old man in a red cloak, sits reading a long scroll that he holds open in both hands.",
+   "look": "Look again at the prophet Joel, bent over his scroll. What is God asking you to read in your own heart as Lent begins?",
+   "license": "Artist died 1564; faithful photo of a 2D work (Commons: public domain)",
+   "full": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "El Greco - Christ Carrying the Cross - Google Art Project.jpg",
+   "width": 960,
+   "crop": [
+    0.02,
+    0.079,
+    0.98,
+    0.541
+   ],
+   "kind": "scene",
+   "artist": "El Greco",
+   "title": "Christ Carrying the Cross",
+   "year": "1590–95",
+   "place": "Museu Nacional d'Art de Catalunya, Barcelona",
+   "alt": "Jesus, crowned with thorns, holds the wooden cross against his shoulder and looks up.",
+   "look": "Look again at Jesus’ hands, resting gently on the cross. What small cross of today could you hold without pushing it away?",
+   "license": "Artist died 1614; faithful photo of a 2D work (Commons: public domain, Google Art Project)"
+  },
+  {
+   "file": "De zeven werken van barmhartigheid Rijksmuseum SK-A-2815-1.jpeg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.404,
+    1.0,
+    0.796
+   ],
+   "kind": "practice",
+   "artist": "Master of Alkmaar",
+   "title": "The Seven Works of Mercy: Feeding the Hungry",
+   "year": "1504",
+   "place": "Rijksmuseum",
+   "alt": "A man hands out bread to poor people who have gathered at his door.",
+   "look": "Look again at the bread passing from one hand to another. Who near you is hungry for something you could share?",
+   "license": "Painted 1504; faithful photo of a 2D work (Commons: public domain, Rijksmuseum)"
+  },
+  {
+   "file": "The Calling of Saint Matthew-Caravaggo (1599-1600).jpg",
+   "width": 1280,
+   "crop": [
+    0.01,
+    0.285,
+    0.99,
+    1.0
+   ],
+   "kind": "scene",
+   "artist": "Caravaggio",
+   "title": "The Calling of Saint Matthew",
+   "year": "1599–1600",
+   "place": "San Luigi dei Francesi, Rome",
+   "alt": "Jesus, on the right, stretches out his hand toward the tax collectors seated at a table as light falls across the room.",
+   "look": "Look again at Jesus’ outstretched hand and the light that follows it to the tax table. Where do you need Him to come in and call you?",
+   "license": "Artist died 1610; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Christ in the Wilderness MET DT200983.jpg",
+   "width": 1280,
+   "crop": [
+    0.0,
+    0.05,
+    1.0,
+    0.95
+   ],
+   "kind": "scene",
+   "artist": "Moretto da Brescia",
+   "title": "Christ in the Wilderness",
+   "year": "c. 1515",
+   "place": "The Metropolitan Museum of Art, New York",
+   "alt": "Jesus sits alone among rocks in the wilderness with wild animals around him and angels nearby.",
+   "look": "Look again at the animals and angels around Jesus. In your own dry place, who has God sent to care for you?",
+   "license": "Artist died 1554; faithful photo of a 2D work (Commons: public domain, Metropolitan Museum of Art)"
+  },
+  {
+   "file": "De zeven werken van barmhartigheid Rijksmuseum SK-A-2815-2.jpeg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.299,
+    1.0,
+    0.701
+   ],
+   "kind": "scene",
+   "artist": "Master of Alkmaar",
+   "title": "The Seven Works of Mercy: Giving Drink to the Thirsty",
+   "year": "1504",
+   "place": "Rijksmuseum",
+   "alt": "A man pours drink into the bowls of poor people on his doorstep, and Jesus stands unnoticed among them.",
+   "look": "Look again at the man with long hair standing among the thirsty: it is Jesus. Where might you be meeting Him without noticing?",
+   "license": "Painted 1504; faithful photo of a 2D work (Commons: public domain, Rijksmuseum)"
+  },
+  {
+   "file": "Domenico Fetti 001.jpg",
+   "width": 960,
+   "crop": [
+    0.32,
+    0.665,
+    0.91,
+    0.983
+   ],
+   "kind": "stretch",
+   "artist": "Domenico Fetti",
+   "title": "The Parable of the Unforgiving Servant",
+   "year": "c. 1619–21",
+   "place": "",
+   "alt": "At the foot of a stone stair, a man in red seizes another man by the throat as he falls to his knees.",
+   "look": "Look again at the hands at the man’s throat. In Jesus’ parable, a servant forgiven a huge debt would not forgive a small one. Whom could you begin to let go today?",
+   "license": "Artist died 1623; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Matthew 18:23–35"
+  },
+  {
+   "file": "Dore jonah.jpg",
+   "width": 1280,
+   "crop": [
+    0.02,
+    0.384,
+    0.98,
+    0.956
+   ],
+   "kind": "scene",
+   "artist": "Gustave Doré",
+   "title": "Jonah Calls Nineveh to Repentance",
+   "year": "1866",
+   "place": "",
+   "alt": "Jonah stands on a stone base with his arm raised while the people of Nineveh gather, bow and kneel around him.",
+   "look": "Look again at the people bowing low as Jonah speaks. What word from God have you heard and not yet answered?",
+   "license": "Artist died 1883; engraving published 1866 (Commons: public domain)"
+  },
+  {
+   "file": "BurnandJeanPierre.jpg",
+   "width": 0,
+   "crop": [
+    0.01,
+    0.004,
+    0.83,
+    0.996
+   ],
+   "kind": "stretch",
+   "artist": "Eugène Burnand",
+   "title": "The Disciples Peter and John Running to the Sepulchre",
+   "year": "1898",
+   "place": "Musée d’Orsay",
+   "alt": "At dawn, John with clasped hands and the older Peter with a hand on his chest hurry forward together.",
+   "look": "Look again at Peter and John leaning into the dawn. On Easter morning they ran to the empty tomb. What would you leave behind to run to the risen Christ?",
+   "license": "Artist died 1921; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "John 20:3–4"
+  }
+ ],
+ "card": {
+  "day": 9,
+  "focus": [
+   0.5,
+   0.4
+  ],
+  "zoom": 1
+ }
+}
