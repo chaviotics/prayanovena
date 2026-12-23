@@ -41,7 +41,7 @@ def chapter_file(root, tree, book, ch):
 
 def source_text(root, tree, ref):
     book, cv = ref.rsplit(" ", 1)
-    ch, vv = cv.split(":")
+    ch, vv = cv.split(":") if ":" in cv else ("1", cv)   # one-chapter books: "Jude 20–21"
     a, b = (vv.split("–") + [vv])[:2]          # en dash ranges, e.g. "Job 23:8–10"
     lines = open(chapter_file(root, tree, book, ch), encoding="utf-8").read().splitlines()
     out = []
