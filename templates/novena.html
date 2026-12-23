@@ -1080,7 +1080,8 @@ var NV = {
     open.forEach(function(k, i){ plan[k] = addDays(base, i); });
     var finish = open.length ? plan[open[open.length - 1]] : last;
     /* a dated novena (Christmas: "endsOn": "12-24") keeps its fixed last day; others have no deadline */
-    var target = SEASON ? seasonDates(SEASON, state.start || today).end : null;
+    var recent = state.start && daysBetween(state.start, today) <= 30;   /* an old start (last year's) doesn't hold this season's last day */
+    var target = SEASON ? seasonDates(SEASON, recent ? state.start : today).end : null;
     return {today:today, count:count, open:open, next:open[0] || null, plan:plan, finish:finish, future:future,
             last:last, lastDay:lastDay, first:(undated || !first) && state.start && (!first || state.start < first) ? state.start : first, todayCount:todayCount,
             behind:target && open.length ? daysBetween(target, finish) : 0, target:target,

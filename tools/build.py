@@ -971,6 +971,7 @@ def library(novenas, search=None):
         s = SEASONS.get(n["slug"])
         assert bool(n.get("endsOn")) == bool(s and s.get("end")), (n["slug"], "a dated novena needs endsOn in novena.json and an 'end' in novenas/seasons.json")
         if s:
+            assert os.path.exists(os.path.join(ROOT, "novenas", n["slug"], "art", s.get("pic", "card") + ".webp")), (n["slug"], "novenas/seasons.json: no such picture")
             seasons[n["slug"]] = dict({k: v for k, v in s.items() if k not in ("pic", "after")}, img="%s/art/%s.webp" % (n["slug"], s.get("pic", "card")))
     t = t.replace("{{SEASONS}}", json.dumps(seasons, ensure_ascii=False)).replace("{{SEASON_JS}}", SEASON_JS)
     names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
