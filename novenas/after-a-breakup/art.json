@@ -1,0 +1,176 @@
+{
+ "days": [
+  {
+   "file": "Giotto di Bondone - No. 37 Scenes from the Life of Christ - 21. Resurrection (Noli me tangere) - WGA09224.jpg",
+   "width": 1280,
+   "crop": [
+    0.03,
+    0.33,
+    0.7,
+    0.8728
+   ],
+   "kind": "scene",
+   "artist": "Giotto di Bondone",
+   "title": "Noli Me Tangere (Scenes from the Life of Christ)",
+   "year": "1304–06",
+   "place": "Scrovegni Chapel, Padua",
+   "alt": "Two angels in white sit on the empty tomb while Mary Magdalene, in a red cloak, kneels beside it; the guards are asleep.",
+   "look": "Look again at the angels seated on the empty tomb, and Mary Magdalene kneeling close by. If they asked why you are weeping, what would you tell them?",
+   "license": "Artist died 1337; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Christ The Consolator.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.16,
+    0.88,
+    0.6562
+   ],
+   "kind": "scene",
+   "artist": "Carl Bloch",
+   "title": "Christ the Consoler",
+   "year": "",
+   "place": "",
+   "alt": "Jesus stands with arms open wide while people in sorrow press close around him.",
+   "look": "Look again at Jesus’ open arms and the sorrowful faces drawing near. Which hurt will you bring close to Him today?",
+   "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "V&A - Raphael, Christ's Charge to Peter (1515).jpg",
+   "width": 0,
+   "crop": [
+    0.0,
+    0.1,
+    0.68,
+    0.9
+   ],
+   "kind": "stretch",
+   "artist": "Raphael",
+   "title": "Christ’s Charge to Peter",
+   "year": "1515",
+   "place": "Royal Collection, on loan to the Victoria and Albert Museum, London",
+   "alt": "Saint Peter kneels before the risen Jesus, who points to a flock of sheep while the other apostles watch.",
+   "look": "Look again at Peter on his knees. After denying Jesus three times, he told Him, “Lord, you know everything.” What weighs on your heart that you can entrust to Him?",
+   "license": "Artist died more than 100 years ago; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "John 21"
+  },
+  {
+   "file": "Friedrich, Caspar David - Morgen im Riesengebirge.jpg",
+   "width": 1280,
+   "crop": [
+    0.14,
+    0.02,
+    0.984,
+    0.98
+   ],
+   "kind": "names",
+   "artist": "Caspar David Friedrich",
+   "title": "Morning in the Riesengebirge",
+   "year": "1810–11",
+   "place": "",
+   "alt": "A small cross stands on a rocky peak above ranges of mountains under a pale morning sky.",
+   "look": "Look again at the mountains and the small cross standing above them. Where do you need to hear that God’s love has not left you?",
+   "license": "Artist died 1840; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Fra Angelico - Noli Me Tangere (Cell 1) - WGA00535.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.3,
+    1,
+    0.892
+   ],
+   "kind": "scene",
+   "artist": "Fra Angelico",
+   "title": "Noli Me Tangere",
+   "year": "c. 1440–1442",
+   "place": "Museo di San Marco, Florence",
+   "alt": "Mary Magdalene kneels in the garden and reaches toward the risen Jesus, who holds out one hand toward her.",
+   "look": "Look again at Mary’s outstretched hands. What are you still reaching for that you could place in the Father’s hands?",
+   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Brooklyn Museum - The Lord's Prayer (Le Pater Noster) - James Tissot.jpg",
+   "width": 0,
+   "crop": [
+    0.025,
+    0.045,
+    0.965,
+    0.5859
+   ],
+   "kind": "stretch",
+   "artist": "James Tissot",
+   "title": "The Lord’s Prayer (Le Pater Noster)",
+   "year": "1886–94",
+   "place": "Brooklyn Museum",
+   "alt": "Jesus stands with open arms on a hillside, teaching the people seated around him to pray.",
+   "look": "Look again at Jesus’ open hands as He teaches the Our Father, where we ask to be forgiven as we forgive. Whom will you name to the Father today?",
+   "license": "Faithful photo of a 2D work by an artist who died over 100 years ago (Commons: public domain)",
+   "passage": "Matthew 6:9–15"
+  },
+  {
+   "file": "Bernardo Strozzi - The Healing of Tobit - 1993.5 - Cleveland Museum of Art.jpg",
+   "width": 1280,
+   "crop": [
+    0.12,
+    0.02,
+    0.81,
+    0.82097
+   ],
+   "kind": "saint",
+   "artist": "Bernardo Strozzi",
+   "title": "The Healing of Tobit",
+   "year": "c. 1620",
+   "place": "Cleveland Museum of Art",
+   "alt": "The angel Raphael stands by as young Tobias touches the eyes of his blind father, Tobit.",
+   "look": "Look again at Tobias’ hand on his father’s eyes, and Raphael watching close behind. God’s help came through them both. Through whom might He be offering you healing?",
+   "license": "Strozzi died 1644; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Saint Paul Writing, 1520s, Pier Francesco Sacchi.jpg",
+   "width": 1920,
+   "crop": [
+    0,
+    0.1,
+    1,
+    0.68
+   ],
+   "kind": "saint",
+   "artist": "Pier Francesco Sacchi",
+   "title": "Saint Paul Writing",
+   "year": "1520s",
+   "place": "National Gallery, London",
+   "alt": "Saint Paul pauses over his writing and gazes toward a crucifix, with a road and mountains behind him.",
+   "look": "Look again at Paul’s eyes, lifted from the page to the crucified Jesus. What would it mean to take your next step looking toward Him?",
+   "license": "Faithful photo of a 2D work by an artist who died over 100 years ago (Commons: public domain)"
+  },
+  {
+   "file": "Gerard van Honthorst - King David Playing the Harp - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0,
+    0.05,
+    1,
+    0.65
+   ],
+   "kind": "saint",
+   "artist": "Gerard van Honthorst",
+   "title": "King David Playing the Harp",
+   "year": "1622",
+   "place": "Centraal Museum, Utrecht",
+   "alt": "King David, holding his harp, lifts his eyes upward.",
+   "look": "Look again at David’s lifted eyes above his harp. What do you hope for that you can now wait for quietly with God?",
+   "license": "Artist died 1656; faithful photo of a 2D work (Commons: public domain, Google Art Project)"
+  }
+ ],
+ "card": {
+  "day": 5,
+  "focus": [
+   0.5,
+   0.3
+  ],
+  "zoom": 1
+ }
+}
