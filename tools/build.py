@@ -591,9 +591,10 @@ def page(n, mode):
         cover = ""
     faces_row = '    <div class="faces" aria-hidden="true">%s</div>\n' % faces  # hidden while the cover shows
     litany = "\n".join(
-        '          <p>%s%s, <span class="resp">pray for us.</span></p>' % (
+        '          <p>%s%s, <span class="resp">%s</span></p>' % (
             ('<img class="av" src="%s" alt="">' % src(l["img"] + "_face")) if l.get("img") else
-            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]))
+            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]),
+            esc(l.get("resp", "pray for us.")))  # "resp": only for a line addressed to the Lord ("have mercy on us.")
         for l in n["litany"])
     def also(s):
         # a saint who prays in other novenas too: one quiet link to the library showing just theirs (in the guide, never in the day's prayer)
