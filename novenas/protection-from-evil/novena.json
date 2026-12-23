@@ -10,9 +10,9 @@
  "barTitle": "Protection from Evil",
  "barShort": "Protection",
  "kicker": "9 days of trust in Christ’s victory",
- "card": "For anyone afraid of evil, troubled by temptation or wanting God’s protection for their home and loved ones: 9 days of trust in Christ.",
- "ogDescription": "9 days of prayer for protection from evil, through Mary, Queen of Angels, St. Michael and St. John Vianney.",
- "description": "A 9-day Catholic novena for protection from evil, temptation and fear, through Mary, Queen of Angels, St. Michael the Archangel and St. John Vianney.",
+ "card": "For anyone afraid of evil, temptation or harm from others: 9 days asking God to guard us and those we love.",
+ "ogDescription": "9 days of prayer for protection from evil, through Mary, Queen of Angels, St. Michael, St. John Vianney and St. Benedict.",
+ "description": "A 9-day Catholic novena for protection from evil, temptation and harm, through Mary, Queen of Angels, St. Michael, St. John Vianney and St. Benedict.",
  "keywords": [
   "protection from evil",
   "deliver us from evil",
@@ -88,6 +88,16 @@
    "bio": "The Curé of Ars, a French parish priest. Those who knew him said that for years noises he blamed on the devil troubled his nights; he was not frightened off, and kept hearing confessions.",
    "alt": "Photograph of a statue: St. John Vianney kneeling in prayer, hands folded",
    "openingRole": "who met fear with calm trust and the mercy of Confession"
+  },
+  {
+   "id": "benedict",
+   "name": "St. Benedict of Nursia",
+   "dates": "c. 480–547",
+   "feast": "Feast · Jul 11",
+   "patron": "Patron of Europe & of monks",
+   "bio": "Father of Western monks and author of the Rule. An early life tells how monks who resented him poisoned his wine; he blessed the cup, it broke, and he forgave them and left in peace.",
+   "alt": "Painting: St. Benedict in a black habit reading a book, an abbot’s staff beside him, by Hans Memling",
+   "openingRole": "who met malice with a blessing"
   }
  ],
  "litany": [
@@ -102,9 +112,13 @@
   {
    "img": "vianney",
    "text": "St. John Vianney"
+  },
+  {
+   "img": "benedict",
+   "text": "St. Benedict"
   }
  ],
- "openingPrayer": "Heavenly Father, You are stronger than every evil, and we belong to You. We come with the fears we carry: fear of the evil one, of temptation, of harm to ourselves and to those we love. Teach us to answer fear with trust in Your Son, who has already won the victory. Deliver us from evil, as Jesus taught us to pray. Today we ask Mary, Queen of Angels; St. Michael the Archangel, whose name asks, “Who is like God?”; and St. John Vianney, who met fear with calm trust and the mercy of Confession, to join their prayers with ours, through Christ our Lord.",
+ "openingPrayer": "Heavenly Father, You are stronger than every evil, and we belong to You. We come with the fears we carry: fear of the evil one, of temptation, and of harm from others. Teach us to answer fear with trust in Your Son, who has already won the victory. Deliver us from evil, as Jesus taught us to pray. Today we ask Mary, Queen of Angels; St. Michael the Archangel, whose name asks, “Who is like God?”; St. John Vianney, who met fear with the mercy of Confession; and St. Benedict, who met malice with a blessing, to join their prayers with ours, through Christ our Lord.",
  "closingPrayer": "Lord Jesus, by Your Cross You have overcome the evil one. Guard us and those we love, keep us close to You in every temptation, and give us Your peace in place of fear.",
  "memorare": {
   "to": "Mary"
@@ -135,7 +149,7 @@
   "hand-heart",
   "sun-horizon"
  ],
- "credits": "Images: Pietro Perugino, <em>The Archangel Michael</em>, c. 1496–1500, National Gallery, London · Statue of St. John Vianney, photograph, c. 1870–1890, Rijksmuseum, Amsterdam · Diego Velázquez, <em>The Coronation of the Virgin</em> (detail), c. 1635–36, Museo del Prado. Public domain, via Wikimedia Commons.",
+ "credits": "Images: Pietro Perugino, <em>The Archangel Michael</em>, c. 1496–1500, National Gallery, London · Statue of St. John Vianney, photograph, c. 1870–1890, Rijksmuseum, Amsterdam · Hans Memling, <em>Saint Benedict</em> (Portinari Triptych, left wing), 1487, Uffizi Gallery, Florence · Diego Velázquez, <em>The Coronation of the Virgin</em> (detail), c. 1635–36, Museo del Prado. Public domain, via Wikimedia Commons.",
  "days": [
   {
    "title": "When We Are Afraid",
@@ -205,8 +219,8 @@
    "ref": "Luke 6:27–28",
    "verse": "But I say to you that hear, Love your enemies, do good to those who hate you, bless those who curse you, pray for those who abuse you.",
    "refl": "Some of us fear curses: that someone has sent us harm through “kulam” or “barang,” or simply wishes us ill. Jesus answers that fear in a surprising way. He does not give us a counter-curse or a charm. He tells us to bless those who curse us and pray for those who abuse us. Blessing frees our hearts from the fear and anger a curse tries to plant. Our real enemy is not the neighbor we suspect, for “we are not contending against flesh and blood” (Ephesians 6:12).",
-   "more": "The Church warns us against fortune-tellers, amulets and every kind of magic, even when they promise protection or healing (CCC 2116–2117). So we do not look for a “pangontra” (counter-charm) or pay anyone to lift a curse. We have something greater: the Father’s care, the sacraments, and the freedom to forgive. Praying for the person we fear or resent is not weakness. On the Cross, Jesus prayed for those who crucified Him.",
-   "prayer": "Lord Jesus, on the Cross You prayed for those who crucified You. Free us from fear of curses and from the anger that wants to strike back. Keep us from charms, fortune-tellers and every false protection, and teach us to trust You alone. Give us the grace to bless those who curse us and to pray for anyone who wishes us harm. Fill our hearts with Your love, which no evil can overcome.",
+   "more": "St. Gregory the Great’s early life of St. Benedict tells how monks who had asked him to lead them came to resent his strict ways and put poison in his wine. When Benedict made the sign of the cross over the cup, it broke apart. He did not curse them. He asked God to have mercy on them and went back to his solitude, meeting malice with a blessing.",
+   "prayer": "Lord Jesus, on the Cross You prayed for those who crucified You. Free us from fear of curses and from the anger that wants to strike back. Keep us from charms, fortune-tellers and every false protection, and teach us to trust You alone. Give us the grace to bless those who curse us and to pray for anyone who wishes us harm. Fill our hearts with Your love, which no evil can overcome. St. Benedict, pray for us.",
    "step": "Pray one Hail Mary today for someone you fear or who wishes you harm, and ask God to bless them."
   },
   {
@@ -215,7 +229,7 @@
    "verse": "Nevertheless do not rejoice in this, that the spirits are subject to you; but rejoice that your names are written in heaven.”",
    "refl": "The seventy came back from their mission full of joy, because even the demons had been subject to them in Jesus’ name. Jesus turned their joy toward something greater: not power over spirits, but that their names were written in heaven. That is our joy too. We end these nine days not by measuring how safe we feel, but by thanking God that we belong to Him. With Mary, Queen of Angels, St. Michael and St. John Vianney, we place ourselves and those we love in His hands.",
    "more": "Looking back, we may notice small graces: a fear that eased, a temptation resisted, a Confession, a night of peaceful sleep, a person we managed to bless. Evil has not vanished from the world, and we will keep praying, “deliver us from evil.” But we pray it now as children who know the Father’s voice. Our names are written in heaven, and nothing is stronger than His love.",
-   "prayer": "Lord, on this ninth day we thank You for staying with us through every hour of this novena, for every grace, seen and unseen, and for the joy of belonging to You. Thank you, Mary, Queen of Angels, St. Michael and St. John Vianney, for carrying our prayers to Jesus. We place ourselves and those we love in Your hands. Guard us from every evil, and let Your will be done.",
+   "prayer": "Lord, on this ninth day we thank You for staying with us through every hour of this novena, for every grace, seen and unseen, and for the joy of belonging to You. Thank you, Mary, Queen of Angels, St. Michael, St. John Vianney and St. Benedict, for carrying our prayers to Jesus. We place ourselves and those we love in Your hands. Guard us from every evil, and let Your will be done.",
    "step": "Write down three graces you noticed during these nine days, and thank God for them together."
   }
  ]
