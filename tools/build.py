@@ -882,12 +882,13 @@ def library(novenas, search=None):
     labels = {v["key"]: v["label"] for v in saint_list(pub)}
     for n in pub:
         icons.append(n.get("icon", "cross"))
-        faces = "".join('<img src="%s" alt="" width="36" height="36">' % site_img(n["slug"], s["id"] + "_face") for s in n["saints"])
+        # the first card is on the first screen: its painting loads at once, and the other cards' pictures wait their turn
+        faces = "".join('<img src="%s" alt="" width="36" height="36"%s>' % (site_img(n["slug"], s["id"] + "_face"), ' loading="lazy"' if cards else "") for s in n["saints"])
         a = art_data(n["slug"])
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
             top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" %s>'
-                   '<span class="faces">%s</span></span>' % (n["slug"], 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))   # the first card is on the first screen
+                   '<span class="faces">%s</span></span>' % (n["slug"], 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))
         else:
             top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
                    '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
