@@ -23,6 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 {{FONTS}}
 <style>
 :root{
@@ -394,6 +395,19 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 @media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
 @media (max-width:600px){#sizeBtn>span{display:none}.sizer{right:16px}}
 @media (hover:hover){.card a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
+/* from a library card to its novena and back, the card's painting grows into the cover and the rest fades. The script in
+   templates/library.html names the picture; browsers without page transitions just open the page.
+   Each page opts in with its own first <style>, which must be there before any stylesheet file arrives */
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;overflow:clip}
+/* a tap answers: the bookmark swells once when saved; buttons and cards sink a little under the finger */
+@media (prefers-reduced-motion:no-preference){
+  .pop svg{animation:pop .3s ease-out}
+  @keyframes pop{45%{transform:scale(1.28)}}
+  .card a,.cc a{transition:border-color .15s,background-color .15s,transform .12s ease-out}
+  .card a:active,.cc a:active{transform:scale(.985)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* ---- wider screens: the same page, given room ---- */
@@ -900,6 +914,15 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     }
     if (savedBtn){ savedBtn.hidden = n === 0 && cat !== "saved"; savedBtn.classList.toggle("on", cat === "saved"); }
   }
+  /* the tapped card's painting becomes the novena's cover (view-transition-name; one element at a time may carry it).
+     It keeps the name, so going back shrinks the cover into the card again */
+  var grown = null;
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    if (grown) grown.style.viewTransitionName = "";
+    grown = a.querySelector(".pic>img"); if (grown) grown.style.viewTransitionName = "cover";
+  });
+  document.addEventListener("touchstart", function(){}, {passive: true});   /* iPhones show :active only on a page that listens for touches */
   var savedBtn = document.getElementById("savedBtn");
   if (savedBtn) savedBtn.addEventListener("click", function(){
     if (q && q.value) q.value = "";
@@ -914,7 +937,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       var slug = c.getAttribute("data-slug"), list = savedList().filter(function(x){ return x !== slug; }), on = b.getAttribute("aria-pressed") !== "true";
       if (on) list.unshift(slug);
       set(SAVEDKEY, JSON.stringify(list));
-      paintSaved();
+      paintSaved(); b.classList.toggle("pop", on);
       if (status) status.textContent = (on ? "Saved: " : "Removed from saved: ") + c.querySelector("h3").textContent;
     });
   });

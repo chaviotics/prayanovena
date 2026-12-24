@@ -243,7 +243,7 @@
     $("resetAll").hidden = !count;
     if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "God bless you. Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     $("nowBtn").hidden = !catchUp; $("nowBtn").textContent = catchUp ? "Pray Day " + f.next + " now" : "";
     $("after").hidden = count < 9;
@@ -281,7 +281,7 @@
       var list = savedList().filter(function(x){ return x !== SLUG; }), on = saveBtn.getAttribute("aria-pressed") !== "true";
       if (on) list.unshift(SLUG);
       try{ localStorage.setItem(SAVEDKEY, JSON.stringify(list)); }catch(e){ toast("This browser cannot save here, so it can\u2019t keep this novena.", 4000); return; }
-      paintSave();
+      paintSave(); saveBtn.classList.toggle("pop", on);
       toast(on ? "Saved. It now comes first in All novenas." : "Removed from your saved novenas.", 3200);
     });
     window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSave(); });
@@ -289,6 +289,7 @@
     paintSave();
   }
 
+  document.addEventListener("touchstart", function(){}, {passive: true});   /* iPhones show :active only on a page that listens for touches */
   $("beginBtn").addEventListener("click", function(){ goPrayer(true); });
   if ($("homeLink").getAttribute("href") === "#top") $("homeLink").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
   if ($("instLater")) $("instLater").addEventListener("click", function(){
@@ -302,12 +303,15 @@
   $("markBtn").addEventListener("click", function(){
     if (isDone(sel)){
       if (!unarm){ $("markLabel").textContent = "Tap again to unmark Day " + sel; toast("Tap again to unmark Day " + sel + ".", 3000); unarm = setTimeout(function(){ unarm = null; render(); }, 3000); return; }
-      state.done.splice(state.done.indexOf(sel), 1); delete state.on[sel]; save(state); render(); return;
+      state.done.splice(state.done.indexOf(sel), 1); delete state.on[sel]; save(state); render();
+      chips.forEach(function(c){ c.classList.remove("fresh"); }); return;
     }
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     tally(); save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */
+    else $("toast").textContent = "Day " + sel + " prayed.";   /* said to screen readers only: the button, candle and note already show it */
+    chips.forEach(function(c){ c.classList.toggle("fresh", +c.getAttribute("data-day") === sel); });
   });
   /* one anonymous count when a round begins (its first day marked) and when all 9 are marked: a hidden frame opens
      /tally/started|finished/<slug>/ and Cloudflare counts that address like a page (tally_page in tools/build.py). Only
