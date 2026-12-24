@@ -1,6 +1,9 @@
 /* Pray a Novena service worker: keeps the whole library on this device so it opens without signal.
-   Pages: network first (corrections arrive right away), the saved copy when offline or after {{TIMEOUT}} ms. Offline, an
-   address with no saved copy gets the saved 404 page (it uses root paths, so it opens whole at any depth).
+   Pages: the saved copy at once, so a page opens in a moment even on a weak signal (Chav, 2026-12-24). Every page opened
+   also makes the browser look for a new sw.js; a new build saves the whole library again, and the next page opened is
+   the corrected one. A page reloaded by hand asks the network first, and shows the saved copy when offline or after
+   {{TIMEOUT}} ms. An address with no saved copy waits for the network; offline it gets the saved 404 page (it uses root
+   paths, so it opens whole at any depth).
    Everything else (images, fonts, icons): saved once and reused. Each page is saved once, under <dir>/index.html. Built by tools/build.py; do not edit site/sw.js. */
 var VERSION = "{{VERSION}}";
 var CACHE = "novenas-" + VERSION;
@@ -59,22 +62,28 @@ self.addEventListener("activate", function(e){
   }).then(function(){ return self.clients.claim(); }));
 });
 
+/* the page from the network; the saved copy when that fails or takes longer than TIMEOUT */
+function fresh(req, c, key){
+  var net = fetch(req).then(clean).then(function(r){ if (r && r.ok) c.put(key, r.clone()); return r; });
+  var saved = c.match(key);   /* no saved copy: wait for the network (a slow answer beats a wrong page) */
+  return new Promise(function(resolve){
+    var done = false;
+    function give(r){ if (!done && r){ done = true; resolve(r); } }
+    var t = setTimeout(function(){ saved.then(give); }, TIMEOUT);
+    net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ return m || c.match(url("404.html")); }).then(function(m){ give(m || Response.error()); }); });
+  });
+}
+
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   if (/^\/tally\//.test(new URL(req.url).pathname)) return;   /* the anonymous begun/finished count: network only, never saved */
   if (isPage(req)){
     e.waitUntil(topUp());
+    var reloaded = req.cache === "no-cache" || req.cache === "reload";
     e.respondWith(caches.open(CACHE).then(function(c){
       var key = pageKey(new URL(req.url));
-      var net = fetch(req).then(clean).then(function(r){ if (r && r.ok) c.put(key, r.clone()); return r; });
-      var saved = c.match(key);   /* no saved copy: wait for the network (a slow answer beats a wrong page) */
-      return new Promise(function(resolve){
-        var done = false;
-        function give(r){ if (!done && r){ done = true; resolve(r); } }
-        var t = setTimeout(function(){ saved.then(give); }, TIMEOUT);
-        net.then(function(r){ clearTimeout(t); give(r); }, function(){ clearTimeout(t); saved.then(function(m){ return m || c.match(url("404.html")); }).then(function(m){ give(m || Response.error()); }); });
-      });
+      return c.match(key).then(function(m){ return m && !reloaded ? m : fresh(req, c, key); });
     }));
     return;
   }
