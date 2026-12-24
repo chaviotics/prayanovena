@@ -69,11 +69,12 @@
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function daysBetween(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
   /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
-     or comes next as of iso: {start, end, last}, YYYY-MM-DD. "last" is the last day the season counts as on */
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     when the home page's In season card first shows; "last" is the last day the season counts as on */
   function seasonDates(S, iso){
     function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
-    function day(rule, y){
-      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0);
+    function day(rule, y, more){
+      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0) + (more || 0);
       if (r[3]) return out(y, +r[1], +r[3], k);
       if (r[2]) return out(y, +r[1], 1 + (7 - new Date(Date.UTC(y, r[1] - 1, 1)).getUTCDay()) % 7 + 7 * (r[2] - 1), k);
       /* Easter Sunday, Gregorian calendar (Meeus/Jones/Butcher) */
@@ -83,9 +84,14 @@
     }
     for (var y = +iso.slice(0, 4), last; ; y++){
       last = day(S.end || S.last, y);
-      if (last >= iso) return {start: day(S.start, y), end: S.end ? last : null, last: last};
+      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
     }
   }
+  /* opened during its season: the home page's In season card has done its job until next year (paintSeason in library.html) */
+  if (SEASON) try{
+    var sd = seasonDates(SEASON, todayISO()), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
+    if (todayISO() >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
+  }catch(e){}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }
   function facts(){

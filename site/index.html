@@ -198,7 +198,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* In season (Chav, Dec 2026): one card for the novena whose time of year is on or near (novenas/seasons.json), under
    Continue praying. Built by the script from its library card; gone once that novena is started, or its season ends */
 .sea[hidden]{display:none}
-.sea{margin-top:22px}
+.sea{position:relative;margin-top:22px}
 .cont:not([hidden]) + .sea{margin-top:28px}
 .sea a{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--card-shadow);transition:border-color .15s,background-color .15s}
 .sea a:hover{border-color:var(--gold)}
@@ -213,13 +213,20 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .sea .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:12px 18px 16px;padding:0 18px;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:600;font-size:calc(16.5px * var(--scale));white-space:nowrap}
 .sea .go .i{font-size:17px}
 .sea .go.quiet{background:none;color:var(--wine);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+/* the X sits on the picture (phones) or the card's top right corner: a 44px target around a 32px circle */
+.sea .x{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.sea .x::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.sea .x .i{position:relative}
+.sea .x:focus-visible{border-radius:50%;outline-offset:-3px}
+.sea .x:active::before{background:var(--wash)}
+@media (hover:hover){.sea .x:hover::before{background:var(--wash)}}
 @media (hover:hover){.sea a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
 /* wider: the painting on the left, the words beside it */
 @media (min-width:760px){
   .sea,.cont:not([hidden]) + .sea{margin-top:32px}
   .sea a{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto;min-height:190px}
   .sea .strip{grid-row:1/3;aspect-ratio:auto}
-  .sea .tx{align-self:end;padding:20px 24px 0}
+  .sea .tx{align-self:end;padding:20px 56px 0 24px}
   .sea h3{font-size:calc(27px * var(--scale))}
   .sea .go{justify-self:start;margin:14px 24px 20px}
 }
@@ -1213,15 +1220,18 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     contSec.hidden = cont.length === 0;
     if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
-  /* In season: one card, from 10 days before a novena's season until its last day. It steps aside once that novena is in
-     Continue praying or was prayed this season */
-  var SEASONS = {"christmas": {"start": "12-16", "end": "12-24", "goal": "Christmas Eve", "img": "christmas/art/card.webp"}, "lent": {"start": "easter-46", "last": "easter-11", "season": "Lent", "img": "lent/art/card.webp"}}, sea = document.getElementById("sea");
+  /* In season: one card, from 10 days before a novena's season until its last day. It leaves for the rest of that season
+     once the novena is started, its page is opened (novena.html notes that) or the X is tapped. SEASKEY keeps, per novena,
+     the start date of the season it left for, so it is back next year */
+  var SEASONS = {"christmas": {"start": "12-16", "end": "12-24", "goal": "Christmas Eve", "img": "christmas/art/card.webp"}, "lent": {"start": "easter-46", "last": "easter-11", "season": "Lent", "img": "lent/art/card.webp"}}, sea = document.getElementById("sea"), SEASKEY = "novenas-season";
+  function seasonSeen(){ try{ return JSON.parse(get(SEASKEY) || "{}") || {}; }catch(e){ return {}; } }
   /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
-     or comes next as of iso: {start, end, last}, YYYY-MM-DD. "last" is the last day the season counts as on */
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     when the home page's In season card first shows; "last" is the last day the season counts as on */
   function seasonDates(S, iso){
     function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
-    function day(rule, y){
-      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0);
+    function day(rule, y, more){
+      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0) + (more || 0);
       if (r[3]) return out(y, +r[1], +r[3], k);
       if (r[2]) return out(y, +r[1], 1 + (7 - new Date(Date.UTC(y, r[1] - 1, 1)).getUTCDay()) % 7 + 7 * (r[2] - 1), k);
       /* Easter Sunday, Gregorian calendar (Meeus/Jones/Butcher) */
@@ -1231,20 +1241,17 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     }
     for (var y = +iso.slice(0, 4), last; ; y++){
       last = day(S.end || S.last, y);
-      if (last >= iso) return {start: day(S.start, y), end: S.end ? last : null, last: last};
+      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
     }
   }
   function paintSeason(cont){
-    var t = today(), pick = null;
+    var t = today(), seen = seasonSeen(), pick = null;
     order.forEach(function(c){
-      var S = SEASONS[c.getAttribute("data-slug")]; if (!S) return;
-      var d = seasonDates(S, t), from = addDays(d.start, -10), s = null;
-      if (t < from || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
+      var slug = c.getAttribute("data-slug"), S = SEASONS[slug]; if (!S) return;
+      var d = seasonDates(S, t), s = null;
+      if (t < d.from || seen[slug] === d.start || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
       try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
-      var done = s && Array.isArray(s.done) ? s.done.length : 0, ends = s && Array.isArray(s.prayed) ? s.prayed.slice() : [];
-      if (done >= 9 && s.on) for (var k in s.on) ends.push(s.on[k]);
-      if (ends.some(function(x){ return typeof x === "string" && x >= from; })) return;
-      pick = {c: c, S: S, d: d, begun: done > 0};
+      pick = {c: c, slug: slug, S: S, d: d, begun: s && Array.isArray(s.done) && s.done.length > 0};
     });
     if (!pick){ sea.hidden = true; sea.innerHTML = ""; return; }
     var S = pick.S, d = pick.d, to = gapDays(t, d.start), left = gapDays(t, d.last) + 1, line,
@@ -1256,7 +1263,12 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     var had = sea.contains(document.activeElement);
     sea.innerHTML = '<a href="' + esc(pick.c.querySelector("a").getAttribute("href")) + '"><span class="strip" aria-hidden="true"><img src="' + esc(S.img) + '" alt=""' + (S.crop ? ' style="object-position:' + esc(S.crop) + '"' : "") + '></span>'
       + '<div class="tx"><h2 id="seaHead">In season</h2><h3>' + esc(pick.c.querySelector("h3").textContent) + '</h3><p class="when">' + esc(line) + '</p></div>'
-      + '<span class="go' + (btn === "Open" ? " quiet" : "") + '">' + btn + (btn === "Open" ? "" : icon("i-arrow-right")) + '</span></a>';
+      + '<span class="go' + (btn === "Open" ? " quiet" : "") + '">' + btn + (btn === "Open" ? "" : icon("i-arrow-right")) + '</span></a>'
+      + '<button type="button" class="x" aria-label="Hide this card">' + icon("i-x") + '</button>';
+    sea.querySelector(".x").addEventListener("click", function(){
+      var seen = seasonSeen(); seen[pick.slug] = d.start; set(SEASKEY, JSON.stringify(seen));
+      paintCards(); document.getElementById("listHead").focus({preventScroll: true});
+    });
     sea.hidden = false;
     if (had) sea.firstChild.focus({preventScroll: true});
   }
@@ -1311,7 +1323,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   }
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
-  window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); });
+  window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); if (e.key === SEASKEY) paintCards(); });
 })();
 </script>
 <script>
