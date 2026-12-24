@@ -303,8 +303,7 @@
   $("markBtn").addEventListener("click", function(){
     if (isDone(sel)){
       if (!unarm){ $("markLabel").textContent = "Tap again to unmark Day " + sel; toast("Tap again to unmark Day " + sel + ".", 3000); unarm = setTimeout(function(){ unarm = null; render(); }, 3000); return; }
-      state.done.splice(state.done.indexOf(sel), 1); delete state.on[sel]; save(state); render();
-      chips.forEach(function(c){ c.classList.remove("fresh"); }); return;
+      state.done.splice(state.done.indexOf(sel), 1); delete state.on[sel]; save(state); render(); return;
     }
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     tally(); save(state); render();

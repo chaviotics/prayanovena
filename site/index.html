@@ -477,6 +477,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 /* from a library card to its novena and back, the card's painting grows into the cover and the rest fades. The script in
    templates/library.html names the picture; browsers without page transitions just open the page.
    Each page opts in with its own first <style>, which must be there before any stylesheet file arrives */
+/* the bar (and the faces on the cover) are lifted too, so the moving painting passes under them */
+.bar{view-transition-name:bar}
 ::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 ::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;overflow:clip}

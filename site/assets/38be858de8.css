@@ -107,7 +107,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .hero.has-cover{padding-top:0}
 .cover{position:relative;margin:0 -20px 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
 .cover-img{display:block;width:100%;height:100%;object-fit:cover;view-transition-name:cover}
-.cover .faces{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
+.cover .faces{view-transition-name:faces;position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
 .cover .faces img{width:52px;height:52px;margin-left:-10px;border:2.5px solid var(--paper);box-shadow:0 0 0 1px var(--frame)}
 .hero.has-cover .cross{display:none}
 .hero.has-cover>.faces{display:none}   /* the faces sit on the cover instead */
@@ -828,6 +828,8 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 /* from a library card to its novena and back, the card's painting grows into the cover and the rest fades. The script in
    templates/library.html names the picture; browsers without page transitions just open the page.
    Each page opts in with its own first <style>, which must be there before any stylesheet file arrives */
+/* the bar (and the faces on the cover) are lifted too, so the moving painting passes under them */
+.bar{view-transition-name:bar}
 ::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 ::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;overflow:clip}
@@ -838,7 +840,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .cta,.markdone{transition:transform .12s ease-out}
   .cta:active,.markdone:active{transform:scale(.98)}
   /* the day just marked fills with gold from the bottom, as the candle lights */
-  .track button.fresh{background:linear-gradient(var(--gold),var(--gold)) bottom/100% 100% no-repeat;animation:fill .6s ease-out}
+  .track button.done.fresh{background:linear-gradient(var(--gold),var(--gold)) bottom/100% 100% no-repeat;animation:fill .6s ease-out}
   @keyframes fill{from{background-size:100% 0;color:var(--ink)}}
 }
 @media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
