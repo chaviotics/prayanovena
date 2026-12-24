@@ -678,14 +678,19 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   #sizeBtn>span,#themeLabel,.barshare>span,.barsave>span{display:none}
   .bar .iconbtn{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
   .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
-  /* a shorter hero, so today's card and its button come into view sooner; the bar's arrow leads back */
-  .hero{padding-top:22px}
+  /* a shorter hero, so "Pray Day N" is on the first screen (Chav, 2026-12-24); the bar's arrow leads back */
+  .hero{padding:22px 0 0}
+  .cover{height:min(22vw,10svh);min-height:56px;margin-bottom:30px}
+  .sub{text-wrap:balance}
+  .sub .via{display:none}   /* "through St. Joseph …", as on the library cards */
+  .sub .l2{display:inline}
+  .heronote{margin-top:14px}
+  h1{margin:6px 0 4px}
   .hero .cross{display:none}
-  .kicker{margin-top:0}
-  .epi{margin-top:12px}
+  .kicker{margin-top:0;letter-spacing:.08em;text-wrap:balance}   /* one line on most phones */
   .faces{margin-top:14px}
   .faces img{width:48px;height:48px}
-  .today{margin-top:18px}
+  .today{margin-top:12px}
   /* the 9 days become a bottom tab bar, in thumb reach */
   .days{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--rule);box-shadow:0 -6px 18px rgb(0 0 0 / .06);padding-bottom:env(safe-area-inset-bottom)}
   .dcap{display:block}
@@ -704,10 +709,17 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (max-width:420px){
   body{font-size:calc(17px * var(--scale))}
   .wrap{padding:0 16px}
-  .today{padding:18px 14px}
+  .today{padding:14px 14px 18px}
+  .today .cta{margin-top:12px}
   .daynum{font-size:52px}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
+}
+/* phones: the opening verse sits under today's card instead of above it, so it doesn't push the button down */
+.epi-low{display:none}
+@media screen and (max-width:600px){
+  .hero .epi{display:none}
+  .epi-low{display:block;margin:20px auto 8px;text-align:center;text-wrap:balance}
 }
 /* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
 @media (max-width:480px){
