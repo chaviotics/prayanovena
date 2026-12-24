@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/50c660f97a.css">
+<link rel="stylesheet" href="../assets/5c2c57ba78.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -55,6 +55,8 @@
 <nav class="days" aria-label="The 9 days">
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
+
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
 
 <main class="wrap" id="top">
   <div class="hero has-cover">
@@ -370,7 +372,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/d4a3ef862d.js"></script>
+<script src="../assets/2567b15d8c.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

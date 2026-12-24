@@ -609,6 +609,21 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
 }
+/* phones: while reading down through the prayer, the bar and the 9 days slide away and one slim line says which of the
+   5 parts this is. Any scroll up, "Mark Day N as prayed", or focus in a bar brings them back (script: "quiet") */
+.where{display:none}
+@media screen and (max-width:600px){
+  .bar,.days{transition:transform .25s ease-out}
+  .quiet .bar{transform:translateY(-101%)}
+  .quiet .days{transform:translateY(calc(100% + 20px))}
+  .where{display:block;position:fixed;top:0;left:0;right:0;z-index:4;padding:calc(5px + env(safe-area-inset-top)) 16px 6px;background:var(--paper);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s;pointer-events:none}
+  .quiet .where{transform:none;visibility:visible;transition:transform .25s ease-out}
+  .where p{margin:0 0 4px;text-align:center;font-size:calc(13px * min(var(--scale),1.15));line-height:1.35;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .where b{color:var(--gold-text);font-weight:600}
+  .where div{display:flex;gap:4px}
+  .where i{flex:1;height:3px;border-radius:2px;background:var(--rule)}
+  .where i.on{background:var(--gold)}
+}
 /* phones: the opening verse sits under today's card instead of above it, so it doesn't push the button down */
 .epi-low{display:none}
 @media screen and (max-width:600px){
@@ -744,6 +759,8 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 <nav class="days" aria-label="The 9 days">
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
+
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
 
 <main class="wrap" id="top">
   <div class="hero{{HERO_CLASS}}">
@@ -1717,6 +1734,34 @@ var NV = {
     wb.addEventListener("click", function(){ want = !want; paintWake(); if (want) acquire(); else if (lock) lock.release(); });
     document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
   }
+
+  /* phones: a quieter screen while praying. Reading down through the prayer slides the bars away (.quiet); a scroll up of
+     a thumb's nudge, the end of the prayer, or focus in a bar (keyboard, screen reader) brings them back */
+  (function(){
+    var phone = matchMedia("(max-width:600px)"), bars = [document.querySelector(".bar"), document.querySelector(".days")];
+    var parts = [].slice.call(document.querySelectorAll(".steps > .step")), line = $("where"), marks = line.querySelectorAll("i");
+    var last = 0, turn = 0, tick = false, at = -1;
+    function quiet(on){ root.classList.toggle("quiet", on); }
+    function look(){
+      tick = false;
+      var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));   /* no bounce past the ends (iPhone) */
+      if ((y > last) !== (last > turn)) turn = last;   /* where this run up or down began */
+      last = y;
+      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || $("markBtn").getBoundingClientRect().top < innerHeight - 20) return quiet(false);
+      var f = document.activeElement, held = $("sizer").classList.contains("open") || bars.some(function(b){ return b.contains(f); }) && f.matches(":focus-visible");   /* in use */
+      if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
+      var k = 0; parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < innerHeight * .4) k = i; });
+      if (k === at) return;
+      at = k;
+      var name = parts[k].querySelector(".label").lastChild.textContent;
+      line.firstChild.innerHTML = "<b>" + (k + 1) + " of 5</b> \u00b7 "; line.firstChild.appendChild(document.createTextNode(name));
+      [].forEach.call(marks, function(m, i){ m.className = i <= k ? "on" : ""; });
+    }
+    window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    window.addEventListener("resize", look);
+    bars.forEach(function(b){ b.addEventListener("focusin", function(){ quiet(false); }); });
+    last = turn = Math.max(0, window.scrollY);
+  })();
 
   /* desktop sidebar: mark the part of the prayer on screen (the last one whose top has passed under the bar) */
   var tocLinks = [].slice.call(document.querySelectorAll(".toc a")).map(function(a){

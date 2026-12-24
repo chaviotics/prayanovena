@@ -715,6 +715,21 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
 }
+/* phones: while reading down through the prayer, the bar and the 9 days slide away and one slim line says which of the
+   5 parts this is. Any scroll up, "Mark Day N as prayed", or focus in a bar brings them back (script: "quiet") */
+.where{display:none}
+@media screen and (max-width:600px){
+  .bar,.days{transition:transform .25s ease-out}
+  .quiet .bar{transform:translateY(-101%)}
+  .quiet .days{transform:translateY(calc(100% + 20px))}
+  .where{display:block;position:fixed;top:0;left:0;right:0;z-index:4;padding:calc(5px + env(safe-area-inset-top)) 16px 6px;background:var(--paper);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s;pointer-events:none}
+  .quiet .where{transform:none;visibility:visible;transition:transform .25s ease-out}
+  .where p{margin:0 0 4px;text-align:center;font-size:calc(13px * min(var(--scale),1.15));line-height:1.35;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .where b{color:var(--gold-text);font-weight:600}
+  .where div{display:flex;gap:4px}
+  .where i{flex:1;height:3px;border-radius:2px;background:var(--rule)}
+  .where i.on{background:var(--gold)}
+}
 /* phones: the opening verse sits under today's card instead of above it, so it doesn't push the button down */
 .epi-low{display:none}
 @media screen and (max-width:600px){

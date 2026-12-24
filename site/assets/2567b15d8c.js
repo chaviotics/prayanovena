@@ -711,6 +711,34 @@
     document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
   }
 
+  /* phones: a quieter screen while praying. Reading down through the prayer slides the bars away (.quiet); a scroll up of
+     a thumb's nudge, the end of the prayer, or focus in a bar (keyboard, screen reader) brings them back */
+  (function(){
+    var phone = matchMedia("(max-width:600px)"), bars = [document.querySelector(".bar"), document.querySelector(".days")];
+    var parts = [].slice.call(document.querySelectorAll(".steps > .step")), line = $("where"), marks = line.querySelectorAll("i");
+    var last = 0, turn = 0, tick = false, at = -1;
+    function quiet(on){ root.classList.toggle("quiet", on); }
+    function look(){
+      tick = false;
+      var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));   /* no bounce past the ends (iPhone) */
+      if ((y > last) !== (last > turn)) turn = last;   /* where this run up or down began */
+      last = y;
+      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || $("markBtn").getBoundingClientRect().top < innerHeight - 20) return quiet(false);
+      var f = document.activeElement, held = $("sizer").classList.contains("open") || bars.some(function(b){ return b.contains(f); }) && f.matches(":focus-visible");   /* in use */
+      if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
+      var k = 0; parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < innerHeight * .4) k = i; });
+      if (k === at) return;
+      at = k;
+      var name = parts[k].querySelector(".label").lastChild.textContent;
+      line.firstChild.innerHTML = "<b>" + (k + 1) + " of 5</b> \u00b7 "; line.firstChild.appendChild(document.createTextNode(name));
+      [].forEach.call(marks, function(m, i){ m.className = i <= k ? "on" : ""; });
+    }
+    window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    window.addEventListener("resize", look);
+    bars.forEach(function(b){ b.addEventListener("focusin", function(){ quiet(false); }); });
+    last = turn = Math.max(0, window.scrollY);
+  })();
+
   /* desktop sidebar: mark the part of the prayer on screen (the last one whose top has passed under the bar) */
   var tocLinks = [].slice.call(document.querySelectorAll(".toc a")).map(function(a){
     var el = document.getElementById(a.getAttribute("href").slice(1)); if (el && el.tagName === "H2") el = el.parentNode; return {a: a, el: el}; });
