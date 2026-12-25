@@ -1,0 +1,245 @@
+{
+ "slug": "caring-for-parents",
+ "storageKey": "novena-caring-for-parents",
+ "status": "published",
+ "order": 46,
+ "category": "family",
+ "title": "Novena for Those Caring for Aging or Sick Parents",
+ "cardTitle": "Those Caring for Aging or Sick Parents",
+ "icon": "hand-heart",
+ "barTitle": "Caring for Our Parents",
+ "barShort": "Our Parents",
+ "kicker": "9 days for patience and strength",
+ "card": "For anyone caring for an aging or sick mother or father, at home or from far away: 9 days asking God for strength, patience and rest.",
+ "ogDescription": "9 days of prayer for those caring for parents, through Our Lady, St. John, St. Jeanne Jugan and St. Louis Martin.",
+ "description": "A 9-day Catholic novena for sons and daughters caring for aging or sick parents, through St. John, St. Jeanne Jugan and St. Louis Martin.",
+ "keywords": [
+  "caregiver",
+  "caregivers",
+  "caregiving",
+  "caring for parents",
+  "elderly parents",
+  "aging parents",
+  "ageing parents",
+  "sick parents",
+  "sick mother",
+  "sick father",
+  "dementia",
+  "alzheimer",
+  "memory loss",
+  "stroke",
+  "bedridden",
+  "care home",
+  "nursing home",
+  "in-laws",
+  "grandparents",
+  "nag-aalaga",
+  "alaga",
+  "magulang",
+  "matatandang magulang",
+  "may sakit na magulang",
+  "tatay",
+  "nanay",
+  "lolo",
+  "lola",
+  "st. john the apostle",
+  "st. jeanne jugan",
+  "st. louis martin",
+  "our lady of perpetual help",
+  "perpetual help",
+  "ina ng laging saklolo"
+ ],
+ "ogSaints": [
+  "jeanne-jugan",
+  "louis"
+ ],
+ "epigraph": {
+  "text": "Behold, he who keeps Israel will neither slumber nor sleep.",
+  "ref": "Psalm 121:4"
+ },
+ "heroNote": {
+  "q": "What if I can’t be there?",
+  "a": "This novena is for you too. Some of us care by sending money, calling every night, arranging help or visiting a care home. Say “we” with those who are there today, and say your mother’s or father’s name where you see “N.” and at “Name your intention.”"
+ },
+ "closingVerse": {
+  "text": "For God is not so unjust as to overlook your work and the love which you showed for his sake in serving the saints, as you still do.",
+  "ref": "Hebrews 6:10"
+ },
+ "printTitle": [
+  "Novena for Those Caring",
+  "for Aging or Sick Parents"
+ ],
+ "printClosing": [
+  "For God is not so unjust as to overlook your work and the love",
+  "which you showed for his sake in serving the saints, as you still do."
+ ],
+ "saints": [
+  {
+   "id": "john-apostle",
+   "name": "St. John the Apostle",
+   "dates": "1st century",
+   "feast": "Feast · Dec 27",
+   "patron": "Apostle & evangelist",
+   "bio": "A fisherman of Galilee and one of the Twelve. Church tradition holds that he is “the disciple whom he loved,” who stood by the cross and took Mary into his own home.",
+   "alt": "Painting: St. John the Apostle, by El Greco and workshop, c. 1605",
+   "openingRole": "who took the mother of Jesus into his home"
+  },
+  {
+   "id": "jeanne-jugan",
+   "name": "St. Jeanne Jugan",
+   "dates": "1792–1879",
+   "feast": "Feast · Aug 30",
+   "patron": "Foundress of the Little Sisters of the Poor",
+   "bio": "Born in Brittany, she gave her own bed to a blind, infirm old woman in 1839, and the Little Sisters of the Poor grew from there. Pushed aside, she spent her last 27 years unrecognized.",
+   "alt": "Painting: St. Jeanne Jugan, by Léon Brune",
+   "openingRole": "who gave up her own bed for a woman in need"
+  },
+  {
+   "id": "louis",
+   "name": "St. Louis Martin",
+   "dates": "1823–1894",
+   "feast": "Feast · Jul 12 (with St. Zélie)",
+   "patron": "Husband & father, canonized 2015",
+   "bio": "Father of St. Thérèse. In his last years an illness affected his mind. He spent about three years in a hospital in Caen, then came back to Lisieux, where his daughters cared for him.",
+   "alt": "Photograph: Louis Martin, 19th century",
+   "openingRole": "whose daughters cared for him in his illness"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Our Lady of Perpetual Help"
+  },
+  {
+   "img": "john-apostle",
+   "text": "St. John the Apostle"
+  },
+  {
+   "img": "jeanne-jugan",
+   "text": "St. Jeanne Jugan"
+  },
+  {
+   "img": "louis",
+   "text": "St. Louis Martin"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You love N., and You see what each day holds: the meals, the medicines, the call that may come at night. Some of us are in the next room, and some are far away. Give N. comfort and good care. When we are tired, give us strength, patience and rest. Today we ask Our Lady of Perpetual Help; St. John the Apostle, who took the mother of Jesus into his home; St. Jeanne Jugan, who gave up her own bed for a woman in need; and St. Louis Martin, whose daughters cared for him in his illness, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, stay close to N. and to all of us who care for them, nearby or far away. Watch over the hours when we must sleep, and remember every parent who has no one to call.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If you can, go to Confession and Mass during these 9 days. When your parent can’t be left, that can be a serious reason to miss Sunday Mass (CCC 2181); ask your parish priest. The elderly, the sick and those who care for them aren’t bound by the 1-hour fast before Communion (canon 919 §3). If your parent is Catholic, ask the parish about Communion at home and the Anointing of the Sick. It is for serious illness or the frailty of old age, not only for the last hours, and it can be received again as an elderly person grows more frail (CCC 1514–1515). Keep your own checkups too."
+  },
+  {
+   "h": "Short on time",
+   "p": "Split a day into parts, or pray it beside the bed. Where the prayers say “N.”, say your parent’s name, or both names if you care for both. If you look after a husband or wife, a parent-in-law, a grandparent or someone else, or if caring is your job, pray it with their name."
+  },
+  {
+   "h": "If it feels like too much",
+   "p": "Ask one person for one specific thing, such as Saturday morning or one night a week. If there is no one to ask, your parish, doctor or local health office may know of help nearby. If you ever fear you might hurt them or yourself, make sure they are safe, step away, and call someone you trust today, or contact a crisis helpline (<a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a>). If anyone is in danger now, call emergency services."
+  }
+ ],
+ "intentionPlaceholder": "Write your mother’s or father’s name, and the grace you both need.",
+ "icons": [
+  "ear",
+  "heart",
+  "house-line",
+  "drop",
+  "chat-circle-text",
+  "first-aid",
+  "handshake",
+  "moon",
+  "sun-horizon"
+ ],
+ "credits": "Images: El Greco and workshop, <em>St John the Evangelist</em>, c. 1605 · Léon Brune, <em>Jeanne Jugan</em> · Louis Martin, photograph, 19th century, via the Carmel of Lisieux archives · <em>Our Mother of Perpetual Help</em>, Cretan icon, 15th century, Church of Sant’Alfonso, Rome. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "Left to Serve Alone",
+   "ref": "Luke 10:40",
+   "verse": "But Martha was distracted with much serving; and she went to him and said, “Lord, do you not care that my sister has left me to serve alone? Tell her then to help me.”",
+   "refl": "Martha is tired, and she says so. She takes it straight to Jesus: “Lord, do you not care that my sister has left me to serve alone?” We may know that question. There are sheets to wash, papers to sign, and a brother or sister we wish would help more. Some of us have no one to ask. Some of us live far away and feel bad about it. Jesus hears Martha out, and when He answers, He says her name twice. We can speak to Him as plainly as she did.",
+   "more": "John’s Gospel says that “Jesus loved Martha and her sister and Lazarus” (John 11:5). He came back to Bethany later, to a supper, and John notes that “Martha served” (John 12:2). We aren’t told that the work had become any lighter, or that anyone got up to help her. We are told that He loved her and that He came back. He has not grown tired of hearing from us either.",
+   "prayer": "Lord Jesus, You let Martha say how tired she was, and You answered her by name. We are tired too. You know how hard it is to ask for help again without anger. Keep us from growing bitter, and send us the help we need. Give N. good care today and a peaceful night, and give us some real sleep. Our Lady of Perpetual Help, pray for us. Lord, stay near us while we serve.",
+   "step": "In a quiet moment, tell Jesus which part of the caring tires you most. Plain words are fine."
+  },
+  {
+   "title": "Honor Your Father and Mother",
+   "ref": "Exodus 20:12",
+   "verse": "Honor your father and your mother, that your days may be long in the land which the LORD your God gives you.",
+   "refl": "When we were small, honor mostly meant obeying. We are grown now. The Church says we no longer have to obey our parents in everything, though we always owe them respect (CCC 2217). She asks grown children to help them in old age, illness and loneliness “as much as they can” (CCC 2218). That leaves room for a job, small children, our own health and a thin bank account. For some of us the past holds real harm. Honor never means staying in danger. Care can be given from a distance, or through someone else.",
+   "more": "In Jesus’ time a man could declare his money “Corban,” given to God, and then tell his father or mother that he had nothing for them. Jesus said that this made void the word of God (Mark 7:9–13). So buying a parent’s groceries, or sitting with them in a waiting room, doesn’t take us away from serving God. He asked for this Himself, in one of the Ten Commandments.",
+   "prayer": "Father in heaven, You told us to honor our father and our mother. Show us what that means this week, with the time and strength we really have. Where there was love at home, we thank You. Where there was harm, bring healing, and keep everyone safe. Help us to treat N. with respect, as someone You made and love. Show us what we can do, and give us peace about what we can’t.",
+   "step": "Choose one thing you can really do for them this week. Then name one you can’t, and leave it with God."
+  },
+  {
+   "title": "Into His Own Home",
+   "ref": "John 19:26–27",
+   "verse": "When Jesus saw his mother, and the disciple whom he loved standing near, he said to his mother, “Woman, behold, your son!” Then he said to the disciple, “Behold, your mother!” And from that hour the disciple took her to his own home.",
+   "refl": "Jesus is dying on the cross, in terrible pain, and He looks at His mother and thinks about who will care for her. He can’t take her home Himself, so He asks a friend He trusts: “Behold, your mother!” Even in that hour, the care of a parent was not too small a matter for Him. We may be comparing the price of medicines, putting up a bathroom rail, or calling home from another country after a long shift. It can feel far from anything holy. Jesus had the same concern on the cross.",
+   "more": "The Church has long believed that this disciple was St. John. “From that hour,” the Gospel says, he took Mary to his own home. Scripture shows her once more, praying with the others (Acts 1:14), and tells us nothing about her life in John’s care: what they ate, what they talked about, who got up in the night. Nobody wrote those ordinary days down. Most of our days with a parent are like that too.",
+   "prayer": "Lord Jesus, in Your own pain You saw Your mother and made sure she would be cared for. Look now at N. You know what they need, even when they don’t want to ask. Wherever they live, let them feel welcome. Bless those of us who care for them from far away. St. John, who opened your home to Mary, pray for us. Jesus, be with us in the ordinary days.",
+   "step": "Do one ordinary thing for them today, such as making tea, paying a bill or calling, and offer it to Jesus."
+  },
+  {
+   "title": "The Basin and the Towel",
+   "ref": "John 13:3–5",
+   "verse": "Jesus, knowing that the Father had given all things into his hands, and that he had come from God and was going to God, rose from supper, laid aside his garments, and girded himself with a towel. Then he poured water into a basin, and began to wash the disciples’ feet, and to wipe them with the towel with which he was girded.",
+   "refl": "John tells us what Jesus knew that night: the Father had given all things into His hands. Knowing it, He got up from supper, tied on a towel and washed His friends’ feet. For some of us this is daily work: the washcloth, the buttons, the spoon. It can embarrass both of us, and either of us may need a minute before we begin. Peter found it hard to be the one who was washed, and said so: “You shall never wash my feet” (John 13:8). Needing help took nothing away from him.",
+   "more": "In the winter of 1839 St. Jeanne Jugan took in Anne Chauvin, who was old, blind and infirm. She carried Anne up the stairs, gave up her own bed for her, and moved to the loft. The Little Sisters of the Poor, who care for the elderly, began there. Anne needed a bed and someone to look after her, and Jeanne gave her both.",
+   "prayer": "Lord Jesus, You knelt with a basin and a towel, and You were not ashamed. When we help N. to wash, dress or eat, make our hands gentle and our faces kind. When it is awkward, help us to slow down, or even to laugh together. Bless the nurses, aides and relatives who do this work when we can’t. St. Jeanne Jugan, pray for us. Lord, let N. feel respected by every one of us who helps.",
+   "step": "Before helping with something private, ask first and say what you’ll do. If you’re far away, thank someone who helps."
+  },
+  {
+   "title": "When They Forget",
+   "ref": "Sirach 3:12–13",
+   "verse": "O son, help your father in his old age, and do not grieve him as long as he lives; even if he is lacking in understanding, show forbearance; in all your strength do not despise him.",
+   "refl": "Sirach is speaking to a son about his father, but a few lines earlier he speaks of mothers too, and his words are for daughters as well. He knows that a mind can change with age, and he asks for forbearance. Not every parent will forget. When it happens, the same question may come five times before lunch. We answer gently four times, and the fifth time our voice is sharp. Then we can say we’re sorry and start again. God knows each of us by name, and He forgets none of us.",
+   "more": "In June 1888 St. Louis Martin, the father of St. Thérèse, left home without telling anyone. Four days later his daughter Céline and two others found him in the port city of Le Havre. An illness was affecting his mind, and it lasted the rest of his life. His daughters went on loving him. His illness never took away who he was to God, and today the Church honors him as a saint.",
+   "prayer": "Father, nothing about N. is lost to You. If a name or a day slips away, keep them calm and unafraid. When they ask us something again, help us to answer as if for the first time. If we have been short with them, help us to say sorry. Keep them safe. St. Louis Martin, pray for us. Father, hold N. close, on clear days and on confusing ones.",
+   "step": "The next time you feel impatient with them, at home or on the phone, take one slow breath before you answer."
+  },
+  {
+   "title": "Be of Good Cheer, Father",
+   "ref": "Tobit 11:10–11",
+   "verse": "Tobit started toward the door, and stumbled. But his son ran to him and took hold of his father, and he sprinkled the gall upon his father’s eyes, saying, “Be of good cheer, father.”",
+   "refl": "Tobit has been blind for years. He hears that his son is home, starts for the door, and stumbles. Tobias runs, takes hold of him, and puts medicine on his eyes. We may have made that quick run across a room. We may know the pill box, the clinic, and the wait for test results. Tobit got his sight back that day, and we can ask God for healing too. If it doesn’t come, that is no sign of weak faith, and God has not turned away. We can still trust Him.",
+   "more": "The years before that day were hard on the whole house. The doctors couldn’t help Tobit. His nephew Ahikar took care of him for a while, and his wife, Anna, worked to earn money. One day Tobit and Anna quarreled over a young goat she had been given, because he didn’t believe her (Tobit 2:10–14). Illness can make people short with each other, even people who pray. The Bible doesn’t hide that.",
+   "prayer": "Lord God, You gave Tobit back his sight, and we ask You to heal N. too. Ease what can’t be cured. Keep them from falling, guide their doctors and nurses, and help us to get the doses and the dates right. When the phone rings late at night, calm us before we answer it. Our Lady of Perpetual Help, pray for N. and for us. Lord, whether or not healing comes, help us to keep trusting You.",
+   "step": "Check the medicines and the next appointment, and write both where everyone who helps can see them."
+  },
+  {
+   "title": "Take Care of Him",
+   "ref": "Luke 10:35",
+   "verse": "And the next day he took out two denarii and gave them to the innkeeper, saying, ‘Take care of him; and whatever more you spend, I will repay you when I come back.’",
+   "refl": "The Samaritan brings the wounded man to an inn and looks after him there. The next day he pays the innkeeper, asks him to take over, and says he will come back. Jesus tells this story to show what loving a neighbor looks like. Some of us share the care in the same way: money sent home every payday, a hired helper, a cousin who takes Saturdays, a good nursing home. Arranging such help is caring for them too. We can still visit, call, and ask how the night went.",
+   "more": "From February 1889 to May 1892 St. Louis Martin lived in a hospital in Caen, because of the illness that affected his mind. Céline and Léonie went to see him week by week. His three other daughters were Carmelite nuns in Lisieux, and could only pray for him. What each of the five could do was different. In 1892 he came back to Lisieux, and Céline and Léonie took care of him in a rented house.",
+   "prayer": "Lord Jesus, You told us of a man who paid an innkeeper, trusted him, and promised to come back. Thank You for everyone who helps to care for N. Help us to treat them fairly. When we don’t agree on what is best, keep us kind. Make us faithful in visiting and calling. St. Louis Martin, pray for us. Lord, be with N. in the hours when none of us can be there.",
+   "step": "Thank one person who shares the care, or ask one person for one definite thing, with a day and a time."
+  },
+  {
+   "title": "What We Could",
+   "ref": "Mark 14:8",
+   "verse": "She has done what she could; she has anointed my body beforehand for burying.",
+   "refl": "At a supper in Bethany a woman pours costly ointment on Jesus’ head, and people at the table scold her for wasting it. “Let her alone,” He says. “She has done what she could.” He is speaking of His own burial, and He is praising her. We tend to go over another list: the sign we missed, the visit we cut short, the Sunday we didn’t call. We may also miss things we used to do together. Jesus knows what we could do today and what we couldn’t. We can rest tonight.",
+   "more": "St. Jeanne Jugan founded the Little Sisters of the Poor. In 1843 a young priest put another sister in charge in her place. In 1852 she was called back to the motherhouse, where she lived in the background for twenty-seven years. The younger sisters did not know that she was the foundress. God knew. He also knows about every hour we have spent on hold.",
+   "prayer": "Lord Jesus, You said of the woman at Bethany, “She has done what she could.” Look at what we have done, and at what we have left undone. Forgive us where we were impatient or unkind. Where we simply had no more to give, take the guilt away. You know the thoughts we have told no one, and You love us. St. Jeanne Jugan, pray for us. Lord, watch over N. tonight, and let us sleep.",
+   "step": "Tell Jesus, “I did what I could today.” Then, when it’s safe to stop, rest, even briefly."
+  },
+  {
+   "title": "Carried",
+   "ref": "Isaiah 46:3–4",
+   "verse": "Hearken to me, O house of Jacob, all the remnant of the house of Israel, who have been borne by me from your birth, carried from the womb; even to your old age I am He, and to gray hairs I will carry you. I have made, and I will bear; I will carry and will save.",
+   "refl": "Just before these words, Isaiah describes idols being loaded onto tired animals. Those gods have to be carried (Isaiah 46:1–2). The LORD says that He is the One who carries. He carried N. from the womb, and He promises to do it “even to your old age.” He has carried us too, through nine days of lifting, driving, phoning and praying. With Our Lady of Perpetual Help, St. John, St. Jeanne and St. Louis, we thank Him. We place N. in His hands, and we ask Him to carry us as well.",
+   "more": "Tomorrow the pill box will need filling again, and the next checkup is still on the calendar. We can’t see far ahead, but we know what God says He will do: “I will carry and will save.” That promise is for our parents, and for us when we are old. It reaches beyond this life too, to the place Jesus has gone to prepare for us (John 14:2–3).",
+   "prayer": "Lord, on this ninth day we thank You for N., for their life, and for everyone who has helped us. Thank you, Our Lady of Perpetual Help, St. John, St. Jeanne Jugan and St. Louis Martin, for praying with us. Lord, we don’t know what comes next. We place N. in Your hands, and ourselves with them. Carry us all, and let Your will be done.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}

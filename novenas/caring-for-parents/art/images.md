@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make caring-for-parents` from `novenas/caring-for-parents/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (scene) | Diego Velázquez, *Christ in the House of Martha and Mary*, 1618, National Gallery, London. Commons `Diego Velázquez Christ in the House of Martha and Mary.jpg`, original file; day crop [0.203, 0.0, 0.972, 1.0] | Artist died 1660; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (practice) | Jean-Baptiste Greuze, *Filial Piety*, 1763, Hermitage. Commons `Jean-Baptiste Greuze - Filial Piety - WGA10664.jpg`, 960px thumbnail; day crop [0.302, 0.314, 0.865, 0.855] | Artist died 1805; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (names) | Dante Gabriel Rossetti, *Mary in the House of St. John*, 1859. Commons `Dante Gabriel Rossetti - Mary in the House of John (1859).jpg`, 960px thumbnail; day crop [0.0, 0.051, 1.0, 0.658] | Artist died 1882; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (scene) | Ford Madox Brown, *Jesus Washing Peter’s Feet*, 1852–56. Commons `Jesus washing Peter's feet.jpg`, 1280px thumbnail; day crop [0.07, 0.027, 1.0, 0.817] | Artist died 1893; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (stretch) | Rembrandt, *Jacob Blessing the Children of Joseph*, 1656, Kassel (Genesis 48). Commons `Rembrandt - Jacob Blessing the Children of Joseph - WGA19117.jpg`, 1280px thumbnail; day crop [0.156, 0.205, 0.812, 0.791] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (scene) | Rembrandt or his workshop, *Tobias Healing His Father*, 1636, Staatsgalerie Stuttgart. Commons `Tobias Healing his Father by Rembrandt - Staatsgalerie - Stuttgart - Germany 2017.jpg`, 960px thumbnail; day crop [0.213, 0.379, 0.755, 0.704] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (scene) | Rembrandt, *The Good Samaritan*, Wallace Collection, London. Commons `Rembrandt Harmensz. van Rijn 033.jpg`, 1280px thumbnail; day crop [0.52, 0.335, 0.84, 0.527] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | James Tissot, *The Ointment of the Magdalene*, 1886–94, Brooklyn Museum (John 12:1–8). Commons `Brooklyn Museum - The Ointment of the Magdalene (Le parfum de Madeleine) - James Tissot.jpg`, original file; day crop [0.0, 0.276, 0.76, 0.99] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (stretch) | Rembrandt, *Simeon’s Song of Praise*, 1669, Nationalmuseum, Stockholm (Luke 2:25–32). Commons `Rembrandt Simeon’s Song of Praise.jpg`, 960px thumbnail; day crop [0.0, 0.12, 1.0, 0.711] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Jean-Baptiste Greuze, *Filial Piety*, 1763 (Commons: Jean-Baptiste Greuze - Filial Piety - WGA10664.jpg) | Artist died 1805; faithful photo of a 2D work (Commons: public domain) |

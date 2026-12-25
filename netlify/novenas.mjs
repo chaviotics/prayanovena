@@ -167,5 +167,9 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "caring-for-parents": {
+  "title": "Novena for Those Caring for Aging or Sick Parents",
+  "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
  }
 };
