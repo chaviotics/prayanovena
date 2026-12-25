@@ -175,5 +175,9 @@ export default {
  "anxiety": {
   "title": "Novena for Anxiety and Peace of Mind",
   "saints": "Our Lady, St. Dymphna, St. Claude La Colombière and St. Alphonsus Liguori"
+ },
+ "storms-and-calamities": {
+  "title": "Novena for Times of Storm and Calamity",
+  "saints": "Our Lady, St. Paul, St. Vincent de Paul and St. Gregory the Great"
  }
 };
