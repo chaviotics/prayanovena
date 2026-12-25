@@ -180,6 +180,10 @@ export default {
   "title": "Novena for Times of Storm and Calamity",
   "saints": "Our Lady, St. Paul, St. Vincent de Paul and St. Gregory the Great"
  },
+ "surgery-or-medical-results": {
+  "title": "Novena for Surgery or Medical Results",
+  "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
+ },
  "after-a-miscarriage": {
   "title": "Novena for Parents After a Miscarriage or Stillbirth",
   "saints": "Our Lady, St. Zélie Martin and St. Louis Martin"
