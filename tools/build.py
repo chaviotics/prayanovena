@@ -267,7 +267,7 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
     if install and current != "support/index.html":
         share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html">Ways to support this site</a></p>\n' % up
     # under "Saved on this device", because that line is what raises the question (Chav, Dec 25 2026)
-    move = ('\n    <p class="fnote foot-move">Changing devices? <a href="%smove/index.html">Move your progress</a></p>' % up
+    move = ('\n    <p class="fnote foot-move">Changing devices? <a href="%smove/index.html">Move your novena progress</a></p>' % up
             if install and current != "move/index.html" else "")
     return ('<footer class="site-foot">\n  <div class="wrap">\n'
             '    <nav class="foot-nav" aria-label="Site">%s</nav>\n'
