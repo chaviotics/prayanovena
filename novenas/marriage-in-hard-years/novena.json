@@ -1,0 +1,219 @@
+{
+  "slug": "marriage-in-hard-years",
+  "storageKey": "novena-marriage-in-hard-years",
+  "status": "draft",
+  "order": 47,
+  "category": "love-friendship",
+  "title": "Novena for a Marriage in Hard Years",
+  "cardTitle": "A Marriage in Hard Years",
+  "icon": "mountains",
+  "barTitle": "A Marriage in Hard Years",
+  "barShort": "Hard Years",
+  "kicker": "9 days of prayer for truth, mercy and help",
+  "card": "For a husband or wife whose marriage has been hard for a long time, together or apart: 9 days asking God for truth, mercy and help.",
+  "ogDescription": "9 days of prayer for a marriage in hard years, through Our Lady, St. Catherine of Genoa and St. Philip Howard.",
+  "description": "A 9-day Catholic novena for a struggling marriage or troubled marriage, through Our Lady, Undoer of Knots, St. Catherine of Genoa and St. Philip Howard.",
+  "keywords": [
+    "struggling marriage",
+    "troubled marriage",
+    "marriage in crisis",
+    "marriage problems",
+    "husband",
+    "wife",
+    "spouse",
+    "infidelity",
+    "broken trust",
+    "separated",
+    "praying for my husband",
+    "praying for my wife",
+    "undoer of knots",
+    "st. catherine of genoa",
+    "st. philip howard",
+    "asawa",
+    "mister",
+    "misis",
+    "mag-asawa",
+    "away mag-asawa",
+    "hiwalay",
+    "kasal"
+  ],
+  "heroNote": {
+    "q": "Does this mean I have to stay, no matter what?",
+    "a": "No. If you are being hurt or living in fear, your safety and your children’s come first. The Church allows you to live apart, and seeking safety does not break your marriage promises. Please reach out for help right away. If you are safe but tired, praying alone, or living apart and still hoping, these 9 days are for you."
+  },
+  "epigraph": {
+    "text": "The LORD upholds all who are falling, and raises up all who are bowed down.",
+    "ref": "Psalm 145:14"
+  },
+  "closingVerse": {
+    "text": "I will betroth you to me in faithfulness; and you shall know the LORD.",
+    "ref": "Hosea 2:20"
+  },
+  "printTitle": [
+    "Novena for a Marriage",
+    "in Hard Years"
+  ],
+  "printClosing": [
+    "I will betroth you to me in faithfulness;",
+    "and you shall know the LORD."
+  ],
+  "ogSaints": [
+    "catherine-genoa",
+    "philip-howard"
+  ],
+  "saints": [
+    {
+      "id": "catherine-genoa",
+      "name": "St. Catherine of Genoa",
+      "dates": "1447–1510",
+      "feast": "Feast · Sept 15",
+      "patron": "Patron of hospitals in Italy",
+      "bio": "Married at 16 to a faithless man who gambled, she knew years of bitterness before God’s love overwhelmed her in 1473. Later grace changed his life too, and together they served the sick in Genoa.",
+      "alt": "Painting: St. Catherine of Genoa in a pale veil, looking up with open hands, a book beside her, by Giovanni Agostino Ratti",
+      "openingRole": "whom Your love found in an unhappy marriage"
+    },
+    {
+      "id": "philip-howard",
+      "name": "St. Philip Howard",
+      "dates": "1557–1595",
+      "feast": "Feast · Oct 19",
+      "patron": "Martyr of England",
+      "bio": "English earl who neglected his wife, Anne, and for a time deserted her, then was reconciled and devoted to her. He returned to the Catholic Church and died a prisoner in the Tower of London.",
+      "alt": "Painting: St. Philip Howard as a young man with short dark hair and a large white ruff, by George Gower, about 1575",
+      "openingRole": "who turned back to the wife he had deserted"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Our Lady, Undoer of Knots"
+    },
+    {
+      "img": "catherine-genoa",
+      "text": "St. Catherine of Genoa"
+    },
+    {
+      "img": "philip-howard",
+      "text": "St. Philip Howard"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, You see our marriage as it is: the tiredness, the silence, the hurt that has gone on for so long, and whatever is still good. We can’t mend it by ourselves, so we bring it to You. Give both of us truth, mercy and the help we need, and keep everyone in our home safe. Today we ask Our Lady, Undoer of Knots, in whose hands we place what we can’t untie; St. Catherine of Genoa, whom Your love found in an unhappy marriage; and St. Philip Howard, who turned back to the wife he had deserted, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, You dwell with husbands and wives in their hardest years. Keep both of us in Your love. Give us truth without cruelty, mercy without fear, and the help we need for each day.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If you can, go to Confession and attend Mass during these 9 days. Talk with a priest or a marriage counselor. Ask your parish about Retrouvaille, a program for hurting marriages that also welcomes separated couples. It is not for homes where there is abuse."
+    },
+    {
+      "h": "If home is not safe",
+      "p": "Abuse is never God’s will and never your fault. Tell someone you trust, and call your local emergency number if you are in danger. <a href=\"https://findahelpline.com/topics/abuse-domestic-violence\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a> lists abuse helplines by country. If someone may check your phone, use another one. Couples counseling is not safe where there is abuse. If you add a calendar reminder, untick “Show the novena’s name” to hide it."
+    },
+    {
+      "h": "Praying alone, or for another couple",
+      "p": "If you are praying for your own marriage alone, you can keep the “we” and “both of us” and pray for you both. For your parents or another couple, say “them” and “their marriage,” with their names at “Name your intention.”"
+    }
+  ],
+  "intentionPlaceholder": "Write only what is safe for others to see on this phone. God knows the rest.",
+  "icons": [
+    "ear",
+    "hand-coins",
+    "house-line",
+    "lifebuoy",
+    "hands-praying",
+    "chats",
+    "feather",
+    "hammer",
+    "path"
+  ],
+  "credits": "Images: Johann Georg Melchior Schmidtner, <em>Mary Untier of Knots</em>, c. 1700 · Giovanni Agostino Ratti, <em>Saint Catherine of Genoa</em> · George Gower, <em>Philip Howard, Earl of Arundel</em>, c. 1575, Arundel Castle. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "When We Have No Words Left",
+      "ref": "Romans 8:26",
+      "verse": "Likewise the Spirit helps us in our weakness; for we do not know how to pray as we ought, but the Spirit himself intercedes for us with sighs too deep for words.",
+      "refl": "Some of us come to this day with no words left. We may have prayed about this marriage for years, or stopped long ago. We may not even know what to ask for: that it be mended, that we be given strength, or that we see clearly what to do. St. Paul admits that “we do not know how to pray as we ought,” and he does not scold us for it. The Spirit Himself prays in us, “with sighs too deep for words.” When all we have is a sigh, God already understands it.",
+      "more": "Just before this, St. Paul says that all creation has been “groaning in travail,” and that we groan inwardly as we wait (Romans 8:22–23). Prayer in hard years can sound like that. We don’t have to tidy it first, or pretend to feel hopeful. And if only one of us can pray these days, that prayer is not a lonely one. The Holy Spirit is praying in it.",
+      "prayer": "Holy Spirit, we are tired, and we don’t know what to ask. You know the years behind us, the words said and the words never said. Pray in us when we can’t pray. Bring our marriage before the Father, with everything we can’t put into words. Give both of us rest for our hearts, light to see what is true, and strength for this one day. Stay near us, whatever these nine days bring.",
+      "step": "Tell God one true sentence about your marriage, silently if you need to. It doesn’t have to be a hopeful one."
+    },
+    {
+      "title": "When Worry Turns Into Blame",
+      "ref": "Tobit 2:14",
+      "verse": "And she said, “It was given to me as a gift in addition to my wages.” But I did not believe her, and told her to return it to the owners; and I blushed for her. Then she replied to me, “Where are your charities and your righteous deeds? You seem to know everything!”",
+      "refl": "Tobit had lost his sight, and the doctors could not help him. His wife, Anna, went out to work and earned their living. When she came home with a young goat, a gift on top of her wages, Tobit was sure it was stolen. He was wrong not to believe her, and she answered with words that stung. Both of them were hurting. Money, illness, grief or years of working far apart can do this to two good people: the worry has nowhere to go, so it turns into blame.",
+      "more": "The Bible does not hide this quarrel. Straight afterward, Tobit weeps and prays (Tobit 3:1). Later, worried about their son’s long journey, the two of them quarrel again (Tobit 10). At the end they are still together (Tobit 11), an ending we hope for but aren’t promised. Worry can explain a sharp word. It never excuses cruelty. But God was listening in that house all along.",
+      "prayer": "Father, You see what presses on our marriage: the bills, the illness, the grief, the miles between us. You know how quickly worry turns into blame. Help us to see our troubles clearly and call them by their right names. Where one of us was not believed, heal the sting. Where one of us has spoken unfairly, give the humility to admit it. Provide for both of us today, and lighten what we have carried for so long.",
+      "step": "Name one worry that presses on you both. Ask God to help you see that worry as the problem."
+    },
+    {
+      "title": "Stay With Us",
+      "ref": "Luke 24:28–29",
+      "verse": "So they drew near to the village to which they were going. He appeared to be going further, but they constrained him, saying, “Stay with us, for it is toward evening and the day is now far spent.” So he went in to stay with them.",
+      "refl": "On the evening of the first Easter, two downcast disciples came near Emmaus with a stranger who had walked beside them. He was the risen Jesus, and they had not recognized Him. “Stay with us,” they said, and He went in. This story is about Him and them, not about a marriage. But their words fit our own evenings, when the day is over and nothing is settled. Christ dwells with husband and wife, the Church teaches, and gives them strength (CCC 1642). We can ask Him in before anything has changed.",
+      "more": "St. Catherine of Genoa was given in marriage at sixteen, and life with her husband was far from easy. After ten years her heart was heavy with emptiness and bitterness. Then, in March 1473, as she knelt for confession, she was overwhelmed by God’s love for her. Her marriage was no different that day, and her suffering had not earned this love. It came as a gift, in the middle of the hard years.",
+      "prayer": "Stay with us, Lord, for the day has been long. Come into the rooms where we no longer talk, and into the distance between us if we live apart. We don’t have to put things right before You will come in. St. Catherine of Genoa, pray for us. Lord Jesus, let both of us know today that You love us, each one of us, as we are. Be our light until morning.",
+      "step": "Before you sleep, pray for you both, silently if you like: “Stay with us, Lord.”"
+    },
+    {
+      "title": "Asking for Help",
+      "ref": "Proverbs 11:14",
+      "verse": "Where there is no guidance, a people falls; but in an abundance of counselors there is safety.",
+      "refl": "This proverb is about a whole people: without guidance they fall, and with many counselors they are safe. It is true of a marriage too. Hard years can make us hide, from shame or to protect a good name. But no one has to carry this in secret. Asking a priest, a counselor or a trusted friend for help is wisdom, not betrayal. And if there is fear or harm at home, safety comes first. Tell someone you trust. Leaving danger does not break the marriage promises.",
+      "more": "The Church says this plainly. When living together becomes practically impossible, she permits husband and wife to live apart (CCC 1649). Grave danger to a spouse or children, in body or soul, is a lawful reason to leave (canon 1153). The U.S. bishops teach that no one is expected to stay in an abusive marriage. Abuse is never God’s will, and never the fault of the one who is hurt.",
+      "prayer": "Mary, Undoer of Knots, our marriage is tangled, and we can’t loosen it alone. We place this knot in your hands; bring it to your Son. Lord Jesus, lead both of us to wise and honest help, and give us the courage to ask for it. Where there is fear or harm, open a safe way out, and send people who will listen, believe and protect. Let no one carry this alone. Keep everyone in our home safe.",
+      "step": "Write the name of one person who could help, somewhere private. Contact them this week, at a time that is safe."
+    },
+    {
+      "title": "Our Own Part",
+      "ref": "Luke 18:13",
+      "verse": "But the tax collector, standing far off, would not even lift up his eyes to heaven, but beat his breast, saying, ‘God, be merciful to me a sinner!’",
+      "refl": "The tax collector stands far off and makes no excuses. He does not compare himself with the Pharisee, or list what others have done to him. He asks for mercy, and Jesus says he went home justified (Luke 18:14). Today each of us looks at our own part only: the coldness, the harsh word, the broken promise. This is not the same as taking the blame for being hurt. No one causes another person’s violence or betrayal. We each answer for our own choices, and God’s mercy is ready for us.",
+      "more": "St. Philip Howard had much to answer for. At Queen Elizabeth’s court he neglected his wife, Anne, and for a time he deserted her. By God’s grace he turned back. Later, held in the Tower of London for his Catholic faith, he wrote to Anne of his grief for the wrongs he had done her. His sorrow could not undo the past, but he named the wrong as his own.",
+      "prayer": "God, be merciful to us. You know what each of us has done, and what each of us has left undone. Take away our excuses. Take away false guilt too, the blame that was never ours to carry. St. Philip Howard, pray for us. Father, give both of us true sorrow for our own sins, the courage to confess them, and the will to live differently. Let Your mercy reach what we find hardest to show You.",
+      "step": "Look at your own part only, never at blame that isn’t yours. Then plan a time to go to Confession."
+    },
+    {
+      "title": "Truth Between Us",
+      "ref": "Ephesians 4:25",
+      "verse": "Therefore, putting away falsehood, let every one speak the truth with his neighbor, for we are members one of another.",
+      "refl": "St. Paul is writing to a whole church, and his reason is simple: “we are members one of another.” What one hides, the other often feels. This is true in a marriage too. A hidden debt, an affair, a secret habit, or years of saying “I’m fine” can leave two people living like strangers. Truth is how trust grows back, and it grows slowly. Keeping something private to stay safe is not a lie. Forgiving can begin before trust returns. They are not the same thing, and no one should be rushed into either.",
+      "more": "St. Catherine of Genoa’s husband, Giuliano, had a daughter with another woman, and he told Catherine the truth. She accepted the girl, and later provided for her in her will. This is one couple’s story, not a rule. A spouse who has been betrayed does not owe anyone that same response. But because the truth was told, a child did not have to stay a secret, and she could be cared for.",
+      "prayer": "Lord Jesus, You are the truth, and nothing about us is hidden from You. If one of us has hidden a wrong, give the courage to admit it. If one of us has been deceived, give comfort, time and good support. St. Catherine of Genoa, pray for us. Lord, make both of us truthful in small things and in great ones. Free us from lies, and from truth used to wound. Where trust can grow again, let it grow on solid ground.",
+      "step": "Say one true thing kindly today. If that wouldn’t be safe, tell it to someone you trust instead."
+    },
+    {
+      "title": "Putting Down the Old List",
+      "ref": "Psalm 103:9–10",
+      "verse": "He will not always chide, / nor will he keep his anger for ever. / He does not deal with us according to our sins, / nor requite us according to our iniquities.",
+      "refl": "After enough hard years, many of us could recite the list: the forgotten birthday, the remark at dinner, who said sorry last time. God could keep a list like that about each of us. The psalm says He “does not deal with us according to our sins.” Today is about the small grievances we go on carrying, the ones that can be laid down. Serious harm is different. It still needs truth and help, and sometimes distance. Forgiving is never permission for it to happen again.",
+      "more": "Laying something down is not the same as forgetting it. We can’t decide not to feel an offense, or simply forget it, and the Catechism admits this. But it also says that a heart offered to the Holy Spirit can see its injury turn into compassion (CCC 2843). That can take time. We may hold out the list today and find our fingers still closed around it. We can tell Him that too.",
+      "prayer": "Merciful Father, You do not deal with us according to our sins. We bring You the list each of us keeps, the old slights that come back in every argument. Loosen our hold on the small ones, one at a time. Hold the deep wounds Yourself, and lead us to the help they need. Be patient with whichever of us is not ready yet. Teach both of us to remember Your mercy more than the score.",
+      "step": "Give God one small, old grievance. If you can’t yet, tell Him so; that is a prayer too."
+    },
+    {
+      "title": "One Stone at a Time",
+      "ref": "Nehemiah 4:6",
+      "verse": "So we built the wall; and all the wall was joined together to half its height. For the people had a mind to work.",
+      "refl": "Jerusalem’s wall had been broken down, and the people rebuilding it were mocked. This verse finds them halfway: not finished, and still working. In the chapter before, many of them repaired the part by their own house (Nehemiah 3:28–30). Mending a marriage can be like that: slow, ordinary, one stone at a time. We can only build our side. We can’t lay the other person’s stones, or force them to begin. And no one is asked to go on building in a place that isn’t safe.",
+      "more": "St. Philip Howard, who had once deserted Anne, was reconciled with her and became devoted to her. That change was God’s grace and his own turning. It was not a prize for her waiting, and she could not have done it for him. Later he died a prisoner for his faith, kept from his wife and from a son he had never met. The love that had been rebuilt was still real.",
+      "prayer": "Lord God, You see how much is still unbuilt between us. Show each of us the one stone that is ours to lay today, and give us strength to lay it well. St. Philip Howard, pray for us. Father, only Your grace can reach the heart, so change what needs to change in both of us. Keep us from counting who has done more. Bless every small beginning, and take into Your care the parts we can’t build.",
+      "step": "Do one small good thing for your home today, without announcing it."
+    },
+    {
+      "title": "Gratitude & Surrender",
+      "ref": "Deuteronomy 31:8",
+      "verse": "It is the LORD who goes before you; he will be with you, he will not fail you or forsake you; do not fear or be dismayed.",
+      "refl": "Moses was near the end of his life when he said this to Joshua. He would not be going into the land with him, and he did not tell him it would be easy. He told him who would be there: the LORD, who “will not fail you or forsake you.” Nine days are few beside many years, and much may still be unsettled between us. If this marriage is not mended, it does not mean our faith was weak. Whatever comes, God goes before us, and He will not forsake either of us.",
+      "more": "So we give thanks without pretending. We can thank God for whatever has been good between us, for each true thing we managed to say, and for anyone who listened. We can thank Him for staying when nothing seemed to move. Our Lady, Undoer of Knots, St. Catherine of Genoa and St. Philip Howard have prayed with us. Now we place our marriage, and ourselves, in God’s hands, with some knots still tied.",
+      "prayer": "Faithful God, on this ninth day we thank You that You did not fail us or forsake us, even when we felt alone. Thank you, Mary, Undoer of Knots, St. Catherine of Genoa and St. Philip Howard, for carrying our prayers to Jesus. Father, we place our marriage in Your hands, with all we hope and all we fear. Do what is good for both of us, and for everyone who depends on us. Go before us, and let Your will be done.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
