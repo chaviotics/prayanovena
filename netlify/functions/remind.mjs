@@ -43,9 +43,9 @@ export default (req) => {
   if (!novena || !real || !t || !days) return sorry(novena && slug);
 
   const day = d[1] + d[2] + d[3], app = q.get("app") === "1", named = q.get("name") !== "0", page = `${SITE}/${slug}/`;
-  const title = "🕯️ " + (named ? novena.title : "Pray my novena");
-  const notes = (app ? "Open Pray a Novena from your home screen. Today’s prayer takes about 10 minutes." : `Today’s prayer, about 10 minutes:\n${page}`)
-    + (named ? `\n\nWith the prayers of ${novena.saints}.` : "") + "\n\nMissed a day? Simply pick up where you left off.";
+  const title = "🕯️ " + (named ? "Pray the " + novena.title : "Pray my novena");
+  const notes = "📖 " + (app ? "Open Pray a Novena from your home screen (about 10 minutes)" : `Open today’s prayer (about 10 minutes)\n${page}`)
+    + (named ? `\n\n🙏 With the prayers of ${novena.saints}` : "") + "\n\n🤍 Missed a day? Simply pick up where you left off.";
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pray a Novena//prayanovena.com//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",

@@ -1890,11 +1890,13 @@ var NV = {
     return !!offer;
   }
   function rmNewRound(finished){ delete state.remNo; delete state.remAsk; if (finished || !rmKept() || state.rem.until <= todayISO()) delete state.rem; }   /* started over: reminders still to come stay known. After Day 9 the page said to delete them */
-  function rmTitle(){ return "\ud83d\udd6f\ufe0f " + ($("rmName").checked ? NV.CAL.title : "Pray my novena"); }   /* the words here and in rmLinks match remind.mjs */
+  function rmTitle(){ return "\ud83d\udd6f\ufe0f " + ($("rmName").checked ? "Pray the " + NV.CAL.title : "Pray my novena"); }   /* the words here and in rmLinks match remind.mjs */
   function rmLinks(p){
     var end = new Date(p.first + "T" + p.t + ":00"), zone = ""; end.setMinutes(end.getMinutes() + 15);
     try{ zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
-    var notes = (rmApp ? "Open Pray a Novena from your home screen. Today\u2019s prayer takes about 10 minutes." : "Today\u2019s prayer, about 10 minutes:\n" + SHARE.url) + ($("rmName").checked ? "\n\nWith the prayers of " + NV.CAL.saints + "." : "") + "\n\nMissed a day? Simply pick up where you left off.";
+    /* Google Calendar shows bold and italics; the file has the same words as plain text, because Apple Calendar would show the tags */
+    var notes = "\ud83d\udcd6 " + (rmApp ? "<b>Open Pray a Novena from your home screen</b> <i>(about 10 minutes)</i>" : "<b>Open today\u2019s prayer</b> <i>(about 10 minutes)</i><br>" + SHARE.url) +
+      ($("rmName").checked ? "<br><br>\ud83d\ude4f <i>With the prayers of " + NV.CAL.saints.replace(/&/g, "&amp;") + "</i>" : "") + "<br><br>\ud83e\udd0d <b>Missed a day?</b> Simply pick up where you left off.";
     return {google: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(rmTitle()) +
         "&dates=" + p.first.replace(/-/g, "") + "T" + p.t.replace(":", "") + "00/" + end.getFullYear() + two(end.getMonth() + 1) + two(end.getDate()) + "T" + two(end.getHours()) + two(end.getMinutes()) + "00" +
         (zone ? "&ctz=" + encodeURIComponent(zone) : "") + (p.n > 1 ? "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY;COUNT=" + p.n) : "") + "&crm=AVAILABLE&details=" + encodeURIComponent(notes),
@@ -1921,7 +1923,8 @@ var NV = {
     var all = s && p && s.until >= f.today ? daysBetween(f.plan[f.next], f.finish) + 1 : 0;   /* the first set may never have been saved, or was deleted */
     $("rmAll").hidden = all <= (p ? p.n : 9); $("rmAll").textContent = "My first reminders are gone. Add all " + all + " days";
     $("rmFine").textContent = rmRe ? "First delete the old reminder in your calendar, so you don\u2019t get two."
-      : (!p || p.n === 1 || rmOS === "pc" ? "" : rmApple ? "In Google Calendar\u2019s iPhone app, you\u2019d set the daily repeat yourself. " : "If Google Calendar says \u201cDoes not repeat\u201d, set it to repeat daily until " + fmtShort(p.last) + ". ") + "Your intention is never included.";
+      : (!p ? "" : rmApple ? "In Google Calendar\u2019s iPhone app, you\u2019d set the " + (p.n > 1 ? "daily repeat and " : "") + "notification yourself. "
+          : "Before you save in Google Calendar, check that it " + (p.n > 1 && rmOS !== "pc" ? "repeats daily until " + fmtShort(p.last) + " and " : "") + "has a notification. ") + "Your intention is never included.";
   }
   function rmMarked(){ return rmMark && rmMark.d === todayISO(); }
   function openRem(from, again){
