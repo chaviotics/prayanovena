@@ -678,7 +678,7 @@ def page(n, mode):
     # "nameHint" replaces the usual words, when the one prayed for may have no name (after-a-miscarriage)
     name_rubric = (" " + esc(n.get("nameHint", "Where you see N., say the name of the person you are praying for."))
                    if any(re.search(r"\bN\.", t) for t in texts) else "")
-    # "afterDay9": {"trust", "keepHead", "keep"} replaces the closing screen's words about waiting for an answer, where there
+    # "afterDay9": {"trust", "nextHead", "keepHead", "keep"} replaces the closing screen's words about waiting for an answer, where there
     # is none to wait for (a death); its first "What now?" item then has no Thanksgiving link
     after9 = n.get("afterDay9") or {}
     thanks_link = "" if after9 or slug == "thanksgiving" else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % (
@@ -714,6 +714,7 @@ def page(n, mode):
         "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
         "THANKS_LINK": thanks_link,
         "CL_TRUST": esc(after9.get("trust", "God heard every day of your prayer. Trust him with the answer, in his time and in his way.")),
+        "CL_NEXT_HEAD": esc(after9.get("nextHead", "What now?")),
         "CL_KEEP_HEAD": esc(after9.get("keepHead", "Keep trusting and thanking")),
         "CL_KEEP": esc(after9.get("keep", "God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, and thank him for each grace you see.")),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
@@ -782,7 +783,10 @@ def share(n):
 def calendar_words(n):
     """what a calendar reminder says about the novena: its title, and its saints for the notes ("The Good Thief" after a comma is dropped)"""
     names = ["Our Lady"] + [s["name"].split(",")[0] for s in n["saints"]]
-    return {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    words = {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    if n.get("calPrivate"):  # the reminder starts without the novena's name, which others could read on a lock screen
+        words["private"] = True
+    return words
 
 
 def og_title(n):

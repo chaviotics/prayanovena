@@ -51,7 +51,7 @@
   var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
   function placeNotes(low){
     var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
-    low = phone && (low || H0 < 600 || level() > 0);
+    low = phone && (low || H0 < (hnotes[1] ? 650 : 600) || level() > 0);
     if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
     if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
   }
@@ -869,7 +869,7 @@
     /* a quarter hour: the one nearest to when they prayed, or the next one when today is still to pray */
     rmLabel = rmKept() ? "Same as before" : rmMarked() ? "Same as today" : "Around now";
     rmSame = rmKept() ? state.rem.t : f.next && f.plan[f.next] === f.today ? clockTime(Math.min(1439, (Math.floor(nowMin() / 15) + 1) * 15)) : clockTime(Math.min(1425, Math.round((rmMarked() ? rmMark.m : nowMin()) / 15) * 15));
-    $("rmTime").value = rmSame; $("rmName").checked = !(rmKept() && state.rem.hide); paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
+    $("rmTime").value = rmSame; $("rmName").checked = rmKept() ? !state.rem.hide : !NV.CAL.private; paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
   }
   function closeRem(){
     function done(){

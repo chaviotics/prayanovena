@@ -23,7 +23,7 @@ Quoted or paraphrased in the prose, read in the same files: Psalm 77:4 ("I am so
 - Day 2 and Day 8: letter to her brother, March 6 1870 (CF 53), 12 days after Hélène died: "I continually reproach myself for the death of my little Hélène" (quoted); "I have for all my life to mourn my little Hélène" (paraphrased).
 - Day 4: Louis "burst out sobbing", "My little Hélène! My little Hélène!", and the offering to God together, as Zélie told it: "Zélie Martin: A Mother's Heart", EWTN library.
 - She kept her lace business through these years (Day 8).
-- Day 7, for whoever checks it: her nephew Paul was born and died at birth on Oct 16 1871. She believed he had been baptized (CF 71), so her line was surer than what the Church says of children who die without Baptism. The page doesn't mention it; the next sentence says what "the Church lets us hope".
+- Day 7, for whoever checks it: her nephew Paul was born and died at birth on Oct 16 1871. She wrote that he had time to be baptized, though she also asked if he was alive then (CF 71), and that he is with God (CF 72), so her line was surer than what the Church says of children who die without Baptism. The page doesn't mention it; the next sentence rests our hope on God's mercy (CCC 1261), not on her line.
 - Left out on purpose: her worry about a child's baptism, her words about a child seeing from heaven, and any miscarriage of hers (unconfirmed).
 
 ## St. Gianna Beretta Molla (Day 2 only, no card, not in the litany)
@@ -31,11 +31,19 @@ Quoted or paraphrased in the prose, read in the same files: Psalm 77:4 ("I am so
 - 1922–1962, doctor, canonized May 16 2004. 2 miscarriages after her third child, told by her daughter Gianna Emanuela: it.aleteia.org, June 11 2021; also fr.aleteia.org, Oct 3 2023.
 - Left out on purpose: how she bore them (nothing is known here), and her death after her last birth.
 
+## Funeral and burial
+
+- The bishop can allow a funeral for a child who died before Baptism, if the parents meant to have the child baptized: canon 1183 §2. God "is not bound by his sacraments": CCC 1257. vatican.va
+
 ## Medicine
 
-- Most miscarriages happen because the unborn baby isn't developing properly; routine activities such as exercise and work don't cause them (Day 2): Mayo Clinic, mayoclinic.org, "Miscarriage: symptoms and causes". Worded "most early losses", never "all"; of stillbirth only that the reason often cannot be found (NHS, "Causes of stillbirth"; NICHD). Warning signs in the tip (heavy bleeding, fever, strong or worsening pain, faintness): NHS and Kaiser Permanente care instructions.
+- Most miscarriages happen because the unborn baby isn't developing properly; routine activities such as exercise and work don't cause them (Day 2): Mayo Clinic, mayoclinic.org, "Miscarriage: symptoms and causes". Worded "most early losses", never "all"; of stillbirth only that the reason often cannot be found (NHS, "Causes of stillbirth"; NICHD). Warning signs in the tip (heavy bleeding, fever, strong or worsening pain, faintness): NHS and Kaiser Permanente care instructions; severe headache, chest pain and trouble breathing, for a loss late in pregnancy: CDC, "Urgent Maternal Warning Signs" (they apply up to a year after delivery).
+- Ectopic pregnancy (Day 2): "it's not possible to save the pregnancy", and in many cases the cause isn't clear: NHS, nhs.uk/conditions/ectopic-pregnancy.
+- Philippines: NCMH Crisis Hotline 0917-899-8727, and 1553 toll-free from Luzon landlines only (DepEd lusog-isip page). Elsewhere: findahelpline.com.
 
 ## Reviews
 
 - Independent AI review, 2026-12-25 (as a priest, as bereaved parents, as a doctor): 25 wording fixes applied. The largest: Day 7 now says the baby boy died "at birth"; stronger warning signs; "loves your child even more than you do" became "loves your child too"; Day 5 gives the Church's reasons to hope, not only the limits; the screen after Day 9 no longer says "Trust him with the answer".
+- Second AI review, 2026-12-25 (2 fresh readers: Church teaching and facts; a grieving parent's view of every screen): 20 or so fixes. The largest: help for heavy grief now shows before Day 1; Day 2 speaks to parents after an ectopic pregnancy; Day 7's hope rests on God's mercy; the verse under the title ends before "those that are with young"; Day 9 asks for "a grace or two", or none, in place of 3 (an exception to the site's Day 9 step); search no longer leads these parents to Longing for a Child; the calendar reminder starts without the novena's name.
+- Left for a priest: whether the tips should name Confession (the 2 readers disagreed; it is not there now). Left in the PDF: the box "Graces I have noticed … open doors", because its words are in print_pdf.py, and changing that file means remaking every PDF.
 - **No priest, bereaved parent, midwife or doctor has read it yet.** It goes live only after a priest and a parent who lost a baby have read it, and Chav says yes (Chav, 2026-12-25).

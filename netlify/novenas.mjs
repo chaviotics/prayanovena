@@ -186,6 +186,7 @@ export default {
  },
  "after-a-miscarriage": {
   "title": "Novena for Parents After a Miscarriage or Stillbirth",
-  "saints": "Our Lady, St. Zélie Martin and St. Louis Martin"
+  "saints": "Our Lady, St. Zélie Martin and St. Louis Martin",
+  "private": true
  }
 };
