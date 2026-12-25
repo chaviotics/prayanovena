@@ -1,0 +1,231 @@
+{
+  "slug": "drawn-to-the-catholic-faith",
+  "storageKey": "novena-drawn-to-the-catholic-faith",
+  "status": "published",
+  "order": 36,
+  "category": "spiritual-life",
+  "title": "Novena for Those Drawn to the Catholic Faith",
+  "cardTitle": "Drawn to the Catholic Faith",
+  "icon": "footprints",
+  "barTitle": "Drawn to the Catholic Faith",
+  "barShort": "Drawn to Faith",
+  "kicker": "9 days of seeking, with an open heart",
+  "card": "For anyone curious about the Catholic faith, from any belief or none: 9 days of honest prayer, asking God to show the way.",
+  "ogDescription": "9 days of prayer for anyone drawn to the Catholic faith, through Our Lady, Sts. John Henry Newman, Edith Stein and Justin.",
+  "description": "A 9-day Catholic novena for anyone drawn to the Catholic faith, from any belief or none, with St. John Henry Newman, St. Edith Stein and St. Justin Martyr.",
+  "keywords": [
+    "becoming catholic",
+    "convert",
+    "conversion",
+    "rcia",
+    "ocia",
+    "born again",
+    "protestant",
+    "evangelical",
+    "muslim",
+    "buddhist",
+    "atheist",
+    "agnostic",
+    "seeker",
+    "inquirer",
+    "catechumen",
+    "baptism",
+    "binyag",
+    "pagbabalik-loob",
+    "maging katoliko",
+    "st. john henry newman",
+    "edith stein",
+    "teresa benedicta of the cross",
+    "st. justin martyr",
+    "mother of the church"
+  ],
+  "ogSaints": [
+    "newman",
+    "stein"
+  ],
+  "epigraph": {
+    "text": "But from there you will seek the LORD your God, and you will find him, if you search after him with all your heart and with all your soul.",
+    "ref": "Deuteronomy 4:29"
+  },
+  "closingVerse": {
+    "text": "Behold, I stand at the door and knock; if any one hears my voice and opens the door, I will come in to him and eat with him, and he with me.",
+    "ref": "Revelation 3:20"
+  },
+  "printTitle": [
+    "Novena for Those Drawn",
+    "to the Catholic Faith"
+  ],
+  "printClosing": [
+    "Behold, I stand at the door and knock; if any one hears my voice and opens the door,",
+    "I will come in to him and eat with him, and he with me."
+  ],
+  "heroNote": {
+    "q": "I’m not Catholic. Can I pray this?",
+    "a": "Yes. You don’t have to be sure, and praying these 9 days doesn’t commit you to anything. We worship God alone. When we ask Mary and the saints to pray for us, it is like asking a friend to pray for you. If there are words you can’t say honestly yet, leave them for now and pray the rest."
+  },
+  "saints": [
+    {
+      "id": "newman",
+      "name": "St. John Henry Newman",
+      "dates": "1801–1890",
+      "feast": "Feast · Oct 9",
+      "patron": "Co-patron of Catholic education",
+      "bio": "An Anglican priest and scholar, he spent years seeking the truth in study and prayer. In 1845 he became a Catholic, at great cost. He is now a Doctor, or great teacher, of the Church.",
+      "alt": "Painting: Cardinal John Henry Newman in red, by John Everett Millais",
+      "openingRole": "who asked for light and followed it for years"
+    },
+    {
+      "id": "stein",
+      "name": "St. Teresa Benedicta of the Cross",
+      "dates": "1891–1942",
+      "feast": "Feast · Aug 9",
+      "patron": "Co-patroness of Europe",
+      "bio": "Edith Stein, a Jewish philosopher, gave up prayer when she was young. Baptized in 1922, she became a Carmelite nun. She was killed at Auschwitz as a Jewish woman and a Catholic martyr.",
+      "alt": "Photograph: Edith Stein as a student in Breslau, her chin resting on her hand, about 1913",
+      "openingRole": "who longed for the truth and found it in Christ"
+    },
+    {
+      "id": "justin",
+      "name": "St. Justin Martyr",
+      "dates": "c. 100–c. 165",
+      "feast": "Feast · Jun 1",
+      "patron": "Patron of philosophers",
+      "bio": "By his own account, he went from one philosophy to another looking for God, until an old man by the sea pointed him to the prophets and to Christ. He died a martyr in Rome.",
+      "alt": "Engraving: St. Justin Martyr with a long beard, raising both hands as he teaches, from a book of 1584",
+      "openingRole": "who looked for God among the philosophers"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Mary, Mother of the Church"
+    },
+    {
+      "img": "newman",
+      "text": "St. John Henry Newman"
+    },
+    {
+      "img": "stein",
+      "text": "St. Teresa Benedicta of the Cross"
+    },
+    {
+      "img": "justin",
+      "text": "St. Justin Martyr"
+    }
+  ],
+  "openingPrayer": "Father, we come to You from many different places. Some of us have prayed since we were small, and some of us are not sure yet that anyone is listening. Something keeps drawing us; show us if it is You. Give us honest hearts, and courage to follow the truth wherever it leads. Today we ask Mary, Mother of the Church; St. John Henry Newman, who asked for light and followed it for years; St. Teresa Benedicta of the Cross, who longed for the truth and found it in Christ; and St. Justin, who looked for God among the philosophers, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, You are the way, and the truth, and the life. Stay with everyone who is searching for You. Be our light when we are unsure, and lead us, in Your own time, to the Father’s house.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If there are words you can’t say honestly, leave them out. You are welcome at Mass, the Church’s main act of worship. Please wait to receive Holy Communion until you have been received into the Church. To learn more, talk to a priest or ask a parish about RCIA (also called OCIA), its program for adults exploring the faith; asking doesn’t commit you. If you are already baptized, you are already a Christian, and would normally be received without being baptized again. If being found out could put you in danger, go slowly and speak to a priest in private. Your progress and intention are saved only on your device, but anyone using it could see them. The Privacy page has a button to clear them; clear your browser history too."
+    },
+    {
+      "h": "Praying for a friend",
+      "p": "If you are praying this for someone else, name them at “Name your intention.” Pray for their freedom as well as their faith, and let them go at their own pace. Listen more than you argue, answer what they ask, and invite them without pushing. Your friendship should never depend on what they decide."
+    }
+  ],
+  "intentionPlaceholder": "Write what draws you, what you are unsure of, or the question you most want answered.",
+  "icons": [
+    "magnifying-glass",
+    "compass",
+    "chat-circle-text",
+    "tree",
+    "book-open",
+    "heart",
+    "chalice",
+    "sparkle",
+    "house-line"
+  ],
+  "credits": "Images: Sassoferrato, <em>The Virgin in Prayer</em>, 17th century · John Everett Millais, <em>John Henry Newman</em>, 1881, National Portrait Gallery, London · Edith Stein as a student at Breslau, photograph, c. 1913–14 · <em>Saint Justin Martyr</em>, from André Thevet, <em>Les vrais pourtraits et vies des hommes illustres</em>, 1584. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "What Do You Seek?",
+      "ref": "John 1:38–39",
+      "verse": "Jesus turned, and saw them following, and said to them, “What do you seek?” And they said to him, “Rabbi” (which means Teacher), “where are you staying?” He said to them, “Come and see.” They came and saw where he was staying; and they stayed with him that day, for it was about the tenth hour.",
+      "refl": "These are the first words Jesus speaks in the Gospel of John, and they are a question. Two men have begun to follow Him, perhaps unsure what to say. He does not test them or send them away. He asks what they are looking for, and then says, “Come and see.” Something has drawn us here too: a question, a friend’s faith, a quiet church, a longing we can’t name. We may also have doubts. We can bring Him both, and start by answering honestly.",
+      "more": "In June 1833, on a ship at sea, a young Anglican priest named John Henry Newman wrote the prayer now sung as “Lead, Kindly Light.” He asked God to guide him, and did not ask to see far ahead. More than twelve years of prayer and study passed before he became a Catholic, in October 1845. An honest search can take time, and God is patient with it.",
+      "prayer": "Father, You see what we are looking for, even when we can’t put it into words. We bring You our longing and our doubts, and we hide neither from You. If it is You who are drawing us, help us to know it. Give us patience for the questions that take time, and courage to come and see. Through the prayers of St. John Henry Newman, who asked for Your light, lead us one step at a time.",
+      "step": "Finish this sentence, on paper or silently, as honestly as you can: “What I am really looking for is…”"
+    },
+    {
+      "title": "Not Far from Each of Us",
+      "ref": "Acts 17:26–28",
+      "verse": "And he made from one every nation of men to live on all the face of the earth, having determined allotted periods and the boundaries of their habitation, that they should seek God, in the hope that they might feel after him and find him. Yet he is not far from each one of us, for ‘In him we live and move and have our being’; as even some of your poets have said, ‘For we are indeed his offspring.’",
+      "refl": "St. Paul is speaking in Athens, to people who do not know the Scriptures. He has seen their altar “to an unknown god,” and he does not mock their searching. He tells them that God made every people so that they would seek Him, and that He is “not far from each one of us.” He even quotes their own poets. The beauty of the world, our sense of right and wrong, the questions that keep us awake: through all of these God may already have been calling us, wherever we began.",
+      "more": "St. Justin, who lived in the second century, was a seeker too. By his own account, he went from one teacher of philosophy to another. One could not tell him about God, and another wanted his fee. Then, near the sea, he met an old man who pointed him to the prophets and to Christ. “Straightway,” Justin wrote, “a flame was kindled in my soul.”",
+      "prayer": "God of all peoples, You made us to seek You, and You are not far from any of us. Thank You for every good and true thing that has brought us this far: the people who taught us, the beauty that moved us, the questions that would not let us rest. Through the prayers of St. Justin, who looked for You with all his mind, open our eyes to the signs of You that are already near.",
+      "step": "Go outside for ten minutes without your phone. Notice one beautiful thing, and ask where it comes from."
+    },
+    {
+      "title": "Who Do You Say That I Am?",
+      "ref": "Matthew 16:15–16",
+      "verse": "He said to them, “But who do you say that I am?” Simon Peter replied, “You are the Christ, the Son of the living God.”",
+      "refl": "First Jesus asks what other people say about Him, and the answers come easily: John the Baptist, Elijah, one of the prophets. Then He asks His friends, and Peter answers: He is the Christ, the Savior God promised. This is the heart of the Christian faith: there is one God, Father, Son and Holy Spirit, and Jesus is God the Son made man, who died for us and rose again. Some of us believe this already. Some of us honor Him as a teacher or a prophet, or hardly know Him.",
+      "more": "Jesus tells Peter that he did not reach this answer by himself: “Flesh and blood has not revealed this to you, but my Father who is in heaven” (Matthew 16:17). Faith is a gift, and it must also be free. No one may be forced into it, and Jesus Himself invited people but never coerced them (CCC 160). So we can ask for this gift, and take the time we need to answer.",
+      "prayer": "Lord Jesus, You ask each of us who we say You are. Some of us can answer with Peter, and some of us are still finding out. We do not want to repeat words we do not mean, and we do not want to turn away from the truth. Show us who You are. Where we believe, make our faith stronger. Where we cannot believe yet, stay with us, and help our unbelief.",
+      "step": "Read Matthew 16:13–17 slowly. Then tell Jesus, in your own words, who you think He is today."
+    },
+    {
+      "title": "He Calls You by Name",
+      "ref": "Luke 19:5–6",
+      "verse": "And when Jesus came to the place, he looked up and said to him, “Zacchaeus, make haste and come down; for I must stay at your house today.” So he made haste and came down, and received him joyfully.",
+      "refl": "Zacchaeus was a rich tax collector, and his neighbors despised him. He “sought to see who Jesus was,” but he could not see over the crowd, so he climbed a tree. Many of us know that tree. We watch, we read, we sit near the back. But Jesus stops, looks up and calls him by name: “I must stay at your house today.” Zacchaeus had not yet made a single promise. He thought he was the one searching, and all along Someone was searching for him.",
+      "more": "The crowd grumbled that Jesus had gone to be the guest of a sinner. He answered that He came “to seek and to save the lost” (Luke 19:10). No past is too much for Him. The Church teaches that Baptism forgives every sin (CCC 1263). For those already baptized, that same mercy comes, when the time is right, in Confession, where we tell our sins to a priest and receive God’s forgiveness.",
+      "prayer": "Lord Jesus, You saw Zacchaeus among the leaves, and You see us where we are watching from. You know our names, our whole story and the things we are ashamed of, and You still want to come in. When we feel unworthy, or too far away, let us hear You calling. Help us to come down from our safe distance and to welcome You with joy, one honest step at a time.",
+      "step": "Sit still for five minutes. Imagine Jesus saying your name, and tell Him one thing you usually keep hidden."
+    },
+    {
+      "title": "Someone to Guide Me",
+      "ref": "Acts 8:29–31",
+      "verse": "And the Spirit said to Philip, “Go up and join this chariot.” So Philip ran to him, and heard him reading Isaiah the prophet, and asked, “Do you understand what you are reading?” And he said, “How can I, unless some one guides me?” And he invited Philip to come up and sit with him.",
+      "refl": "The man in the chariot is an official from Ethiopia, reading the prophet Isaiah on his way home. He is not embarrassed to say, “How can I, unless some one guides me?” God had already sent Philip. Catholics believe God gave us the Scriptures, and also a Church to help us understand them, founded by Jesus and led by the apostles and the bishops after them. Some of us have been hurt by Catholics or troubled by scandals in the Church, and we can bring that to God too. No honest question offends Him.",
+      "more": "St. John Henry Newman knew hard questions well. Nearly twenty years after he became a Catholic, writing about teachings he already believed, he said, “Ten thousand difficulties do not make one doubt.” He meant that finding a teaching hard to explain is different from doubting that it is true. If we are still undecided, his words can encourage us too: we can ask the hard questions, and look for a good guide while we do.",
+      "prayer": "Holy Spirit, You sent Philip to a traveler who was reading and could not understand. Send us good guides too: patient, honest and kind. Open the Scriptures to us, and help us to find the truth, even where it is hard. Heal those of us who have been hurt by people who should have shown us Your love. Through the prayers of St. John Henry Newman, make us humble enough to ask, and brave enough to listen.",
+      "step": "Think of your hardest question about the Catholic faith, and choose one person you trust, such as a priest, to ask."
+    },
+    {
+      "title": "Behold, Your Mother",
+      "ref": "John 19:26–27",
+      "verse": "When Jesus saw his mother, and the disciple whom he loved standing near, he said to his mother, “Woman, behold, your son!” Then he said to the disciple, “Behold, your mother!” And from that hour the disciple took her to his own home.",
+      "refl": "As He is dying, Jesus gives His mother to the disciple He loves, and the disciple takes her into his home. Catholics hear these words as meant for every disciple: Mary is given to us as a mother too. For some of us, this is the hardest part of the Catholic faith. The Church worships God alone. We honor Mary because of what God has done in her, and we ask her to pray for us, as we might ask a mother or a friend. She always leads us to her Son.",
+      "more": "Much of the Hail Mary comes from the Gospel of Luke. “Hail, full of grace, the Lord is with you” is the angel’s greeting (Luke 1:28), and “Blessed are you among women” is Elizabeth’s (Luke 1:42). The rest calls her Mother of God, because her Son is truly God, and asks her to pray for us. The saints in heaven are alive with God, and they keep praying for us (CCC 956).",
+      "prayer": "Lord Jesus, from the cross You gave Your mother to the disciple You loved. If we have known her since we were small, thank You. If she is a stranger to us, or if asking for her prayers is new and hard, be patient with us, and show us what is true. Mary, Mother of the Church, pray for us as we search, and bring us closer to your Son. Lord, give a family to everyone who feels alone in this search.",
+      "step": "Read Luke 1:26–38. Then, if you can do so honestly, ask Mary in your own words to pray for you."
+    },
+    {
+      "title": "The Living Bread",
+      "ref": "John 6:51",
+      "verse": "I am the living bread which came down from heaven; if any one eats of this bread, he will live for ever; and the bread which I shall give for the life of the world is my flesh.",
+      "refl": "When Jesus said this, many who heard Him were troubled. “This is a hard saying,” they said; “who can listen to it?” (John 6:60). He did not take it back. At every Mass, the Church’s greatest prayer, the priest repeats what Jesus said over the bread and wine at the Last Supper. Catholics believe the bread and wine truly become His Body and Blood. This is called the Eucharist, or Holy Communion. It may be hard for us to believe, or it may be the very thing that draws us. We can tell Him so.",
+      "more": "Edith Stein, later St. Teresa Benedicta of the Cross, was a philosopher who had given up praying when she was young. One day she stepped into the cathedral in Frankfurt and saw a woman with a shopping basket come in from the market and kneel for a brief prayer. This, Edith later wrote, was something totally new to her. Catholics do this because they believe Jesus is there, in the Eucharist.",
+      "prayer": "Lord Jesus, You call Yourself the living bread, given for the life of the world. You know how hungry we are, and how often we have tried to fill that hunger with other things. If we find Your words hard, help us to stay and listen. If we long to receive You, keep that longing alive while we wait. Through the prayers of St. Teresa Benedicta, draw us into the quiet where You are.",
+      "step": "If you can, sit quietly in a Catholic church. Look for the lamp by the tabernacle, the small box where the Eucharist is kept."
+    },
+    {
+      "title": "The Pearl of Great Value",
+      "ref": "Matthew 13:45–46",
+      "verse": "Again, the kingdom of heaven is like a merchant in search of fine pearls, who, on finding one pearl of great value, went and sold all that he had and bought it.",
+      "refl": "The merchant has been searching for fine pearls, and when he finds this one he gives everything for it, because it is worth more than all he had. Following Jesus can cost us something too: old habits, plans, the approval of people we love. It is right to count that cost honestly. We can be brave and careful at once. God does not ask us to rush, to be unkind, or to go looking for danger. He asks us to keep looking at the pearl, and to be truthful about what we see.",
+      "more": "Edith Stein was baptized on January 1, 1922, and went home to tell her Jewish mother, “I am a Catholic.” Both women wept. Her love for her mother and her people did not end there. On her last day at home before entering the convent in 1933, she went to the synagogue with her mother. In 1942, when the Nazis arrested her and her sister, she said, “Come, we are going for our people.”",
+      "prayer": "Father, You know what following You might cost each of us, and whom we are afraid of hurting. Give us courage without harshness, and prudence without fear. Bless the people who love us and may not understand; keep our love for them strong and gentle. Protect everyone who is in danger because of what they believe. Through the prayers of St. Teresa Benedicta, show us what is truly worth everything, and give us joy in finding it.",
+      "step": "Name what you fear losing and what you hope to find. Show both to God. You don’t have to decide anything today."
+    },
+    {
+      "title": "To Dwell in His House",
+      "ref": "Psalm 27:4",
+      "verse": "One thing have I asked of the LORD, that will I seek after; that I may dwell in the house of the LORD all the days of my life, to behold the beauty of the LORD, and to inquire in his temple.",
+      "refl": "The psalm asks for one thing: to live in the house of the LORD, to behold His beauty, and “to inquire in his temple.” Even in God’s house there is room for questions. After nine days, some of us may feel ready to take a next step. Some of us may be as unsure as when we began, and that is all right. These prayers were not wasted. We thank God for bringing us this far, and we trust Him with the road ahead, however long it is.",
+      "more": "Looking back on becoming a Catholic, St. John Henry Newman wrote that “it was like coming into port after a rough sea.” He had been years on the way. We can’t know when or how our own search will end, and we don’t need to know today. The One who asked us on the first day, “What do you seek?” is still with us, and we can keep walking with Him.",
+      "prayer": "Father, on this ninth day we thank You for every light You have given us, and for staying close when we saw none. Thank you, Mary, Mother of the Church, St. John Henry Newman, St. Teresa Benedicta and St. Justin, for praying with us. Lord, we place our questions, our hopes and the people we love in Your hands. Lead us to the truth in Your own time, and bring us home to You. Let Your will be done.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
