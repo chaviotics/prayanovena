@@ -14,7 +14,7 @@
     1,
     0.7495
    ],
-   "alt": "An ancient wall painting: a veiled woman kneels and reaches down to the hem of Jesus’ robe, while He turns and stretches out His hand toward her.",
+   "alt": "An ancient wall painting: a veiled woman kneels and reaches down toward Jesus’ robe, while He turns and stretches out His hand toward her.",
    "look": "Look again at the kneeling woman, and at Jesus’ open hand reaching toward her. What is the whole truth you would tell Him today?",
    "license": "4th-century wall painting; faithful photo of a 2D work (Commons: public domain)"
   },
@@ -39,7 +39,7 @@
     0.955,
     0.963
    ],
-   "alt": "Jesus, in white, bends to help up a woman who is kneeling on a mat, while a man in a dark striped robe stands and watches.",
+   "alt": "Jesus, in white, bends to help up a woman who is kneeling on a mat, while a man in a dark robe with white edges stands and watches.",
    "look": "Look again at Jesus bending to help her up. Peter’s mother-in-law was ill with a fever, and He came to her bedside and took her hand. Where do you need Him to come to you?",
    "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)"
   },
@@ -64,8 +64,8 @@
     0.743,
     0.709
    ],
-   "alt": "An engraving: Daniel, an old man in a cap and a long robe, kneels bent low on a rug with his hands joined, beside a strip of light.",
-   "look": "Look again at Daniel, bent low beside a strip of light. Far from home, he knelt to pray three times a day, even when it was dangerous. What unanswered question can you bring to God?",
+   "alt": "An engraving: Daniel, an old man in a cap and a long robe, kneels bent low on a rug with his hands joined, with light falling on the floor beside him.",
+   "look": "Look again at Daniel, bent low, with light falling on the floor beside him. Far from home, he knelt to pray three times a day, even when it was dangerous. What unanswered question can you bring to God?",
    "license": "Artist died 1919; engraving published 1881 (Met Museum, CC0)"
   },
   {
@@ -144,7 +144,7 @@
     0.967,
     0.962
    ],
-   "alt": "Women in long veils stand close together on a path, one of them with her hands to her face, looking up toward a hill.",
+   "alt": "Women in long veils stand close together beside a path, one with her face in her hands, others looking away to the right, and a crowd behind a stone wall.",
    "look": "Look again at how close together the women stand. They had followed Jesus from Galilee, and when they could only watch from a distance, they stayed. Who could you stand beside today?",
    "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)"
   },
@@ -166,7 +166,25 @@
    "look": "Look again at her hands, holding the letter close. The painter doesn’t show us what it says. Who would you want beside you when news comes?",
    "license": "Artist died 1675; faithful photo of a 2D work (Commons: public domain)"
   },
-  null
+  {
+   "file": "Resurrection of Christ and Women at the Tomb by Fra Angelico (San Marco cell 8).jpg",
+   "width": 0,
+   "kind": "stretch",
+   "passage": "Mark 16",
+   "artist": "Fra Angelico",
+   "title": "Resurrection of Christ and Women at the Tomb",
+   "year": "c. 1439–1443",
+   "place": "Museo di San Marco, Florence",
+   "crop": [
+    0,
+    0.062,
+    1,
+    0.7132
+   ],
+   "alt": "A wall painting: an angel sits on an open tomb with one finger raised. A woman with her hand to her brow looks inside, three other women stand by, and the risen Jesus appears above them in a glow of light.",
+   "look": "Look again at the woman looking into the empty tomb. She came to care for Jesus’ body, and she can’t yet see Him, alive, above her. What can you thank God for, even now?",
+   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
+  }
  ],
  "card": {
   "day": 4,

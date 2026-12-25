@@ -175,5 +175,9 @@ export default {
  "anxiety": {
   "title": "Novena for Anxiety and Peace of Mind",
   "saints": "Our Lady, St. Dymphna, St. Claude La Colombière and St. Alphonsus Liguori"
+ },
+ "surgery-or-medical-results": {
+  "title": "Novena for Surgery or Medical Results",
+  "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
  }
 };
