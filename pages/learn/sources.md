@@ -40,3 +40,17 @@ Checked 2026-12-04 for `templates/learn-teaching.html` (/learn/dogma-and-doctrin
 - St. Vincent of Lérins, *Commonitorium* (434), ch. 23: doctrine grows as a body grows from childhood to old age, yet remains the same.
 - Eucharistic fast: from midnight until Pius XII (1953, 1957); 1 hour since Paul VI (1964), now canon 919.
 - Mass in the vernacular: permitted after the Second Vatican Council (*Sacrosanctum Concilium* 36, 54) and now usual.
+
+# What is a novena? (`templates/learn-novena.html`, /learn/what-is-a-novena/)
+
+Checked 2026-12-25. No Catechism quotations on this page.
+
+| Stated on the page | Source |
+|---|---|
+| Acts 1:14, "All these with one accord devoted themselves to prayer, together with the women and Mary the mother of Jesus" (quoted up to here, as on About) and Luke 18:1, "pray and not lose heart" | RSV-CE, same source as above |
+| From Latin *novem*, "nine"; said nō-ˈvē-nə; usually 9 days in a row | merriam-webster.com/dictionary/novena |
+| The days between the Ascension and Pentecost as the first novena | *Directory on Popular Piety and the Liturgy* 155; About's sources (Leo XIII, *Divinum Illud Munus*). Ascension Thursday is day 40 and Pentecost day 50 of Easter, so 9 full days lie between. Nine-day mourning was also a Greek and Roman custom (Catholic Encyclopedia), so the page says "Christians look to the apostles", not that the number began there |
+| 4 kinds, which can overlap: mourning, preparation, prayer, indulgenced | Catholic Encyclopedia (1911), "Novena", newadvent.org/cathen/11141b.htm |
+| Indulgence for a public novena before Christmas or Pentecost | *Enchiridion of Indulgences* (1968), grant 34, catholicculture.org recnum 6623 (partial; also before the Immaculate Conception) |
+| *Pasiyam*, 9 days of prayer after a death | Wikipedia, "Funeral practices and burial customs in the Philippines" |
+| Wednesday novena to Our Mother of Perpetual Help | baclaranchurch.org/history.html (perpetual novena since 1948, every Wednesday) |
