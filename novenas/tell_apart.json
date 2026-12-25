@@ -320,5 +320,23 @@
     "ask": "Asking for all 7 gifts of the Holy Spirit?"
    }
   ]
+ },
+ "dying-loved-one": {
+  "for": "For anyone keeping watch with a loved one who is near death.",
+  "see": [
+   {
+    "slug": "grieving",
+    "ask": "Praying for someone who has died?"
+   }
+  ]
+ },
+ "grieving": {
+  "for": "For anyone grieving someone who has died, whether today or years ago.",
+  "see": [
+   {
+    "slug": "dying-loved-one",
+    "ask": "Keeping watch with someone near death?"
+   }
+  ]
  }
 }

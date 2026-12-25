@@ -167,5 +167,10 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "dying-loved-one": {
+  "title": "Novena for a Dying Loved One",
+  "saints": "Our Lady, St. Joseph, St. Camillus de Lellis and St. Elizabeth Ann Seton",
+  "quiet": true
  }
 };

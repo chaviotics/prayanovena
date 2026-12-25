@@ -247,10 +247,13 @@ def fill(n, size, layout="classic", tips_at="end", saints_at=(2, 2, 0), notes_pa
                               3 * i + 1, 3 * i + 3, "\n".join(bands[3 * i:3 * i + 3]), end if i == 2 else ""))
         tips = "\n".join('      <div><p class="cap">%s</p><p>%s</p></div>' % (esc(t["h"]), rich(t["p"])) for t in n["tips"])
     t1, t2 = n.get("printTitle") or split_two(n["title"])
+    # "printTitle" may word the title more gently than the app (dying-loved-one: the paper may lie where the person can read
+    # it); the paper then goes by it, and its foot shows the site's address without the slug, which repeats the app's title
+    gentle = " ".join((t1, t2)) if n.get("printTitle") and " ".join((t1, t2)) != n["title"] else ""
     c1, c2 = n.get("printClosing") or split_two(n["closingVerse"]["text"])
     vals = {
-        "FONTS": fonts_css(), "PAGE_W": w, "PAGE_H": h, "MARGIN_TOP": top, "BODY_PT": body, "PAGE1_H": p1h, "SIZE_CSS": SIZE_CSS.get(size, ""), "SLUG": slug,
-        "TITLE": esc(n["title"]), "TITLE1": esc(t1), "TITLE2": esc(t2), "KICKER": esc(n["kicker"]),
+        "FONTS": fonts_css(), "PAGE_W": w, "PAGE_H": h, "MARGIN_TOP": top, "BODY_PT": body, "PAGE1_H": p1h, "SIZE_CSS": SIZE_CSS.get(size, ""), "SLUG": "" if gentle else slug,
+        "TITLE": esc(gentle or n["title"]), "TITLE1": esc(t1), "TITLE2": esc(t2), "KICKER": esc(n["kicker"]),
         "RING": ring(), "CROSS": cross(),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINT_COUNT": str(len(n["saints"])), "SAINTS": saints,
