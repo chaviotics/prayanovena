@@ -173,6 +173,10 @@
   "for": "For a sin you keep falling back into, like lust, drunkenness or reckless gambling.",
   "see": [
    {
+    "slug": "loved-one-in-addiction",
+    "ask": "Praying for someone else who has an addiction?"
+   },
+   {
     "slug": "discipline",
     "ask": "Not a sin, but a habit like putting things off, poor sleep or too much screen time?"
    },
@@ -377,15 +381,24 @@
    {
     "slug": "protection-from-evil",
     "ask": "Afraid of evil, or of harm from other people?"
-    }
-   ]
-  },
+   }
+  ]
+ },
  "surgery-or-medical-results": {
   "for": "For anyone waiting for medical results or facing surgery, and for those who wait with them.",
   "see": [
    {
     "slug": "healing",
     "ask": "Already have a diagnosis, and asking God for healing?"
+   }
+  ]
+ },
+ "loved-one-in-addiction": {
+  "for": "For anyone who loves someone with an addiction, whether or not they want help yet.",
+  "see": [
+   {
+    "slug": "habitual-sin",
+    "ask": "Is it your own struggle you are praying about?"
    }
   ]
  }

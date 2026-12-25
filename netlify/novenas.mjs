@@ -183,5 +183,10 @@ export default {
  "surgery-or-medical-results": {
   "title": "Novena for Surgery or Medical Results",
   "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
+ },
+ "loved-one-in-addiction": {
+  "title": "Novena for a Loved One Struggling with Addiction",
+  "saints": "Our Lady, St. Mark Ji Tianxiang and St. John of God",
+  "quiet": true
  }
 };
