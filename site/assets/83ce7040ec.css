@@ -876,9 +876,14 @@ dialog.rem .rm-q{margin:16px 0 8px;font-weight:600;font-size:calc(16px * min(var
 .rm-own{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-size:calc(16px * min(var(--scale),1.15))}
 .rm-own[hidden]{display:none}
 .rm-own input{border:1px solid var(--rule-strong);border-radius:8px;background:var(--paper);color:var(--ink);padding:6px 10px;font:inherit;font-size:17px;min-height:44px}
-.rm-sum{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;font-size:calc(16px * min(var(--scale),1.15));line-height:1.4}
-.rm-sum svg{flex:none;color:var(--gold);width:19px;height:19px;margin-top:2px}
-dialog.rem .cta{margin-top:14px;text-decoration:none}
+.rm-ev{margin:16px 0 0;padding:10px 14px;border-radius:4px 10px 10px 4px;border-left:4px solid var(--gold);background:var(--wash)}
+.rm-ev p{margin:0;line-height:1.35}
+.rm-ev b{display:block;font-weight:600;font-size:calc(17px * min(var(--scale),1.15))}
+.rm-sum{color:var(--muted);font-size:calc(15px * min(var(--scale),1.15))}
+.rm-ev .rm-sum{margin-top:2px}
+.rm-name{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 0;font-size:calc(16px * min(var(--scale),1.15));cursor:pointer}
+.rm-name input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--wine)}
+dialog.rem .cta{margin-top:6px;text-decoration:none}
 dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
 .rm-alt{display:flex;justify-content:center;margin:4px 0 0}
 .rm-alt[hidden],.rm-alt .tlink[hidden]{display:none}

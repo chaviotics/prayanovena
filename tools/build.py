@@ -694,7 +694,7 @@ def page(n, mode):
         "VIEWER_CSS": VIEWER_CSS,
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
         "SW": sw_register("../") if mode == "site" else "",
-        "SHARE": json.dumps(share(n), ensure_ascii=False),
+        "SHARE": json.dumps(share(n), ensure_ascii=False), "CAL": json.dumps(calendar_words(n), ensure_ascii=False),
         "PRINT_HOW": printing[0], "PRINT_SIDE": printing[1],
         "SAVE_BTN": SAVE_BTN if mode == "site" else "", "SLUG": json.dumps(slug if mode == "site" else ""),
     }
@@ -747,6 +747,12 @@ def share(n):
     "Pray it with them" switch adds ?start=<Day 1> and its own message (templates/novena.html)"""
     return {"url": "%s/%s/" % (SITE_URL, n["slug"]), "title": n["title"],
             "text": "Sharing this novena with you: %s. 9 days of prayer, one day at a time." % n["title"]}
+
+
+def calendar_words(n):
+    """what a calendar reminder says about the novena: its title, and its saints for the notes ("The Good Thief" after a comma is dropped)"""
+    names = ["Our Lady"] + [s["name"].split(",")[0] for s in n["saints"]]
+    return {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
 
 
 def og_title(n):
@@ -803,6 +809,10 @@ def build_seo(novenas, site):
     pub = [n for n in novenas if n.get("status") == "published"]
     nov = lambda n: os.path.join(ROOT, "novenas", n["slug"])
     tmpl = lambda name: os.path.join(ROOT, "templates", name)
+    # the calendar reminder's words, for the one server function (netlify/functions/remind.mjs)
+    with open(os.path.join(ROOT, "netlify", "novenas.mjs"), "w", encoding="utf-8") as f:
+        f.write("/* written by tools/build.py (calendar_words); don't edit */\nexport default %s;\n"
+                % json.dumps({n["slug"]: calendar_words(n) for n in pub}, ensure_ascii=False, indent=1))
     pages = [(SITE_URL + "/", last_changed(tmpl("library.html"), *[nov(n) for n in pub]))]
     pages += [("%s/%s/" % (SITE_URL, n["slug"]), last_changed(nov(n))) for n in pub]
     pages += [(SITE_URL + "/about/", last_changed(tmpl("about.html"), ABOUT_DIR)),

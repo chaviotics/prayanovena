@@ -751,14 +751,14 @@
     document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
   }
 
-  /* a daily reminder in the person's own calendar, until Day 9 (Chav, 2026-12-24). One event that repeats daily, and its
-     title names no day, so it stays right after a missed day. Google Calendar opens from a link; Apple, Outlook and others
+  /* a daily reminder in the person's own calendar, until Day 9 (Chav, 2026-12-24). One event that repeats daily, titled
+     with the novena (or not, if they untick it: calendars get shared) but no day number, so it stays right after a missed day. Google Calendar opens from a link; Apple, Outlook and others
      get a small file from /remind/ (netlify/functions/remind.mjs). state.rem keeps {t: "20:45", from: first date, until:
-     last date} once they tap Add (the calendar can't tell us whether they saved it). For this round, state.remNo is a
+     last date, hide: 1 when the name is left out} once they tap Add (the calendar can't tell us whether they saved it). For this round, state.remNo is a
      "Not now" and state.remAsk the day the offer first showed: it rests after 2 days, still in the calendar sheet.
      Hidden in Messenger-type browsers, which can't open a calendar */
   var rm = $("rem"), rmUA = navigator.userAgent, rmOS = /iPhone|iPad|iPod/.test(rmUA) || (/Macintosh/.test(rmUA) && navigator.maxTouchPoints > 1) ? "ios" : /Android/i.test(rmUA) ? "android" : "pc";
-  var rmApp = rmOS === "ios" && navigator.standalone === true, rmApple = rmOS === "ios" && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(rmUA);   /* rmApple: Safari and the home-screen app */
+  var rmApp = rmOS === "ios" && navigator.standalone === true, rmApple = rmOS === "ios" && !/FxiOS|EdgiOS|OPiOS/.test(rmUA);   /* rmApple: Safari, Chrome and the home-screen app. Google Calendar's iPhone app drops the daily repeat (Chav's phone, 2026-12-25) */
   var rmCan = !!rm.showModal && !!SLUG && !/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram|Line\/|MicroMessenger|; wv\)/i.test(rmUA);
   var rmPick = "same", rmSame = "20:00", rmRe = false, rmFrom = null, rmMark = null;   /* rmRe: a full new set, in place of an old one; rmMark: when a day was marked on this visit */
   function two(n){ return (n < 10 ? "0" : "") + n; }
@@ -797,14 +797,15 @@
     return !!offer;
   }
   function rmNewRound(finished){ delete state.remNo; delete state.remAsk; if (finished || !rmKept() || state.rem.until <= todayISO()) delete state.rem; }   /* started over: reminders still to come stay known. After Day 9 the page said to delete them */
+  function rmTitle(){ return "\ud83d\udd6f\ufe0f " + ($("rmName").checked ? NV.CAL.title : "Pray my novena"); }   /* the words here and in rmLinks match remind.mjs */
   function rmLinks(p){
     var end = new Date(p.first + "T" + p.t + ":00"), zone = ""; end.setMinutes(end.getMinutes() + 15);
     try{ zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; }catch(e){}
-    var notes = (rmApp ? "Open Pray a Novena from your home screen for today\u2019s prayer." : "Open today\u2019s prayer:\n" + SHARE.url) + "\n\nMissed a day? Simply pick up where you left off.";
-    return {google: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Pray my novena") +
+    var notes = (rmApp ? "Open Pray a Novena from your home screen. Today\u2019s prayer takes about 10 minutes." : "Today\u2019s prayer, about 10 minutes:\n" + SHARE.url) + ($("rmName").checked ? "\n\nWith the prayers of " + NV.CAL.saints + "." : "") + "\n\nMissed a day? Simply pick up where you left off.";
+    return {google: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(rmTitle()) +
         "&dates=" + p.first.replace(/-/g, "") + "T" + p.t.replace(":", "") + "00/" + end.getFullYear() + two(end.getMonth() + 1) + two(end.getDate()) + "T" + two(end.getHours()) + two(end.getMinutes()) + "00" +
         (zone ? "&ctz=" + encodeURIComponent(zone) : "") + (p.n > 1 ? "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY;COUNT=" + p.n) : "") + "&crm=AVAILABLE&details=" + encodeURIComponent(notes),
-      file: "/remind/" + SLUG + ".ics?start=" + p.first + "&time=" + p.t + "&days=" + p.n + (rmApp ? "&app=1" : "")};
+      file: "/remind/" + SLUG + ".ics?start=" + p.first + "&time=" + p.t + "&days=" + p.n + ($("rmName").checked ? "" : "&name=0") + (rmApp ? "&app=1" : "")};
   }
   function rmLink(a, L, google){
     if (L) a.href = google ? L.google : L.file; else a.removeAttribute("href");
@@ -817,6 +818,7 @@
     [].forEach.call($("rmTimes").children, function(l){ var i = l.querySelector("input"), o = opts[i.value]; i.checked = i.value === rmPick; l.querySelector("small").textContent = o[0]; l.querySelector("b").textContent = o[1]; });
     $("rmOwn").hidden = rmPick !== "own";
     $("rmSum").textContent = !p ? "That time has passed for today. Choose a later one." : p.n > 1 ? p.n + " reminders at " + fmtTime(t) + ", from " + day(p.first) + " to " + day(p.last) + "." : "1 reminder, " + day(p.first) + " at " + fmtTime(t) + ".";
+    $("rmTitle").textContent = rmTitle();
     $("rmRange").textContent = !p || p.n === 1 ? "For Day 9" : p.n === 9 ? "For all 9 days" : "For the " + p.n + " days left";
     $("rmHead").textContent = p && p.n === 1 ? "Remind me" : "Remind me each day";
     $("rmGoT").textContent = rmApple ? "Add to calendar" : "Add to Google Calendar";
@@ -826,14 +828,14 @@
     var all = s && p && s.until >= f.today ? daysBetween(f.plan[f.next], f.finish) + 1 : 0;   /* the first set may never have been saved, or was deleted */
     $("rmAll").hidden = all <= (p ? p.n : 9); $("rmAll").textContent = "My first reminders are gone. Add all " + all + " days";
     $("rmFine").textContent = rmRe ? "First delete the old reminder in your calendar, so you don\u2019t get two."
-      : (rmOS === "android" ? "In Google Calendar, check that it repeats daily, then tap Save. " : "") + "It only says \u201cPray my novena\u201d. Your intention is never included.";
+      : (!p || p.n === 1 || rmOS === "pc" ? "" : rmApple ? "In Google Calendar\u2019s iPhone app, you\u2019d set the daily repeat yourself. " : "If Google Calendar says \u201cDoes not repeat\u201d, set it to repeat daily until " + fmtShort(p.last) + ". ") + "Your intention is never included.";
   }
   function rmMarked(){ return rmMark && rmMark.d === todayISO(); }
   function openRem(from, again){
     var f = facts(), s = rmShort(f); rmRe = !!again || rmStale(f); rmFrom = from; rmPick = "same";
     /* a quarter hour: the one nearest to when they prayed, or the next one when today is still to pray */
     rmSame = !rmRe && s ? s.t : f.next && f.plan[f.next] === f.today ? clockTime(Math.min(1439, (Math.floor(nowMin() / 15) + 1) * 15)) : clockTime(Math.min(1425, Math.round((rmMarked() ? rmMark.m : nowMin()) / 15) * 15));
-    $("rmTime").value = rmSame; paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
+    $("rmTime").value = rmSame; $("rmName").checked = !(rmKept() && state.rem.hide); paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
   }
   function closeRem(){
     function done(){
@@ -846,13 +848,14 @@
   $("rmTimes").innerHTML = ["same", "am", "pm", "own"].map(function(v){ return '<label><input type="radio" name="rmt" value="' + v + '"><small></small><b></b></label>'; }).join("");
   $("rmTimes").addEventListener("change", function(e){ rmPick = e.target.value; paintSheet(); });
   $("rmTime").addEventListener("input", paintSheet);
+  $("rmName").addEventListener("change", paintSheet);
   /* the link itself opens the calendar; the page only remembers what was asked for. The sheet closes a beat later, so
      nothing interrupts the phone opening its own calendar screen */
   [$("rmGo"), $("rmAlt")].forEach(function(a){ a.addEventListener("click", function(e){
     var p = rmDays(rmTime()); paintSheet();   /* the clock may have moved on since it opened */
     if (!p) return e.preventDefault();
     if (navigator.onLine === false){ e.preventDefault(); $("rmSum").textContent = "You\u2019re offline. Please try again when you have signal."; return; }
-    setTimeout(function(){ state.rem = {t: p.t, from: p.first, until: p.last}; delete state.remNo; save(state); render(); closeRem(); }, 600);
+    setTimeout(function(){ state.rem = {t: p.t, from: p.first, until: p.last}; if (!$("rmName").checked) state.rem.hide = 1; delete state.remNo; save(state); render(); closeRem(); }, 600);
   }); });
   $("rmAll").addEventListener("click", function(){ rmRe = true; paintSheet(); $("rmHead").focus({preventScroll: true}); });
   $("rmX").addEventListener("click", closeRem);

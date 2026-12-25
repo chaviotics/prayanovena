@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/447d5a5312.css">
+<link rel="stylesheet" href="../assets/83ce7040ec.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -373,7 +373,8 @@
   <p class="rm-q" id="rmQ">At what time?</p>
   <div class="rm-times" role="radiogroup" aria-labelledby="rmQ" id="rmTimes"></div>
   <p class="rm-own" id="rmOwn" hidden><label for="rmTime">Remind me at</label><input type="time" id="rmTime"></p>
-  <p class="rm-sum" aria-live="polite"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmSum"></span></p>
+  <div class="rm-ev" aria-live="polite"><p><b id="rmTitle"></b></p><p class="rm-sum" id="rmSum"></p></div>
+  <label class="rm-name"><input type="checkbox" id="rmName" checked>Show the novena’s name</label>
   <a class="cta" id="rmGo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmGoT"></span></a>
   <p class="rm-alt"><a class="tlink" id="rmAlt"></a></p>
   <p class="rm-alt"><button class="tlink" type="button" id="rmAll" hidden></button></p>
@@ -393,10 +394,11 @@ var NV = {
   SEASON: null, /* its dates and words when it belongs to a time of year (novenas/seasons.json), else null */
   KEY: "novena-expectant-parents",
   SLUG: "expectant-parents",
+  CAL: {"title": "Novena for Expectant Parents", "saints": "Our Lady, St. Gerard Majella, St. Elizabeth and St. Joseph"}, /* its title and saints for the calendar reminder, as in netlify/novenas.mjs */
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/66a55b5953.js"></script>
+<script src="../assets/c6329b8121.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

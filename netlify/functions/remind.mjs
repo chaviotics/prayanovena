@@ -1,16 +1,19 @@
 /* The calendar file behind "Add to calendar" on a novena page (templates/novena.html, "rem"):
 
-     /remind/healing.ics?start=2026-12-25&time=20:45&days=8
+     /remind/healing.ics?start=2026-12-25&time=20:45&days=8[&name=0][&app=1]
 
    answers with one event that repeats daily until Day 9. It has to come from an https address: iPhones ignore a calendar
    file made inside the page (blob: and data: links), and only offer to add one that is shown "inline". Nothing is stored
    or logged here. This is the site's only code that runs on a server; everything else is plain files in site/.
 
-   - The title never names a day or the novena, so it stays right after a missed day and private on a lock screen
-     (the link in the notes does name the novena).
+   - The title names the novena, but never a day: one repeating event has one title, and it must stay right after a
+     missed day. name=0 leaves the name out, for shared calendars (the link in the notes still shows it).
+   - The words match rmTitle and rmLinks in the page. Titles and saints come from netlify/novenas.mjs, which tools/build.py writes.
    - Times have no time zone on purpose ("floating"), so 8:45 PM stays 8:45 PM when the person travels.
    - The same choice gives the same UID, so tapping twice doesn't add a second reminder where the calendar checks it.
    - app=1 comes from the iPhone home-screen app: a link would open Safari, which can't see the progress kept in the app. */
+import NOVENAS from "../novenas.mjs";
+
 const SITE = "https://prayanovena.com";
 
 const text = (s) => s.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
@@ -36,10 +39,13 @@ export default (req) => {
   const d = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(q.get("start") || ""), t = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(q.get("time") || "");
   const days = /^[1-9]$/.test(q.get("days") || "") ? +q.get("days") : 0;
   const real = d && new Date(Date.UTC(+d[1], d[2] - 1, +d[3])).toISOString().slice(0, 10) === d[0];   /* no February 30 */
-  if (!slug || !real || !t || !days) return sorry(slug);
+  const novena = Object.hasOwn(NOVENAS, slug || "") && NOVENAS[slug];
+  if (!novena || !real || !t || !days) return sorry(novena && slug);
 
-  const day = d[1] + d[2] + d[3], app = q.get("app") === "1", page = `${SITE}/${slug}/`;
-  const notes = (app ? "Open Pray a Novena from your home screen for today’s prayer." : `Open today’s prayer:\n${page}`) + "\n\nMissed a day? Simply pick up where you left off.";
+  const day = d[1] + d[2] + d[3], app = q.get("app") === "1", named = q.get("name") !== "0", page = `${SITE}/${slug}/`;
+  const title = "🕯️ " + (named ? novena.title : "Pray my novena");
+  const notes = (app ? "Open Pray a Novena from your home screen. Today’s prayer takes about 10 minutes." : `Today’s prayer, about 10 minutes:\n${page}`)
+    + (named ? `\n\nWith the prayers of ${novena.saints}.` : "") + "\n\nMissed a day? Simply pick up where you left off.";
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pray a Novena//prayanovena.com//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",
@@ -47,9 +53,9 @@ export default (req) => {
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
     `DTSTART:${day}T${t[1]}${t[2]}00`, "DURATION:PT15M",
     ...(days > 1 ? [`RRULE:FREQ=DAILY;COUNT=${days}`] : []),
-    "SUMMARY:Pray my novena", `DESCRIPTION:${text(notes)}`, ...(app ? [] : [`URL:${page}`]),
+    `SUMMARY:${text(title)}`, `DESCRIPTION:${text(notes)}`, ...(app ? [] : [`URL:${page}`]),
     "TRANSP:TRANSPARENT", "CLASS:PRIVATE",
-    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Pray my novena", "TRIGGER:PT0S", "END:VALARM",
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text(title)}`, "TRIGGER:PT0S", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ];
   return new Response(lines.map(fold).join("\r\n") + "\r\n", { headers: {

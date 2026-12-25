@@ -1,0 +1,147 @@
+/* written by tools/build.py (calendar_words); don't edit */
+export default {
+ "relief-from-debt": {
+  "title": "Novena for Relief from Debt and Financial Hardship",
+  "saints": "Our Lady, St. Joseph, St. Rita of Cascia and St. Jude Thaddeus"
+ },
+ "healing": {
+  "title": "Novena for the Healing of the Sick",
+  "saints": "Our Lady, St. Raphael, St. Camillus de Lellis and St. Bernadette"
+ },
+ "passing-an-exam": {
+  "title": "Novena for Passing an Exam",
+  "saints": "Our Lady, St. Joseph of Cupertino and St. Thomas Aquinas"
+ },
+ "strength-and-growth-at-work": {
+  "title": "Novena for Strength and Growth at Work",
+  "saints": "Our Lady, St. Joseph, St. Cajetan and St. Homobonus"
+ },
+ "impossible-cases": {
+  "title": "Novena for a Desperate or Impossible Case",
+  "saints": "Our Lady, St. Jude Thaddeus and St. Rita of Cascia"
+ },
+ "gift-of-knowledge": {
+  "title": "Novena for the Gift of Knowledge",
+  "saints": "Our Lady, St. Augustine of Hippo, St. Albert the Great and St. Hildegard of Bingen"
+ },
+ "expectant-parents": {
+  "title": "Novena for Expectant Parents",
+  "saints": "Our Lady, St. Gerard Majella, St. Elizabeth and St. Joseph"
+ },
+ "finding-love": {
+  "title": "Novena for Finding Love",
+  "saints": "Our Lady, St. Raphael, St. Louis Martin and St. Zélie Martin"
+ },
+ "life-decisions": {
+  "title": "Novena for Big Life Decisions",
+  "saints": "Our Lady, St. Ignatius of Loyola, St. Francis Xavier and St. John Henry Newman"
+ },
+ "unrequited-love": {
+  "title": "Novena for Unrequited Love",
+  "saints": "Our Lady, St. Pier Giorgio Frassati, St. Augustine of Hippo and St. Joseph"
+ },
+ "friendship": {
+  "title": "Novena for Genuine Friends and Community",
+  "saints": "Our Lady, St. Basil the Great, St. Gregory Nazianzen and St. Pier Giorgio Frassati"
+ },
+ "finishing-a-thesis": {
+  "title": "Novena for Finishing a Thesis",
+  "saints": "Our Lady, St. Thomas Aquinas, St. Albert the Great and St. Giuseppe Moscati"
+ },
+ "longing-for-a-child": {
+  "title": "Novena for Couples Longing for a Child",
+  "saints": "Our Lady, St. Joachim, St. Anne and St. Zechariah"
+ },
+ "serving-in-ministry": {
+  "title": "Novena for Serving in Ministry",
+  "saints": "Our Lady, St. Martha, St. Cecilia and St. Thérèse of Lisieux"
+ },
+ "habitual-sin": {
+  "title": "Novena for Freedom from Habitual Sin",
+  "saints": "Our Lady, St. Augustine of Hippo, St. Monica and St. Charles de Foucauld"
+ },
+ "talents": {
+  "title": "Novena for Growing in Our Talents",
+  "saints": "Our Lady, St. Benedict of Nursia, St. John Bosco and St. Paul"
+ },
+ "weary-servants": {
+  "title": "Novena for Weary and Wounded Servants",
+  "saints": "Our Lady, St. Francis of Assisi, St. John of the Cross and St. Teresa of Calcutta"
+ },
+ "spiritual-dryness": {
+  "title": "Novena for When God Seems Silent",
+  "saints": "Our Lady, St. Jane Frances de Chantal, St. Francis de Sales and St. Thérèse of Lisieux"
+ },
+ "safe-travels": {
+  "title": "Novena for Safe Travels",
+  "saints": "Our Lady, St. Raphael, St. Joseph and St. Frances Xavier Cabrini"
+ },
+ "sick-pet": {
+  "title": "Novena for a Sick Pet",
+  "saints": "Our Lady, St. Francis of Assisi, St. Anthony the Abbot and St. Martin de Porres"
+ },
+ "peace-in-the-family": {
+  "title": "Novena for Peace in the Family",
+  "saints": "Our Lady, St. Joseph, St. Monica and St. Rita of Cascia"
+ },
+ "grieving": {
+  "title": "Novena for Those Grieving a Loved One",
+  "saints": "Our Lady, St. Martha, St. Augustine of Hippo and St. Elizabeth Ann Seton"
+ },
+ "christmas": {
+  "title": "Novena for Christmas",
+  "saints": "Our Lady, St. Joseph, St. John the Baptist and St. Francis of Assisi"
+ },
+ "finding-a-job": {
+  "title": "Novena for Finding a Job",
+  "saints": "Our Lady, St. Joseph, St. Cajetan and St. John Bosco"
+ },
+ "rekindling-love": {
+  "title": "Novena for Rekindling Love in a Relationship",
+  "saints": "Our Lady, Sts. Louis & Zélie Martin and Sts. Priscilla & Aquila"
+ },
+ "family-reconciliation": {
+  "title": "Novena for Healing and Reconciliation in the Family",
+  "saints": "Our Lady, St. Monica, St. Elizabeth of Portugal and St. Stanislaus Kostka"
+ },
+ "feeling-lost": {
+  "title": "Novena for When You Feel Lost",
+  "saints": "Our Lady, St. Pier Giorgio Frassati, St. Augustine of Hippo and St. Charles de Foucauld"
+ },
+ "thanksgiving": {
+  "title": "Novena of Thanksgiving",
+  "saints": "Our Lady, St. John Chrysostom, St. Francis of Assisi and St. Thérèse of Lisieux"
+ },
+ "hearts-desire": {
+  "title": "Novena for a Heart’s Desire",
+  "saints": "Our Lady, St. Joseph, St. Thérèse of Lisieux and St. John Bosco"
+ },
+ "discipline": {
+  "title": "Novena for Discipline and Good Habits",
+  "saints": "Our Lady, St. Benedict of Nursia, St. Francis de Sales and St. Teresa of Ávila"
+ },
+ "engaged-couples": {
+  "title": "Novena for Engaged Couples",
+  "saints": "Our Lady, St. Joseph, St. Louis Martin and St. Zélie Martin"
+ },
+ "priests": {
+  "title": "Novena for Our Priests",
+  "saints": "Our Lady, St. John Vianney, St. Peter and St. Thérèse of Lisieux"
+ },
+ "lent": {
+  "title": "Novena for a Holy Lent",
+  "saints": "Our Lady, St. Peter and St. Dismas"
+ },
+ "protection-from-evil": {
+  "title": "Novena for Protection from Evil",
+  "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
+ },
+ "after-a-breakup": {
+  "title": "Novena for Healing After a Breakup",
+  "saints": "Our Lady, St. Helena, St. Mary Magdalene and St. Raphael"
+ },
+ "drawn-to-the-catholic-faith": {
+  "title": "Novena for Those Drawn to the Catholic Faith",
+  "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
+ }
+};
