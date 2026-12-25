@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Move to a new phone | Pray a Novena</title>
+<title>Move your progress | Pray a Novena</title>
 <meta name="apple-mobile-web-app-title" content="Pray a Novena">
-<meta name="description" content="Bring your novenas, progress and intentions from your old phone to your new one with a QR code, a link or a backup file. No account.">
+<meta name="description" content="Bring your novena progress and intentions to a new phone, tablet or computer with a QR code, a link or a backup file. No account.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
 {{HEAD_META}}
 {{FONTS}}
 <style>
-/* Move to a new phone: one short reading column, two on computers. Tokens and top bar are the same as the About page. */
+/* Move your progress: one short reading column, two on computers. Tokens and top bar are the same as the About page. */
 :root{
   --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
   --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70;
@@ -118,8 +118,8 @@ ul.list li::marker{color:var(--gold)}
 .bar .iconbtn+.iconbtn{margin-left:-6px}
 .bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
 @media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
-/* ---- move to a new phone ---- */
-.cols.empty{display:flex;flex-direction:column}.cols.empty #bring{order:-1}   /* nothing here yet: this is the new phone */
+/* ---- move your progress ---- */
+.cols.empty{display:flex;flex-direction:column}.cols.empty #bring{order:-1}   /* nothing here yet: this is the new device */
 .cols[hidden]{display:none!important}
 h1:focus{outline:none}
 #bring,#from{scroll-margin-top:calc(40px * var(--bs))}
@@ -184,21 +184,21 @@ h1:focus{outline:none}
 
 <main class="wrap">
   <div class="hero">
-    <p class="kicker">Your novenas</p>
-    <h1 id="h1" tabindex="-1">Move to a new phone</h1>
-    <p class="lede" id="lede">Bring your progress, intentions and saved novenas along.</p>
+    <p class="kicker">Phone, tablet or computer</p>
+    <h1 id="h1" tabindex="-1">Move your progress</h1>
+    <p class="lede" id="lede">Bring your days prayed, intentions and saved novenas to another device.</p>
   </div>
-  <noscript><p>This page needs JavaScript, because your novenas are kept only on your phone.</p></noscript>
+  <noscript><p>This page needs JavaScript, because your progress is kept only on your device.</p></noscript>
 
-  <!-- the new phone, once a code, link or file has been opened -->
+  <!-- the new device, once a code, link or file has been opened -->
   <section class="col" id="came" aria-labelledby="h1" hidden>
     <ul class="got" id="cameList"></ul>
     <p class="say" id="cameSay" role="status" style="margin-top:16px"></p>
     <div class="acts" id="cameAct"><button class="mv main" type="button" id="keep">Keep these on this device</button><a class="mv main" id="seeAll" href="{{HOME_HREF}}" hidden>See your novenas</a><button class="mv" type="button" id="undo" hidden>Undo</button></div>
     <div class="box" id="other" hidden>
       <h2 class="h3" id="otherHead">Praying from your home screen?</h2>
-      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your novenas here, open Pray a Novena from your home screen, and tap “Coming from another phone?” (or “I’m changing phones” under Common questions) to paste them.</p>
-      <button class="mv" type="button" id="otherCopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy my novenas</button>
+      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your progress here, open Pray a Novena from your home screen, and tap “Move your progress” at the bottom of the page to paste it.</p>
+      <button class="mv" type="button" id="otherCopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy my progress</button>
       <p class="say" id="otherSay" role="status" style="margin-top:10px"></p>
     </div>
   </section>
@@ -206,28 +206,28 @@ h1:focus{outline:none}
   <div class="cols" id="cols">
   <section id="from" aria-labelledby="fromHead">
     <h2 class="h2" id="fromHead">From this device</h2>
-    <p id="fromNone" hidden>Nothing is saved on this device yet. Open this page on the phone you have been praying with.</p>
+    <p id="fromNone" hidden>Nothing is saved on this device yet. Open this page on the device you have been praying with.</p>
     <div id="fromBody" hidden>
-      <p id="qrHow">Scan this with your new phone’s camera.</p>
+      <p id="qrHow">Scan this with your other phone or tablet’s camera. For a computer, use the link or the backup file below.</p>
       <p id="qrBig" hidden>There is too much here for a code to scan well. Use the link or the backup file below.</p>
-      <div class="qr" id="qr" role="img" aria-label="QR code that holds your novenas" hidden></div>
+      <div class="qr" id="qr" role="img" aria-label="QR code that holds your progress" hidden></div>
       <p class="say" id="fromCount" style="text-align:center"></p>
       <button class="sw" type="button" id="withI" role="switch" aria-checked="true"><span class="tx">Include my intentions<small>Anyone who has the code, link or file can read them.</small></span><span class="kn" aria-hidden="true"></span></button>
       <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
       <p class="say" id="linkSay" role="status"></p>
-      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, then choose “Coming from another phone?” and paste.</p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, tap “Move your progress” at the bottom of the page, and paste.</p>
       <h3 class="h3">Backup file</h3>
-      <p>The same novenas in a small file. Keep it somewhere other than this device, in case the phone is lost. It holds what you had prayed up to today.</p>
+      <p>The same progress in a small file. Keep it somewhere other than this device, in case the device is lost. It holds what you had prayed up to today.</p>
       <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
       <p class="small" id="fileInApp" hidden>To save a file, open this page in Safari or Chrome instead of inside this app. Copy link above works here.</p>
       <p class="say" id="fileSay" role="status"></p>
-      <p class="small">Your novenas also stay on this device. After the move, each phone keeps its own progress.</p>
+      <p class="small">Your progress also stays on this device. After the move, each device keeps its own.</p>
     </div>
   </section>
 
   <section id="bring" aria-labelledby="bringHead">
-    <h2 class="h2" id="bringHead">Coming from another phone?</h2>
-    <p>On your old phone, open Pray a Novena and find “I’m changing phones” under Common questions on the home page. Then scan its code, or bring its link or backup file here.</p>
+    <h2 class="h2" id="bringHead">Coming from another device?</h2>
+    <p>On your other device, open Pray a Novena and tap “Move your progress” at the bottom of any page. Then scan its code with this device’s camera, or bring its link or backup file here.</p>
     <div class="acts"><label class="mv pick">Choose backup file<input type="file" id="pick" accept=".txt,text/plain"></label></div>
     <form id="pasteForm">
       <label class="lb" for="paste">Or paste the link</label>

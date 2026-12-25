@@ -1,4 +1,4 @@
-/* Move to a new phone (built into /move/ by tools/build.py, move()).
+/* Move your progress (built into /move/ by tools/build.py, move()).
    One text carries everything: https://…/move/#d<data>. The QR code shows it, "Share link" and "Copy link" send it, and the
    backup file is a readable list with that same link as its last line. Browsers never send what follows # to a server, and
    this page carries no analytics, so nothing here is uploaded (the Privacy page says so: keep both true).
@@ -131,7 +131,7 @@
     }, function(e){ throw e && e.message === "too big" ? e : new Error("broken"); });
   }
 
-  /* ---- bringing it in: a novena on both phones keeps whichever was prayed most recently ---- */
+  /* ---- bringing it in: a novena on both devices keeps whichever was prayed most recently ---- */
   function last(s){ var d = ""; Object.keys(s.on).forEach(function(k){ if (s.on[k] > d) d = s.on[k]; }); return d; }
   function same(a, b){
     return a.done.join() === b.done.join() && a.start === b.start && (a.intention || "") === (b.intention || "") && (a.prayed || []).join() === (b.prayed || []).join()
@@ -157,7 +157,7 @@
     var win = pick ? pick === "came" : newer(came, here);
     var w = win ? came : here, l = win ? here : came, s = assign(w, {}), rounds = (w.prayed || []).slice();
     if (!s.intention && l.intention) s.intention = l.intention;
-    /* rounds prayed to the end on either phone stay on the record, each once */
+    /* rounds prayed to the end on either device stay on the record, each once */
     var undated = (l.prayed || []).filter(function(d){ return !d; }).length - rounds.filter(function(d){ return !d; }).length;
     while (undated-- > 0) rounds.push("");
     (l.prayed || []).concat(l.done.length === 9 && last(l) ? [last(l)] : []).forEach(function(d){ if (d && rounds.indexOf(d) < 0 && !(w.done.length === 9 && last(w) === d)) rounds.push(d); });
@@ -207,10 +207,10 @@
   function say(id, t){ $(id).textContent = t; }
   function show(id, on){ $(id).hidden = !on; }
 
-  /* ---- the old phone ---- */
+  /* ---- the old device ---- */
   var ready = null, turn = 0;
   function backup(o, link){
-    var lines = ["Pray a Novena backup", "Saved " + fmt(o.d), "", "To bring it back, open " + BASE.replace(/^https?:\/\//, ""), "on your phone and choose this file.", ""];
+    var lines = ["Pray a Novena backup", "Saved " + fmt(o.d), "", "To bring it back, open " + BASE.replace(/^https?:\/\//, ""), "on your device and choose this file.", ""];
     o.ids.forEach(function(id){ var s = o.n[id]; lines.push(name(id) + ": " + (s.done.length && s.done.length < 9 ? s.done.length + " of 9 days prayed" : where(s))); if (s.intention) lines.push("  " + s.intention.replace(/\s*\n\s*/g, "\n  ")); });
     if (o.s.length) lines.push("Saved novenas: " + o.s.length);
     return lines.concat(["", "Please keep the line below as it is. It holds everything above.", link, ""]).join("\n");
@@ -245,7 +245,7 @@
   function download(){
     var a = document.createElement("a"), u = URL.createObjectURL(new Blob([ready.text], {type: "text/plain"}));
     a.href = u; a.download = ready.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 6e4);
-    say("fileSay", "Look for “" + ready.name + "” in your downloads. Send it to your new phone, or keep a copy somewhere other than this one.");
+    say("fileSay", "Look for “" + ready.name + "” in your downloads. Send it to your other device, or keep a copy somewhere other than this one.");
     show("fileSend", !!shareFile());
   }
   function copy(text, id, ok){
@@ -256,12 +256,12 @@
     });
   }
 
-  /* ---- the new phone ---- */
+  /* ---- the new device ---- */
   var came = null, undo = null;
   var WRONG = {
-    none: "There’s no Pray a Novena link in that. On your old phone, use Copy link or Save backup file, then try again.",
-    broken: "That link or file looks cut short. Copy it again on your old phone, or scan the code.",
-    old: "This browser is too old to open it. Update your phone’s software or browser, then try again.",
+    none: "There’s no Pray a Novena link in that. On your other device, use Copy link or Save backup file, then try again.",
+    broken: "That link or file looks cut short. Copy it again on your other device, or scan the code.",
+    old: "This browser is too old to open it. Update the device or the browser, then try again.",
     newer: "This was made by a newer version of the site. Reload this page, then try again.",
     empty: "There are no novenas in that link or file.",
     "too big": "That file is too large to be a Pray a Novena backup."
@@ -279,12 +279,12 @@
       if (r.s.intention) li.appendChild(el("p", "li-int", r.s.intention));
       /* on both: say which one stays, and let the reader take the other */
       var alt = r.from === "came" ? r.here : r.came, twin = where(alt) === where(r.s) ? "the same days, written differently" : where(alt);
-      if (r.from === "came") note = "From your other phone. This device has: " + twin + ".";
-      else if (r.from === "here") note = "Kept from this device. Your other phone has: " + twin + ".";
+      if (r.from === "came") note = "From your other device. This device has: " + twin + ".";
+      else if (r.from === "here") note = "Kept from this device. Your other device has: " + twin + ".";
       else if (r.from === "same") note = "Already on this device.";
       if (note) li.appendChild(el("p", "li-note", note));
       if (r.from === "came" || r.from === "here"){
-        var b = el("button", "li-swap", r.from === "came" ? "Keep this device’s instead" : "Use the other phone’s instead");
+        var b = el("button", "li-swap", r.from === "came" ? "Keep this device’s instead" : "Use the other device’s instead");
         b.type = "button"; b.id = "swap-" + r.id; b.setAttribute("aria-label", b.textContent + ": " + name(r.id));
         b.addEventListener("click", function(){ came.picks[r.id] = r.from === "came" ? "here" : "came"; paintCame(true); var x = $("swap-" + r.id); if (x) x.focus({preventScroll: true}); });
         li.appendChild(b);
@@ -292,8 +292,8 @@
       ul.appendChild(li);
     });
     if (p.saved.length){ var li = el("li"); li.appendChild(el("b", "", "Saved novenas")); li.appendChild(el("span", "", String(p.saved.length))); ul.appendChild(li); }
-    say("h1", "Your novenas are here");
-    say("lede", came.o.d ? "As they were on " + fmt(came.o.d) + "." : "From your other phone.");
+    say("h1", "Your progress is here");
+    say("lede", came.o.d ? "As they were on " + fmt(came.o.d) + "." : "From your other device.");
     var all = !p.changes, save = canSave(), clash = p.rows.some(function(r){ return r.from === "here"; });
     show("cols", false); show("came", true); show("keep", !all && save); show("cameAct", true);
     say("cameSay", all ? (clash ? "Nothing to change: this device keeps what it has." : "Everything here is already on this device.") : save ? "" : "This browser can’t save here. If you’re in a private tab, open the link in a normal one.");
@@ -302,7 +302,7 @@
     show("other", !standalone && (ios || inApp));
     if (inApp){
       say("otherHead", "Opened inside another app?");
-      say("otherText", "This looks like the browser inside Messenger or a similar app, which keeps its own copy. Copy your novenas here, open " + BASE.replace(/^https?:\/\//, "") + " in " + (ios ? "Safari" : "Chrome") + ", and paste them there.");
+      say("otherText", "This looks like the browser inside Messenger or a similar app, which keeps its own copy. Copy your progress here, open " + BASE.replace(/^https?:\/\//, "") + " in " + (ios ? "Safari" : "Chrome") + ", and paste it there.");
     }
     if (!again){ window.scrollTo(0, 0); $("h1").focus({preventScroll: true}); }
   }
@@ -331,11 +331,11 @@
   if (navigator.share && !DEMO) show("shareLink", true);
   show("sameIphone", ios && !standalone && !inApp);
   if (inApp){ show("saveFile", false); show("fileInApp", true); }   /* the browser inside Messenger and the like may drop a download without a word */
-  $("shareLink").addEventListener("click", function(){ if (ready) navigator.share({title: "My novenas", url: ready.link}).catch(function(){}); });
+  $("shareLink").addEventListener("click", function(){ if (ready) navigator.share({title: "My novena progress", url: ready.link}).catch(function(){}); });
   $("copyLink").addEventListener("click", function(){ if (ready) copy(ready.link, "linkSay", "Link copied. Send it only to yourself."); });
   $("saveFile").addEventListener("click", function(){
     if (!ready) return;
-    if (DEMO){ say("fileSay", "On your phone, this saves “" + ready.name + "”."); return; }
+    if (DEMO){ say("fileSay", "On your device, this saves “" + ready.name + "”."); return; }
     var f = ios ? shareFile() : null;   /* iPhone: its share menu (Files, AirDrop); a plain download can trap the home screen app */
     if (f) sendFile(f); else download();
   });
@@ -351,7 +351,7 @@
     r.onerror = function(){ input.value = ""; say("bringSay", "That file couldn’t be opened. If it’s in iCloud or Google Drive, check your connection and try again."); };
     r.readAsText(f);
   });
-  function fromPaste(){ var t = $("paste").value; if (!t.trim()){ say("bringSay", "Paste the link from your old phone first."); $("paste").focus(); return; } receive(code(t)).then(function(ok){ if (ok) $("paste").value = ""; }); }
+  function fromPaste(){ var t = $("paste").value; if (!t.trim()){ say("bringSay", "Paste the link from your other device first."); $("paste").focus(); return; } receive(code(t)).then(function(ok){ if (ok) $("paste").value = ""; }); }
   $("pasteForm").addEventListener("submit", function(e){ e.preventDefault(); fromPaste(); });
   $("paste").addEventListener("paste", function(){ setTimeout(function(){ if (code($("paste").value)) fromPaste(); }, 0); });
 

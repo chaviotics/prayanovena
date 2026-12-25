@@ -1068,7 +1068,7 @@ var NV = {
     var sf = $("storeFoot"); sf.textContent = "This page cannot save here, so progress resets when you close it."; sf.hidden = false;
   }
   noteStore();
-  /* changed elsewhere since (another tab, or progress just brought from another phone on /move/): read it again before
+  /* changed elsewhere since (another tab, or progress just brought from another device on /move/): read it again before
      anything here is saved over it */
   function reread(){ if (!canStore || document.hidden) return; try{ if (localStorage.getItem(KEY) !== seen) location.reload(); }catch(e){} }
   document.addEventListener("visibilitychange", reread);

@@ -267,7 +267,7 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
     if install and current != "support/index.html":
         share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html">Ways to support this site</a></p>\n' % up
     # under "Saved on this device", because that line is what raises the question (Chav, Dec 25 2026)
-    move = ('\n    <p class="fnote foot-move">Changing phones? <a href="%smove/index.html">Move your novenas</a></p>' % up
+    move = ('\n    <p class="fnote foot-move">Changing devices? <a href="%smove/index.html">Move your progress</a></p>' % up
             if install and current != "move/index.html" else "")
     return ('<footer class="site-foot">\n  <div class="wrap">\n'
             '    <nav class="foot-nav" aria-label="Site">%s</nav>\n'
@@ -1231,7 +1231,7 @@ def build_support(site):
 
 
 def move(novenas, mode="site", demo=""):
-    """/move/: carry progress, intentions and saved novenas to another phone by QR code, link or backup file
+    """/move/: carry progress, intentions and saved novenas to another device by QR code, link or backup file
     (templates/move.js says how). No analytics on this page, since its address can hold someone's intentions; noindex and
     not in the sitemap. mode 'artifact': demo is the script that sets window.MOVE_DEMO, a pretend phone"""
     t = read(os.path.join(ROOT, "templates", "move.html"))
@@ -1242,7 +1242,7 @@ def move(novenas, mode="site", demo=""):
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="Pray a Novena">',
         '<meta property="og:url" content="%s">' % url,
-        '<meta property="og:title" content="Move to a new phone | Pray a Novena">',
+        '<meta property="og:title" content="Move your progress | Pray a Novena">',
         '<link rel="canonical" href="%s">' % url,
         '<link rel="icon" href="../favicon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
