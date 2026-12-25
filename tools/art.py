@@ -19,6 +19,8 @@ Each novena may have novenas/<slug>/art.json:
   and an optional "card": the picture on the novena's library card, a detail of one day picture:
     {"day": N, "focus": [x, y] centre of the detail as fractions of that day picture, "zoom": 1 or more,
      "from": another slug, only when the picture comes from that novena's days}
+  or, for a picture that is not a day picture (rare: a credited photo, e.g. the Santo Niño image itself),
+    {"file", "width", "focus", "zoom", "artist", "title", "year", "license"} like a day, cut from the download in .cache/art/
 
 Commands:
   python3 tools/art.py fetch <slug>     download each day's source to .cache/art/ (curl; skips files already there)
@@ -81,9 +83,10 @@ def check(slug, art):
             assert os.path.exists(os.path.join(ROOT, "novenas", slug, "art", f)), (slug, "missing", f, "run tools/art.py make")
     c = art.get("card")
     if c:
-        assert c.get("day") in range(1, 10) and len(c.get("focus", [])) == 2 and c.get("zoom", 1) >= 1, (slug, "card needs day, focus, zoom")
-        src = load(c["from"]) if c.get("from") else art
-        assert src and src["days"][c["day"] - 1], (slug, "card picture's day has no picture")
+        assert (c.get("day") in range(1, 10) or c.get("file")) and len(c.get("focus", [])) == 2 and c.get("zoom", 1) >= 1, (slug, "card needs day or file, focus, zoom")
+        if not c.get("file"):
+            src = load(c["from"]) if c.get("from") else art
+            assert src and src["days"][c["day"] - 1], (slug, "card picture's day has no picture")
         assert os.path.exists(os.path.join(ROOT, "novenas", slug, "art", "card.webp")), (slug, "missing card.webp", "run tools/art.py card")
     return days
 
@@ -154,7 +157,7 @@ def make(slug, only=None):
     with open(md, "w", encoding="utf-8") as f:
         f.write("# Day pictures (app only, all public domain)\n\nMade by `tools/art.py make %s` from `novenas/%s/art.json`.\n\n"
                 "| Files | Used for | Work | Why public domain |\n|---|---|---|---|\n" % (slug, slug) + "\n".join(rows) + "\n")
-    if c and not c.get("from") and (not only or c["day"] in only):
+    if c and not c.get("from") and not c.get("file") and (not only or c["day"] in only):
         card(slug)  # the card is cut from a day picture, so it follows that day
 
 
@@ -163,8 +166,11 @@ def card(slug):
     day's 720x540 WebP, so it needs no download. A row in art/images.md names the painting."""
     from PIL import Image
     art = load(slug); c = art["card"]; src = c.get("from") or slug
-    a = load(src)["days"][c["day"] - 1]
-    im = Image.open(os.path.join(ROOT, "novenas", src, "art", "day%d.webp" % c["day"])).convert("RGB")
+    if c.get("file"):  # its own picture, not a day's
+        a = c; im = Image.open(src_path(c)).convert("RGB")
+    else:
+        a = load(src)["days"][c["day"] - 1]
+        im = Image.open(os.path.join(ROOT, "novenas", src, "art", "day%d.webp" % c["day"])).convert("RGB")
     W, H = im.size; z = c.get("zoom", 1); ratio = CARD_W / CARD_H
     w = W / z; h = w / ratio
     if h > H / z:
@@ -176,8 +182,9 @@ def card(slug):
         os.path.join(out, "card.webp"), "WEBP", quality=74, method=6)
     md = os.path.join(out, "images.md")
     rows = [l for l in open(md, encoding="utf-8").read().splitlines() if not l.startswith("| card.webp")]
-    rows.append("| card.webp | Library card | Detail of %s, *%s*%s (%s Day %d) | %s |" % (
-        a["artist"], a["title"], ", " + a["year"] if a.get("year") else "", "this novena's" if src == slug else "`%s`" % src, c["day"], a["license"]))
+    rows.append("| card.webp | Library card | Detail of %s, *%s*%s (%s) | %s |" % (
+        a["artist"], a["title"], ", " + a["year"] if a.get("year") else "", "Commons: " + c["file"] if c.get("file") else
+        "%s Day %d" % ("this novena's" if src == slug else "`%s`" % src, c["day"]), a["license"]))
     with open(md, "w", encoding="utf-8") as f:
         f.write("\n".join(rows) + "\n")
     print(slug, "card.webp %d KB" % (os.path.getsize(os.path.join(out, "card.webp")) // 1024), "-", a["title"])
