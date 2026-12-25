@@ -67,3 +67,8 @@ An independent Catholic review (review.md) found 4 errors and 7 improvements, ap
 - Name order in descriptions and Day 9 so "Our Lady, Undoer of Knots" reads as one title.
 - Images: no public-domain reproduction of the Augsburg painting large enough for a face was found (the Commons file is 202×347 px), so the litany shows no avatar for Our Lady, Undoer of Knots.
 - Not re-fetched in the review (web budget): Ephesians 3:20–21, Jude 20–21, Isaiah 43:19, Luke 22:41–42; verified when written.
+
+## Recheck, 2026-12-25
+- St. Rita's husband (Day 2): "harsh, quick-tempered" removed. The Cascia shrine (santaritadacascia.org/the-saint/vita) says he was not violent and that she helped him live a more Christian life; Vatican News agrees. This replaces the "harsh husband" tradition noted above.
+- Psalm 18 opens with praise (18:1–3); the distress of 18:4–6 is remembered.
+- Ephesians 3:1: Paul writes as a prisoner (Day 9).

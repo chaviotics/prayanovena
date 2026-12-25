@@ -48,3 +48,7 @@ Born 1858 in Strasbourg, orphaned young, lost his faith as a teenager; cavalry o
 - CCC 1810: human virtues acquired by repeated efforts are purified and elevated by grace (Day 7).
 - Litany of Loreto: "Refuge of sinners" (Day 6, litany).
 - Act of Contrition: "to avoid the near occasion of sin" (Day 5).
+
+## Recheck, 2026-12-25
+- Day 8: Monica followed Augustine over land and sea (Confessions 6.1, newadvent.org/fathers/110106.htm); Simplicianus told him of Victorinus, and he burned to imitate him (Confessions 8.5, newadvent.org/fathers/110108.htm). The bishop's "son of these tears" story is no longer used here.
+- Day 5: stopping suddenly is dangerous for a heavy daily drinker (nhs.uk/conditions/alcohol-use-disorder).
