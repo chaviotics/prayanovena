@@ -126,6 +126,7 @@ ul.list li::marker{color:var(--gold)}
 .foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
+.foot-move a{display:inline-block;padding:6px 2px;color:var(--wine)}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
 .fnote.credits{font-size:calc(13px * var(--scale))}
 .amdg{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 0;font-family:var(--display);font-style:italic;font-weight:500;font-size:calc(20px * var(--scale));line-height:1.3;color:var(--wine)}
@@ -244,14 +245,19 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       <li>the novenas you save, so they come first in the library</li>
       <li>when you were offered a calendar reminder, or that you chose &ldquo;Not now&rdquo;; if you add one, its time and dates and whether it shows the novena&rsquo;s name</li>
       <li>which &ldquo;In season&rdquo; novenas you&rsquo;ve opened or hidden, so the home page knows when to show that card</li>
+      <li>if you move here with several codes, which of them you’ve kept</li>
       <li>your text size and light or dark choice, and whether you chose &ldquo;Not now&rdquo; when offered to add the site to your home screen</li>
       <li>on a phone, also when you last opened the site, how many visits you&rsquo;ve made, how many of them showed the bar that offers to add it to your home screen, and when you last closed it or tapped Add, so the bar waits until your second visit and doesn&rsquo;t keep coming back</li>
     </ul>
-    <p>These are saved in your browser’s storage on this device only. They are never sent to us or to anyone else. There are two exceptions: a count when you begin a novena, mark each further day, finish it or open its PDF, which carries only the novena and how many days are marked (see <a href="#counts">Page counts</a>), and a <a href="#reminder">calendar reminder</a>, only if you add one. There are no accounts and no sign-in. On a shared phone or computer, someone using the same browser could see them.</p>
+    <p>These are saved in your browser’s storage on this device only. They are never sent to us or to anyone else, unless you choose to <a href="#move">move them to another device</a> yourself. There are two other exceptions: a count when you begin a novena, mark each further day, finish it or open its PDF, which carries only the novena and how many days are marked (see <a href="#counts">Page counts</a>), and a <a href="#reminder">calendar reminder</a>, only if you add one. There are no accounts and no sign-in. On a shared phone or computer, someone using the same browser could see them.</p>
 
     <h2 class="h2">What this site does not do</h2>
     <p>No ads, no cookies, and nothing that follows you from site to site. The fonts and pictures come from this site itself, not from Google or other services.</p>
     <p>The Share button sends only the novena’s link, its title and a short line. It never includes your intention. Your progress stays out too, unless you turn on “Pray it with them” when sharing: then the link and the line carry one date, the day your novena began or begins, so the other person can begin with you.</p>
+
+    <h2 class="h2" id="move">Moving to another device</h2>
+    <p><a href="../move/index.html">Move your progress</a> puts your progress, intentions, saved novenas, text size and light or dark choice into one or more codes, a link or a file. They go only where you take them. The link carries them after a “#”, a part browsers don’t send to websites, so opening it doesn’t send them to us, and that page has no counting script.</p>
+    <p>Anyone who has the code, link or file can read what is in it. If you send it through a chat or keep it in an online drive, that service holds a copy too, and your browser’s history may keep the link. You can leave your intentions out, or any novena.</p>
 
     <h2 class="h2" id="reminder">If you add a calendar reminder</h2>
     <p>The reminder lives in your own calendar, and your calendar app does the reminding. It names the novena and its saints, with a link to it. If you untick “Show the novena’s name”, it says only “Pray my novena” and links to our home page. Your intention is never included. If you share your calendar, other people may see the reminder.</p>
@@ -262,10 +268,10 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
     <h2 class="h2">Visits and hosting</h2>
     <p>The site is hosted by Netlify. Like any web host, Netlify’s servers log each page request so they can deliver the site and keep it secure. A request carries details such as the time, the page asked for, the site that linked you here, your browser type and your IP address.</p>
-    <p>From these logs we see visits only as simple totals, such as how many pages were requested and whether any failed. We don’t use them to find out who you are. Your intentions never leave your device, so they are never in them. The novena counts below reach Netlify like any page request, at the moment they happen: when you mark a day or open a PDF. If you ask for a <a href="#reminder">calendar reminder</a> file, that request also shows its first date, its time and how many days are left. Netlify keeps its logs for a limited time under its own <a href="https://www.netlify.com/privacy/">privacy policy</a>. Links to other websites follow those sites’ own policies.</p>
+    <p>From these logs we see visits only as simple totals, such as how many pages were requested and whether any failed. We don’t use them to find out who you are. Your intentions are never in them, because they are never sent to us. The novena counts below reach Netlify like any page request, at the moment they happen: when you mark a day or open a PDF. If you ask for a <a href="#reminder">calendar reminder</a> file, that request also shows its first date, its time and how many days are left. Netlify keeps its logs for a limited time under its own <a href="https://www.netlify.com/privacy/">privacy policy</a>. Links to other websites follow those sites’ own policies.</p>
 
     <h2 class="h2" id="counts">Page counts</h2>
-    <p>To learn which novenas people pray, each page loads a small counting script from Cloudflare Web Analytics. It notes the page you opened, the site that linked you here, your browser and device type, your country, and how fast the page loaded. It uses no cookies and stores nothing on your device. Cloudflare says it doesn’t use this to identify you or to follow you to other sites.</p>
+    <p>To learn which novenas people pray, each page except <a href="../move/index.html">Move your progress</a> loads a small counting script from Cloudflare Web Analytics. It notes the page you opened, the site that linked you here, your browser and device type, your country, and how fast the page loaded. It uses no cookies and stores nothing on your device. Cloudflare says it doesn’t use this to identify you or to follow you to other sites.</p>
     <p>We see only totals, such as how many times each novena was opened this week.</p>
     <p>It also counts how far each round of a novena gets: when you mark your first day, your second, and so on up to all 9. Each adds one to that novena’s total for that step, the way a page is counted, and opening a novena’s PDF from its page adds one “printed”. Nothing else goes with it: not your intention, your dates or which days you prayed. Each is counted when it happens, so we see totals such as “12 begun, 7 reached Day 3, 3 finished”, never who.</p>
     <p>Pages and moments offline aren’t counted, and an ad blocker may stop the script; the site works the same either way. Cloudflare keeps this data for a limited time under its own <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
@@ -303,6 +309,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </script>
     <p class="foot-gift">Every novena is free. <a href="../support/index.html">Ways to support this site</a></p>
     <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>
+    <p class="fnote foot-move">Changing devices? <a href="../move/index.html">Move your novena progress</a></p>
     <p class="amdg">To God be the glory</p>
   </div>
 </footer>
@@ -317,7 +324,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </dialog>
 <div class="ibar-space" id="ibarSpace" hidden></div>
 <aside class="ibar" id="ibar" aria-label="Add to home screen" hidden><button class="ib-x" type="button" id="ibarX" aria-label="Not now"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><img src="../icon-192.png" alt="" width="40" height="40"><p class="ib-txt"><span class="ib-t">Pray a Novena, one tap away</span><span class="ib-s">Add it to your home screen.</span></p><button class="inst-btn" type="button" data-install>Add</button></aside>
-<script src="../assets/428441e0ee.js"></script>
+<script src="../assets/2f18980204.js"></script>
 <script>
 (function(){
   var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
