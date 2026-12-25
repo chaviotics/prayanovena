@@ -26,12 +26,14 @@
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script>
 /* early: the list waits for the script below the cards, so In season and Continue praying never push it down in sight.
-   hold: the top's letters and the first picture load first; the rest of the cards' letters and pictures wait until the page has loaded, or a scroll */
-(function(c){
+   hold: on a first visit (no saved copy yet), the top's letters and the first picture load first; the rest of the cards' letters
+   and pictures follow once those are in (unhold, called below the cards), or at a scroll, or after 4 seconds */
+var unhold = (function(c){
   function go(){ c.remove("hold"); }
-  c.add("early", "hold");
-  document.addEventListener("DOMContentLoaded", function(){ c.remove("early"); });   /* in case that script fails */
-  addEventListener("load", go); addEventListener("scroll", go, {once: true, passive: true});
+  c.add("early");
+  if (!(navigator.serviceWorker && navigator.serviceWorker.controller)) c.add("hold");
+  addEventListener("scroll", go, {once: true, passive: true}); setTimeout(go, 4000);
+  return go;
 })(document.documentElement.classList);
 </script>
 {{FONTS}}
@@ -1172,7 +1174,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   });
   paintCards();
   paintSaved();
-  root.classList.remove("early");
   /* opened from its icon with nothing kept yet: perhaps a new device, or an iPhone, whose home screen app starts empty */
   function paintNewPhone(){
     var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, any = savedList().length > 0;
@@ -1212,6 +1213,15 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); if (e.key === SEASKEY) paintCards(); });
+})();
+</script>
+<script>
+/* apart from the script above, so the list shows even if that one fails */
+(function(){
+  document.documentElement.classList.remove("early");
+  var pic = document.querySelector(".card .pic img");
+  function next(){ if (document.fonts && document.fonts.ready) document.fonts.ready.then(unhold); else unhold(); }
+  if (!pic || pic.complete) next(); else { pic.addEventListener("load", next); pic.addEventListener("error", next); }
 })();
 </script>
 {{FOOTER}}

@@ -25,11 +25,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script>
-(function(c){
+var unhold = (function(c){
   function go(){ c.remove("hold"); }
-  c.add("early", "hold");
-  document.addEventListener("DOMContentLoaded", function(){ c.remove("early"); });   /* in case that script fails */
-  addEventListener("load", go); addEventListener("scroll", go, {once: true, passive: true});
+  c.add("early");
+  if (!(navigator.serviceWorker && navigator.serviceWorker.controller)) c.add("hold");
+  addEventListener("scroll", go, {once: true, passive: true}); setTimeout(go, 4000);
+  return go;
 })(document.documentElement.classList);
 </script>
 <link rel="preload" href="fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
@@ -1227,7 +1228,6 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   });
   paintCards();
   paintSaved();
-  root.classList.remove("early");
   function paintNewPhone(){
     var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, any = savedList().length > 0;
     try{ for (var i = 0; i < localStorage.length; i++) if (/^novena-/.test(localStorage.key(i))) any = true; }catch(e){}
@@ -1260,6 +1260,14 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   }
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); if (e.key === SEASKEY) paintCards(); });
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.remove("early");
+  var pic = document.querySelector(".card .pic img");
+  function next(){ if (document.fonts && document.fonts.ready) document.fonts.ready.then(unhold); else unhold(); }
+  if (!pic || pic.complete) next(); else { pic.addEventListener("load", next); pic.addEventListener("error", next); }
 })();
 </script>
 <footer class="site-foot">
