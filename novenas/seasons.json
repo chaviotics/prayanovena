@@ -1,0 +1,6 @@
+{
+ "_how": "Novenas tied to a time of year. Each gets the \"In season\" card on the home page from 10 days before 'start' until its last day, and the ones with an 'end' get late-start wording on their own page. Dates are rules, worked out on the phone each year (templates/season.js), so nothing here needs a yearly update: \"12-16\" is a fixed date; \"easter-46\" is 46 days before Easter (Ash Wednesday); \"01-sun3-9\" is 9 days before the 3rd Sunday of January. 'end' is the fixed last day; a novena with an 'end' also needs \"endsOn\" in its novena.json. Without an 'end' it may begin on any day until 'last', and 'season' names it (\"Lent\"). 'goal' is what the last day is called; 'after' completes \"you'll end on Tue, Dec 29, ...\" for someone who starts too late to reach it. Optional 'pic': a day picture (\"day5\") for the card's wide strip in place of the library card's, and 'crop': its CSS object-position. Kept here, not in novena.json, so a change never makes a printable PDF stale. A novena not published yet is skipped.",
+ "christmas": {"start": "12-16", "end": "12-24", "goal": "Christmas Eve", "after": "in the Christmas season"},
+ "santo-nino": {"start": "01-sun3-9", "end": "01-sun3-1", "goal": "the eve of the feast", "after": "after the feast", "pic": "day5", "crop": "50% 12%"},
+ "lent": {"start": "easter-46", "last": "easter-11", "season": "Lent"}
+}

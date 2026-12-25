@@ -197,6 +197,48 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .cc a{padding:16px 20px 16px}
 }
 @media (min-width:1200px){.cc-list{grid-template-columns:repeat(3,1fr)}}
+/* In season (Chav, Dec 2026): one card for the novena whose time of year is on or near (novenas/seasons.json), under
+   Continue praying. Built by the script from its library card; gone once that novena is opened or started, or the X is tapped, or its season ends */
+.sea[hidden]{display:none}
+.sea{position:relative;margin-top:22px}
+.cont:not([hidden]) + .sea{margin-top:28px}
+.sea a{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--card-shadow);transition:border-color .15s,background-color .15s}
+.sea a:hover{border-color:var(--gold)}
+.sea a:active{background:var(--wash)}
+.sea a:focus-visible{border-radius:14px}
+.sea .strip{position:relative;display:block;aspect-ratio:3/1;background:var(--wash)}
+.sea .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sea .tx{padding:12px 18px 0}
+.sea h2{margin:0;font:inherit;font-size:calc(12.5px * var(--scale));font-weight:600;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
+.sea h3{margin:1px 0 0;font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.14;color:var(--wine);text-wrap:balance}
+.sea .when{margin:4px 0 0;font-size:calc(16.5px * var(--scale));line-height:1.35}
+.sea .go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:12px 18px 16px;padding:0 18px;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:600;font-size:calc(16.5px * var(--scale));white-space:nowrap}
+.sea .go .i{font-size:17px}
+.sea .go.quiet{background:none;color:var(--wine);box-shadow:inset 0 0 0 1px var(--rule-strong)}
+/* the X sits on the picture (phones) or the card's top right corner: a 44px target around a 32px circle */
+.sea .x{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.sea .x::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
+.sea .x .i{position:relative}
+.sea .x:focus-visible{border-radius:50%;outline-offset:-3px}
+.sea .x:active::before{background:var(--wash)}
+@media (hover:hover){.sea .x:hover::before{background:var(--wash)}}
+@media (hover:hover){.sea a:hover{box-shadow:0 2px 4px rgb(42 37 33 / .06),0 10px 28px rgb(42 37 33 / .09)}}
+/* wider: the painting on the left, the words beside it */
+@media (min-width:760px){
+  .sea,.cont:not([hidden]) + .sea{margin-top:32px}
+  .sea a{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto;min-height:190px}
+  .sea .strip{grid-row:1/3;aspect-ratio:auto}
+  .sea .tx{align-self:end;padding:20px 56px 0 24px}
+  .sea h3{font-size:calc(27px * var(--scale))}
+  .sea .go{justify-self:start;margin:14px 24px 20px}
+}
+@media (min-width:1100px){
+  .sea a{grid-template-columns:46% 1fr auto;grid-template-rows:1fr;align-items:center}
+  .sea .strip{grid-row:auto;align-self:stretch}
+  .sea .tx{align-self:center;padding:18px 8px 18px 28px}
+  .sea h3{font-size:calc(31px * var(--scale))}
+  .sea .go{margin:0 28px 0 8px}
+}
 
 /* ---- site footer (shared by every page; built by tools/build.py) ---- */
 .site-foot{margin-top:40px;border-top:1px solid var(--rule);text-align:center;color:var(--muted)}
@@ -305,11 +347,11 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .hero .search .ph{font-size:calc(17.5px * var(--scale))}
 @media (prefers-color-scheme:dark){:root:not([data-mode="light"]) .hero .search input:not(:focus){box-shadow:none}}
 :root[data-mode="dark"] .hero .search input:not(:focus){box-shadow:none}
-/* "Choose a novena" shows only under Continue praying, to part the two lists; on a first visit (and while searching)
+/* "Choose a novena" shows only under Continue praying or the In season card, to part the lists; otherwise (and while searching)
    the cards follow the search with just a space, and the heading stays for screen readers and the skip link */
-.cont[hidden] + #listRow:not(.keep),.searching #listRow{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.cont[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:26px}
-.searching .cont{display:none}
+.cont[hidden] + .sea[hidden] + #listRow:not(.keep),.searching #listRow{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.cont[hidden] + .sea[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:26px}
+.searching .cont,.searching .sea{display:none}
 .search .clear{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:18px}
 .search .clear[hidden]{display:none}
 /* the hint over the box: a few example searches, once, then the plain hint (the script; still with reduce motion).
@@ -487,8 +529,8 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (prefers-reduced-motion:no-preference){
   .pop svg{animation:pop .3s ease-out}
   @keyframes pop{45%{transform:scale(1.28)}}
-  .card a,.cc a{transition:border-color .15s,background-color .15s,transform .12s ease-out}
-  .card a:active,.cc a:active{transform:scale(.985)}
+  .card a,.cc a,.sea a{transition:border-color .15s,background-color .15s,transform .12s ease-out}
+  .card a:active,.cc a:active,.sea a:active{transform:scale(.985)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -504,7 +546,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   .sg-live .sg-sec{padding-left:0;padding-right:0}
   .sg-row{padding:6px 20px}
   .sg-foot{margin:4px 20px 0}
-  .cont[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:44px}
+  .cont[hidden] + .sea[hidden] + #listRow:not(.keep) + .lib,.searching #listRow + .lib{margin-top:44px}
   h1{font-size:clamp(52px,6.4vw,72px)}
   .lede{font-size:23px;max-width:34ch}
   .h2{margin-top:52px}
@@ -592,6 +634,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <div class="h2 h2row"><h2 id="contHead">Continue praying</h2></div>
     <ul class="cc-list" id="ccList"></ul>
   </section>
+  <section class="sea" id="sea" aria-labelledby="seaHead" hidden></section>
 
   <div class="h2 h2row" id="listRow"><h2 id="listHead" tabindex="-1">Choose a novena</h2><a class="more prl" id="prLink" href="#prayed" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-prayed"/></svg>Prayed <span class="c" id="prN">0</span></a></div>
   <div class="lib">
@@ -1074,7 +1117,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     if (grown) grown.style.viewTransitionName = "";
-    grown = a.querySelector(".pic>img"); if (grown) grown.style.viewTransitionName = "cover";
+    grown = a.querySelector(".pic>img,.strip>img"); if (grown) grown.style.viewTransitionName = "cover";
   });
   document.addEventListener("touchstart", function(){}, {passive: true});   /* iPhones show :active only on a page that listens for touches */
   var savedBtn = document.getElementById("savedBtn");
@@ -1145,6 +1188,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
                  todayDay: todayDay, todayDays: todayDays.sort(function(a, b){ return a - b; }), tomorrow: next, last: last, gap: last ? gapDays(last, t) : 0, when: seen});
     });
     paintContinue(cont);
+    paintSeason(cont);
     paintPrayed(nPrayed);
     /* the list: saved novenas first (newest saved first), then the rest in the library's order. Novenas in progress
        stay in their place here, since Continue praying above already brings them to the top */
@@ -1205,6 +1249,61 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     contSec.hidden = cont.length === 0;
     if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
+  /* In season: one card, from 10 days before a novena's season until its last day. It leaves for the rest of that season
+     once the novena is started, its page is opened (novena.html notes that) or the X is tapped. An early
+     look, before the start day, hides it only until that day. SEASKEY keeps, per novena, the start date of the season it
+     left for ("from" after an early look), so it is back next year */
+  var SEASONS = {"christmas": {"start": "12-16", "end": "12-24", "goal": "Christmas Eve", "img": "christmas/art/card.webp"}, "lent": {"start": "easter-46", "last": "easter-11", "season": "Lent", "img": "lent/art/card.webp"}}, sea = document.getElementById("sea"), SEASKEY = "novenas-season";
+  function seasonSeen(){ try{ return JSON.parse(get(SEASKEY) || "{}") || {}; }catch(e){ return {}; } }
+  /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     when the home page's In season card first shows; "last" is the last day the season counts as on */
+  function seasonDates(S, iso){
+    function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
+    function day(rule, y, more){
+      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0) + (more || 0);
+      if (r[3]) return out(y, +r[1], +r[3], k);
+      if (r[2]) return out(y, +r[1], 1 + (7 - new Date(Date.UTC(y, r[1] - 1, 1)).getUTCDay()) % 7 + 7 * (r[2] - 1), k);
+      /* Easter Sunday, Gregorian calendar (Meeus/Jones/Butcher) */
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+          l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+      return out(y, Math.floor(n / 31), n % 31 + 1, k);
+    }
+    for (var y = +iso.slice(0, 4), last; ; y++){
+      last = day(S.end || S.last, y);
+      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
+    }
+  }
+  function paintSeason(cont){
+    var t = today(), seen = seasonSeen(), pick = null;
+    order.forEach(function(c){
+      var slug = c.getAttribute("data-slug"), S = SEASONS[slug]; if (!S) return;
+      var d = seasonDates(S, t), s = null;
+      if (t < d.from || seen[slug] === d.start || (seen[slug] === d.from && t < d.start) || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
+      try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null") || {}; }catch(e){ s = {}; }
+      var on = s.on || {}, days = Object.keys(on).map(function(k){ return on[k]; }).concat(s.prayed || []);
+      if (days.some(function(x){ return x >= d.from; })) return;   /* prayed this season, even if finished before the start day */
+      pick = {c: c, slug: slug, S: S, d: d, begun: Array.isArray(s.done) && s.done.length > 0};
+    });
+    if (!pick){ sea.hidden = true; sea.innerHTML = ""; return; }
+    var S = pick.S, d = pick.d, to = gapDays(t, d.start), left = gapDays(t, d.last) + 1, line,
+        btn = to > 0 || pick.begun ? "Open" : "Pray Day 1";   /* begun: older progress, so its own page says where it stands */
+    if (to > 0) line = to === 1 ? "Begins tomorrow, " + fmt(d.start) : "Begins " + fmt(d.start) + ", in " + to + " days";
+    else if (!d.end) line = to ? "Begin on any day of " + S.season + "." : "Begins today. Any day of " + S.season + " is fine too.";
+    else if (!to) line = "Begins today, to end on " + S.goal;
+    else line = "Began " + fmtShort(d.start) + ". " + (9 - left <= left ? "You can still end by " + fmtShort(d.end) + "." : "Starting today is fine.");   /* 2 days at once still reaches the end */
+    var had = sea.contains(document.activeElement);
+    sea.innerHTML = '<a href="' + esc(pick.c.querySelector("a").getAttribute("href")) + '"><span class="strip" aria-hidden="true"><img src="' + esc(S.img) + '" alt="" fetchpriority="high"' + (S.crop ? ' style="object-position:' + esc(S.crop) + '"' : "") + '></span>'
+      + '<div class="tx"><h2 id="seaHead">In season</h2><h3>' + esc(pick.c.querySelector("h3").textContent) + '</h3><p class="when">' + esc(line) + '</p></div>'
+      + '<span class="go' + (btn === "Open" ? " quiet" : "") + '">' + btn + (btn === "Open" ? "" : icon("i-arrow-right")) + '</span></a>'
+      + '<button type="button" class="x" aria-label="Hide this card">' + icon("i-x") + '</button>';
+    sea.querySelector(".x").addEventListener("click", function(){
+      var seen = seasonSeen(); seen[pick.slug] = d.start; set(SEASKEY, JSON.stringify(seen));
+      paintCards(); document.getElementById("listHead").focus({preventScroll: true});
+    });
+    sea.hidden = false;
+    if (had) sea.firstChild.focus({preventScroll: true});
+  }
   /* Prayed: the chip beside Saved and "Prayed N" on the first heading show once a novena has been prayed through */
   var prChip = document.querySelector(".chip-prayed"), prLink = document.getElementById("prLink"), listRow = document.getElementById("listRow");
   function paintPrayed(n){
@@ -1264,7 +1363,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   }
   /* back from a novena page (the browser may show this page from memory): bring progress and saves up to date */
   window.addEventListener("pageshow", function(e){ if (e.persisted){ paintCards(); paintSaved(); apply(false); } });
-  window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); });
+  window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); if (e.key === SEASKEY) paintCards(); });
 })();
 </script>
 <script>

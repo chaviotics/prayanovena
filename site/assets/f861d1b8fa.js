@@ -3,7 +3,7 @@
   var ICONS = NV.ICONS;
   var ART = NV.ART;
   var SHARE = NV.SHARE;
-  var ENDS_ON = NV.ENDS_ON;
+  var ENDS_ON = NV.ENDS_ON, SEASON = NV.SEASON;
   var KEY = NV.KEY, MODEKEY = "novenas-mode", canStore = true;
   var SLUG = NV.SLUG, SAVEDKEY = "novenas-saved"; /* saved novenas: slugs on this device only, newest first */
   var seen = null;   /* what storage held when this page last read or wrote it */
@@ -75,6 +75,31 @@
   function todayISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function daysBetween(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
+  /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     when the home page's In season card first shows; "last" is the last day the season counts as on */
+  function seasonDates(S, iso){
+    function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
+    function day(rule, y, more){
+      var r = /^(?:easter|(\d\d)-(?:sun(\d)|(\d\d)))([+-]\d+)?$/.exec(rule), k = +(r[4] || 0) + (more || 0);
+      if (r[3]) return out(y, +r[1], +r[3], k);
+      if (r[2]) return out(y, +r[1], 1 + (7 - new Date(Date.UTC(y, r[1] - 1, 1)).getUTCDay()) % 7 + 7 * (r[2] - 1), k);
+      /* Easter Sunday, Gregorian calendar (Meeus/Jones/Butcher) */
+      var a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30,
+          l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7, n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+      return out(y, Math.floor(n / 31), n % 31 + 1, k);
+    }
+    for (var y = +iso.slice(0, 4), last; ; y++){
+      last = day(S.end || S.last, y);
+      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
+    }
+  }
+  /* opened once its In season card is on the home page: the card leaves until next year, or, opened before the start day,
+     until that day (paintSeason in library.html reads this) */
+  if (SEASON) try{
+    var now = todayISO(), sd = seasonDates(SEASON, now), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
+    if (now >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = now < sd.start ? sd.from : sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
+  }catch(e){}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }
   function facts(){
@@ -91,12 +116,22 @@
     open.forEach(function(k, i){ plan[k] = addDays(base, i); });
     var finish = open.length ? plan[open[open.length - 1]] : last;
     /* a dated novena (Christmas: "endsOn": "12-24") keeps its fixed last day; others have no deadline */
-    var target = ENDS_ON ? (state.start || today).slice(0, 4) + "-" + ENDS_ON : null;
+    var recent = state.start && daysBetween(state.start, today) <= 30;   /* an old start (last year's) doesn't hold this season's last day */
+    var target = SEASON ? seasonDates(SEASON, recent ? state.start : today).end : null;
     return {today:today, count:count, open:open, next:open[0] || null, plan:plan, finish:finish, future:future,
             last:last, lastDay:lastDay, first:(undated || !first) && state.start && (!first || state.start < first) ? state.start : first, todayCount:todayCount,
             behind:target && open.length ? daysBetween(target, finish) : 0, target:target,
             gap:last ? daysBetween(last, today) : 0,
             now:!future && !todayCount && open.length && (count || state.start) ? open[0] : null};   /* the day marked "today" */
+  }
+  /* the line before Day 1. A dated novena already under way says so, that today is fine, and when it would end */
+  function startHint(f){
+    var began = f.target ? seasonDates(SEASON, f.today).start : null;
+    if (!began || f.today < began) return NV.START_HINT;
+    if (f.today === began) return "Begin today to end on " + SEASON.goal + ". Each day takes about 10 minutes.";
+    return "This novena began on " + fmtShort(began) + ", and starting today is fine. " + (f.behind <= 9 - f.behind
+      ? "To end on " + SEASON.goal + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left."
+      : "One day at a time, you\u2019ll end on " + fmt(f.finish) + ", " + SEASON.after + ".");
   }
   function suggested(){ var f = facts(); return f.todayCount && f.lastDay ? f.lastDay : (f.next || 9); }
   function fmt(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); }catch(e){ return iso; } }
@@ -190,7 +225,7 @@
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
     else if (inv && !mine) st = ahead ? "Begin together on " + fmt(inv) + ", or start on your own day." : "Begin with Day 1 today.";
     else if (f.future) st = "Your novena begins on " + fmt(state.start) + ". You can also begin early.";
-    else if (!count && !state.start) st = NV.START_HINT;
+    else if (!count && !state.start) st = startHint(f);
     else if (!count && state.start < f.today) st = "You planned to begin on " + fmt(state.start) + ". Begin with Day 1 today.";
     else if (f.todayCount) st = "You’ve prayed Day " + f.lastDay + " today. Praying Day " + sel + " now as well is fine.";
     else if (f.gap >= 8){ st = "Welcome back. Pick up with Day " + sel + ", or start again from Day 1. Either is fine."; alt = armR ? "Tap again to start from Day 1" : "Start again from Day 1"; }
@@ -200,7 +235,7 @@
     if (count < 9 && (count || state.start)){
       if (f.future) plan = "Day 9 falls on " + fmt(f.finish) + ".";
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
-      else plan = "Ends " + fmt(f.finish) + ".";
+      else plan = "Ends " + fmt(f.finish) + (f.behind > 0 && f.behind <= 12 ? ", " + SEASON.after : "") + ".";   /* past the fixed last day; much later, the season is over too */
     }
     else if (count === 9 && f.first && f.last) plan = "Prayed " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ".";   /* the calendar stays as a record */
     if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
