@@ -951,6 +951,41 @@ def search_index(novenas):
             "novenas": nov, "sprite": "".join(icon_symbol(i) for i in icons)}
 
 
+def card(n, labels, first=False, path=None, up="", waiting=False):
+    """one novena's card, on the home page and on /preview/. labels: saint_list's short names. path and up: the way to the
+    novena's folder and to the site's root. waiting (/preview/): an "On hold" pill and who it waits for, no progress or Save"""
+    path = web_path(n) if path is None else path
+    # the first card is on the first screen: its painting loads at once, and the other cards' pictures wait their turn
+    faces = "".join('<img src="%s%s" alt="" width="36" height="36"%s>' % (up, site_img(n["slug"], s["id"] + "_face"), "" if first else ' loading="lazy"') for s in n["saints"])
+    a = art_data(n["slug"])
+    if a and a.get("card"):
+        # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
+        top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" %s>'
+               '<span class="faces">%s</span></span>' % (path, 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"', faces))
+    else:
+        top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
+               '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
+    title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
+    names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
+    through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
+    # List view's line instead: the short names ("St. Rita"), dot-separated, each kept whole, wrapping so none is cut off
+    short = " · ".join('<span class="nb">%s</span>' % esc(labels.get(saint_key(x), x["name"])) for x in n["saints"])
+    blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
+    sl = n["slug"]
+    # Save sits beside the card's link, not inside it (a button can't live in a link)
+    save = ('<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
+            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button>' % esc(title))
+    return (
+        '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s g-%s">'
+        '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p><p class="saints">%s</p>'
+        '<p class="blurb">%s</p>'
+        '<div class="foot"><p class="prog" id="p-%s">%s</p>'
+        '<span class="go" aria-hidden="true"><span id="g-%s">%s</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
+        '%s</li>' % (
+            esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), path, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl,
+            '<span class="onhold">On hold</span> Waiting for %s' % esc(n["heldFor"]) if waiting else "", sl, "Open" if waiting else "Pray", "" if waiting else save))
+
+
 def library(novenas, search=None):
     t = read(os.path.join(ROOT, "templates", "library.html"))
     cards, icons = [], []
@@ -960,33 +995,7 @@ def library(novenas, search=None):
     held = [n for n in novenas if n.get("status") == "held"]
     for n in pub + held:
         icons.append(n.get("icon", "cross"))
-        # the first card is on the first screen: its painting loads at once, and the other cards' pictures wait their turn
-        faces = "".join('<img src="%s" alt="" width="36" height="36"%s>' % (site_img(n["slug"], s["id"] + "_face"), ' loading="lazy"' if cards else "") for s in n["saints"])
-        a = art_data(n["slug"])
-        if a and a.get("card"):
-            # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
-            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" %s>'
-                   '<span class="faces">%s</span></span>' % (web_path(n), 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))
-        else:
-            top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
-                   '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
-        title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
-        names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
-        through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
-        # List view's line instead: the short names ("St. Rita"), dot-separated, each kept whole, wrapping so none is cut off
-        short = " · ".join('<span class="nb">%s</span>' % esc(labels.get(saint_key(x), x["name"])) for x in n["saints"])
-        blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
-        sl = n["slug"]
-        cards.append(
-            '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s g-%s">'
-            '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p><p class="saints">%s</p>'
-            '<p class="blurb">%s</p>'
-            '<div class="foot"><p class="prog" id="p-%s"></p>'
-            '<span class="go" aria-hidden="true"><span id="g-%s">Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
-            # Save sits beside the card's link, not inside it (a button can't live in a link)
-            '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
-            '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), web_path(n), sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
+        cards.append(card(n, labels, first=not cards))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:
@@ -1399,6 +1408,20 @@ def not_found(mode="site"):
     return t
 
 
+def css_only(css, want):
+    """the rules of a stylesheet whose selector begins with the pattern `want`, also those inside @media"""
+    out = []
+    for sel, body in re.findall(r"([^{}]+)\{((?:[^{}]|\{[^{}]*\})*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+        sel = sel.strip()
+        if sel.startswith("@media"):
+            inner = css_only(body, want)
+            if inner:
+                out.append("%s{\n%s\n}" % (sel, inner))
+        elif re.match(want, sel):
+            out.append("%s{%s}" % (sel, body.strip()))
+    return "\n".join(out)
+
+
 def previews(novenas, mode="site"):
     """site/preview/: the novenas on hold and who still has to read each, one link to give a reader (Chav, 2026-12-26).
     Like their pages it is noindex, and nothing on the site links to it"""
@@ -1409,16 +1432,24 @@ def previews(novenas, mode="site"):
         '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
         '<link rel="manifest" href="../manifest.webmanifest">',
     ]) if mode == "site" else ""
-    rows = "\n".join('    <li><a href="%s/"><h2>%s</h2><p>%s</p><p class="needs"><b>Waiting for</b> %s</p>'
-                     '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>'
-                     % (n["slug"] if mode == "site" else SITE_URL + "/preview/" + n["slug"], esc(n["cardTitle"]), esc(n["card"]), esc(n["heldFor"]))
-                     for n in novenas if n.get("status") == "held")
-    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{ROWS}}", rows)
+    held = [n for n in novenas if n.get("status") == "held"]
+    labels = {v["key"]: v["label"] for v in saint_list([n for n in novenas if n.get("status") in ("published", "held")])}
+    cards = "\n".join(card(n, labels, first=n is held[0], path=n["slug"], up="../", waiting=True) for n in held)
+    if mode == "artifact":   # the pictures go inside the file, and the links to the live site
+        def inline(m):
+            with open(os.path.join(ROOT, "site", "preview", m.group(1)), "rb") as f:
+                return 'src="data:image/webp;base64,%s"' % base64.b64encode(f.read()).decode()
+        cards = re.sub(r'href="([a-z-]+)/index\.html"', r'href="%s/preview/\1/"' % SITE_URL, re.sub(r'src="([^"]+)"', inline, cards))
+    # the home page's own card and Cards / List styles, so the two never drift apart
+    css = css_only(read(os.path.join(ROOT, "templates", "library.html")).split("\n<style>\n")[1].split("\n</style>")[0], r"\.(cards?|view|tools|nb)\b")
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{CARDS}}", cards).replace("{{CARD_CSS}}", css)
+    t = t.replace("{{COUNT}}", "1 novena" if len(held) == 1 else "%d novenas" % len(held))
     t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")   # the top bar's search panel
     t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
     t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, scripture=False))
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"]))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "rows", "list-thumbs"]
+                                       + sorted(set(n.get("icon", "cross") for n in held))))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t

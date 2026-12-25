@@ -20,6 +20,7 @@
   --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
   --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
   --scale:1;
+  --card-shadow:0 1px 2px rgb(42 37 33 / .05),0 4px 14px rgb(42 37 33 / .05);
   --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
   --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
   color-scheme:light;
@@ -27,12 +28,12 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-mode="light"]){
     --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
-    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --card-shadow:none; --text-weight:400; --smooth:antialiased; color-scheme:dark;
   }
 }
 :root[data-mode="dark"]{
   --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
-  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --card-shadow:none; --text-weight:400; --smooth:antialiased; color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -82,25 +83,27 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
   .sizer{right:16px}
 }
 
-/* ---- page: a plain list, not a second library: what each novena is, and who still has to read it ---- */
+/* ---- page: the home page's cards and its Cards / List switch, each with an "On hold" pill and who still has to read it ---- */
 .hero{padding:30px 0 4px;text-align:center}
 .kicker{margin:0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
 h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(clamp(36px,9.5vw,52px) * min(var(--scale),1.15));line-height:1.05;margin:10px 0 10px;text-wrap:balance}
 .lede{text-wrap:balance;font-family:var(--italic);font-style:italic;font-size:calc(clamp(18px,4.8vw,21px) * var(--scale));line-height:1.4;color:var(--muted);margin:0 auto;max-width:34ch}
-.held{max-width:640px;margin:28px auto 48px;padding:0;list-style:none;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--sheet)}
-.held li+li{border-top:1px solid var(--rule)}
-.held a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:16px 18px;color:inherit;text-decoration:none}
-.held a:focus-visible{outline-offset:-3px;border-radius:14px}
-.held h2{margin:0;font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));line-height:1.15;color:var(--wine);text-wrap:balance}
-.held p{grid-column:1;margin:2px 0 0;font-size:calc(16px * var(--scale));line-height:1.4}
-.held .needs{margin-top:6px;font-size:calc(15px * var(--scale));color:var(--muted)}
-.held .needs b{font-weight:600;color:var(--gold-text)}
-.held svg.i{grid-column:2;grid-row:1 / span 3;color:var(--gold)}
-@media (hover:hover){.held a:hover{background:var(--wash)}.held a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}}
+.tools h2{margin:0;font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.2;color:var(--wine)}
+main .tools{margin:26px 0 14px}
+#cards{margin-bottom:56px}
+{{CARD_CSS}}
+/* the pill sits on the picture's corner; in List view it leads the "Waiting for" line */
+.card .prog{display:block;padding:0;white-space:normal;font-weight:400;letter-spacing:0;line-height:1.35;color:var(--muted)}
+.card .foot{flex-wrap:nowrap}
+.onhold{position:absolute;left:12px;top:12px;padding:3px 12px;border:1px solid var(--gold);border-radius:999px;background:var(--sheet);color:var(--wine);font-weight:600;font-size:calc(14.5px * min(var(--scale),1.35));line-height:1.4;white-space:nowrap}
+.cards.list .card a{grid-template-columns:76px minmax(0,1fr);padding-right:16px}
+.cards.list .saints .nb{white-space:normal}   /* long names at the largest text on a small phone */
+.cards.list .onhold{position:static;display:inline-block;margin-right:4px;padding:0 9px;font-size:calc(13.5px * min(var(--scale),1.35))}
 @media (min-width:760px){
   .wrap{max-width:1080px;padding:0 32px}
   .hero{padding:56px 0 8px}
 }
+@media (min-width:1200px){.wrap{max-width:1200px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 {{FOOTER_CSS}}
 
@@ -145,8 +148,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(c
     <h1>Novenas on hold</h1>
     <p class="lede">These novenas are written, but each one waits for someone to read it before it joins the library.</p>
   </div>
-  <ul class="held">
-{{ROWS}}
+  <div class="tools"><h2 id="listHead">{{COUNT}}</h2>
+    <div class="view" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true" aria-label="Show as cards" title="Cards"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-rows"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Show as a list" title="List"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list-thumbs"/></svg></button></div>
+  </div>
+  <ul class="cards" id="cards" aria-labelledby="listHead">
+{{CARDS}}
   </ul>
 </main>
 {{FOOTER}}
@@ -189,6 +195,19 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(c
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
   paint();
 
+})();
+</script>
+<script>
+/* Cards / List, the same choice as on the home page */
+(function(){
+  var ul = document.getElementById("cards"), btns = [].slice.call(document.querySelectorAll(".view button")), v = "cards";
+  try{ v = localStorage.getItem("novenas-view") === "list" ? "list" : "cards"; }catch(e){}
+  function paint(){
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-view") === v)); });
+    ul.classList.toggle("list", v === "list");
+  }
+  btns.forEach(function(b){ b.addEventListener("click", function(){ v = b.getAttribute("data-view"); try{ localStorage.setItem("novenas-view", v); }catch(e){} paint(); }); });
+  paint();
 })();
 </script>
 {{SW}}
