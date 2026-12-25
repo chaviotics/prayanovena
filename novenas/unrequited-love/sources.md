@@ -38,3 +38,8 @@ All texts are RSV-CE. Checked on 2026-11-22 against BibleGateway (`/passage/?sea
 
 - The closing prayer's "Your Sacred Heart knows what it is to love and not be loved in return" echoes the devotion to the Sacred Heart (St. Margaret Mary Alacoque) and John 1:11; it is not a quotation.
 - Day 5's Cana paragraph keeps to what John 2:1–5 says (changed after review).
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 8: "Verso l’alto" was written on a photo of his last climb (7 June 1925) and "was never his personal motto": https://frassatiusa.org/verso-lalto
+- Day 3 picture: Rembrandt’s 1645 painting shows the dream before the flight to Egypt (Matthew 2:13), not the one in Matthew 1: https://en.wikipedia.org/wiki/Joseph%27s_Dream_(Rembrandt,_1645)

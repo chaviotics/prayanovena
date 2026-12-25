@@ -61,3 +61,8 @@ Verses used: 15 (well under the 500-verse permission limit).
 - CCC 2289: warns against idolizing "physical perfection and success at sports" (quoted, Day 7).
 - Sloth as sluggishness toward God and the good (Day 7) is a plain gloss, not cited to a paragraph (CCC 2733 not fetched).
 - Eating disorders, sleep and low motivation: the tip and Day 5 point to a doctor; no medical claims.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 4: Rule, ch. 43 (at the signal, leave what is in hand and come) and ch. 22 (rising in the night, encourage one another, the excuses of the sleepy), both paraphrased: https://gutenberg.org/ebooks/50040.txt.utf-8
+- Day 1: vice grows from repeated sin, CCC 1865.

@@ -34,3 +34,7 @@ Quoted inside reflections (verified the same way): Matthew 2:14 (Day 2), Tobit 1
 ## Catechism
 
 CCC 336 ("Beside each believer stands an angel as protector and shepherd leading him to life", quoting St. Basil), Day 3.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 5: in Europe her congregation lists a students’ residence in Paris (1898) and a school in Madrid (1899): https://www.mothercabrini.org/who-we-are/our-history/the-world-was-too-small/
