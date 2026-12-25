@@ -17,7 +17,7 @@ Left out on purpose: Sirach 3:14–15 (kindness to a father credited against sin
 ## St. Jeanne Jugan
 
 - Born at Cancale, Brittany, 25 October 1792; died 29 August 1879; the hidden years; the younger sisters did not know she was the foundress: https://www.vatican.va/news_services/liturgy/saints/2009/ns_lit_doc_20091011_jugan_en.html
-- Winter 1839: took in Anne Chauvin, old, blind and infirm, carried her up the stairs, gave her own bed and moved to the loft: https://www.littlesistersofthepoor.co.uk/jeanne-gives-up-her-bed/ (the Vatican biography doesn't name her)
+- Winter 1839: took in Anne Chauvin, old, blind and infirm, gave her own bed and moved to the loft: https://www.littlesistersofthepoor.co.uk/jeanne-gives-up-her-bed/ (the Vatican biography doesn't name her). That she carried her up the stairs: https://littlesistersofthepoor.org/meet-jeanne-jugan/ ; the first page says only "it is related", so Day 4 says "It is told"
 - 1843, set aside as superior by a young priest: https://www.littlesistersofthepoor.co.uk/history/st-jeanne-jugan/history/ and the Vatican biography. 1852, called back to the motherhouse for 27 years: Vatican biography.
 - Feast 30 August: https://en.wikipedia.org/wiki/Jeanne_Jugan
 - Left out on purpose: that she carried Anne on her back ("it is related").
