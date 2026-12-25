@@ -1,0 +1,203 @@
+{
+ "days": [
+  {
+   "file": "Jean Louis Ernest Meissonier (1815-1891) - Isaiah - P297 - The Wallace Collection.jpg",
+   "width": 0,
+   "crop": [
+    0.06,
+    0.17,
+    0.94,
+    0.615
+   ],
+   "kind": "scene",
+   "artist": "Jean-Louis-Ernest Meissonier",
+   "title": "Isaiah",
+   "year": "1838",
+   "place": "The Wallace Collection",
+   "alt": "The prophet Isaiah, white-bearded, sits on the rocks with a book on his lap and lifts his face toward heaven.",
+   "look": "Look again at Isaiah’s face lifted to heaven over his open book. What wrong do you most want God to see today?",
+   "license": "Artist died 1891 (Commons: public domain); faithful photo of a 2D work",
+   "full": [
+    0.03,
+    0.02,
+    0.97,
+    0.98
+   ]
+  },
+  {
+   "file": "Jacob Jordaens - Saint Ivo receiving supplicants.jpg",
+   "width": 1280,
+   "crop": [
+    0.18,
+    0.14,
+    1.0,
+    0.855
+   ],
+   "kind": "saint",
+   "artist": "Jacob Jordaens",
+   "title": "Saint Ivo Protecting the Poor",
+   "year": "1640",
+   "place": "",
+   "alt": "Saint Ivo, in a red robe, sits and listens as a poor man with two small children bends toward him.",
+   "look": "Look again at the man holding out his open hand to Saint Ivo, the children beside him. Whose trouble will you bring to God today?",
+   "license": "Artist died 1678 (Commons: public domain); faithful photo of a 2D work",
+   "full": [
+    0.17,
+    0.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "Parable of the Unjust Steward Marinus van Reymerswaele.jpg",
+   "width": 1280,
+   "crop": [
+    0.0,
+    0.08,
+    0.92,
+    0.94
+   ],
+   "kind": "stretch",
+   "artist": "Marinus van Reymerswaele",
+   "title": "Parable of the Unjust Steward",
+   "year": "c. 1540",
+   "place": "Kunsthistorisches Museum, Vienna",
+   "alt": "Two men talk across a table crowded with account books, scrolls and loose papers.",
+   "look": "Look again at the piled accounts. Just before this verse, Jesus told of a steward accused of wasting his master’s money. Which small thing could you handle more honestly?",
+   "license": "Artist died c. 1546–56 (Commons: public domain); faithful photo of a 2D work",
+   "passage": "Luke 16:1–8"
+  },
+  {
+   "file": "Jan van Bronchorst - Jethro advising Moses - Google Art Project.jpg",
+   "width": 960,
+   "crop": [
+    0.22,
+    0.34,
+    0.86,
+    0.796
+   ],
+   "kind": "stretch",
+   "artist": "Jan van Bronchorst",
+   "title": "Jethro Advising Moses",
+   "year": "1659",
+   "place": "",
+   "alt": "Two bearded men talk over a sheet of paper on a rocky rise, with a crowd gathered around them.",
+   "look": "Look again at the two bearded men over one sheet of paper. Jethro, Moses’ father-in-law, urged him to choose judges who hate a bribe. Who must judge fairly where you live?",
+   "license": "Artist died 1661 (Commons: public domain); faithful photo of a 2D work",
+   "passage": "Exodus 18",
+   "full": [
+    0.26,
+    0.045,
+    0.84,
+    0.72
+   ]
+  },
+  {
+   "file": "Flinck, Govert - Salomon bidt om wijsheid - Paleis op de Dam, Amsterdam.jpg",
+   "width": 960,
+   "crop": [
+    0.06,
+    0.46,
+    0.66,
+    0.875
+   ],
+   "kind": "stretch",
+   "artist": "Govert Flinck",
+   "title": "Solomon Prays for Wisdom",
+   "year": "1658",
+   "place": "Royal Palace of Amsterdam",
+   "alt": "King Solomon kneels on the steps with his face lifted in prayer, while a priest and another man look on.",
+   "look": "Look again at Solomon on his knees. Newly made king, he asked God for wisdom to govern the people. Which leader will you ask God to make wise?",
+   "license": "Artist died 1660 (Commons: public domain); faithful photo of a 2D work",
+   "passage": "1 Kings 3"
+  },
+  {
+   "file": "Brooklyn Museum - Saint John the Baptist and the Pharisees (Saint Jean-Baptiste et les pharisiens) - James Tissot - overall.jpg",
+   "width": 960,
+   "crop": [
+    0.02,
+    0.0,
+    0.92,
+    0.995
+   ],
+   "kind": "stretch",
+   "artist": "James Tissot",
+   "title": "Saint John the Baptist and the Pharisees",
+   "year": "1886–94",
+   "place": "Brooklyn Museum",
+   "alt": "John the Baptist stands on a rock and points as he preaches to a crowd that includes soldiers in red cloaks.",
+   "look": "Look again at the soldiers in red among those hearing John the Baptist, who told people how to be honest in their own work. What would he tell you about yours?",
+   "license": "Artist died 1902 (Commons: public domain); faithful photo of a 2D work",
+   "passage": "Matthew 3"
+  },
+  {
+   "file": "John Rogers Herbert (1810-1890) - John the Baptist Reproving Herod - 1420375 - National Trust.jpg",
+   "width": 1280,
+   "crop": [
+    0.06,
+    0.045,
+    0.94,
+    0.95
+   ],
+   "kind": "stretch",
+   "artist": "John Rogers Herbert",
+   "title": "John the Baptist Reproving Herod",
+   "year": "1848",
+   "place": "National Trust",
+   "alt": "John the Baptist raises his hand as he speaks to Herod, who sits on his throne beside two women.",
+   "look": "Look again at John the Baptist’s raised hand before Herod’s throne. He told a ruler he was doing wrong, and was jailed for it. Where do you need courage to be truthful?",
+   "license": "Artist died 1890 (Commons: public domain); faithful photo of a 2D work",
+   "passage": "Mark 6"
+  },
+  {
+   "file": "William Brassey Hole - Jesus summoning Zacchaeus the publican to entertain him at his house.jpg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.22,
+    1.0,
+    0.74
+   ],
+   "kind": "scene",
+   "artist": "William Brassey Hole",
+   "title": "Jesus Summoning Zacchaeus",
+   "year": "1908",
+   "place": "",
+   "alt": "Zacchaeus, in a red robe, clings to the branches of a tree above a crowd, while Jesus in white stands below with his hand raised.",
+   "look": "Look again at Zacchaeus, who climbed a tree to see Jesus. Soon he was ready to pay back anyone he had cheated. What is God asking you to make right?",
+   "license": "Artist died 1917 (Commons: public domain); faithful photo of a 2D work"
+  },
+  {
+   "file": "Giotto - Scrovegni - -16- - Visitation.jpg",
+   "width": 0,
+   "crop": [
+    0.07,
+    0.2,
+    0.93,
+    0.798
+   ],
+   "kind": "scene",
+   "artist": "Giotto",
+   "title": "The Visitation",
+   "year": "1306",
+   "place": "Scrovegni Chapel, Padua",
+   "alt": "Mary and Elizabeth embrace and look into each other’s eyes outside the house, while other women stand by.",
+   "look": "Look again at Mary and Elizabeth holding each other. At this meeting Mary thanked God before anything had visibly changed. What can you thank Him for already?",
+   "license": "Artist died 1337 (Commons: public domain); faithful photo of a 2D work",
+   "full": [
+    0.06,
+    0.03,
+    0.93,
+    0.92
+   ]
+  }
+ ],
+ "card": {
+  "day": 7,
+  "focus": [
+   0.5,
+   0.333
+  ],
+  "zoom": 1
+ }
+}
