@@ -32,3 +32,8 @@ Verses used: 18 (well under the 500-verse permission limit).
 ## Review
 
 Independent Catholic content review (2026-11-22): no must-fix items. Applied: Day 9 no longer assumes friends will be sent ("the friendships He may yet give"); Day 9 prayer says "carrying our prayers to God. Lord, we entrust…" so the address is clear; Day 8 ends "can survive real hurt, though not every friendship can or should be restored" and its step says prayer is enough when contact would be unwise or unsafe; Day 2 "overlooked or looked down on"; Day 7 "Caesarea in Cappadocia"; Day 4 keeps Gregory's "first and more precious" road. Kept: "Feast" labels (as in the other novenas, though both days are memorials), "Apostle of Rome" (often "Second Apostle of Rome").
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 4: Gregory already knew Basil before Athens (Oration 43.14, https://www.newadvent.org/fathers/310243.htm).
+- Day 7 picture: the frame, verse band and figures are those of the Codex Aureus of Echternach (compare Relief from Debt, Day 9), not the Codex Egberti.

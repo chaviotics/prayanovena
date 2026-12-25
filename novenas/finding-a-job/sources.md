@@ -57,3 +57,8 @@ No CCC numbers cited (not verified).
 
 ## Review 2 (2026-11-26, St. Joseph added)
 Fresh reviewer checked the Joseph additions: Matthew 2:13-14 moment accurate, nothing invented about Egypt. Applied: descriptions name Joseph; Day 7 prayer "heeded God’s warning"; Day 7 picture alt corrected and sharper 1920 px source; opening prayer asks again for good work.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 8: the contract with four signatures (master, boy, father, Don Bosco) is the carpentry contract of 8 February 1852 (Bertolino, Giuseppe and Vincenzo Odasso), not the November 1851 one: https://www.cnos-fap.it/sites/default/files/rapporti/apprendizzaggio.pdf
+- Day 6: the start at the Moglia farm is given as February 1827 (Memoirs, editors) or February 1828 (ANS, https://infoans.org/en/component/k2/item/22149); both end in November 1829, so the text says "until he was fourteen".

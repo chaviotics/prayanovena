@@ -73,3 +73,8 @@ Name, dates, feast, alt text copied from `novenas/impossible-cases`.
 - Day 2: the "Lord Jesus Christ, who said to your Apostles" prayer comes before the Sign of Peace.
 - Day 6 prayer and Day 7 step: "as far as is wise and safe" / "and it is safe". Rita dates c. 1381–1457.
 - Art: Day 5 artist Dirck Volckertsz. Coornhert after Maarten van Heemskerck (Rijksmuseum record); Day 7 alt/look fixed to what is visible; Day 8 look no longer asks what to give up; Day 1 look; Day 3 "one hand open"; Day 8 year left blank (unverified); Day 9 Kassel from WGA credit + file name.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 6: Monica at the harbor, the lie and the night in the chapel of St. Cyprian: Confessions 5.8, https://www.newadvent.org/fathers/110105.htm
+- Day 4: Genesis 33:10, checked in the RSV-CE text.

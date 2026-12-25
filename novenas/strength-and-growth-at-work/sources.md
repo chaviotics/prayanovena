@@ -54,3 +54,7 @@ An independent Catholic review (review.md) found 2 errors and 4 improvements, ap
 
 ## 2026-11-26: refocused on people already at work
 Title now "Novena for Strength and Growth at Work". Day 3 is "Trouble at Work" (Romans 12:18, checked by script, OK). Quotations added and checked against the same RSVCE source files: "tell him his fault, between you and him alone" (Matthew 18:15, Day 3); "rejoice with those who rejoice" (Romans 12:15, Day 5). The San Cayetano paragraph was removed. No new saint facts; no new CCC numbers.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 8: St. Homobonus did not live simply "with his wife": St. John Paul II (letter to Bishop Nicolini, 24 June 1997, no. 4) says his wife "did not share his choices". https://www.vatican.va/content/john-paul-ii/en/letters/1997/documents/hf_jp-ii_let_19970624_nicolini.html
