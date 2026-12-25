@@ -879,7 +879,7 @@ dialog.rem .rm-q{margin:16px 0 8px;font-weight:600;font-size:calc(16px * min(var
 dialog.rem .cta{margin-top:14px;text-decoration:none}
 dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
 .rm-alt{display:flex;justify-content:center;margin:4px 0 0}
-.rm-alt[hidden]{display:none}
+.rm-alt[hidden],.rm-alt .tlink[hidden]{display:none}
 .rm-fine{margin:8px 0 0;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15));line-height:1.45;text-align:center}
 @media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.rm-offer,.rm-line,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 

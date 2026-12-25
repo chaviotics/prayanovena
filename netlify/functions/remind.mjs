@@ -25,13 +25,18 @@ function fold(line) {
   return out;
 }
 
+/* a page with a way back: the home-screen app has no Back button */
+const sorry = (slug) => new Response(`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Calendar reminder</title>
+<body style="font:18px/1.5 Georgia,serif;max-width:32em;margin:15vh auto;padding:0 20px"><h1 style="font-size:26px">This calendar link is incomplete</h1><p>Please go back and add the reminder again.</p><p><a href="/${slug ? slug + "/" : ""}">Back to ${slug ? "the novena" : "all novenas"}</a></p></body></html>`,
+  { status: 400, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex" } });
+
 export default (req) => {
   const url = new URL(req.url), q = url.searchParams;
   const slug = /^\/remind\/([a-z0-9-]{1,60})\.ics$/.exec(url.pathname)?.[1];
   const d = /^(20\d\d)-(\d\d)-(\d\d)$/.exec(q.get("start") || ""), t = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(q.get("time") || "");
   const days = /^[1-9]$/.test(q.get("days") || "") ? +q.get("days") : 0;
   const real = d && new Date(Date.UTC(+d[1], d[2] - 1, +d[3])).toISOString().slice(0, 10) === d[0];   /* no February 30 */
-  if (!slug || !real || !t || !days) return new Response("This calendar link is incomplete. Please go back to the novena and try again.", { status: 400, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
+  if (!slug || !real || !t || !days) return sorry(slug);
 
   const day = d[1] + d[2] + d[3], app = q.get("app") === "1", page = `${SITE}/${slug}/`;
   const notes = (app ? "Open Pray a Novena from your home screen for today’s prayer." : `Open today’s prayer:\n${page}`) + "\n\nMissed a day? Simply pick up where you left off.";

@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/3fc24c5792.css">
+<link rel="stylesheet" href="../assets/67c3d53318.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -375,6 +375,7 @@
   <p class="rm-sum" aria-live="polite"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmSum"></span></p>
   <a class="cta" id="rmGo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmGoT"></span></a>
   <p class="rm-alt"><a class="tlink" id="rmAlt"></a></p>
+  <p class="rm-alt"><button class="tlink" type="button" id="rmAll" hidden></button></p>
   <p class="rm-fine" id="rmFine"></p>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vbox"><div class="vstage"><img id="vImg" alt="" draggable="false"><p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom"><button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button><button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div><div class="vtext"><p class="vlook" id="vLook" hidden></p><p class="vcap" id="vCap"></p></div><button class="vx" type="button" id="vClose" aria-label="Close" title="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></dialog>
@@ -393,7 +394,7 @@ var NV = {
   START_HINT: "Begin on Ash Wednesday, or on any day of Lent. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/d56d492c6c.js"></script>
+<script src="../assets/0c3f872d36.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
