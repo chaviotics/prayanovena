@@ -148,6 +148,10 @@ export default {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
  },
+ "forgiving-someone": {
+  "title": "Novena for Forgiving Someone Who Hurt You",
+  "saints": "Our Lady, St. Stephen, St. Josephine Bakhita and St. Maria Goretti"
+ },
  "loved-one-in-prison": {
   "title": "Novena for a Loved One in Prison",
   "saints": "Our Lady, St. Dismas, St. Joseph Cafasso and St. Thomas More"
