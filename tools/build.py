@@ -1167,7 +1167,7 @@ def learn(mode="site", path="learn"):
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="learn/index.html" if path == "learn" else None,
                                                                                      credits=[CCC_NOTICE], install=mode == "site"))
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt",
-                                         "anchor", "plant", "scales", "hands-praying"] + (INSTALL_ICONS if mode == "site" else [])))
+                                         "anchor", "plant", "scales", "hands-praying", "calendar-check", "flame", "church"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t

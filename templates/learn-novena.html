@@ -130,10 +130,20 @@ q,.q{font-style:italic}
 
 /* ---- the 4 kinds ---- */
 .kinds{list-style:none;margin:20px 0 14px;padding:0;display:grid;gap:12px}
-.kinds li{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--card-shadow)}
+.kinds li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--card-shadow)}
+.kinds .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--wash);color:var(--gold)}
+.kinds .ic svg{width:26px;height:26px}
 .kinds h3{margin:0 0 4px;font-family:var(--display);font-size:calc(24px * var(--scale));font-weight:700;line-height:1.15;color:var(--wine)}
 .kinds p{margin:0;font-size:calc(17px * var(--scale));line-height:1.5}
 .kinds .eg{margin-top:8px;color:var(--muted);font-size:calc(15.5px * var(--scale))}
+
+/* small phones: the icon sits in the card's corner, so the words get the full width (as on the Dogma and doctrine page) */
+@media (max-width:480px){
+  .kinds li{position:relative;grid-template-columns:1fr}
+  .kinds .ic{position:absolute;top:14px;right:14px;width:42px;height:42px}
+  .kinds .ic svg{width:23px;height:23px}
+  .kinds h3{padding-right:50px;min-height:36px;display:flex;align-items:center}
+}
 
 /* ---- novenas to start with: the Learn page's rows (› always opens a page) ---- */
 .rows{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
@@ -275,10 +285,10 @@ q,.q{font-style:italic}
     </div>
     <div class="wide">
       <ul class="kinds">
-        <li><h3>Prayer</h3><p>To bring God a need, often through the prayers of a saint. This is what most people mean by a novena.</p><p class="eg">Here: <a href="{{UP}}healing/index.html">Healing of the Sick</a>, <a href="{{UP}}impossible-cases/index.html">Desperate or Impossible Case</a></p></li>
-        <li><h3>Preparation</h3><p>To make ready for a feast, as the apostles waited for Pentecost.</p><p class="eg">Here: <a href="{{UP}}christmas/index.html">Christmas, with Simbang Gabi</a>, <a href="{{UP}}santo-nino/index.html">Santo Niño</a></p></li>
-        <li><h3>Mourning</h3><p>To pray for someone who has died, and for those who miss them. In the Philippines, many pray the <em lang="tl">pasiyam</em>, 9&nbsp;days of prayer after a death.</p><p class="eg">Here: <a href="{{UP}}grieving/index.html">Those Grieving a Loved One</a></p></li>
-        <li><h3>Indulgenced</h3><p>A novena to which the Church attaches an indulgence, such as a public novena before Christmas or Pentecost. An indulgence is the Church’s help, through what Christ has done for us, in healing what sin leaves behind after it is forgiven <span class="ref">(CCC 1471)</span>. It cannot be bought, and it asks for a heart turned to God.</p></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-hands-praying"/></svg></span><div><h3>Prayer</h3><p>To bring God a need, often through the prayers of a saint. This is what most people mean by a novena.</p><p class="eg">Here: <a href="{{UP}}healing/index.html">Healing of the Sick</a>, <a href="{{UP}}impossible-cases/index.html">Desperate or Impossible Case</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-calendar-check"/></svg></span><div><h3>Preparation</h3><p>To make ready for a feast, as the apostles waited for Pentecost.</p><p class="eg">Here: <a href="{{UP}}christmas/index.html">Christmas, with Simbang Gabi</a>, <a href="{{UP}}santo-nino/index.html">Santo Niño</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-flame"/></svg></span><div><h3>Mourning</h3><p>To pray for someone who has died, and for those who miss them. In the Philippines, many pray the <em lang="tl">pasiyam</em>, 9&nbsp;days of prayer after a death.</p><p class="eg">Here: <a href="{{UP}}grieving/index.html">Those Grieving a Loved One</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-church"/></svg></span><div><h3>Indulgenced</h3><p>A novena to which the Church attaches an indulgence, such as a public novena before Christmas or Pentecost. An indulgence is the Church’s help, through what Christ has done for us, in healing what sin leaves behind after it is forgiven <span class="ref">(CCC 1471)</span>. It cannot be bought, and it asks for a heart turned to God.</p></div></li>
       </ul>
     </div>
   </section>
