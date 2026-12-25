@@ -1,0 +1,183 @@
+{
+ "days": [
+  {
+   "file": "Rembrandt Christ in the Storm on the Lake of Galilee.jpg",
+   "width": 960,
+   "crop": [
+    0.12,
+    0.33,
+    0.95,
+    0.83092
+   ],
+   "kind": "scene",
+   "artist": "Rembrandt",
+   "title": "Christ in the Storm on the Sea of Galilee",
+   "year": "1633",
+   "place": "Isabella Stewart Gardner Museum, Boston (stolen 1990)",
+   "alt": "A boat tips up on a huge wave while some men struggle with the sail and ropes and others crowd around Christ.",
+   "look": "Look again at the men crowding around Jesus while others fight the sail. What do you most want to ask Him right now?",
+   "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Giotto di Bondone - No. 20 Scenes from the Life of Christ - 4. Flight into Egypt - WGA09198.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.1,
+    1,
+    0.82727
+   ],
+   "kind": "stretch",
+   "artist": "Giotto",
+   "title": "The Flight into Egypt",
+   "year": "c. 1304–1306",
+   "place": "Scrovegni Chapel, Padua",
+   "alt": "Mary rides a donkey holding the Child close, Joseph walks ahead with a basket, and an angel flies above them.",
+   "look": "Look again at Mary holding her Child on the donkey. Joseph, warned of danger, left by night to keep them safe. Who needs help to get to safety?",
+   "license": "Artist died 1337; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Matthew 2:13–14"
+  },
+  {
+   "file": "Elia in de grot, RP-P-1896-A-19368-2276.jpg",
+   "width": 960,
+   "crop": [
+    0.215,
+    0.13,
+    0.97,
+    0.9213
+   ],
+   "full": [
+    0.02,
+    0.032,
+    0.982,
+    0.965
+   ],
+   "kind": "scene",
+   "artist": "Jan Luyken",
+   "title": "Elijah in the Cave",
+   "year": "1704",
+   "place": "Rijksmuseum, Amsterdam",
+   "alt": "An etching of Elijah standing at the mouth of a rocky cave while jagged streaks of lightning fly past him.",
+   "look": "Look again at Elijah, standing still at the mouth of the cave while the lightning flies past. What noise do you want God to quiet, so that you can hear Him?",
+   "license": "Artist died 1712; the Rijksmuseum marks this print Public Domain (object RP-P-1896-A-19368-2276)"
+  },
+  {
+   "file": "Fritz von Uhde - Das Tischgebet - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0.13,
+    0.1,
+    0.93,
+    0.91448
+   ],
+   "kind": "practice",
+   "artist": "Fritz von Uhde",
+   "title": "The Mealtime Prayer",
+   "year": "",
+   "place": "",
+   "alt": "Jesus stands with his hand raised beside a poor kitchen table where a boy and an old man pray with joined hands and a woman sets down a bowl.",
+   "look": "Look again at the plain table and the hands joined in prayer, with Jesus standing near. What can you still thank God for today?",
+   "license": "Artist died 1911; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Alfred Sisley 062.jpg",
+   "width": 500,
+   "crop": [
+    0,
+    0.075,
+    1,
+    0.98964
+   ],
+   "kind": "names",
+   "artist": "Alfred Sisley",
+   "title": "Flood at Port-Marly",
+   "year": "1876",
+   "place": "",
+   "alt": "Brown floodwater surrounds a corner house and a row of bare trees, with people standing by the door and in small boats.",
+   "look": "Look again at the water right up to the doorway, and the people standing above it. What loss or fear do you need to cry to God about?",
+   "license": "Artist died 1899; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "William-Adolphe Bouguereau (1825-1905) - The Day of the Dead (1859).jpg",
+   "width": 500,
+   "crop": [
+    0,
+    0.12,
+    1,
+    0.7014
+   ],
+   "kind": "practice",
+   "artist": "William-Adolphe Bouguereau",
+   "title": "The Day of the Dead",
+   "year": "1859",
+   "place": "",
+   "alt": "A woman and a girl in black cling to each other beside a stone cross, with wreaths in their hands.",
+   "look": "Look again at the two holding each other beside the cross, one laying a wreath on it. Whose name will you place in God’s hands today?",
+   "license": "Artist died 1905; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Rembrandt - The Good Samaritan - Louvre.jpg",
+   "width": 0,
+   "crop": [
+    0.012,
+    0.115,
+    0.985,
+    0.9907
+   ],
+   "kind": "stretch",
+   "artist": "Constantijn van Renesse (formerly attributed to Rembrandt)",
+   "title": "The Good Samaritan",
+   "year": "c. 1648",
+   "place": "Musée du Louvre, Paris",
+   "alt": "Men carry a wounded, bandaged man across an inn yard while people watch from the window and the steps.",
+   "look": "Look again at the arms carrying the hurt man to the inn. A Samaritan stopped for this stranger and paid for his care. Who needs your kindness now?",
+   "license": "Artist died 1680; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Luke 10:33–35"
+  },
+  {
+   "file": "108.Nehemiah Views the Ruins of Jerusalem's Walls.jpg",
+   "width": 1280,
+   "crop": [
+    0,
+    0.25,
+    1,
+    0.857
+   ],
+   "kind": "stretch",
+   "artist": "Gustave Doré",
+   "title": "Nehemiah Views the Ruins of Jerusalem’s Walls",
+   "year": "1866",
+   "place": "",
+   "alt": "An engraving of a rider on a horse and several people on foot or kneeling at night, looking at broken walls and a gate.",
+   "look": "Look again at the broken walls. Nehemiah viewed Jerusalem’s ruins by night before calling the people to rebuild. What needs rebuilding where you are?",
+   "license": "Artist died 1883; engraving from Doré's English Bible, 1866 (Commons: public domain)",
+   "passage": "Nehemiah 2:11–18"
+  },
+  {
+   "file": "Jan van Eyck - The Ghent Altarpiece - God Almighty - WGA07630.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0.118,
+    1,
+    0.391
+   ],
+   "kind": "names",
+   "artist": "Jan van Eyck",
+   "title": "The Ghent Altarpiece: God Almighty",
+   "year": "completed 1432",
+   "place": "St Bavo’s Cathedral, Ghent",
+   "alt": "The Lord, in red robes and a tall jeweled crown, raises two fingers in blessing, with a golden sceptre beside Him.",
+   "look": "Look again at the hand raised in blessing and the golden sceptre beside Him. What strength and peace will you ask Him to give, to you and to others?",
+   "license": "Artist died 1441; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ],
+ "card": {
+  "day": 1,
+  "focus": [
+   0.45,
+   0.58
+  ],
+  "zoom": 1
+ }
+}

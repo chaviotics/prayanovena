@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make storms-and-calamities` from `novenas/storms-and-calamities/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (scene) | Rembrandt, *Christ in the Storm on the Sea of Galilee*, 1633, Isabella Stewart Gardner Museum, Boston (stolen 1990). Commons `Rembrandt Christ in the Storm on the Lake of Galilee.jpg`, 960px thumbnail; day crop [0.12, 0.33, 0.95, 0.831] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (stretch) | Giotto, *The Flight into Egypt*, c. 1304–1306, Scrovegni Chapel, Padua (Matthew 2:13–14). Commons `Giotto di Bondone - No. 20 Scenes from the Life of Christ - 4. Flight into Egypt - WGA09198.jpg`, 960px thumbnail; day crop [0, 0.1, 1, 0.827] | Artist died 1337; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (scene) | Jan Luyken, *Elijah in the Cave*, 1704, Rijksmuseum, Amsterdam. Commons `Elia in de grot, RP-P-1896-A-19368-2276.jpg`, 960px thumbnail; day crop [0.215, 0.13, 0.97, 0.921] | Artist died 1712; the Rijksmuseum marks this print Public Domain (object RP-P-1896-A-19368-2276) |
+| day4.webp, day4_full.webp | Day 4 (practice) | Fritz von Uhde, *The Mealtime Prayer*. Commons `Fritz von Uhde - Das Tischgebet - Google Art Project.jpg`, 1280px thumbnail; day crop [0.13, 0.1, 0.93, 0.914] | Artist died 1911; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (names) | Alfred Sisley, *Flood at Port-Marly*, 1876. Commons `Alfred Sisley 062.jpg`, 500px thumbnail; day crop [0, 0.075, 1, 0.99] | Artist died 1899; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (practice) | William-Adolphe Bouguereau, *The Day of the Dead*, 1859. Commons `William-Adolphe Bouguereau (1825-1905) - The Day of the Dead (1859).jpg`, 500px thumbnail; day crop [0, 0.12, 1, 0.701] | Artist died 1905; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Constantijn van Renesse (formerly attributed to Rembrandt), *The Good Samaritan*, c. 1648, Musée du Louvre, Paris (Luke 10:33–35). Commons `Rembrandt - The Good Samaritan - Louvre.jpg`, original file; day crop [0.012, 0.115, 0.985, 0.991] | Artist died 1680; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | Gustave Doré, *Nehemiah Views the Ruins of Jerusalem’s Walls*, 1866 (Nehemiah 2:11–18). Commons `108.Nehemiah Views the Ruins of Jerusalem's Walls.jpg`, 1280px thumbnail; day crop [0, 0.25, 1, 0.857] | Artist died 1883; engraving from Doré's English Bible, 1866 (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (names) | Jan van Eyck, *The Ghent Altarpiece: God Almighty*, completed 1432, St Bavo’s Cathedral, Ghent. Commons `Jan van Eyck - The Ghent Altarpiece - God Almighty - WGA07630.jpg`, original file; day crop [0, 0.118, 1, 0.391] | Artist died 1441; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Rembrandt, *Christ in the Storm on the Sea of Galilee*, 1633 (this novena's Day 1) | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
