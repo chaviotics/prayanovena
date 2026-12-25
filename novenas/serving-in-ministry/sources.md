@@ -35,3 +35,7 @@ No thee/thou/thy/hast/doth in any passage. 13 verses quoted on the page (plus 4 
 - Widened from big events to every kind of servant and ordinary weeks: card, description, link preview, keywords (parish, Salesian, community and event teams, e.g. altar servers, lectors, catechists, medics, security, documentation, warmth and ushers, discipleship), Day 4 prayer lists the teams by kind.
 - Day 6 rewritten: "When We Are Tired" (Mark 6:30–31), rest and not serving on empty; deeper burnout and hurt left for a possible separate novena.
 - Saint rule (skill, 2026-11-24): day prayers name only the saint whose story fits that day (Day 1 Martha, Day 3 Mary, Day 4 Martha, Day 5 Cecilia, Days 6–7 Thérèse, Day 9 all); Days 2 and 8 name none.
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 9: "everything is a grace", 5 June 1897: https://archives.carmeldelisieux.fr/en/archive/cj-juin-1897/
