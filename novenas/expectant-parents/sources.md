@@ -50,3 +50,7 @@ An independent Catholic review (review.md) found 1 error, 5 improvements and 6 m
 - Day 4: prayer and step now include a mother waiting without the child's father.
 - Tips: the Church's blessing of parents before childbirth or of a child in the womb (priest or deacon); "me" or "us"; emergency Baptism and the Church's care after a loss.
 - Opening prayer adds "whatever lies ahead"; card says "the baby's health" instead of "a healthy child"; kicker "9 days of hope for parents and their baby"; Elizabeth bio and "foster father" wording.
+
+## Recheck, 2026-12-25
+- St. Elizabeth's feast: Sep 23, with St. Zechariah (Roman Martyrology 2004, gcatholic.org/saints/data/martyrology2004-9c.htm); Nov 5 is the older date.
+- Day 1 now describes Psalm 27:1–3, not Psalm 56:3 (the day's former verse).

@@ -48,3 +48,7 @@ Dec 16 Is 45:6c–8, 18, 21c–25 / Lk 7:18b–23 (varies with the weekday) · D
 ## Catechism
 
 CCC 494 (Mary's obedience of faith, Day 5); CCC 525 (born to a poor family, laid in a manger, Day 7).
+
+## Recheck, 2026-12-25
+- The Dec 16 Simbang Gabi Gospel is John 5:33–36 (mb.com.ph/2025/12/16/a-burning-and-shining-lamp), so the card and description no longer say "each day's Gospel".
+- Bishop's words in the tip: philstar.com/headlines/2016/12/19/1654920/headlines.
