@@ -59,7 +59,6 @@ svg.i{width:1em;height:1em;fill:currentColor;flex:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px}
 section{padding:30px 0 8px}
-#prayer{scroll-margin-top:calc(72px + 52px * var(--bs))}
 /* small gold caps labels */
 .kicker,.ref,.sub-h,.fit-h,.intent label,.tip h3,.h2 .n,.daynum small,.dayicon,.toc-h,.todaystep .tslabel{font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
 .daynum,.track button,.step .num,.h2 .n,.dcap,.daynum small,.toc .num{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
@@ -86,7 +85,7 @@ section{padding:30px 0 8px}
 .bar .name::before{content:"›";margin:0 10px 0 2px;color:var(--rule-strong)}
 @media (max-width:899px){.name .long{display:none}.name .short{display:inline}}
 .hero .back{display:none}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;text-decoration:none}
+.skip{position:absolute;left:12px;top:-120px;z-index:20;padding:10px 16px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 #prayHead:focus{outline:none}
@@ -125,7 +124,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 @media print{.hero.has-cover>.faces{display:flex}}   /* the cover doesn't print, so the faces row does */
 @media (max-width:600px){  /* once a day is prayed, phones skip the cover so today's button is at the top (Chav, 2026-11-30) */
   .begun .cover{display:none}
-  .begun .hero.has-cover{padding-top:22px}
+  .begun .hero.has-cover{padding-top:16px}
   .begun .hero.has-cover>.faces{display:flex}
 }
 @media (min-width:601px){  /* tablets and up: a 3:1 picture within the column, so a wide screen doesn't turn it into a thin strip */
@@ -566,7 +565,6 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (max-width:600px){
   html{scroll-padding-top:calc(12px + 52px * var(--bs));scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  #prayer{scroll-margin-top:calc(12px + 52px * var(--bs))}
   .bar .wrap{gap:8px}
   .home{gap:10px}
   .bar .name{display:none}
@@ -575,18 +573,28 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .bar .iconbtn{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
   .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
   /* a shorter hero, so "Pray Day N" is on the first screen (Chav, 2026-12-24); the bar's arrow leads back */
-  .hero{padding:22px 0 0}
+  .hero{padding:16px 0 0}
   .cover{height:min(22vw,10svh);min-height:56px;margin-bottom:30px}
   .sub{text-wrap:balance}
   .sub .via{display:none}   /* "through St. Joseph …", as on the library cards */
   .sub .l2{display:inline}
-  .heronote{margin-top:14px}
-  h1{margin:6px 0 4px}
+  .heronote{margin-top:10px}
+  .side>.heronote{margin:10px 0 0}   /* moved under today's card by the script (placeNotes) */
+  .invited .cover{display:none}   /* a shared link on a short phone: the note needs the room */
+  .invited .hero.has-cover{padding-top:16px}
+  h1{margin:4px 0 2px}
   .hero .cross{display:none}
   .kicker{margin-top:0;letter-spacing:.08em;text-wrap:balance}   /* one line on most phones */
-  .faces{margin-top:14px}
-  .faces img{width:48px;height:48px}
-  .today{margin-top:12px}
+  .faces{margin-top:10px}
+  .hero>.faces img{width:44px;height:44px}
+  .today{margin-top:10px}
+  .today .status{line-height:1.4}
+  /* the first screen grows with the text size only up to 1.15x, like the top bar and the buttons; the prayers grow fully */
+  .kicker{font-size:calc(12px * var(--bs))}
+  .sub{font-size:calc(clamp(16.5px,4.6vw,20px) * var(--bs))}
+  .heronote summary{font-size:calc(17px * var(--bs))}
+  .today .ttl{font-size:calc(25px * var(--bs))}
+  .today .status{font-size:calc(16px * var(--bs))}
   /* the 9 days become a bottom tab bar, in thumb reach */
   .days{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--rule);box-shadow:0 -6px 18px rgb(0 0 0 / .06);padding-bottom:env(safe-area-inset-bottom)}
   .dcap{display:block}
@@ -605,8 +613,8 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (max-width:420px){
   body{font-size:calc(17px * var(--scale))}
   .wrap{padding:0 16px}
-  .today{padding:14px 14px 18px}
-  .today .cta{margin-top:12px}
+  .today{padding:12px 14px 18px}
+  .today .cta{margin-top:10px}
   .daynum{font-size:52px}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
@@ -646,7 +654,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 /* ---- desktop: a prayer column with a sidebar ---- */
 @media (min-width:1024px){
   html{scroll-padding-top:calc(28px + 52px * var(--bs))}
-  #prayer{scroll-margin-top:calc(28px + 52px * var(--bs));padding-top:0}
+  #prayer{padding-top:0}
   .wrap{max-width:1120px;padding:0 40px}
   .days,.flow,.today .cta,.hero .cross{display:none}
   /* the page is a grid: the sidebar on the left, and the title opens the prayer column like a book page */
@@ -1159,6 +1167,17 @@ var NV = {
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paintTheme); }
   try{ new MutationObserver(paintTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]}); }catch(e){}
 
+  /* phones: the question box ("heroNote") sits above today's card for a first visit. It moves just under the card, never away,
+     when it would push "Pray Day N" off the first screen: once a day is prayed, with a shared link's note, with larger text,
+     or on a very short screen. H0 is the height when the page opens (the browser's bars showing), so scrolling moves nothing */
+  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
+  function placeNotes(low){
+    var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
+    low = phone && (low || H0 < 600 || level() > 0);
+    if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
+    if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
+  }
+
   /* text size */
   var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i"));
   function level(){
@@ -1348,6 +1367,8 @@ var NV = {
     $("tStatus").textContent = st;
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     document.documentElement.classList.toggle("begun", count > 0);   /* phones drop the cover once a day is prayed */
+    document.documentElement.classList.toggle("invited", !!inv && H0 < 700);
+    placeNotes(count > 0 || !!inv);
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
     if ($("calv").open){ var hadF = $("cvCal").contains(document.activeElement); paintCal(); if (hadF) cvFocusCell(cvFocus); }   /* the calendar, if open, follows */
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;

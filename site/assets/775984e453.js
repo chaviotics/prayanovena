@@ -45,6 +45,17 @@
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paintTheme); }
   try{ new MutationObserver(paintTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]}); }catch(e){}
 
+  /* phones: the question box ("heroNote") sits above today's card for a first visit. It moves just under the card, never away,
+     when it would push "Pray Day N" off the first screen: once a day is prayed, with a shared link's note, with larger text,
+     or on a very short screen. H0 is the height when the page opens (the browser's bars showing), so scrolling moves nothing */
+  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
+  function placeNotes(low){
+    var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
+    low = phone && (low || H0 < 600 || level() > 0);
+    if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
+    if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
+  }
+
   /* text size */
   var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i"));
   function level(){
@@ -252,6 +263,8 @@
     $("tStatus").textContent = st;
     if ($("fit")) $("fit").hidden = count > 0;   /* once a day is prayed, the choice is made */
     document.documentElement.classList.toggle("begun", count > 0);   /* phones drop the cover once a day is prayed */
+    document.documentElement.classList.toggle("invited", !!inv && H0 < 700);
+    placeNotes(count > 0 || !!inv);
     $("tPlan").hidden = !plan; $("tPlanText").textContent = plan;
     if ($("calv").open){ var hadF = $("cvCal").contains(document.activeElement); paintCal(); if (hadF) cvFocusCell(cvFocus); }   /* the calendar, if open, follows */
     $("altBtn").hidden = !alt; $("altBtn").textContent = alt;

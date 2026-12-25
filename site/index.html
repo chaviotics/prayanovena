@@ -53,7 +53,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{scroll-padding-top:calc(16px + 52px * var(--bs))}
-.skip{position:absolute;left:12px;top:-60px;z-index:20;padding:10px 16px;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:600;text-decoration:none}
+.skip{position:absolute;left:12px;top:-120px;z-index:20;padding:10px 16px;border-radius:999px;background:var(--wine);color:var(--paper);font-weight:600;text-decoration:none}
 .skip:focus{top:8px}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.55;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .card .through,.cards.list .card .saints,em,i{font-family:var(--italic)}
@@ -1063,7 +1063,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   function openSheet(){
     opts.innerHTML = chips.filter(function(b){ return !b.hidden; }).map(function(b){
       var c = b.getAttribute("data-cat"), on = c === cat, n = (b.querySelector(".cnt") || b.querySelector(".n")).textContent.replace(/\D/g, "");
-      return '<li><button type="button" role="radio" data-cat="' + c + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">'
+      return '<li role="none"><button type="button" role="radio" data-cat="' + c + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '">'
         + (c === "saved" ? icon("i-bookmarks-simple").replace('class="i"', 'class="i bm"') : c === "prayed" ? icon("i-prayed").replace('class="i"', 'class="i pr"') : "")
         + '<span class="t">' + esc(c === "all" ? "All novenas" : chipName(c)) + '</span><span class="n"><span class="sr">, </span>' + n + '<span class="sr"> novenas</span></span>'
         + icon("i-check").replace('class="i"', 'class="i ck"') + "</button></li>";
