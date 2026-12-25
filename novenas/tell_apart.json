@@ -15,6 +15,10 @@
    {
     "slug": "peace-in-the-family",
     "ask": "Do you still talk, but keep clashing?"
+   },
+   {
+    "slug": "forgiving-someone",
+    "ask": "Do you want to forgive, but getting back in touch isn’t possible or safe?"
    }
   ]
  },
@@ -251,6 +255,15 @@
    {
     "slug": "habitual-sin",
     "ask": "Fighting one sin you keep falling back into?"
+   }
+  ]
+ },
+ "forgiving-someone": {
+  "for": "For anyone hurt by someone, whether or not the two of you will ever speak again.",
+  "see": [
+   {
+    "slug": "family-reconciliation",
+    "ask": "Hoping to make peace with someone in your family?"
    }
   ]
  }
