@@ -30,7 +30,7 @@ GOOGLE_FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
                 '<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500'
                 '&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Crimson+Pro:ital,wght@1,400..600&display=swap" rel="stylesheet">')
-PAGE_TIMEOUT_MS = 4000  # how long a page waits for the network before showing the saved copy
+PAGE_TIMEOUT_MS = 4000  # how long a page reloaded by hand waits for the network before showing the saved copy
 
 # Library filters. Each novena.json names one "category"; a chip shows only when a published novena uses it.
 CATEGORIES = [
@@ -883,12 +883,13 @@ def library(novenas, search=None):
     labels = {v["key"]: v["label"] for v in saint_list(pub)}
     for n in pub:
         icons.append(n.get("icon", "cross"))
-        faces = "".join('<img src="%s" alt="" width="36" height="36">' % site_img(n["slug"], s["id"] + "_face") for s in n["saints"])
+        # the first card is on the first screen: its painting loads at once, and the other cards' pictures wait their turn
+        faces = "".join('<img src="%s" alt="" width="36" height="36"%s>' % (site_img(n["slug"], s["id"] + "_face"), ' loading="lazy"' if cards else "") for s in n["saints"])
         a = art_data(n["slug"])
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
-            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" loading="lazy" decoding="async">'
-                   '<span class="faces">%s</span></span>' % (n["slug"], faces))
+            top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" %s>'
+                   '<span class="faces">%s</span></span>' % (n["slug"], 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))
         else:
             top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
                    '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
@@ -900,15 +901,15 @@ def library(novenas, search=None):
         blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
         sl = n["slug"]
         cards.append(
-            '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s">'
+            '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s g-%s">'
             '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p><p class="saints">%s</p>'
             '<p class="blurb">%s</p>'
             '<div class="foot"><p class="prog" id="p-%s"></p>'
-            '<span class="go" aria-hidden="true"><span>Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
+            '<span class="go" aria-hidden="true"><span id="g-%s">Pray</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
             # Save sits beside the card's link, not inside it (a button can't live in a link)
             '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_text(n, title)), sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, esc(title)))
+                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_text(n, title)), sl, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:

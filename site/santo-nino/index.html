@@ -23,10 +23,11 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pray a Novena", "item": "https://prayanovena.com/"}, {"@type": "ListItem", "position": 2, "name": "Novena to the Santo Niño", "item": "https://prayanovena.com/santo-nino/"}]}</script>
 <meta name="robots" content="noindex">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/1e9cc7ea9b.css">
+<link rel="stylesheet" href="../assets/38be858de8.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -57,13 +58,15 @@
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
 
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <main class="wrap" id="top">
   <div class="hero has-cover">
     <div class="cover" aria-hidden="true"><img class="cover-img" src="art/card.webp" alt="" width="720" height="360" fetchpriority="high"><div class="faces"><img src="../img/joseph_face-3c48ba43c3.webp" alt=""><img src="../img/therese_face-2bb937bc4a.webp" alt=""></div></div>
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">9 days with the Holy Child Jesus</p>
     <h1>Novena to the Santo Niño</h1>
-    <p class="sub">through the intercession of<br><span class="l2"><span class="nb">St. Joseph</span> <span class="nb">&amp; St. Thérèse of Lisieux</span></span></p>
+    <p class="sub">through <span class="via">the intercession of<br></span><span class="l2"><span class="nb">St. Joseph</span> <span class="nb">&amp; St. Thérèse of Lisieux</span></span></p>
     <p class="epi">“And the child grew and became strong, filled with wisdom; and the favor of God was upon him.”<span class="cite">Luke 2:40</span></p>
     <div class="faces" aria-hidden="true"><img src="../img/joseph_face-3c48ba43c3.webp" alt=""><img src="../img/therese_face-2bb937bc4a.webp" alt=""></div>
     <details class="heronote"><summary>Is this the Basilica’s traditional novena? <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><p>No. It is newly written for Pray a Novena, not the traditional novena prayed at the Basilica del Santo Niño in Cebu, and you can pray it alongside the novena Masses. It prays to Jesus Himself, and to the Father through Him. The image of the Holy Child helps us remember that God became a child for us; the honor we give an image passes to the One it shows (CCC&nbsp;2132).</p></details>
@@ -95,6 +98,7 @@
       <button class="link" type="button" id="resetAll" hidden>Start over</button>
     </div>
   </div>
+  <p class="epi epi-low">“And the child grew and became strong, filled with wisdom; and the favor of God was upon him.”<span class="cite">Luke 2:40</span></p>
   <p class="side-pdf"><a class="printlink" href="santo-nino-novena.pdf" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>Print or download (PDF)</a></p>
   <nav class="toc" aria-label="On this page">
     <p class="toc-h">Today’s prayers</p>
@@ -371,7 +375,7 @@ var NV = {
   START_HINT: "Begin on January 8 to end on January 16, the eve of the Feast of the Santo Niño (Sunday, January 17, 2027). Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/d4a3ef862d.js"></script>
+<script src="../assets/97ef65c153.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
