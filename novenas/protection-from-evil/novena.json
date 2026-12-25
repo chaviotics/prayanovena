@@ -44,16 +44,10 @@
   "john vianney",
   "curé of ars"
  ],
- "heroNote": [
-  {
-   "q": "What do we mean by evil?",
-   "a": "In this novena, evil means two things. The first is the evil one: Satan, an angel God created good, who rejected Him. His power is real but limited, and Christ has already defeated him (CCC 391–395, 2853). The second is every evil that can harm us: temptation and sin, malice from other people, and danger to those we love. When Jesus taught us to pray “deliver us from evil,” He meant both (CCC 2850–2854)."
-  },
-  {
-   "q": "Is this an exorcism or a prayer against curses?",
-   "a": "No. It is 9 days of asking God to guard us, as Jesus taught in the Our Father. It doesn’t cast anything out or promise protection; it asks with trust. If you fear a serious spiritual attack, talk to a parish priest."
-  }
- ],
+ "heroNote": {
+  "q": "What is evil, and is this an exorcism?",
+  "a": "Here, evil means two things. The first is the evil one: Satan, an angel God created good, who rejected Him. His power is real but limited, and Christ has already defeated him (CCC 391–395, 2853). The second is every evil that can harm us: temptation and sin, malice from other people, and danger to those we love. When Jesus taught us to pray “deliver us from evil,” He meant both (CCC 2850–2854).</p><p>This is not an exorcism or a prayer against curses. It is 9 days of asking God to guard us, as Jesus taught in the Our Father. It doesn’t cast anything out or promise protection; it asks with trust. If you fear a serious spiritual attack, talk to a parish priest."
+ },
  "epigraph": {
   "text": "But the Lord is faithful; he will strengthen you and guard you from evil.",
   "ref": "2 Thessalonians 3:3"
