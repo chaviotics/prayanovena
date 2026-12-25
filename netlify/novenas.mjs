@@ -148,6 +148,10 @@ export default {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
  },
+ "forgiving-someone": {
+  "title": "Novena for Forgiving Someone Who Hurt You",
+  "saints": "Our Lady, St. Stephen, St. Josephine Bakhita and St. Maria Goretti"
+ },
  "chronic-illness": {
   "title": "Novena for Those Living with Chronic Illness or Disability",
   "saints": "Our Lady, St. Margaret of Castello, St. Lidwina of Schiedam and St. Paul"
