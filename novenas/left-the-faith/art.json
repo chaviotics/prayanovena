@@ -1,0 +1,181 @@
+{
+ "days": [
+  {
+   "file": "Paolo Veronese — Erweckung des Jünglings zu Nain — 1560er — KHM.jpg",
+   "width": 1280,
+   "crop": [
+    0.14,
+    0,
+    0.86,
+    0.77
+   ],
+   "kind": "scene",
+   "artist": "Paolo Veronese",
+   "title": "The Raising of the Youth of Nain",
+   "year": "1560s",
+   "place": "Kunsthistorisches Museum, Vienna",
+   "alt": "Jesus stands on the steps and bends toward a kneeling woman in white, with other women holding her and his disciples behind him.",
+   "look": "Look again at the widow on her knees, and at Jesus bending toward her. What grief for someone you love can you let Him see?",
+   "license": "Artist died 1588; faithful photo of a 2D work (Commons: public domain)",
+   "full": [
+    0,
+    0,
+    1,
+    0.895
+   ]
+  },
+  {
+   "file": "Champaigne shepherd.jpg",
+   "width": 0,
+   "crop": [
+    0.02,
+    0.04,
+    0.98,
+    0.368
+   ],
+   "kind": "names",
+   "artist": "Philippe de Champaigne",
+   "title": "The Good Shepherd",
+   "year": "",
+   "place": "",
+   "alt": "Jesus carries a sheep across his shoulders, holding its legs together with one hand, his staff beside him.",
+   "look": "Look again at the sheep resting on Jesus’ shoulders. Whom do you want Him to seek and carry?",
+   "license": "Artist died 1674; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Vincent van Gogh - First Steps, after Millet.jpg",
+   "width": 500,
+   "crop": [
+    0.08,
+    0.16,
+    0.94,
+    0.993
+   ],
+   "kind": "names",
+   "artist": "Vincent van Gogh",
+   "title": "First Steps, after Millet",
+   "year": "1890",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "In a garden a father kneels with open arms while a mother holds up a small child about to walk to him.",
+   "look": "Look again at the father’s open arms and the child not yet steady. Where do you need to lay down blame and trust the Father’s patience?",
+   "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Pieter Bruegel the Elder- The Harvesters - Google Art Project.jpg",
+   "width": 960,
+   "crop": [
+    0.12,
+    0.27,
+    0.82,
+    0.99
+   ],
+   "kind": "names",
+   "artist": "Pieter Bruegel the Elder",
+   "title": "The Harvesters",
+   "year": "1565",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "Reapers cut tall ripe grain while others eat under a tree and one man lies fast asleep.",
+   "look": "Look again at the man asleep under the tree beside the ripe grain. What can you leave growing in God’s hands tonight?",
+   "license": "Artist died 1569; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Zünd Gang nach Emmaus 1877.jpg",
+   "width": 0,
+   "crop": [
+    0.18,
+    0.14,
+    0.98,
+    0.978
+   ],
+   "kind": "scene",
+   "artist": "Robert Zünd",
+   "title": "The Road to Emmaus",
+   "year": "1877",
+   "place": "Kunstmuseum St. Gallen",
+   "alt": "Jesus, in white, walks between two travelers along a path through tall trees.",
+   "look": "Look again at Jesus keeping pace between the two travelers. Whom could you walk beside, asking before explaining?",
+   "license": "Artist died 1909; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Guercino - Jesus and the Samaritan Woman at the Well - WGA10946.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0,
+    1,
+    0.995
+   ],
+   "kind": "stretch",
+   "artist": "Guercino",
+   "title": "Jesus and the Samaritan Woman at the Well",
+   "year": "",
+   "place": "",
+   "alt": "Jesus, with one hand raised, speaks with a woman who listens beside a well, holding a water jar.",
+   "look": "Look again at Jesus’ face turned to her. At a well He spoke frankly and kindly with a Samaritan woman, and she listened. What gracious word could you offer?",
+   "license": "Artist died 1666; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "John 4"
+  },
+  {
+   "file": "Ciro Ferri 004.jpg",
+   "width": 960,
+   "crop": [
+    0.08,
+    0.07,
+    0.98,
+    0.737
+   ],
+   "kind": "scene",
+   "artist": "Ciro Ferri",
+   "title": "Ananias Restoring the Sight of Saint Paul",
+   "year": "",
+   "place": "Kunsthistorisches Museum, Vienna",
+   "alt": "Ananias lays his hand on the head of the kneeling Saul, who holds out both hands, while others look on.",
+   "look": "Look again at Ananias’ hand resting on Saul’s head. Whom might God send to the one you love, and to whom might He send you?",
+   "license": "Artist died 1689; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Benozzo Gozzoli - St Augustine Leaving his Mother (scene 3, east wall) - WGA10288.jpg",
+   "width": 500,
+   "crop": [
+    0.0,
+    0.5,
+    0.62,
+    0.792
+   ],
+   "kind": "saint",
+   "artist": "Benozzo Gozzoli",
+   "title": "Saint Augustine Leaving His Mother",
+   "year": "1464–65",
+   "place": "Sant’Agostino, San Gimignano",
+   "alt": "Saint Monica kneels before an altar with her hands joined, and other women pray behind her.",
+   "look": "Look again at Monica on her knees. She begged God to keep Augustine from sailing, and still he sailed. What prayer can you bring Him again?",
+   "license": "Artist died 1497; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Scheffer, Ary - Saint Augustin et Sainte Monique - 88.45 - Musée de la Vie romantique.jpg",
+   "width": 960,
+   "crop": [
+    0.03,
+    0.215,
+    0.97,
+    0.767
+   ],
+   "kind": "saint",
+   "artist": "Ary Scheffer",
+   "title": "Saint Augustine and Saint Monica",
+   "year": "",
+   "place": "Musée de la Vie romantique, Paris",
+   "alt": "Saint Monica, in a white veil, and her son Saint Augustine sit close together, hands joined, both looking up toward the sky.",
+   "look": "Look again at their joined hands and lifted eyes. For what in the one you love can you thank God today?",
+   "license": "Artist died 1858; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ],
+ "card": {
+  "day": 2,
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1
+ }
+}
