@@ -966,10 +966,12 @@ def card(n, labels, first=False, path=None, up="", waiting=False):
         top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
                '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
     title = n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
-    names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
-    through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
-    # List view's line instead: the short names ("St. Rita"), dot-separated, each kept whole, wrapping so none is cut off
-    short = " · ".join('<span class="nb">%s</span>' % esc(labels.get(saint_key(x), x["name"])) for x in n["saints"])
+    # each name is kept whole, together with its comma, "&" or dot, so none of those starts or ends a line alone
+    names = [esc(x["name"]) for x in n["saints"]]
+    k = len(names)
+    through = " ".join('<span class="nb">%s</span>' % (("&amp;&nbsp;" if k > 1 and i == k - 1 else "") + x + ("," if i < k - 2 else "")) for i, x in enumerate(names))
+    # List view's line instead: the short names ("St. Rita"), dot-separated, wrapping so none is cut off
+    short = " ".join('<span class="nb">%s</span>' % (esc(labels.get(saint_key(x), x["name"])) + ("&nbsp;·" if i < k - 1 else "")) for i, x in enumerate(n["saints"]))
     blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
     sl = n["slug"]
     # Save sits beside the card's link, not inside it (a button can't live in a link)
