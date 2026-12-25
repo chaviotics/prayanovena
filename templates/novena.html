@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{TITLE_TAG}}</title>
 {{HEAD_META}}
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 {{FONTS}}
 <style>
 /* Novena page. Phone first: one prayer-book column (a "today" card, the 9 days, then the day's prayers
@@ -115,8 +116,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
    Short, and shorter on short screens, so "Pray Day 1" stays in view on a phone */
 .hero.has-cover{padding-top:0}
 .cover{position:relative;margin:0 -20px 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
-.cover-img{display:block;width:100%;height:100%;object-fit:cover}
-.cover .faces{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
+.cover-img{display:block;width:100%;height:100%;object-fit:cover;view-transition-name:cover}
+.cover .faces{view-transition-name:faces;position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
 .cover .faces img{width:52px;height:52px;margin-left:-10px;border:2.5px solid var(--paper);box-shadow:0 0 0 1px var(--frame)}
 .hero.has-cover .cross{display:none}
 .hero.has-cover>.faces{display:none}   /* the faces sit on the cover instead */
@@ -572,14 +573,19 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   #sizeBtn>span,#themeLabel,.barshare>span,.barsave>span{display:none}
   .bar .iconbtn{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
   .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
-  /* a shorter hero, so today's card and its button come into view sooner; the bar's arrow leads back */
-  .hero{padding-top:22px}
+  /* a shorter hero, so "Pray Day N" is on the first screen (Chav, 2026-12-24); the bar's arrow leads back */
+  .hero{padding:22px 0 0}
+  .cover{height:min(22vw,10svh);min-height:56px;margin-bottom:30px}
+  .sub{text-wrap:balance}
+  .sub .via{display:none}   /* "through St. Joseph …", as on the library cards */
+  .sub .l2{display:inline}
+  .heronote{margin-top:14px}
+  h1{margin:6px 0 4px}
   .hero .cross{display:none}
-  .kicker{margin-top:0}
-  .epi{margin-top:12px}
+  .kicker{margin-top:0;letter-spacing:.08em;text-wrap:balance}   /* one line on most phones */
   .faces{margin-top:14px}
   .faces img{width:48px;height:48px}
-  .today{margin-top:18px}
+  .today{margin-top:12px}
   /* the 9 days become a bottom tab bar, in thumb reach */
   .days{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--rule);box-shadow:0 -6px 18px rgb(0 0 0 / .06);padding-bottom:env(safe-area-inset-bottom)}
   .dcap{display:block}
@@ -598,10 +604,32 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (max-width:420px){
   body{font-size:calc(17px * var(--scale))}
   .wrap{padding:0 16px}
-  .today{padding:18px 14px}
+  .today{padding:14px 14px 18px}
+  .today .cta{margin-top:12px}
   .daynum{font-size:52px}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
+}
+/* phones: while reading down through the prayer, the bar and the 9 days slide away and one slim line says which of the
+   5 parts this is. Any scroll up, "Mark Day N as prayed", or focus in a bar brings them back (script: "quiet") */
+.where{display:none}
+@media screen and (max-width:600px){
+  .bar,.days{transition:transform .25s ease-out}
+  .quiet .bar{transform:translateY(-101%)}
+  .quiet .days{transform:translateY(calc(100% + 20px))}
+  .where{display:block;position:fixed;top:0;left:0;right:0;z-index:4;padding:calc(5px + env(safe-area-inset-top)) 16px 6px;background:var(--paper);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s;pointer-events:none}
+  .quiet .where{transform:none;visibility:visible;transition:transform .25s ease-out}
+  .where p{margin:0 0 4px;text-align:center;font-size:calc(13px * min(var(--scale),1.15));line-height:1.35;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .where b{color:var(--gold-text);font-weight:600}
+  .where div{display:flex;gap:4px}
+  .where i{flex:1;height:3px;border-radius:2px;background:var(--rule)}
+  .where i.on{background:var(--gold)}
+}
+/* phones: the opening verse sits under today's card instead of above it, so it doesn't push the button down */
+.epi-low{display:none}
+@media screen and (max-width:600px){
+  .hero .epi{display:none}
+  .epi-low{display:block;margin:20px auto 8px;text-align:center;text-wrap:balance}
 }
 /* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
 @media (max-width:480px){
@@ -692,6 +720,24 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .fit-alt:hover{border-color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* from a library card to its novena and back, the card's painting grows into the cover and the rest fades. The script in
+   templates/library.html names the picture; browsers without page transitions just open the page.
+   Each page opts in with its own first <style>, which must be there before any stylesheet file arrives */
+/* the bar (and the faces on the cover) are lifted too, so the moving painting passes under them */
+.bar{view-transition-name:bar}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;overflow:clip}
+/* a tap answers: the bookmark swells once when saved; buttons and cards sink a little under the finger */
+@media (prefers-reduced-motion:no-preference){
+  .pop svg{animation:pop .3s ease-out}
+  @keyframes pop{45%{transform:scale(1.28)}}
+  .cta,.markdone{transition:transform .12s ease-out}
+  .cta:active,.markdone:active{transform:scale(.98)}
+  /* the day just marked fills with gold from the bottom, as the candle lights */
+  .track button.done.fresh{background:linear-gradient(var(--gold),var(--gold)) bottom/100% 100% no-repeat;animation:fill .6s ease-out}
+  @keyframes fill{from{background-size:100% 0;color:var(--ink)}}
+}
 @media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
@@ -733,12 +779,14 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
 
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <main class="wrap" id="top">
   <div class="hero{{HERO_CLASS}}">
 {{COVER}}{{BACK_LINK}}    <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">{{KICKER}}</p>
     <h1>{{TITLE}}</h1>
-    <p class="sub">through the intercession of<br><span class="l2">{{SAINT_LINE}}</span></p>
+    <p class="sub">through <span class="via">the intercession of<br></span><span class="l2">{{SAINT_LINE}}</span></p>
     <p class="epi">“{{EPI_TEXT}}”<span class="cite">{{EPI_REF}}</span></p>
 {{FACES_ROW}}{{HERO_NOTE}}  </div>
 
@@ -768,6 +816,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
       <button class="link" type="button" id="resetAll" hidden>Start over</button>
     </div>
   </div>
+  <p class="epi epi-low">“{{EPI_TEXT}}”<span class="cite">{{EPI_REF}}</span></p>
 {{PRINT_SIDE}}
   <nav class="toc" aria-label="On this page">
     <p class="toc-h">Today’s prayers</p>
@@ -1237,7 +1286,7 @@ var NV = {
     $("resetAll").hidden = !count;
     if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "God bless you. Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     $("nowBtn").hidden = !catchUp; $("nowBtn").textContent = catchUp ? "Pray Day " + f.next + " now" : "";
     $("after").hidden = count < 9;
@@ -1275,7 +1324,7 @@ var NV = {
       var list = savedList().filter(function(x){ return x !== SLUG; }), on = saveBtn.getAttribute("aria-pressed") !== "true";
       if (on) list.unshift(SLUG);
       try{ localStorage.setItem(SAVEDKEY, JSON.stringify(list)); }catch(e){ toast("This browser cannot save here, so it can\u2019t keep this novena.", 4000); return; }
-      paintSave();
+      paintSave(); saveBtn.classList.toggle("pop", on);
       toast(on ? "Saved. It now comes first in All novenas." : "Removed from your saved novenas.", 3200);
     });
     window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSave(); });
@@ -1283,6 +1332,7 @@ var NV = {
     paintSave();
   }
 
+  document.addEventListener("touchstart", function(){}, {passive: true});   /* iPhones show :active only on a page that listens for touches */
   $("beginBtn").addEventListener("click", function(){ goPrayer(true); });
   if ($("homeLink").getAttribute("href") === "#top") $("homeLink").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
   if ($("instLater")) $("instLater").addEventListener("click", function(){
@@ -1301,7 +1351,9 @@ var NV = {
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     tally(); save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */
+    else $("toast").textContent = "Day " + sel + " prayed.";   /* said to screen readers only: the button, candle and note already show it */
+    chips.forEach(function(c){ c.classList.toggle("fresh", +c.getAttribute("data-day") === sel); });
   });
   /* one anonymous count when a round begins (its first day marked) and when all 9 are marked: a hidden frame opens
      /tally/started|finished/<slug>/ and Cloudflare counts that address like a page (tally_page in tools/build.py). Only
@@ -1704,6 +1756,34 @@ var NV = {
     wb.addEventListener("click", function(){ want = !want; paintWake(); if (want) acquire(); else if (lock) lock.release(); });
     document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
   }
+
+  /* phones: a quieter screen while praying. Reading down through the prayer slides the bars away (.quiet); a scroll up of
+     a thumb's nudge, the end of the prayer, or focus in a bar (keyboard, screen reader) brings them back */
+  (function(){
+    var phone = matchMedia("(max-width:600px)"), bars = [document.querySelector(".bar"), document.querySelector(".days")];
+    var parts = [].slice.call(document.querySelectorAll(".steps > .step")), line = $("where"), marks = line.querySelectorAll("i");
+    var last = 0, turn = 0, tick = false, at = -1;
+    function quiet(on){ root.classList.toggle("quiet", on); }
+    function look(){
+      tick = false;
+      var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));   /* no bounce past the ends (iPhone) */
+      if ((y > last) !== (last > turn)) turn = last;   /* where this run up or down began */
+      last = y;
+      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || $("markBtn").getBoundingClientRect().top < innerHeight - 20) return quiet(false);
+      var f = document.activeElement, held = $("sizer").classList.contains("open") || bars.some(function(b){ return b.contains(f); }) && f.matches(":focus-visible");   /* in use */
+      if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
+      var k = 0; parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < innerHeight * .4) k = i; });
+      if (k === at) return;
+      at = k;
+      var name = parts[k].querySelector(".label").lastChild.textContent;
+      line.firstChild.innerHTML = "<b>" + (k + 1) + " of 5</b> \u00b7 "; line.firstChild.appendChild(document.createTextNode(name));
+      [].forEach.call(marks, function(m, i){ m.className = i <= k ? "on" : ""; });
+    }
+    window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    window.addEventListener("resize", look);
+    bars.forEach(function(b){ b.addEventListener("focusin", function(){ quiet(false); }); });
+    last = turn = Math.max(0, window.scrollY);
+  })();
 
   /* desktop sidebar: mark the part of the prayer on screen (the last one whose top has passed under the bar) */
   var tocLinks = [].slice.call(document.querySelectorAll(".toc a")).map(function(a){

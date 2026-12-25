@@ -22,10 +22,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pray a Novena", "item": "https://prayanovena.com/"}, {"@type": "ListItem", "position": 2, "name": "Novena for Big Life Decisions", "item": "https://prayanovena.com/life-decisions/"}]}</script>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/1e9cc7ea9b.css">
+<link rel="stylesheet" href="../assets/38be858de8.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -56,13 +57,15 @@
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
 
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <main class="wrap" id="top">
   <div class="hero has-cover">
     <div class="cover" aria-hidden="true"><img class="cover-img" src="art/card.webp" alt="" width="720" height="360" fetchpriority="high"><div class="faces"><img src="../img/ignatius_face-57cc2f9948.webp" alt=""><img src="../img/xavier_face-34235e04fc.webp" alt=""><img src="../img/newman_face-89070d6da7.webp" alt=""></div></div>
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">9 days of counsel, clarity and courage</p>
     <h1>Novena for Big Life Decisions</h1>
-    <p class="sub">through the intercession of<br><span class="l2"><span class="nb">St. Ignatius of Loyola</span>, <span class="nb">St. Francis Xavier</span> <span class="nb">&amp; St. John Henry Newman</span></span></p>
+    <p class="sub">through <span class="via">the intercession of<br></span><span class="l2"><span class="nb">St. Ignatius of Loyola</span>, <span class="nb">St. Francis Xavier</span> <span class="nb">&amp; St. John Henry Newman</span></span></p>
     <p class="epi">“And your ears shall hear a word behind you, saying, “This is the way, walk in it,” when you turn to the right or when you turn to the left.”<span class="cite">Isaiah 30:21</span></p>
     <div class="faces" aria-hidden="true"><img src="../img/ignatius_face-57cc2f9948.webp" alt=""><img src="../img/xavier_face-34235e04fc.webp" alt=""><img src="../img/newman_face-89070d6da7.webp" alt=""></div>
   </div>
@@ -93,6 +96,7 @@
       <button class="link" type="button" id="resetAll" hidden>Start over</button>
     </div>
   </div>
+  <p class="epi epi-low">“And your ears shall hear a word behind you, saying, “This is the way, walk in it,” when you turn to the right or when you turn to the left.”<span class="cite">Isaiah 30:21</span></p>
   <p class="side-pdf"><a class="printlink" href="life-decisions-novena.pdf" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>Print or download (PDF)</a></p>
   <nav class="toc" aria-label="On this page">
     <p class="toc-h">Today’s prayers</p>
@@ -372,7 +376,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/d4a3ef862d.js"></script>
+<script src="../assets/97ef65c153.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
