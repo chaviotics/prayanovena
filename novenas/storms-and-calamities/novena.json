@@ -1,0 +1,257 @@
+{
+ "slug": "storms-and-calamities",
+ "storageKey": "novena-storms-and-calamities",
+ "status": "published",
+ "order": 44,
+ "category": "hard-times",
+ "title": "Novena for Times of Storm and Calamity",
+ "cardTitle": "Times of Storm and Calamity",
+ "icon": "cloud-lightning",
+ "barTitle": "Storm and Calamity",
+ "barShort": "In the Storm",
+ "kicker": "9 days of prayer for safety, courage and help",
+ "card": "For anyone facing a typhoon, flood, earthquake or other calamity, before, during or after: 9 days asking God for safety, courage and help.",
+ "ogDescription": "9 days of prayer in storm and calamity, through Our Lady, St. Paul, St. Vincent and St. Gregory.",
+ "description": "A 9-day Catholic novena for typhoons, hurricanes, floods, earthquakes and other calamities, through St. Paul, St. Vincent de Paul and St. Gregory the Great.",
+ "keywords": [
+  "storm",
+  "storms",
+  "typhoon",
+  "super typhoon",
+  "hurricane",
+  "cyclone",
+  "tornado",
+  "flood",
+  "flooding",
+  "heavy rain",
+  "storm surge",
+  "tsunami",
+  "earthquake",
+  "aftershock",
+  "volcano",
+  "volcanic eruption",
+  "ashfall",
+  "landslide",
+  "wildfire",
+  "fire",
+  "disaster",
+  "natural disaster",
+  "calamity",
+  "evacuation",
+  "evacuees",
+  "rescuers",
+  "relief",
+  "rebuilding",
+  "safety",
+  "missing",
+  "oratio imperata",
+  "bagyo",
+  "baha",
+  "habagat",
+  "ulan",
+  "lindol",
+  "bulkan",
+  "sunog",
+  "pagguho",
+  "sakuna",
+  "kalamidad",
+  "sinalanta",
+  "nasalanta",
+  "our lady of prompt succor",
+  "st. paul",
+  "st. vincent de paul",
+  "st. gregory the great"
+ ],
+ "ogSaints": [
+  "paul",
+  "gregory"
+ ],
+ "epigraph": {
+  "text": "God is our refuge and strength, a very present help in trouble.",
+  "ref": "Psalm 46:1"
+ },
+ "heroNote": {
+  "q": "Is a storm close? Start here.",
+  "a": "Start with safety: follow the official warnings, leave when you are told to, and ask for help early if you can’t. One short line is prayer enough for now: “Jesus, be with us. Our Lady of Prompt Succor, hasten to help us.” Begin Day 1 when you can. If you miss a day, carry on with the next one. Once you have opened this page on your phone, it opens again without internet, and you can print the PDF ahead of time."
+ },
+ "closingVerse": {
+  "text": "The LORD is good, a stronghold in the day of trouble; he knows those who take refuge in him.",
+  "ref": "Nahum 1:7"
+ },
+ "printTitle": [
+  "Novena for Times of",
+  "Storm and Calamity"
+ ],
+ "printClosing": [
+  "The LORD is good, a stronghold in the day of trouble;",
+  "he knows those who take refuge in him."
+ ],
+ "saints": [
+  {
+   "id": "paul",
+   "name": "St. Paul",
+   "dates": "Apostle to the Gentiles",
+   "feast": "Feast · Jun 29 (with St. Peter)",
+   "patron": "Patron of missionaries",
+   "bio": "He wrote that he had been shipwrecked three times and spent a night and a day adrift at sea. Acts tells of the long storm and the wreck off Malta on his way to Rome.",
+   "alt": "Painting: St. Paul, white-bearded, seated with one hand resting on written pages, by Rembrandt",
+   "openingRole": "who gave You thanks in the middle of a storm"
+  },
+  {
+   "id": "vincent",
+   "name": "St. Vincent de Paul",
+   "dates": "c. 1581–1660",
+   "feast": "Feast · Sep 27",
+   "patron": "Patron of charitable works",
+   "bio": "A French priest who founded the Congregation of the Mission and, with St. Louise, the Daughters of Charity. He helped feed thousands in Paris and sent help to flooded villagers in 1652.",
+   "alt": "Engraving: St. Vincent de Paul in a skullcap and plain collar, looking out with a slight smile, by Pieter van Schuppen",
+   "openingRole": "who sent food to people trapped by a flood"
+  },
+  {
+   "id": "gregory",
+   "name": "St. Gregory the Great",
+   "dates": "c. 540–604",
+   "feast": "Feast · Sep 3",
+   "patron": "Pope & Doctor of the Church",
+   "bio": "He became pope in 590, soon after a flood and a plague had struck Rome. He fed the city’s poor from the Church’s farms and called himself “servant of the servants of God.”",
+   "alt": "Painting: St. Gregory the Great in a red cope, bent over his writing, a white dove above him, by Jusepe de Ribera",
+   "openingRole": "who cared for the poor of a stricken city"
+  }
+ ],
+ "litany": [
+  {
+   "text": "Our Lady of Prompt Succor"
+  },
+  {
+   "img": "paul",
+   "text": "St. Paul"
+  },
+  {
+   "img": "vincent",
+   "text": "St. Vincent de Paul"
+  },
+  {
+   "img": "gregory",
+   "text": "St. Gregory the Great"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You made the sea and the dry land, and we belong to You. We bring You our fear and our losses, and all who face storms, floods, earthquakes, eruptions, landslides or fires. Keep us safe, give us courage, and send help to everyone in need. Today we ask Our Lady of Prompt Succor; St. Paul, who gave You thanks in the middle of a storm; St. Vincent de Paul, who sent food to people trapped by a flood; and St. Gregory the Great, who cared for the poor of a stricken city, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, You were in the boat with Your friends when the storm came. Stay with us and with everyone in danger. Guard the rescuers, comfort the grieving, and teach us to help one another, whatever comes.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "When it is safe, go to Confession and Mass during these 9 days. Pack a go-bag, keep your phone charged, know your evacuation center, and check on neighbors who may need help. If your bishop has asked for an <em>Oratio Imperata</em>, a prayer he orders for a special need, pray it with your parish; this novena doesn’t replace it. Don’t rely on amulets or chain messages."
+  },
+  {
+   "h": "Afterward",
+   "p": "If fear returns whenever it rains, or you can’t sleep for weeks, see a doctor or counselor. If someone has died, there is a <a href=\"/grieving/\">Novena for Those Grieving a Loved One</a>. If you ever think of harming yourself, reach out right away to someone you trust or a <a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">crisis helpline</a>."
+  },
+  {
+   "h": "Giving safely",
+   "p": "Give through your parish, your diocese’s social action office or Caritas. Check the name and account before you send money, and ask what is needed before you send goods."
+  }
+ ],
+ "intentionPlaceholder": "Write the place or the people you are praying for, and the help you need.",
+ "icons": [
+  "boat",
+  "backpack",
+  "wind",
+  "bread",
+  "waves",
+  "hand",
+  "campfire",
+  "hammer",
+  "sun-horizon"
+ ],
+ "credits": "Images: Rembrandt, <em>The Apostle Paul</em>, c. 1633, Kunsthistorisches Museum, Vienna · Pieter van Schuppen after Simon François de Tours, <em>Saint Vincent de Paul</em>, engraving, 1663 · Jusepe de Ribera (formerly attributed to Carlo Saraceni), <em>Saint Gregory the Great</em>, c. 1614, Galleria Nazionale d'Arte Antica, Rome. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "Do You Not Care?",
+   "ref": "Mark 4:37–38",
+   "verse": "And a great storm of wind arose, and the waves beat into the boat, so that the boat was already filling. But he was in the stern, asleep on the cushion; and they woke him and said to him, “Teacher, do you not care if we perish?”",
+   "refl": "“Teacher, do you not care if we perish?” The disciples don’t tidy up their fear before they bring it to Jesus. They wake Him with it, and the Gospel keeps their words. We may be watching the forecast, or listening to the wind, or still startled by every loud noise weeks later. We can speak to Him just as bluntly. The reading stops here, before the sea grows calm. Our own wind may not have stopped yet either, and we can pray from the middle of it.",
+   "more": "Jesus was in the boat too. He had been teaching beside the sea that day, and when evening came His friends took Him with them “just as he was” (Mark 4:36). The boat that was filling carried Him too. He did not watch that storm from the shore. He was in it with them, tired enough to sleep, and near enough to hear a frightened voice. He is just as near to us.",
+   "prayer": "Lord Jesus, we bring You our fear as it is. Some of us are waiting for a storm, some are in the middle of one, and some are still shaken by what has passed. Stay close to everyone in danger, on land and at sea. Our Lady of Prompt Succor, quick to help, pray for us. Jesus, when we can’t see past this hour, give us courage for this hour.",
+   "step": "Tell Jesus in one plain sentence what frightens you most. Then check on one person who may be frightened too."
+  },
+  {
+   "title": "Get to Safety",
+   "ref": "Proverbs 22:3",
+   "verse": "A prudent man sees danger and hides himself; / but the simple go on, and suffer for it.",
+   "refl": "“A prudent man sees danger and hides himself.” Boarding up windows, moving to higher ground or leaving early is no failure to trust God, who gave us the sense to do it. The second line needs care. “The simple” are the unwary, who go on as if nothing were coming. The proverb is advice, not a verdict on anyone already hurt, or on the many who would go if they could: those with no ride, no safe center nearby, a sick parent who can’t be moved, or a boat that is their whole living. They need our help, never our blame.",
+   "more": "St. Paul once gave a storm warning. He was a prisoner on a ship bound for Rome, late in the sailing season, and he told those in charge that the voyage would bring “injury and much loss.” The centurion paid more attention to the captain and the owner, and they sailed. Soon the northeaster struck (Acts 27:9–14). A true warning can come from someone nobody thinks to ask, and it takes humility to listen.",
+   "prayer": "Father, give us the good sense to see danger and the humility to act in time. Show us when to prepare, when to leave, and whom to bring with us. Be with those who want to go and can’t, and move everyone who has a vehicle, a safe roof or authority to open the way for them. Guide all who give the warnings. St. Paul, who spoke up before the voyage, pray for us.",
+   "step": "Do one thing for safety: pack a bag, save an emergency number, or ask a neighbor what help they would need."
+  },
+  {
+   "title": "Not in the Wind",
+   "ref": "1 Kings 19:11–12",
+   "verse": "And he said, “Go forth, and stand upon the mount before the LORD.” And behold, the LORD passed by, and a great and strong wind rent the mountains, and broke in pieces the rocks before the LORD, but the LORD was not in the wind; and after the wind an earthquake, but the LORD was not in the earthquake; and after the earthquake a fire, but the LORD was not in the fire; and after the fire a still small voice.",
+   "refl": "Elijah is hiding in a cave, afraid for his life. A wind comes that tears the mountains, then an earthquake, then a fire, and each time we are told that the Lord was not in it. God made the wind and rules over it; nothing is outside His hands. Yet He came to His frightened prophet in “a still small voice.” People may tell us that a typhoon or an earthquake is God’s anger at the place it struck. We don’t have to believe them. We can listen for how He speaks to the frightened.",
+   "more": "When a tower in Siloam fell and killed eighteen people, Jesus asked whether they were “worse offenders” than everyone else in Jerusalem. “I tell you, No,” He said, and He called all His listeners to repent (Luke 13:4–5). Pope Benedict XVI drew both lessons from this: we must not go looking for sins in those who suffer a disaster, and such events can turn every one of us back to God (Angelus, March 7, 2010).",
+   "prayer": "Lord, there is so much noise: the wind, the news, the voices that say You are angry or far away. Quiet our hearts, so that we can hear You. We don’t understand why these things happen, and we bring You that too. Be near to all who live through storms, earthquakes, eruptions, landslides and fires. Keep us from ever blaming those who suffer, and turn our own hearts back to You.",
+   "step": "Once you have checked the latest warnings, put the phone down for five minutes and pray, “Lord, I am listening.”"
+  },
+  {
+   "title": "Bread Before Dawn",
+   "ref": "Acts 27:35–36",
+   "verse": "And when he had said this, he took bread, and giving thanks to God in the presence of all he broke it and began to eat. Then they all were encouraged and ate some food themselves.",
+   "refl": "It is still dark. The storm has driven the ship for two weeks, and the people on board have gone without food. St. Paul can’t stop the wind. He does something small and sensible: he takes bread, thanks God where everyone can see, and eats. Then the others are encouraged and eat too. In a crowded evacuation center, or a kitchen with no power, a long night still gets easier this way. Someone boils water, gives thanks and shares what there is. We can thank God in a storm without thanking Him for it.",
+   "more": "St. Paul was not the captain, or even a free man. He was a prisoner among two hundred and seventy-six people, on their fourteenth day of waiting and fear (Acts 27:33, 37). The storyteller says “we,” as someone who was on board. Paul had no power over the ship, but he could see that the people near him needed to eat. Sometimes that is all the leading a hard night asks of us.",
+   "prayer": "Father, we thank You for bread, for clean water, for a dry corner, and for everyone who keeps watch while others sleep. Bring food to those who are hungry or cut off. Steady our hands when people are looking to us, above all the children, the sick and the old. St. Paul, who gave thanks in the dark, pray for us. Father, give us strength to eat, to rest and to go on.",
+   "step": "Before you next eat, thank God aloud for the food, and share some of it or ask whether someone nearby has eaten."
+  },
+  {
+   "title": "When the Water Rises",
+   "ref": "Psalm 69:1–3",
+   "verse": "Save me, O God! / For the waters have come up to my neck. / I sink in deep mire, / where there is no foothold; / I have come into deep waters, / and the flood sweeps over me. / I am weary with my crying; / my throat is parched. / My eyes grow dim / with waiting for my God.",
+   "refl": "The psalm gives us words for water that keeps rising: up to the neck, no foothold, a throat sore from crying. Anyone who has been through a flood will know them. So will anyone who came home to mud on the walls, a ruined harvest, the tools they earned a living with, or photographs that can’t be printed again. These things were part of a life, and it is right to grieve them. The psalm lets us stay here today, with tired eyes, still calling Him “my God.”",
+   "more": "In January 2015, Pope Francis celebrated Mass in Tacloban, in the Philippines, for people who had lived through a terrible typhoon. “So many of you have lost everything,” he said. “I do not know what to tell you.” He offered no explanation. He looked with them to Jesus nailed to the cross, a Lord who is able to weep with us, and to His Mother, who stood there beneath it.",
+   "prayer": "Save us, O God. We bring You what is gone: homes and harvests, animals and tools, photographs, the work of years. We bring You everyone who has no dry place to sleep. Hear us when we cry, and when we are too tired to cry. Jesus, nailed to the cross, stay with us here. Give us some firm ground today, and someone to stand beside us.",
+   "step": "Name before God one thing that you, or someone you know, has lost. Let yourself be sad about it with Him."
+  },
+  {
+   "title": "In the Hand of God",
+   "ref": "Wisdom 3:1–3",
+   "verse": "But the souls of the righteous are in the hand of God, / and no torment will ever touch them. / In the eyes of the foolish they seemed to have died, / and their departure was thought to be an affliction, / and their going from us to be their destruction; / but they are at peace.",
+   "refl": "These verses speak of good people whose death looked, to anyone watching, like destruction. The writer says that they are in the hand of God, and at peace. We hold on to that hope for those a calamity has taken, and we entrust each one to the mercy of God, who alone knows every heart. Some of us are still waiting for news. We don’t have to decide today what has happened. God has not lost sight of anyone who is missing, and we can go on asking Him that they be found.",
+   "more": "From the beginning, the Church has prayed for the dead, above all in the Mass (CCC 1032). St. Gregory the Great taught that the Mass can help souls even after death (Dialogues, Book 4). He became pope soon after a flood and a plague had struck Rome. When it seems that nothing more can be done for someone we love, we can still do this for them.",
+   "prayer": "Father of mercy, into Your hands we place all who have died in storms and calamities, those we love and those we never met. Forgive their sins and bring them to Your peace. Stay with everyone waiting for news, and guide those who search. St. Gregory, who taught the value of the Mass for the dead, pray for them and for us. Lord, hold the grieving close.",
+   "step": "Say aloud the name of someone who has died or is missing. When you can, ask for a Mass for them; it can be offered for the living too."
+  },
+  {
+   "title": "Unusual Kindness",
+   "ref": "Acts 28:2",
+   "verse": "And the natives showed us unusual kindness, for they kindled a fire and welcomed us all, because it had begun to rain and was cold.",
+   "refl": "The ship has broken up, and St. Paul and the others have reached the shore of Malta. It is raining and cold. The islanders don’t know these people, and some of them are prisoners. They light a fire and welcome them all. Unusual kindness still looks like this: a classroom floor swept for strangers, a pot of soup, a phone passed around so that people can call home. Kindness also has to be received, and that can be the harder part when we are used to being the ones who give.",
+   "more": "In 1652 the Seine flooded, and the village of Gennevilliers, near Paris, was badly hit, with people shut in their houses by the water. St. Vincent de Paul was old by then, too old to go himself. So he sent others from his house, and they brought food while the flood lasted. Not all of us can go where the water is. We may be able to help someone else go.",
+   "prayer": "Lord Jesus, bless everyone who lights a fire for strangers: rescuers, nurses, cooks, drivers, volunteers, and neighbors who open their doors. Keep them safe and let them rest. Comfort all who are sleeping far from home, and let them be treated with respect. St. Vincent, who sent food when the river rose, pray for us. Jesus, show us whom we can help, and teach us to accept help without shame.",
+   "step": "Offer one kindness to someone hit by a calamity, such as a meal, a ride or a call. Or accept one."
+  },
+  {
+   "title": "Rise Up and Build",
+   "ref": "Nehemiah 2:18",
+   "verse": "And I told them of the hand of my God which had been upon me for good, and also of the words which the king had spoken to me. And they said, “Let us rise up and build.” So they strengthened their hands for the good work.",
+   "refl": "Before he spoke to anyone, Nehemiah went out at night and looked at the broken walls of Jerusalem. He named the ruin plainly, told the people how God had helped him, and they answered together, “Let us rise up and build.” The next chapter lists who repaired each stretch, even goldsmiths, perfumers and a man with his daughters. Rebuilding after a calamity is slow and shared too. It needs leaders who are honest, aid that reaches the people it was given for, safer homes, and better care for the earth we live on.",
+   "more": "In 589 the Tiber flooded Rome and destroyed the Church’s stores of grain, and a plague followed. St. Gregory became pope the next year. He organized regular help for the poor of the city, much of it grain from Church lands in Sicily, and saw himself as a steward of what belonged to them. Relief that is planned well and kept honest is a work of love, long after the first rush of help.",
+   "prayer": "Father, strengthen our hands for the good work. Be with all who are clearing mud and rubble or starting again with very little, and give them rest when they are worn out. Make us honest with every gift placed in our care, and give our leaders a heart for the poor. St. Gregory, faithful steward for the poor, pray for us. Father, help us build safer homes and care for the world You made.",
+   "step": "Do one small piece of the rebuilding, yours or someone else’s: clear a corner, fill in a form, or lend a tool."
+  },
+  {
+   "title": "Strength and Peace",
+   "ref": "Psalm 29:10–11",
+   "verse": "The LORD sits enthroned over the flood; / the LORD sits enthroned as king for ever. / May the LORD give strength to his people! / May the LORD bless his people with peace!",
+   "refl": "Psalm 29 is a psalm about a thunderstorm. The voice of the Lord thunders over the waters, breaks the cedars and flashes like fire. Then, at the end, we see Him “enthroned over the flood.” What sweeps over us does not sweep Him away. The psalm’s last words ask Him for strength and for peace, and we may still need both. Perhaps one house is standing and the one beside it is not. Neither household prayed better. We place what was lost and what was spared in the same hands.",
+   "more": "The psalm asks peace for “his people,” and that is wider than one street or one town. So we end by praying further than we began: for places whose names we heard once on the news, for people still in tents after the cameras have gone, and for wherever the next storm will reach. Somewhere, people we will never meet are praying the same for us, and we can thank God for them.",
+   "prayer": "Lord, You are still King over the flood. On this ninth day we thank You for hearing us, whether our storm has passed or not. Thank you, Our Lady of Prompt Succor, St. Paul, St. Vincent de Paul and St. Gregory the Great, for praying with us. Lord, we place in Your hands what was lost and what was spared, the living and the dead, and whatever is still to come. Give Your people strength and peace. Your will be done.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}
