@@ -231,29 +231,33 @@
     var has = o.ids.some(function(id){ return o.n[id].intention; });
     show("withI", has);
     if (!withI) o = quiet(o);
+    var some = o.ids.length || o.s.length;   /* nothing left once the intentions are out: no code to show */
+    show("noI", has && !withI && some); show("byLink", some); show("byFile", some);
+    if (!some){ ["qr", "qrHow", "scanHow", "qrBig"].forEach(function(id){ show(id, false); }); say("fromCount", "Only intentions are saved here, and they are left out."); return; }
     pack(o).then(function(c){
       if (me !== turn) return;
       var link = BASE + "#" + c, fits = link.length <= QR_MAX;
       ready = {link: link, text: backup(o, link), name: "Novenas backup " + fmt(o.d).replace(",", "") + ".txt"};
-      say("fromCount", (count(o) || "Nothing but intentions here") + "." + (has && !withI ? " Your intentions are left out." : ""));
+      say("fromCount", (count(o) || "Nothing but intentions here") + ".");
       if (fits) try{ qr(link); }catch(e){ fits = false; }
       show("qr", fits); show("qrHow", fits); show("scanHow", fits); show("qrBig", !fits);
       if (fits) return;
-      var long = link.length > 4000;   /* some chat apps cut a message near this length, and a link cut short can't be opened */
-      $(long ? "byFile" : "byLink").open = true;
-      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "To bring everything, use ")
-        + (long ? "the backup file below. Some chat apps cut off a link this long." : "the link or the backup file below."));
+      /* some chat apps cut a message near 4,000 characters, and a link cut short can't be opened. Messenger's browser can't save a file */
+      var file = link.length > 4000 && !inApp;
+      $(file ? "byFile" : "byLink").open = true;
+      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "There are too many days for a camera to read. Use ")
+        + (file ? "the backup file below. Some chat apps cut off a link this long." : inApp ? "the link below." : "the link or the backup file below."));
       show("qrLess", false);
       if (has && withI) pack(quiet(o)).then(function(q){ if (me === turn) show("qrLess", quiet(o).ids.length > 0 && (BASE + "#" + q).length <= QR_MAX); });
     });
   }
-  /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing, except where scanning
-     can't help (a computer, or the iPhone's home screen app, since a scanned link opens Safari): there the link and file are */
+  /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing. Scanning can't help a
+     computer, or the iPhone's home screen app (a scanned link opens Safari): there the link and file are open and the pictures hidden */
+  var noScan = (ios && standalone) || (!!window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches);
   function opening(any){
-    var paste = !any && ((ios && standalone) || (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches));
     $("cols").classList.toggle("empty", !any);
-    $("picHow").classList.toggle("showing", !any && !paste);
-    $("picHow").open = !any && !paste; $("bringOther").open = paste;
+    $("picHow").classList.toggle("showing", !any);
+    $("picHow").open = !any; $("bringOther").open = !any && noScan;
   }
   function shareFile(){ try{ var f = new File([ready.text], ready.name, {type: "text/plain"}); return navigator.canShare && navigator.canShare({files: [f]}) ? f : null; }catch(e){ return null; } }
   function sendFile(f){
@@ -286,7 +290,7 @@
   };
   function receive(c){
     return unpack(c).then(function(o){ came = {o: o, c: c, picks: Object.create(null)}; paintCame(); return true; },
-      function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bring").scrollIntoView({block: "nearest"}); return false; });
+      function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bringSay").scrollIntoView({block: "center"}); return false; });
   }
   function paintCame(again){
     var p = plan(came.o, came.picks), ul = $("cameList");
@@ -348,6 +352,7 @@
   $("qrLess").addEventListener("click", function(){ $("withI").click(); $("withI").focus({preventScroll: true}); $("from").scrollIntoView({block: "start"}); });
   $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); });
   if (navigator.share && !DEMO) show("shareLink", true);
+  show("picHow", !noScan);
   show("sameIphone", ios && !standalone && !inApp);
   if (inApp){ show("saveFile", false); show("fileInApp", true); }   /* the browser inside Messenger and the like may drop a download without a word */
   $("shareLink").addEventListener("click", function(){ if (ready) navigator.share({title: "My novena progress", url: ready.link}).catch(function(){}); });

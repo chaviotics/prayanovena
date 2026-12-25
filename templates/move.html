@@ -170,7 +170,7 @@ h1:focus{outline:none}
 .fold[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .fold summary:hover{color:var(--wine)}
 .fold>p{margin-top:0}.fold+.small{margin-top:18px}
-.showing>summary{display:none}.fold.first.showing{border-top:0}   /* an empty phone: the pictures are always showing */
+.showing>summary{display:none}.fold.first.showing{border-top:0}.fold[hidden]+.fold{border-top:1px solid var(--rule)}.fold[hidden]{display:none}   /* an empty phone: the pictures are always showing */
 @media (prefers-reduced-motion:reduce){.fold summary::after{transition:none}}
 @media (min-width:1000px){
   .cols:not(.empty):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
@@ -250,16 +250,17 @@ h1:focus{outline:none}
       <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-keep"/></svg><p><b class="n" aria-hidden="true">3</b>Tap the <b>link that pops up</b>. Then tap <b>Keep these on this device</b>.</p></li>
       </ol>
       </div>
+      <p class="small" id="noI" hidden>Your intentions are not included in the code, link or file. Turn on “Include my intentions” to bring them.</p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Open “Can’t scan? Use a link” below and tap Copy link. Then open the app, tap “Move your novena progress” at the bottom of the page, and paste.</p>
       <details class="fold first" id="byLink"><summary>Can’t scan? Use a link</summary>
       <p>Send yourself this link, then open it on the other device. It works for computers too.</p>
       <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
       <p class="say" id="linkSay" role="status"></p>
-      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, tap “Move your novena progress” at the bottom of the page, and paste.</p>
       </details>
       <details class="fold" id="byFile"><summary>Keep a backup file</summary>
       <p>The same progress in a small file. Keep it somewhere other than this device, in case the device is lost. It holds what you had prayed up to today.</p>
       <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
-      <p class="small" id="fileInApp" hidden>To save a file, open this page in Safari or Chrome instead of inside this app. Copy link above works here.</p>
+      <p class="small" id="fileInApp" hidden>Files can’t be saved inside this app. Use the link above instead.</p>
       <p class="say" id="fileSay" role="status"></p>
       </details>
       <p class="small">Your progress also stays on this device. After the move, each device keeps its own.</p>

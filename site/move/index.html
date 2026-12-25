@@ -258,7 +258,7 @@ h1:focus{outline:none}
 .fold[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 .fold summary:hover{color:var(--wine)}
 .fold>p{margin-top:0}.fold+.small{margin-top:18px}
-.showing>summary{display:none}.fold.first.showing{border-top:0}   /* an empty phone: the pictures are always showing */
+.showing>summary{display:none}.fold.first.showing{border-top:0}.fold[hidden]+.fold{border-top:1px solid var(--rule)}.fold[hidden]{display:none}   /* an empty phone: the pictures are always showing */
 @media (prefers-reduced-motion:reduce){.fold summary::after{transition:none}}
 @media (min-width:1000px){
   .cols:not(.empty):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
@@ -338,16 +338,17 @@ h1:focus{outline:none}
       <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-keep"/></svg><p><b class="n" aria-hidden="true">3</b>Tap the <b>link that pops up</b>. Then tap <b>Keep these on this device</b>.</p></li>
       </ol>
       </div>
+      <p class="small" id="noI" hidden>Your intentions are not included in the code, link or file. Turn on “Include my intentions” to bring them.</p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Open “Can’t scan? Use a link” below and tap Copy link. Then open the app, tap “Move your novena progress” at the bottom of the page, and paste.</p>
       <details class="fold first" id="byLink"><summary>Can’t scan? Use a link</summary>
       <p>Send yourself this link, then open it on the other device. It works for computers too.</p>
       <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
       <p class="say" id="linkSay" role="status"></p>
-      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, tap “Move your novena progress” at the bottom of the page, and paste.</p>
       </details>
       <details class="fold" id="byFile"><summary>Keep a backup file</summary>
       <p>The same progress in a small file. Keep it somewhere other than this device, in case the device is lost. It holds what you had prayed up to today.</p>
       <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
-      <p class="small" id="fileInApp" hidden>To save a file, open this page in Safari or Chrome instead of inside this app. Copy link above works here.</p>
+      <p class="small" id="fileInApp" hidden>Files can’t be saved inside this app. Use the link above instead.</p>
       <p class="say" id="fileSay" role="status"></p>
       </details>
       <p class="small">Your progress also stays on this device. After the move, each device keeps its own.</p>
@@ -688,29 +689,33 @@ h1:focus{outline:none}
     var has = o.ids.some(function(id){ return o.n[id].intention; });
     show("withI", has);
     if (!withI) o = quiet(o);
+    var some = o.ids.length || o.s.length;   /* nothing left once the intentions are out: no code to show */
+    show("noI", has && !withI && some); show("byLink", some); show("byFile", some);
+    if (!some){ ["qr", "qrHow", "scanHow", "qrBig"].forEach(function(id){ show(id, false); }); say("fromCount", "Only intentions are saved here, and they are left out."); return; }
     pack(o).then(function(c){
       if (me !== turn) return;
       var link = BASE + "#" + c, fits = link.length <= QR_MAX;
       ready = {link: link, text: backup(o, link), name: "Novenas backup " + fmt(o.d).replace(",", "") + ".txt"};
-      say("fromCount", (count(o) || "Nothing but intentions here") + "." + (has && !withI ? " Your intentions are left out." : ""));
+      say("fromCount", (count(o) || "Nothing but intentions here") + ".");
       if (fits) try{ qr(link); }catch(e){ fits = false; }
       show("qr", fits); show("qrHow", fits); show("scanHow", fits); show("qrBig", !fits);
       if (fits) return;
-      var long = link.length > 4000;   /* some chat apps cut a message near this length, and a link cut short can't be opened */
-      $(long ? "byFile" : "byLink").open = true;
-      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "To bring everything, use ")
-        + (long ? "the backup file below. Some chat apps cut off a link this long." : "the link or the backup file below."));
+      /* some chat apps cut a message near 4,000 characters, and a link cut short can't be opened. Messenger's browser can't save a file */
+      var file = link.length > 4000 && !inApp;
+      $(file ? "byFile" : "byLink").open = true;
+      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "There are too many days for a camera to read. Use ")
+        + (file ? "the backup file below. Some chat apps cut off a link this long." : inApp ? "the link below." : "the link or the backup file below."));
       show("qrLess", false);
       if (has && withI) pack(quiet(o)).then(function(q){ if (me === turn) show("qrLess", quiet(o).ids.length > 0 && (BASE + "#" + q).length <= QR_MAX); });
     });
   }
-  /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing, except where scanning
-     can't help (a computer, or the iPhone's home screen app, since a scanned link opens Safari): there the link and file are */
+  /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing. Scanning can't help a
+     computer, or the iPhone's home screen app (a scanned link opens Safari): there the link and file are open and the pictures hidden */
+  var noScan = (ios && standalone) || (!!window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches);
   function opening(any){
-    var paste = !any && ((ios && standalone) || (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches));
     $("cols").classList.toggle("empty", !any);
-    $("picHow").classList.toggle("showing", !any && !paste);
-    $("picHow").open = !any && !paste; $("bringOther").open = paste;
+    $("picHow").classList.toggle("showing", !any);
+    $("picHow").open = !any; $("bringOther").open = !any && noScan;
   }
   function shareFile(){ try{ var f = new File([ready.text], ready.name, {type: "text/plain"}); return navigator.canShare && navigator.canShare({files: [f]}) ? f : null; }catch(e){ return null; } }
   function sendFile(f){
@@ -743,7 +748,7 @@ h1:focus{outline:none}
   };
   function receive(c){
     return unpack(c).then(function(o){ came = {o: o, c: c, picks: Object.create(null)}; paintCame(); return true; },
-      function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bring").scrollIntoView({block: "nearest"}); return false; });
+      function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bringSay").scrollIntoView({block: "center"}); return false; });
   }
   function paintCame(again){
     var p = plan(came.o, came.picks), ul = $("cameList");
@@ -805,6 +810,7 @@ h1:focus{outline:none}
   $("qrLess").addEventListener("click", function(){ $("withI").click(); $("withI").focus({preventScroll: true}); $("from").scrollIntoView({block: "start"}); });
   $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); });
   if (navigator.share && !DEMO) show("shareLink", true);
+  show("picHow", !noScan);
   show("sameIphone", ios && !standalone && !inApp);
   if (inApp){ show("saveFile", false); show("fileInApp", true); }   /* the browser inside Messenger and the like may drop a download without a word */
   $("shareLink").addEventListener("click", function(){ if (ready) navigator.share({title: "My novena progress", url: ready.link}).catch(function(){}); });
