@@ -354,18 +354,26 @@
     else $("toast").textContent = "Day " + sel + " prayed.";   /* said to screen readers only: the button, candle and note already show it */
     chips.forEach(function(c){ c.classList.toggle("fresh", +c.getAttribute("data-day") === sel); });
   });
-  /* one anonymous count when a round begins (its first day marked) and when all 9 are marked: a hidden frame opens
-     /tally/started|finished/<slug>/ and Cloudflare counts that address like a page (tally_page in tools/build.py). Only
-     the novena goes, never the intention, dates or days. Once per round (state.ts / state.tf, cleared when a round starts
-     over); offline it is simply skipped */
+  /* one anonymous count when a round begins (its first day marked), when it reaches its 2nd to 8th marked day, and when
+     all 9 are marked: a hidden frame opens /tally/started|day2..day8|finished/<slug>/ and Cloudflare counts that address
+     like a page (tally_page in tools/build.py). It says how far rounds get, so we can see where people stop. Only the
+     novena and the number of days marked go, never the intention, dates or which days. Once per round (state.ts /
+     state.tn / state.tf, cleared when a round starts over); offline it is simply skipped */
   function tally(){
     var c = facts().count, k = c === 9 && !state.tf ? "finished" : c === 1 && !state.ts ? "started" : "";
+    if (!k && c > 1 && c < 9){ state.tn = Array.isArray(state.tn) ? state.tn : []; if (state.tn.indexOf(c) < 0){ state.tn.push(c); k = "day" + c; } }
     if (!k) return;
-    if (k === "finished") state.tf = true; else state.ts = true;
+    if (k === "finished") state.tf = true; else if (k === "started") state.ts = true;
+    sendCount(k);
+  }
+  function sendCount(k){
     if (navigator.onLine === false || !SLUG || location.protocol !== "https:") return;
     try{ var fr = document.createElement("iframe"); fr.hidden = true; fr.tabIndex = -1; fr.setAttribute("aria-hidden", "true");
       fr.src = "/tally/" + k + "/" + encodeURIComponent(SLUG) + "/"; document.body.appendChild(fr); }catch(e){}
   }
+  /* opening the printable PDF from this page counts once per visit (a PDF opened straight from Google can't be counted) */
+  var printed = false;
+  [].forEach.call(document.querySelectorAll(".printlink"), function(a){ a.addEventListener("click", function(){ if (!printed){ printed = true; sendCount("print"); } }); });
   /* the closing screen: the ring draws in, the candle lights, then thanks, their intention (if they wrote one) and a blessing */
   var cl = $("closing"), clOpener = null;
   function openClosing(from){
@@ -597,7 +605,7 @@
     if (!(f.gap >= 8 && sel === f.next)){ var now = isDone(sel) && state.on[sel] === f.today; choose(f.next); if (now) goPrayer(true); else focusDay(); return; }   /* "Pray Day N now" goes to the prayer */
     if (!armR){ armR = setTimeout(function(){ armR = null; render(); }, 3500); render(); toast("Tap again to start from Day 1.", 3500); return; }
     clearTimeout(armR); armR = null;
-    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
+    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; state.tn = []; save(state); sel = 1; render(); focusDay(); toast("Starting again from Day 1. Your intention is kept.");
   });
   /* two taps on the same button: the first arms it, the second clears (a tap on the other button arms that one instead) */
   function clearAll(r){
@@ -605,7 +613,7 @@
     clearTimeout(armT); armT = null; armBtn = null;
     /* a finished round is kept as the date it ended, so the library can still show it was prayed ("prayed") */
     var f = facts(); if (f.count === 9){ state.prayed = (Array.isArray(state.prayed) ? state.prayed : []).concat([f.last || ""]); }   /* "": older progress kept no dates */
-    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; save(state); sel = 1; render(); toast(f.count === 9 ? "A new round begins at Day 1. Your intention is kept." : "Progress cleared. Your intention is kept.");
+    state.done = []; state.on = {}; state.start = null; state.ts = state.tf = false; state.tn = []; save(state); sel = 1; render(); toast(f.count === 9 ? "A new round begins at Day 1. Your intention is kept." : "Progress cleared. Your intention is kept.");
     if (r.id === "againBtn"){ clOpener = null; cl.close(); goPrayer(false); } else focusDay();   /* the tapped button is gone now, so keep focus somewhere useful */
   }
   $("resetAll").addEventListener("click", function(){ clearAll($("resetAll")); });

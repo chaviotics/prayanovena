@@ -581,6 +581,7 @@ h1:focus{outline:none}
       if (!h || !same(h, c.s)){
         var cur = parse(get("novena-" + id)), out = assign(cur && typeof cur === "object" && !Array.isArray(cur) ? cur : {}, c.s);
         ["ts", "tf", "prayed", "intention"].forEach(function(k){ if (!(k in c.s)) delete out[k]; });
+        if (c.from !== "here") out.tn = c.s.done.slice(1, 8).map(function(d, i){ return i + 2; });   /* the steps this round has passed count as counted (tally() in novena.html) */
         write["novena-" + id] = JSON.stringify(out);
       }
     });
