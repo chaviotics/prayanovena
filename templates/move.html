@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Move your progress | Pray a Novena</title>
+<meta name="apple-mobile-web-app-title" content="Pray a Novena">
+<meta name="description" content="Bring your novena progress and intentions to a new phone, tablet or computer with a QR code, a link or a backup file. No account.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
+{{HEAD_META}}
+{{FONTS}}
+<style>
+/* Move your progress: one short reading column, two on computers. Tokens and top bar are the same as the About page. */
+:root{
+  --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
+  --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.clearstatus,em,i{font-family:var(--italic)}
+a{color:var(--wine);text-underline-offset:3px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- top bar ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:calc(44px * var(--bs));text-decoration:none}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs))}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(19px * var(--bs));color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
+.iconbtn:hover{border-color:var(--gold)}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer.open{display:flex}
+.sizer button{height:44px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);cursor:pointer;color:var(--wine)}
+
+/* text size and theme in one row (Chav, Dec 19 2026): A−, 4 dots, A+ | sun, moon */
+.sizer{align-items:center;gap:10px;border-radius:16px}
+.sz-size,.sz-theme{display:flex;align-items:center;gap:6px}
+.sz-step{width:52px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1}
+.sz-step[data-step="1"]{font-size:22px}
+.sz-step[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (hover:hover){.sz-step:not([aria-disabled="true"]):hover{border-color:var(--gold)}}
+.sz-dots{display:flex;gap:5px;padding:0 2px}
+.sz-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
+.sz-dots i.on{background:var(--gold)}
+.sz-sep{width:1px;align-self:stretch;background:var(--rule)}
+.sz-theme{gap:2px;border-radius:12px;background:var(--wash)}
+.sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.sz-mode svg.i{width:20px;height:20px;fill:currentColor}
+.sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
+@media (max-width:600px){
+  #themeLabel,#sizeBtn>span{display:none}
+  .iconbtn{padding:0;width:calc(44px * var(--bs))}
+  .bar .mark{font-size:calc(30px * var(--bs))}
+  .bar .name{font-size:calc(18px * var(--bs))}
+  .sizer{right:16px}
+}
+
+/* ---- page ---- */
+.hero{padding:30px 0 6px;text-align:center}
+.hero-ic{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 0 14px;border-radius:50%;background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule);color:var(--gold)}
+.hero-ic svg.i{width:32px;height:32px}
+.kicker{margin:0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10vw,56px);line-height:1.05;margin:10px 0 10px}
+.lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(19px,5vw,23px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
+.h2{font-family:var(--display);font-weight:700;font-size:calc(clamp(25px,6.4vw,29px) * var(--scale));line-height:1.15;color:var(--wine);margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
+p{margin:0 0 12px}
+ul.list{margin:0 0 12px;padding-left:1.2em}
+ul.list li{margin:0 0 4px;padding-left:4px}
+ul.list li::marker{color:var(--gold)}
+.clear{margin:16px 0 4px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
+.clear p{margin:0 0 12px}
+.clearbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid var(--wine);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-size:calc(17px * var(--scale));font-weight:600;cursor:pointer}
+.clearbtn.armed{background:var(--wine);color:var(--paper)}
+.clearstatus{margin:12px 0 0;font-style:italic;color:var(--muted)}
+.clearstatus:empty{display:none}
+.updated{margin-top:28px;font-size:calc(14.5px * var(--scale));color:var(--muted)}
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding:0 32px}
+  .hero{padding:56px 0 12px}
+  main .col{max-width:66ch;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+{{FOOTER_CSS}}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
+/* ---- move your progress ---- */
+.cols.empty{display:flex;flex-direction:column}.cols.empty #bring{order:-1}   /* nothing here yet: this is the new device */
+.cols[hidden]{display:none!important}
+h1:focus,#part:focus,#moreHead:focus{outline:none}
+#bring,#from{scroll-margin-top:calc(40px * var(--bs))}
+.small{font-size:calc(15.5px * var(--scale));color:var(--muted)}
+.mv{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 22px;border:1.5px solid var(--wine);border-radius:999px;background:var(--sheet);color:var(--wine);font:inherit;font-size:calc(17px * var(--scale));font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.mv.main{background:var(--wine);color:var(--paper)}
+.mv svg.i{font-size:1.15em}
+@media (hover:hover){.mv:not(.main):hover{background:var(--wash)}}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.acts .mv{flex:1 1 150px}
+.acts [hidden],.mv[hidden]{display:none}
+.qr{width:min(100%,360px);margin:16px auto;background:#FFFFFF;border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.qr svg{display:block;width:100%;height:auto}
+.sw{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin:14px 0;padding:10px 0;border:0;border-block:1px solid var(--rule);background:none;color:inherit;font:inherit;line-height:1.35;text-align:left;cursor:pointer}
+.sw[hidden]{display:none}
+.sw .tx{flex:1;min-width:0}.sw small{display:block;font-size:calc(15.5px * var(--scale));color:var(--muted)}
+.sw .kn{flex:none;position:relative;width:50px;height:30px;border-radius:15px;background:var(--rule-strong)}
+.sw .kn::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;transition:left .16s ease}
+.sw[aria-checked="true"] .kn{background:var(--wine)}.sw[aria-checked="true"] .kn::after{left:23px;background:var(--paper)}
+.h3{font-family:var(--display);font-weight:700;font-size:calc(22px * var(--scale));line-height:1.2;color:var(--wine);margin:26px 0 6px}
+.say{margin:0 0 12px;color:var(--muted)}.say:empty{display:none}
+.pick{position:relative;overflow:hidden}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.pick:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.fld{display:block;width:100%;min-height:52px;margin:6px 0 0;padding:12px 14px;border:1.5px solid var(--rule-strong);border-radius:12px;background:var(--sheet);color:var(--ink);font:inherit;font-size:max(16px,calc(16px * var(--scale)));line-height:1.4;resize:vertical}
+.fld[hidden]{display:none}
+.lb{display:block;margin-top:18px;font-weight:600}
+.got{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--rule)}
+.got li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.35}
+.got b{font-weight:600}.got span{color:var(--gold-text);font-weight:600}
+.got p{flex:0 0 100%;margin:3px 0 0;font-size:calc(16.5px * var(--scale));color:var(--muted);overflow-wrap:anywhere}
+.li-swap{min-height:44px;padding:0;border:0;background:none;color:var(--wine);font:inherit;font-size:calc(16.5px * var(--scale));text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.got .li-int{font-family:var(--italic);font-style:italic;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
+.box{margin:22px 0 4px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
+.box[hidden]{display:none}.box .h3{margin-top:0}.box p:last-child{margin-bottom:0}
+/* the picture guide: a drawing beside its words, above them when the text is too large to sit beside it */
+.guide{list-style:none;margin:6px 0 24px;padding:0}
+.guide li{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0}
+.guide li+li{border-top:1px solid var(--rule)}
+.gp{flex:1 0 126px;max-width:190px;height:auto;padding:8px 4px 4px;background:var(--wash);border-radius:12px;font-family:var(--body)}
+.guide p{flex:3 1 7.4em;min-width:0;margin:0;font-size:calc(18.5px * var(--scale));line-height:1.4}
+.guide .n{display:block;margin-bottom:4px;font-family:var(--display);font-size:calc(28px * var(--scale));line-height:1;color:var(--gold-text)}
+.guide b:not(.n){font-weight:600;color:var(--wine)}
+/* more than one code, and which novenas go in them */
+.part{margin:0 0 4px;text-align:center;font-family:var(--display);font-weight:700;font-size:calc(23px * var(--scale));line-height:1.2;color:var(--wine)}.part:empty{display:none}
+.nextcode{display:flex;width:min(100%,360px);margin:14px auto}.nextcode[hidden]{display:none}
+.back1{display:block;min-height:44px;margin:-6px auto 6px;padding:0 12px;border:0;background:none;color:var(--wine);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.back1[hidden]{display:none}
+.ticks{list-style:none;margin:0 0 14px;padding:0}
+.ticks label{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 2px;border-top:1px solid var(--rule);line-height:1.3;cursor:pointer}
+.ticks input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--wine)}
+.ticks span{min-width:0}.ticks b{display:block;font-weight:600}.ticks small{display:block;font-size:calc(15.5px * var(--scale));color:var(--muted)}
+.ticks input:not(:checked)+span b{color:var(--muted);font-weight:500}
+#chosen{margin-left:auto;flex:none;font-weight:500;font-size:calc(16px * var(--scale));color:var(--muted)}
+#withI:not([hidden])+#choose{margin-top:-15px}#withI[hidden]+#choose{border-top:1px solid var(--rule)}
+/* the other ways, folded (the same look as the home page's questions) */
+.fold{border-bottom:1px solid var(--rule)}.fold.first{border-top:1px solid var(--rule)}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 6px 10px 2px;cursor:pointer;list-style:none;font-size:calc(18.5px * var(--scale));font-weight:600;line-height:1.3}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.fold[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.fold summary:hover{color:var(--wine)}
+.fold>p{margin-top:0}.fold+.small{margin-top:18px}
+.showing>summary{display:none}.fold.first.showing{border-top:0}.fold[hidden]+.fold{border-top:1px solid var(--rule)}.fold[hidden]{display:none}   /* an empty phone: the pictures are always showing */
+@media (prefers-reduced-motion:reduce){.fold summary::after{transition:none}}
+@media (min-width:1000px){
+  .cols:not(.empty):not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
+}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<!-- the picture guide's four drawings; "Old" is quiet, "New" is in the theme's own colour -->
+<svg hidden style="display:none" fill="none">
+  <symbol id="g-code" viewBox="0 0 168 134"><rect x="56" y="6" width="56" height="104" rx="9" fill="var(--sheet)" stroke="var(--rule-strong)" stroke-width="3"/><path d="M79.0 13.5h10" stroke="var(--rule-strong)" stroke-width="2.5" stroke-linecap="round"/><rect x="63.90909090909091" y="32.90909090909091" width="40.18181818181818" height="40.18181818181818" rx="1.5" fill="#fff"/><path fill="#221D1A" d="M67 36h9.3v9.3h-9.3zM91.7 36h9.3v9.3h-9.3zM67 60.7h9.3v9.3h-9.3zM79.4 36h3.1v3.1h-3.1zM85.5 36h3.1v3.1h-3.1zM82.5 39.1h3.1v3.1h-3.1zM79.4 42.2h3.1v3.1h-3.1zM85.5 45.3h3.1v3.1h-3.1zM67 48.4h3.1v3.1h-3.1zM73.2 48.4h3.1v3.1h-3.1zM79.4 48.4h3.1v3.1h-3.1zM82.5 51.5h3.1v3.1h-3.1zM88.6 48.4h3.1v3.1h-3.1zM94.8 48.4h3.1v3.1h-3.1zM97.9 51.5h3.1v3.1h-3.1zM70.1 51.5h3.1v3.1h-3.1zM76.3 54.5h3.1v3.1h-3.1zM85.5 54.5h3.1v3.1h-3.1zM91.7 54.5h3.1v3.1h-3.1zM79.4 57.6h3.1v3.1h-3.1zM97.9 57.6h3.1v3.1h-3.1zM82.5 60.7h3.1v3.1h-3.1zM88.6 60.7h3.1v3.1h-3.1zM94.8 60.7h3.1v3.1h-3.1zM79.4 63.8h3.1v3.1h-3.1zM85.5 66.9h3.1v3.1h-3.1zM91.7 63.8h3.1v3.1h-3.1zM97.9 66.9h3.1v3.1h-3.1zM91.7 66.9h3.1v3.1h-3.1zM67 54.5h3.1v3.1h-3.1z"/><path fill="#fff" d="M69.3 38.3h4.6v4.6h-4.6zM94 38.3h4.6v4.6h-4.6zM69.3 63h4.6v4.6h-4.6z"/><path d="M70 88h28" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><path d="M70 96h18" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><text x="84" y="127" text-anchor="middle" fill="var(--muted)" font-size="14" font-weight="600">Old</text></symbol>
+  <symbol id="g-link" viewBox="0 0 168 134"><rect x="56" y="6" width="56" height="104" rx="9" fill="var(--sheet)" stroke="var(--rule-strong)" stroke-width="3"/><path d="M79.0 13.5h10" stroke="var(--rule-strong)" stroke-width="2.5" stroke-linecap="round"/><path d="M65 24h38" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><path d="M65 32h30" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><path d="M65 40h36" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><path d="M65 48h24" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><path d="M65 62h38" stroke="var(--rule)" stroke-width="1.5"/><rect x="62" y="74" width="44" height="17" rx="8.5" fill="var(--wash)" stroke="var(--gold)" stroke-width="2"/><path d="M69 82.500h30" stroke="var(--wine)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="91" r="11" fill="var(--gold)" opacity=".28"/><circle cx="100" cy="91" r="5.5" fill="var(--gold)" stroke="var(--sheet)" stroke-width="1.5"/><text x="84" y="127" text-anchor="middle" fill="var(--muted)" font-size="14" font-weight="600">Old</text></symbol>
+  <symbol id="g-scan" viewBox="0 0 168 134"><path d="M61 40L107 30M61 76L107 86" stroke="var(--gold)" stroke-width="2" stroke-dasharray="1 5.500" stroke-linecap="round"/><rect x="8" y="6" width="56" height="104" rx="9" fill="var(--sheet)" stroke="var(--rule-strong)" stroke-width="3"/><path d="M31.0 13.5h10" stroke="var(--rule-strong)" stroke-width="2.5" stroke-linecap="round"/><rect x="15.90909090909091" y="37.90909090909091" width="40.18181818181818" height="40.18181818181818" rx="1.5" fill="#fff"/><path fill="#221D1A" d="M19 41h9.3v9.3h-9.3zM43.7 41h9.3v9.3h-9.3zM19 65.7h9.3v9.3h-9.3zM31.4 41h3.1v3.1h-3.1zM37.5 41h3.1v3.1h-3.1zM34.5 44.1h3.1v3.1h-3.1zM31.4 47.2h3.1v3.1h-3.1zM37.5 50.3h3.1v3.1h-3.1zM19 53.4h3.1v3.1h-3.1zM25.2 53.4h3.1v3.1h-3.1zM31.4 53.4h3.1v3.1h-3.1zM34.5 56.5h3.1v3.1h-3.1zM40.6 53.4h3.1v3.1h-3.1zM46.8 53.4h3.1v3.1h-3.1zM49.9 56.5h3.1v3.1h-3.1zM22.1 56.5h3.1v3.1h-3.1zM28.3 59.5h3.1v3.1h-3.1zM37.5 59.5h3.1v3.1h-3.1zM43.7 59.5h3.1v3.1h-3.1zM31.4 62.6h3.1v3.1h-3.1zM49.9 62.6h3.1v3.1h-3.1zM34.5 65.7h3.1v3.1h-3.1zM40.6 65.7h3.1v3.1h-3.1zM46.8 65.7h3.1v3.1h-3.1zM31.4 68.8h3.1v3.1h-3.1zM37.5 71.9h3.1v3.1h-3.1zM43.7 68.8h3.1v3.1h-3.1zM49.9 71.9h3.1v3.1h-3.1zM43.7 71.9h3.1v3.1h-3.1zM19 59.5h3.1v3.1h-3.1z"/><path fill="#fff" d="M21.3 43.3h4.6v4.6h-4.6zM46 43.3h4.6v4.6h-4.6zM21.3 68h4.6v4.6h-4.6z"/><rect x="104" y="6" width="56" height="104" rx="9" fill="var(--sheet)" stroke="var(--wine)" stroke-width="3"/><path d="M127.0 13.5h10" stroke="var(--wine)" stroke-width="2.5" stroke-linecap="round"/><rect x="117.81818181818181" y="43.81818181818182" width="28.363636363636363" height="28.363636363636363" rx="1.5" fill="#fff"/><path fill="#221D1A" d="M120 46h6.5v6.5h-6.5zM137.4 46h6.5v6.5h-6.5zM120 63.5h6.5v6.5h-6.5zM128.7 46h2.2v2.2h-2.2zM133.1 46h2.2v2.2h-2.2zM130.9 48.2h2.2v2.2h-2.2zM128.7 50.4h2.2v2.2h-2.2zM133.1 52.5h2.2v2.2h-2.2zM120 54.7h2.2v2.2h-2.2zM124.4 54.7h2.2v2.2h-2.2zM128.7 54.7h2.2v2.2h-2.2zM130.9 56.9h2.2v2.2h-2.2zM135.3 54.7h2.2v2.2h-2.2zM139.6 54.7h2.2v2.2h-2.2zM141.8 56.9h2.2v2.2h-2.2zM122.2 56.9h2.2v2.2h-2.2zM126.5 59.1h2.2v2.2h-2.2zM133.1 59.1h2.2v2.2h-2.2zM137.4 59.1h2.2v2.2h-2.2zM128.7 61.3h2.2v2.2h-2.2zM141.8 61.3h2.2v2.2h-2.2zM130.9 63.5h2.2v2.2h-2.2zM135.3 63.5h2.2v2.2h-2.2zM139.6 63.5h2.2v2.2h-2.2zM128.7 65.6h2.2v2.2h-2.2zM133.1 67.8h2.2v2.2h-2.2zM137.4 65.6h2.2v2.2h-2.2zM141.8 67.8h2.2v2.2h-2.2zM137.4 67.8h2.2v2.2h-2.2zM120 59.1h2.2v2.2h-2.2z"/><path fill="#fff" d="M121.6 47.6h3.3v3.3h-3.3zM139.1 47.6h3.3v3.3h-3.3zM121.6 65.1h3.3v3.3h-3.3z"/><path d="M112 45v-7h7M145 38h7v7M112 71v7h7M145 78h7v-7" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="36" y="127" text-anchor="middle" fill="var(--muted)" font-size="14" font-weight="600">Old</text><text x="132" y="127" text-anchor="middle" fill="var(--wine)" font-size="14" font-weight="600">New</text></symbol>
+  <symbol id="g-keep" viewBox="0 0 168 134"><rect x="56" y="6" width="56" height="104" rx="9" fill="var(--sheet)" stroke="var(--wine)" stroke-width="3"/><path d="M79.0 13.5h10" stroke="var(--wine)" stroke-width="2.5" stroke-linecap="round"/><circle cx="84.0" cy="25.0" r="3" fill="var(--gold)"/><circle cx="93.6" cy="28.5" r="3" fill="var(--gold)"/><circle cx="98.8" cy="37.4" r="3" fill="var(--gold)"/><circle cx="97.0" cy="47.5" r="3" fill="var(--gold)"/><circle cx="89.1" cy="54.1" r="3" stroke="var(--gold)" stroke-width="1.6"/><circle cx="78.9" cy="54.1" r="3" stroke="var(--gold)" stroke-width="1.6"/><circle cx="71.0" cy="47.5" r="3" stroke="var(--gold)" stroke-width="1.6"/><circle cx="69.2" cy="37.4" r="3" stroke="var(--gold)" stroke-width="1.6"/><circle cx="74.3" cy="28.5" r="3" stroke="var(--gold)" stroke-width="1.6"/><path d="M84 33v13M79.500 37.500h9" stroke="var(--wine)" stroke-width="2.6" stroke-linecap="round"/><path d="M68 67h32" stroke="var(--rule)" stroke-width="3.5" stroke-linecap="round"/><rect x="62" y="77" width="44" height="18" rx="9" fill="var(--wine)"/><path d="M74 86h20" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/><circle cx="99" cy="95" r="11" fill="var(--gold)" opacity=".28"/><circle cx="99" cy="95" r="5.5" fill="var(--gold)" stroke="var(--sheet)" stroke-width="1.5"/><text x="84" y="127" text-anchor="middle" fill="var(--wine)" font-size="14" font-weight="600">New</text></symbol>
+</svg>
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
+    <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
+        <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
+      </div>
+      <span class="sz-sep" aria-hidden="true"></span>
+      <div class="sz-theme" role="group" aria-label="Theme">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">Phone, tablet or computer</p>
+    <h1 id="h1" tabindex="-1">Move your progress</h1>
+    <p class="lede" id="lede">Bring your days prayed, intentions and saved novenas to another device.</p>
+  </div>
+  <noscript><p>This page needs JavaScript, because your progress is kept only on your device.</p></noscript>
+
+  <!-- the new device, once a code, link or file has been opened -->
+  <section class="col" id="came" aria-labelledby="h1" hidden>
+    <ul class="got" id="cameList"></ul>
+    <p class="say" id="cameSay" role="status" style="margin-top:16px"></p>
+    <div class="acts" id="cameAct"><button class="mv main" type="button" id="keep">Keep these on this device</button><a class="mv main" id="seeAll" href="{{HOME_HREF}}" hidden>See your novenas</a><button class="mv" type="button" id="undo" hidden>Undo</button></div>
+    <div class="box" id="more" hidden>
+      <h2 class="h3" id="moreHead" tabindex="-1"></h2>
+      <p id="moreText"></p>
+    </div>
+    <div class="box" id="other" hidden>
+      <h2 class="h3" id="otherHead">Praying from your home screen?</h2>
+      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your progress here, open Pray a Novena from your home screen, and tap “Move your novena progress” at the bottom of the page to paste it.</p>
+      <button class="mv" type="button" id="otherCopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy my progress</button>
+      <p class="say" id="otherSay" role="status" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <div class="cols" id="cols">
+  <section id="from" aria-labelledby="fromHead">
+    <h2 class="h2" id="fromHead">From this device</h2>
+    <p id="fromNone" hidden>Nothing is saved on this device yet. Open this page on the device you have been praying with.</p>
+    <div id="fromBody" hidden>
+      <p id="qrHow">Scan this code with your new phone or tablet.</p>
+      <div class="box" id="qrBig" hidden>
+        <h3 class="h3">Too much for QR codes</h3>
+        <p id="qrBigText"></p>
+        <button class="mv" type="button" id="qrLess" hidden>Show codes without my intentions</button>
+      </div>
+      <div class="qr" id="qr" role="img" aria-label="QR code that holds your progress" hidden></div>
+      <p class="part" id="part" role="status" tabindex="-1"></p>
+      <p class="say" id="fromCount" role="status" style="text-align:center"></p>
+      <button class="mv main nextcode" type="button" id="nextCode" hidden>Show the next code</button>
+      <button class="back1" type="button" id="prevCode" hidden>Back to the code before</button>
+      <button class="sw" type="button" id="withI" role="switch" aria-checked="true"><span class="tx">Include my intentions<small>Anyone who has the code, link or file can read them.</small></span><span class="kn" aria-hidden="true"></span></button>
+      <details class="fold" id="choose" hidden><summary>Choose which novenas to move<span id="chosen"></span></summary>
+      <p>Only the ticked ones go in the code, link and file. <span id="fitsSay"></span></p>
+      <ul class="ticks" id="ticks" role="list"></ul>
+      </details>
+      <div id="scanHow">
+      <h3 class="h3">How to scan it</h3>
+      <ol class="guide" role="list">
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-code"/></svg><p><b class="n" aria-hidden="true">1</b>On <b>this device</b>, leave the code showing on the screen.</p></li>
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-scan"/></svg><p><b class="n" aria-hidden="true">2</b>On your <b>new phone or tablet</b>, open the <b>Camera</b> and point it at the code.</p></li>
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-keep"/></svg><p><b class="n" aria-hidden="true">3</b>Tap the <b>link that pops up</b>. Then tap <b>Keep these on this device</b>.</p></li>
+      </ol>
+      </div>
+      <p class="small" id="noI" hidden>Your intentions are not included in the code, link or file. Turn on “Include my intentions” to bring them.</p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Open “Can’t scan? Use a link” below and tap Copy link. Then open the app, tap “Move your novena progress” at the bottom of the page, and paste.</p>
+      <details class="fold first" id="byLink"><summary>Can’t scan? Use a link</summary>
+      <p>Send yourself this link, then open it on the other device. It works for computers too.</p>
+      <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
+      <p class="say" id="linkSay" role="status"></p>
+      </details>
+      <details class="fold" id="byFile"><summary>Keep a backup file</summary>
+      <p>The same progress in a small file. Keep it somewhere other than this device, in case the device is lost. It holds what you had prayed up to today.</p>
+      <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
+      <p class="small" id="fileInApp" hidden>Files can’t be saved inside this app. Use the link above instead.</p>
+      <p class="say" id="fileSay" role="status"></p>
+      </details>
+      <p class="small">Your progress also stays on this device. After the move, each device keeps its own.</p>
+    </div>
+  </section>
+
+  <section id="bring" aria-labelledby="bringHead">
+    <h2 class="h2" id="bringHead">Coming from another device?</h2>
+    <details class="fold first" id="picHow"><summary>Show me how, in pictures</summary>
+      <ol class="guide" role="list">
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-link"/></svg><p><b class="n" aria-hidden="true">1</b>On your <b>old device</b>, open Pray a Novena. At the bottom of the page, tap <b>Move your novena progress</b>.</p></li>
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-scan"/></svg><p><b class="n" aria-hidden="true">2</b>On <b>this phone or tablet</b>, open the <b>Camera</b> and point it at the code.</p></li>
+      <li><svg class="gp" viewBox="0 0 168 134" fill="none" aria-hidden="true" focusable="false"><use href="#g-keep"/></svg><p><b class="n" aria-hidden="true">3</b>Tap the <b>link that pops up</b>. Then tap <b>Keep these on this device</b>.</p></li>
+      </ol>
+    </details>
+    <details class="fold" id="bringOther"><summary>Have a link or a backup file instead?</summary>
+      <p>On your other device, tap “Move your novena progress” at the bottom of any page. Copy the link or save the backup file there, and send it to this device.</p>
+    <div class="acts"><label class="mv pick">Choose backup file<input type="file" id="pick" accept=".txt,text/plain"></label></div>
+    <form id="pasteForm">
+      <label class="lb" for="paste">Or paste the link</label>
+      <textarea class="fld" id="paste" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <div class="acts"><button class="mv" type="submit">Open the link</button></div>
+    </form>
+    </details>
+    <p class="say" id="bringSay" role="alert"></p>
+  </section>
+  </div>
+  <textarea class="fld" id="byHand" rows="3" readonly aria-label="Your link" hidden></textarea>
+  <div class="col"><p class="small" style="margin-top:28px">None of this is sent to us. The code, link and file go only where you take them. <a href="{{UP}}privacy/index.html#move">Privacy</a></p></div>
+</main>
+{{FOOTER}}
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i")),
+      sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function level(){ var i = SCALES.indexOf(parseFloat(get(SCALEKEY))); return i < 0 ? 0 : i; }
+  function paintScale(){
+    var i = level();
+    root.style.setProperty("--scale", SCALES[i]);
+    steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
+    dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
+    document.getElementById("szSize").setAttribute("aria-label", "Text size, " + (i + 1) + " of " + SCALES.length);
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  steps.forEach(function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
+    set(SCALEKEY, SCALES[i]); paintScale(); document.getElementById("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
+  }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+  window.addEventListener("novenas-look", function(){ paint(); paintScale(); });
+})();
+</script>
+{{DEMO}}
+{{QR_JS}}
+<script>
+{{MOVE_JS}}</script>
+{{SW}}
+{{SEARCH_JS}}
+</body>
+</html>
