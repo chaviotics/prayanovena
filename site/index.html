@@ -1276,8 +1276,10 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
       var slug = c.getAttribute("data-slug"), S = SEASONS[slug]; if (!S) return;
       var d = seasonDates(S, t), s = null;
       if (t < d.from || seen[slug] === d.start || (seen[slug] === d.from && t < d.start) || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
-      try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
-      pick = {c: c, slug: slug, S: S, d: d, begun: s && Array.isArray(s.done) && s.done.length > 0};
+      try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null") || {}; }catch(e){ s = {}; }
+      var on = s.on || {}, days = Object.keys(on).map(function(k){ return on[k]; }).concat(s.prayed || []);
+      if (days.some(function(x){ return x >= d.from; })) return;   /* prayed this season, even if finished before the start day */
+      pick = {c: c, slug: slug, S: S, d: d, begun: Array.isArray(s.done) && s.done.length > 0};
     });
     if (!pick){ sea.hidden = true; sea.innerHTML = ""; return; }
     var S = pick.S, d = pick.d, to = gapDays(t, d.start), left = gapDays(t, d.last) + 1, line,
