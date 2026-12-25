@@ -1,0 +1,218 @@
+{
+ "slug": "after-a-miscarriage",
+ "storageKey": "novena-after-a-miscarriage",
+ "status": "published",
+ "order": 50,
+ "category": "departed",
+ "title": "Novena for Parents After a Miscarriage or Stillbirth",
+ "cardTitle": "Parents After a Miscarriage or Stillbirth",
+ "icon": "flower-lotus",
+ "barTitle": "After Losing a Baby",
+ "barShort": "After a Loss",
+ "kicker": "9 days of prayer for grieving parents",
+ "card": "For parents who lost a baby before birth, lately or long ago: 9 days to grieve, to entrust your child to God, and to let Him hold you.",
+ "ogDescription": "9 days of prayer for parents after a miscarriage or stillbirth, through Our Lady of Sorrows, St. Zélie and St. Louis.",
+ "description": "A 9-day Catholic novena for parents grieving a miscarriage or stillbirth, through Our Lady of Sorrows, St. Zélie Martin and St. Louis Martin.",
+ "keywords": [
+  "miscarriage",
+  "miscarried",
+  "stillbirth",
+  "stillborn",
+  "pregnancy loss",
+  "baby loss",
+  "infant loss",
+  "ectopic",
+  "ectopic pregnancy",
+  "lost a baby",
+  "loss of a baby",
+  "grieving parents",
+  "nakunan",
+  "nalaglagan",
+  "our lady of sorrows",
+  "st. zélie martin",
+  "zelie martin",
+  "st. louis martin",
+  "louis martin",
+  "gianna molla",
+  "st. gianna beretta molla"
+ ],
+ "ogSaints": [
+  "zelie",
+  "louis"
+ ],
+ "epigraph": {
+  "text": "He will feed his flock like a shepherd, he will gather the lambs in his arms, he will carry them in his bosom, and gently lead those that are with young.",
+  "ref": "Isaiah 40:11"
+ },
+ "heroNote": {
+  "q": "Is my baby with God?",
+  "a": "The Church places your baby in the hands of God, who loves your child even more than you do. She says we may hope that there is a way of salvation for children who die without Baptism, because God wants everyone to be saved, and Jesus said, “Let the children come to me” (CCC&nbsp;1261). It is hope, not certainty, because God has not told us everything. But it is real hope, and the whole Church prays it with you."
+ },
+ "closingVerse": {
+  "text": "For the Lamb in the midst of the throne will be their shepherd, and he will guide them to springs of living water; and God will wipe away every tear from their eyes.",
+  "ref": "Revelation 7:17"
+ },
+ "printTitle": [
+  "Novena for Parents After",
+  "a Miscarriage or Stillbirth"
+ ],
+ "printClosing": [
+  "For the Lamb in the midst of the throne will be their shepherd, and he will guide them",
+  "to springs of living water; and God will wipe away every tear from their eyes."
+ ],
+ "saints": [
+  {
+   "id": "zelie",
+   "name": "St. Zélie Martin",
+   "dates": "1831–1877",
+   "feast": "Feast · Jul 12 (with St. Louis)",
+   "patron": "Wife, mother & lacemaker, canonized 2015",
+   "bio": "Lacemaker of Alençon, France, and mother of St. Thérèse. She buried 4 of her 9 children: 3 as babies, and Hélène at 5. In her letters she wrote openly about her grief.",
+   "alt": "Photograph: Zélie Martin, 19th century",
+   "openingRole": "who buried four of her nine children"
+  },
+  {
+   "id": "louis",
+   "name": "St. Louis Martin",
+   "dates": "1823–1894",
+   "feast": "Feast · Jul 12 (with St. Zélie)",
+   "patron": "Husband & father, canonized 2015",
+   "bio": "Watchmaker of Alençon, France, and husband of St. Zélie. He buried 4 of their 9 children. When Hélène died at 5, he sobbed aloud, and then he and Zélie offered her to God together.",
+   "alt": "Photograph: Louis Martin, 19th century",
+   "openingRole": "who buried four of his nine children"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Our Lady of Sorrows"
+  },
+  {
+   "img": "zelie",
+   "text": "St. Zélie Martin"
+  },
+  {
+   "img": "louis",
+   "text": "St. Louis Martin"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, we come to You in our grief. Our child died before birth, and we carry this sorrow to You just as it is, whether it is new or many years old. We entrust N. to Your mercy. Be close to us when we cannot find the words, and help us through this day. Today we ask Our Lady of Sorrows, who stood by the cross and mourned her Son; St. Zélie Martin, who buried four of her nine children; and St. Louis Martin, her husband, who mourned them with her, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, Good Shepherd, You gather the lambs in Your arms. Hold our child in Your mercy. Be near to every mother and father who grieves, and lead us gently through each day.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "Where the prayers say “N.”, say your baby’s name, or “our child.” Ask a priest for the Church’s blessing of parents after a miscarriage or stillbirth, and about having a Mass offered. A priest is there whenever you are ready. If your loss is recent, see a doctor at once for heavy bleeding, fever or pain that gets worse."
+  },
+  {
+   "h": "When grief stays heavy",
+   "p": "Grief has no timetable. If sleep, eating or daily life stay hard, or if your grief frightens you, talk to a doctor or a counselor. If you ever think of harming yourself, reach out right away to someone you trust or a <a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">crisis helpline</a>."
+  },
+  {
+   "h": "If you are praying for parents you love",
+   "p": "Say “I’m sorry for your loss,” and use the baby’s name if there is one. Bring a meal, and remember the due date. Where the prayers say “N.” or “our child,” say the baby’s name or “their child,” and name the parents at “Name your intention.”"
+  }
+ ],
+ "intentionPlaceholder": "Write your baby’s name, if there is one, and anything you want to say to God.",
+ "icons": [
+  "drop",
+  "feather",
+  "moon",
+  "users",
+  "hand-heart",
+  "flame",
+  "sun",
+  "path",
+  "heart"
+ ],
+ "credits": "Images: Louis Martin and Zélie Martin, photographs, 19th century, via the Carmel of Lisieux archives · Sassoferrato, <em>The Virgin in Prayer</em>, 17th century. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "Our Child, Our Tears",
+   "ref": "Jeremiah 31:15",
+   "verse": "Thus says the LORD: / “A voice is heard in Ramah, / lamentation and bitter weeping. / Rachel is weeping for her children; / she refuses to be comforted for her children, / because they are not.”",
+   "refl": "A mother is weeping for her children, and it is the Lord who tells us about her. He has heard her voice. In this verse no one asks Rachel to be strong, or to stop. We are here because our child died. However early or late the loss came, and however long ago, this was our child, and we may mourn. If tears do not come today, that is all right too. We do not have to find good words. God heard a voice in Ramah, and He hears us.",
+   "more": "St. Zélie Martin, a lacemaker in France, had nine children, and four of them died: three as babies, and Hélène at five. Her losses came after birth, and ours came before, but she heard words that some of us have heard. People told her it would have been much better never to have had her children. She could not bear it, and said so in a letter. We do not have to accept such words either.",
+   "prayer": "God our Father, You heard Rachel weeping, and You hear us. We have come to tell You that our child died. We have no better words today, and You do not need them. Receive our tears, or our silence if the tears do not come. St. Zélie, who mourned your children, pray for us. Father, hold N. in Your love, and stay with us today.",
+   "step": "Sit quietly for one minute. If you can, say N., or “our child,” once, aloud or in your heart."
+  },
+  {
+   "title": "Laying Down the Blame",
+   "ref": "Psalm 103:13–14",
+   "verse": "As a father pities his children, / so the LORD pities those who fear him. / For he knows our frame; / he remembers that we are dust.",
+   "refl": "After a loss like this, we may go over the same days again and again, looking for what we did or missed. Some of us feel that our own body failed. Doctors say that most early losses happen because the baby was not developing as expected, and that ordinary work or exercise does not cause them. The psalm says that the Lord knows our frame. He looks at us as a good father looks at a hurting child. If there is something we truly regret, we can tell Him that too.",
+   "more": "St. Gianna Beretta Molla was a doctor, and she too lost two babies to miscarriage. St. Zélie Martin, after her daughter Hélène died, wrote to her brother, “I continually reproach myself for the death of my little Hélène.” She was a holy woman, and she still felt this weight. Feeling guilty does not prove that we are guilty. We can put the weight down before God, as many times as we need to.",
+   "prayer": "Father, You know our frame, and You remember that we are dust. You have heard every question we ask ourselves in the night. Lift from us the blame that is not ours to carry. If there is something we truly regret, we bring it to You, and we trust in Your mercy. St. Gianna, who also lost children before birth, pray for us. Father, look on us with pity, and teach us to be gentle with ourselves.",
+   "step": "If you keep blaming yourself for something, tell God. If it is a medical question, write it down to ask a doctor."
+  },
+  {
+   "title": "Where Were You, Lord?",
+   "ref": "Psalm 77:7–9",
+   "verse": "“Will the Lord spurn for ever, / and never again be favorable? / Has his steadfast love for ever ceased? / Are his promises at an end for all time? / Has God forgotten to be gracious? / Has he in anger shut up his compassion?”",
+   "refl": "These are hard things to say to God, and they are in the Bible. The one who asks them is praying. He has lain awake, so troubled that he cannot speak. He asks whether God has forgotten him, and in these verses no answer comes. He keeps talking to God anyway. We may have questions like his: Where were You? Why our child? We may be angry, or too tired to ask anything. We can tell God that. We do not know why our child died, and we will not pretend to know.",
+   "more": "The Church has a blessing for parents after a miscarriage or stillbirth. Its reading, from Lamentations, begins with someone who says, “I have forgotten what happiness is.” Words of hope come later in the passage, but the Church lets us hear the sorrow first. In 2024 Pope Francis told a group of parents who had lost a child that asking God “Why?” is healthy, and that it is prayer.",
+   "prayer": "Lord, where were You? We do not understand why our child died. Some days we are angry, and some days we feel nothing at all. We bring You all of it, because we do not want to carry it without You. When no answer comes, stay with us. When we cannot pray, count our questions as prayer. Do not forget N., Lord, and do not forget us.",
+   "step": "Ask God one honest question, aloud or on paper. You do not have to find the answer."
+  },
+  {
+   "title": "Each in Our Own Way",
+   "ref": "Genesis 37:34",
+   "verse": "Then Jacob rent his garments, and put sackcloth upon his loins, and mourned for his son many days.",
+   "refl": "Jacob believed that his son was dead. He tore his clothes and mourned for many days, and when his children came to comfort him, he refused. Rachel refused to be comforted, and so did the one who prayed Psalm 77. The Bible scolds none of them. People grieve in different ways. One parent may talk while another goes quiet. Others may ask a father only how the mother is. Some of us grieve with no one beside us, or beside someone who did not seem to feel the loss. God sees each one of us.",
+   "more": "St. Louis Martin buried four of his nine children. When he saw that his daughter Hélène had died, he burst out sobbing and cried, “My little Hélène! My little Hélène!” Then he and Zélie offered her to God together. We know this because Zélie told it. Our own grief may be as loud as his, or it may hardly show at all. Either way it is real, and God sees it.",
+   "prayer": "Father, You see every mother and every father who mourns. Be near the one who cries and the one who cannot. Be near the one whose sorrow nobody asks about, and the one who has no one to talk to. Where grief has come between us and someone we love, help us to be patient. St. Louis, who wept for your daughter, pray for us. Father, we entrust N. to You, and we entrust ourselves to You.",
+   "step": "Tell one person you trust how you are today. Or ask someone else who grieves, and just listen."
+  },
+  {
+   "title": "Let the Children Come",
+   "ref": "Matthew 19:13–15",
+   "verse": "Then children were brought to him that he might lay his hands on them and pray. The disciples rebuked the people; but Jesus said, “Let the children come to me, and do not hinder them; for to such belongs the kingdom of heaven.” And he laid his hands on them and went away.",
+   "refl": "People brought children to Jesus so that He would lay His hands on them and pray. His own disciples tried to stop them. Jesus would not allow it. “Let the children come to me,” He said, “and do not hinder them.” Those children had done nothing to earn His blessing. He wanted them near Him, and He laid His hands on them. We could not stand in that crowd with our child. But we can bring our child to Him now, in prayer, and ask Him to lay His hands on our child too.",
+   "more": "The Catechism remembers this scene when it speaks of children who die without Baptism. The Church entrusts them to the mercy of God. His mercy, and the tenderness of Jesus toward children, let us hope that there is a way of salvation for them (CCC 1261). This is hope, not certainty, because God has not told us everything. Some parents give their child a name, and some do not. God knows every child.",
+   "prayer": "Lord Jesus, You said, “Let the children come to me.” Today we bring You our child. We place N. in Your hands, because You love our child even more than we do. There is much that we do not know, but we know that You are merciful. Lay Your hands on our child, and lay Your hands on us. When our own hope is weak, let the hope of Your Church hold us up.",
+   "step": "If you wish, give your child a name. Or simply say, “Jesus, I place our child in Your hands.”"
+  },
+  {
+   "title": "Saying Goodbye",
+   "ref": "Mark 15:46–47",
+   "verse": "And he bought a linen shroud, and taking him down, wrapped him in the linen shroud, and laid him in a tomb which had been hewn out of the rock; and he rolled a stone against the door of the tomb. Mary Magdalene and Mary the mother of Joses saw where he was laid.",
+   "refl": "Joseph of Arimathea wrapped the body of Jesus in linen and laid Him in a tomb. Two women who had followed Jesus saw where He was laid. Some of us had a grave to visit, or a funeral, or a blessing. Some of us had nothing to bury, or were never told that we could ask. Some of us had no time to say goodbye at all. None of this means that our child mattered less. We may not know where our child was laid. God knows where our child is.",
+   "more": "Mark names two women who saw the tomb, and tradition remembers that the Mother of Jesus was there too. John tells us that she had stood by the cross (John 19:25). We call her Our Lady of Sorrows. When the Church blesses parents after a miscarriage or stillbirth, she asks for the prayers of Mary, who grieved for her Son. We can ask a priest about that blessing, even if many years have passed.",
+   "prayer": "Lord Jesus, You were wrapped in linen and laid in a tomb, and people who loved You were there. We bring You the goodbye we had, or the one we never had. We bring You what we wish we had known, and what we wish we had asked. Our Lady of Sorrows, who stood by the cross, pray for us. Lord Jesus, we commend N. to You. Keep our child in Your care, and keep us close to You.",
+   "step": "When you are ready, say goodbye in one small way: a candle, a flower, a visit, or a short letter."
+  },
+  {
+   "title": "All Live to Him",
+   "ref": "Luke 20:38",
+   "verse": "Now he is not God of the dead, but of the living; for all live to him.",
+   "refl": "Some people who did not believe in the resurrection came to Jesus with a hard question. He spoke to them of Abraham, Isaac and Jacob, who had died long before. God is still their God, because all live to Him. Death does not put anyone out of God’s sight, and our child is not out of His sight. So we may hope to meet our child one day. We do not know how that will be, and we do not have to feel sure. Our hope rests on God, not on how strong we feel.",
+   "more": "In 1871 St. Zélie Martin’s sister-in-law lost a baby boy. Zélie, who had buried children of her own, wrote to her that she would find him again one day. The Church lets us hope this for our child too (CCC 1261). Some days we may be able to say it ourselves. On other days it is enough to let someone else say it for us.",
+   "prayer": "God of the living, all live to You. We miss our child, and we miss the years we have not had together. We hope to meet N. one day in Your presence. We cannot see how, and so we leave this hope with You. St. Zélie, who spoke this hope to a grieving mother, pray for us. Father, keep hope alive in us when we can hardly feel it, and lead us home to You.",
+   "step": "Read the verse again, slowly. Then tell God one thing you would like to say to your child one day."
+  },
+  {
+   "title": "The Road Ahead",
+   "ref": "Deuteronomy 31:8",
+   "verse": "It is the LORD who goes before you; he will be with you, he will not fail you or forsake you; do not fear or be dismayed.",
+   "refl": "Moses said these words to Joshua, who was about to go on without him. We may have hard days ahead of us too: a due date, or another date that only we remember; someone else’s baby; the first day back at work. Some of us are afraid to try again, some of us know that we will not, and some of us have carried this for many years. Moses does not say that the road will be easy. He says that the Lord goes before us, and that He will not fail us or forsake us.",
+   "more": "Twelve days after Hélène died, St. Zélie Martin wrote to her brother that she had all her life to mourn her little girl. She did not expect the grief to end. She went on with her lace business and her family, and the grief went with her. We may find that it is the same for us. We can laugh again, or work again, and still be the mother or father of this child.",
+   "prayer": "Lord, You go before us. You already see the days we dread, and You know which ones they are. Go with us into each of them. When we hear news of someone else’s baby, be gentle with our hearts. If we are afraid of what comes next, stay close to us. St. Zélie, who went on working and loving with a grieving heart, pray for us. Lord, do not leave us alone on this road. Help us with today.",
+   "step": "Think of one hard day ahead. Plan one gentle thing for it, or tell someone you trust about it."
+  },
+  {
+   "title": "Kept in Our Hearts",
+   "ref": "Luke 2:19",
+   "verse": "But Mary kept all these things, pondering them in her heart.",
+   "refl": "St. Luke tells us that Mary kept what happened to her Son, and pondered it in her heart. We can keep our child in our hearts too. We may have very little to hold: a date, a picture, a name, or only the knowledge that our child was here. However short the time was, we thank God for our child. With Our Lady of Sorrows, St. Zélie and St. Louis, who each buried a child, we place our child in God’s hands, and we place ourselves there too.",
+   "more": "St. Luke says it again, twelve years later: “his mother kept all these things in her heart” (Luke 2:51). Mary did not understand everything, and she kept it all the same. We may not understand either. We can come back to these prayers whenever we need them, this year or many years from now. Thanks may be hard to find today. If only one grace comes to mind, that is enough.",
+   "prayer": "Lord, on this ninth day we thank You for our child, and for the time we had, however short. Thank you, Our Lady of Sorrows, St. Zélie and St. Louis, for praying with us. Father, we place N. in Your mercy, and our own lives too, with all that we do not understand. Keep our child in Your love, as we keep our child in our hearts. Stay with us in the days to come.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}

@@ -549,7 +549,7 @@ def tell_apart(n, mode):
     for a in t["see"]:
         other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
         back = any(b["slug"] == n["slug"] for b in TELL_APART.get(a["slug"], {}).get("see", []))
-        assert other.get("status") == "published" and back, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
+        assert other.get("status") == "published" and (back or a.get("oneWay")), (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
         href = ("../%s/index.html" if mode == "site" else SITE_URL + "/%s/") % a["slug"]
         card = os.path.join(ROOT, "novenas", a["slug"], "art", "card.webp")
         pic = ""

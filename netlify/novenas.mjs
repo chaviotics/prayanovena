@@ -167,5 +167,9 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "after-a-miscarriage": {
+  "title": "Novena for Parents After a Miscarriage or Stillbirth",
+  "saints": "Our Lady, St. Zélie Martin and St. Louis Martin"
  }
 };
