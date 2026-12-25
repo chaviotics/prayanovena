@@ -71,6 +71,10 @@
    {
     "slug": "spiritual-dryness",
     "ask": "Is it your prayer that feels empty, more than your life?"
+   },
+   {
+    "slug": "drawn-to-the-catholic-faith",
+    "ask": "Finding yourself drawn to the Catholic faith?"
    }
   ]
  },
@@ -159,6 +163,10 @@
    {
     "slug": "lent",
     "ask": "Want to begin Lent, or start over with God in all of life?"
+   },
+   {
+    "slug": "protection-from-evil",
+    "ask": "Afraid of evil around you, not fighting one sin?"
    }
   ]
  },
@@ -225,6 +233,24 @@
    {
     "slug": "finding-love",
     "ask": "Further along, and hoping to meet someone?"
+   }
+  ]
+ },
+ "drawn-to-the-catholic-faith": {
+  "for": "For anyone drawn to the Catholic faith, from another church, another religion or none.",
+  "see": [
+   {
+    "slug": "feeling-lost",
+    "ask": "Is it your whole life that feels adrift, more than a question of faith?"
+   }
+  ]
+ },
+ "protection-from-evil": {
+  "for": "For fear of evil, temptation or harm, asking God to guard us and those we love.",
+  "see": [
+   {
+    "slug": "habitual-sin",
+    "ask": "Fighting one sin you keep falling back into?"
    }
   ]
  }
