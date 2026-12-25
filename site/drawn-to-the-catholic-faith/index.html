@@ -22,10 +22,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pray a Novena", "item": "https://prayanovena.com/"}, {"@type": "ListItem", "position": 2, "name": "Novena for Those Drawn to the Catholic Faith", "item": "https://prayanovena.com/drawn-to-the-catholic-faith/"}]}</script>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/1e9cc7ea9b.css">
+<link rel="stylesheet" href="../assets/38be858de8.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -56,13 +57,15 @@
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
 
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <main class="wrap" id="top">
   <div class="hero has-cover">
     <div class="cover" aria-hidden="true"><img class="cover-img" src="art/card.webp" alt="" width="720" height="360" fetchpriority="high"><div class="faces"><img src="../img/newman_face-89070d6da7.webp" alt=""><img src="../img/stein_face-e05f081212.webp" alt=""><img src="../img/justin_face-df5a3ebe29.webp" alt=""></div></div>
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">9 days of seeking, with an open heart</p>
     <h1>Novena for Those Drawn to the Catholic Faith</h1>
-    <p class="sub">through the intercession of<br><span class="l2"><span class="nb">St. John Henry Newman</span>, <span class="nb">St. Teresa Benedicta of the Cross</span> <span class="nb">&amp; St. Justin Martyr</span></span></p>
+    <p class="sub">through <span class="via">the intercession of<br></span><span class="l2"><span class="nb">St. John Henry Newman</span>, <span class="nb">St. Teresa Benedicta of the Cross</span> <span class="nb">&amp; St. Justin Martyr</span></span></p>
     <p class="epi">“But from there you will seek the <span class="sc">Lord</span> your God, and you will find him, if you search after him with all your heart and with all your soul.”<span class="cite">Deuteronomy 4:29</span></p>
     <div class="faces" aria-hidden="true"><img src="../img/newman_face-89070d6da7.webp" alt=""><img src="../img/stein_face-e05f081212.webp" alt=""><img src="../img/justin_face-df5a3ebe29.webp" alt=""></div>
     <details class="heronote"><summary>I’m not Catholic. Can I pray this? <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary><p>Yes. You don’t have to be sure, and praying these 9 days doesn’t commit you to anything. We worship God alone. When we ask Mary and the saints to pray for us, it is like asking a friend to pray for you. If there are words you can’t say honestly yet, leave them for now and pray the rest.</p></details>
@@ -94,6 +97,7 @@
       <button class="link" type="button" id="resetAll" hidden>Start over</button>
     </div>
   </div>
+  <p class="epi epi-low">“But from there you will seek the <span class="sc">Lord</span> your God, and you will find him, if you search after him with all your heart and with all your soul.”<span class="cite">Deuteronomy 4:29</span></p>
   <p class="side-pdf"><a class="printlink" href="drawn-to-the-catholic-faith-novena.pdf" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>Print or download (PDF)</a></p>
   <nav class="toc" aria-label="On this page">
     <p class="toc-h">Today’s prayers</p>
@@ -373,7 +377,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/d4a3ef862d.js"></script>
+<script src="../assets/97ef65c153.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
