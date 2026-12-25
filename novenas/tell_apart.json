@@ -319,6 +319,10 @@
    {
     "slug": "surgery-or-medical-results",
     "ask": "Waiting for results, or facing an operation?"
+   },
+   {
+    "slug": "caring-for-parents",
+    "ask": "Caring for an aging or sick mother or father?"
    }
   ]
  },
@@ -328,6 +332,10 @@
    {
     "slug": "healing",
     "ask": "Asking God to heal you or someone you love?"
+   },
+   {
+    "slug": "caring-for-parents",
+    "ask": "Are you the one caring for a sick parent?"
    }
   ]
  },
@@ -393,6 +401,19 @@
    }
   ]
  },
+ "caring-for-parents": {
+  "for": "For anyone looking after an aging or sick mother or father, at home or from far away.",
+  "see": [
+   {
+    "slug": "healing",
+    "ask": "Asking God to heal someone who is ill?"
+   },
+   {
+    "slug": "chronic-illness",
+    "ask": "Are you the one living with the illness?"
+    }
+   ]
+  },
  "loved-one-in-addiction": {
   "for": "For anyone who loves someone with an addiction, whether or not they want help yet.",
   "see": [
