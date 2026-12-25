@@ -167,5 +167,9 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "left-the-faith": {
+  "title": "Novena for a Loved One Who Left the Faith",
+  "saints": "Our Lady, St. Monica, St. Augustine of Hippo and St. Bartolo Longo"
  }
 };
