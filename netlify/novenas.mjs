@@ -5,7 +5,7 @@ export default {
   "saints": "Our Lady, St. Joseph, St. Rita of Cascia and St. Jude Thaddeus"
  },
  "healing": {
-  "title": "Novena for the Healing of the Sick",
+  "title": "Novena for Healing of the Sick",
   "saints": "Our Lady, St. Raphael, St. Camillus de Lellis and St. Bernadette"
  },
  "passing-an-exam": {
