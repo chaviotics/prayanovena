@@ -18,5 +18,6 @@
  "waiting-to-adopt-or-foster": ["adopt", "adopting", "adoptive parents", "fostering", "foster child", "kinship care", "guardianship", "orphan", "orphans", "placement", "home study", "legal guardian", "ampunan"],
  "loved-one-in-prison": ["jail", "jailed", "kulong", "kulungan", "nakakulong", "bilanggo", "prisoner", "inmate", "incarcerated", "arrested", "detained", "court", "court case", "trial", "bail", "sentenced", "parole"],
  "chronic-illness": ["tired", "exhausted", "fatigue", "flare", "can’t sleep", "sleepless", "bedridden", "long illness", "kidney", "endometriosis", "epilepsy", "stroke", "autism", "special needs", "discouraged"],
- "anxiety": ["nervous", "stressed", "scared", "afraid", "restless", "sleepless", "can’t sleep", "racing thoughts", "burnout", "mental", "stress", "nerbyos", "nag-aalala", "di makatulog"]
+ "anxiety": ["nervous", "stressed", "scared", "afraid", "restless", "sleepless", "can’t sleep", "racing thoughts", "burnout", "mental", "stress", "nerbyos", "nag-aalala", "di makatulog"],
+ "surgery-or-medical-results": ["worried", "worry", "scared", "afraid", "nervous", "anxious", "waiting", "results", "test", "check-up", "operating room", "nakakatakot", "takot", "kaba", "kinakabahan", "ooperahan", "operahan", "hihintayin", "naghihintay", "x-ray", "mammogram", "chemo", "mom", "dad", "lola", "lolo", "nanay", "tatay"]
 }
