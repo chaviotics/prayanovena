@@ -43,7 +43,7 @@ Checked 2026-12-04 for `templates/learn-teaching.html` (/learn/dogma-and-doctrin
 
 # What is a novena? (`templates/learn-novena.html`, /learn/what-is-a-novena/)
 
-Checked 2026-12-25. No Catechism quotations on this page.
+Checked 2026-12-25. No Catechism quotations on this page; 1471 is paraphrased (an indulgence remits the temporal punishment due to sins already forgiven).
 
 | Stated on the page | Source |
 |---|---|
