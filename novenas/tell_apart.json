@@ -1,5 +1,5 @@
 {
- "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line (starts 'For ', shown as 'This novena is for ...') and a small card for the other, with its picture, the 'ask' question and its title (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
+ "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line (starts 'For ', shown as 'This novena is for ...') and a small card for the other, with its picture, the 'ask' question and its title (build.py, tell_apart()); hidden once a day is prayed. Keep both directions; \"oneWay\": true only where the way back could hurt (from a loss to hoping for a child).",
  "peace-in-the-family": {
   "for": "For a family under strain, where people still talk but keep clashing.",
   "see": [
@@ -288,8 +288,13 @@
   ]
  },
  "longing-for-a-child": {
-  "for": "For married couples who long to conceive a child, or who grieve a pregnancy they lost.",
+  "for": "For married couples who long to conceive a child, including after losing a baby.",
   "see": [
+   {
+    "slug": "after-a-miscarriage",
+    "ask": "Grieving a baby you lost before birth?",
+    "oneWay": true
+   },
    {
     "slug": "waiting-to-adopt-or-foster",
     "ask": "Hoping to adopt or foster a child?"
@@ -355,6 +360,24 @@
    {
     "slug": "feeling-lost",
     "ask": "Do you feel empty or adrift, more than worried?"
+   }
+  ]
+ },
+ "after-a-miscarriage": {
+  "for": "For parents who lost a baby before birth, through a miscarriage, an ectopic pregnancy or a stillbirth.",
+  "see": [
+   {
+    "slug": "grieving",
+    "ask": "Did your child die after birth, or are you mourning someone else?"
+   }
+  ]
+ },
+ "grieving": {
+  "for": "For anyone mourning someone they love: a spouse, parent, child or friend.",
+  "see": [
+   {
+    "slug": "after-a-miscarriage",
+    "ask": "Did you lose a baby before birth?"
    }
   ]
  },

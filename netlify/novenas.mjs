@@ -183,5 +183,10 @@ export default {
  "surgery-or-medical-results": {
   "title": "Novena for Surgery or Medical Results",
   "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
+ },
+ "after-a-miscarriage": {
+  "title": "Novena for Parents After a Miscarriage or Stillbirth",
+  "saints": "Our Lady, St. Zélie Martin and St. Louis Martin",
+  "private": true
  }
 };

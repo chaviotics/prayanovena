@@ -1049,7 +1049,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
       <h2 id="clHead" tabindex="-1">You prayed all 9 days</h2>
       <p class="cl-thanks">Thanks be to God.</p>
       <div class="cl-intent" id="clIntent" hidden><p class="cl-lbl">Your intention</p><p id="clIntentText"></p></div>
-      <p class="cl-trust">God heard every day of your prayer. Trust him with the answer, in his time and in his way.</p>
+      <p class="cl-trust">{{CL_TRUST}}</p>
       <div class="cl-rule" aria-hidden="true"></div>
       <p class="cl-bless">{{BLESS_TEXT}}</p>
       <p class="cl-ref">{{BLESS_REF}}</p>
@@ -1058,9 +1058,9 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
   </div>
   <div class="cl-in cl-next" id="clNext" hidden>
     <p class="cl-kick">{{BAR_TITLE}}</p>
-    <h2 id="clNextHead" tabindex="-1">What now?</h2>
+    <h2 id="clNextHead" tabindex="-1">{{CL_NEXT_HEAD}}</h2>
     <ul class="next">
-      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting and thanking</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, and thank him for each grace you see.{{THANKS_LINK}}</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>{{CL_KEEP_HEAD}}</b><p>{{CL_KEEP}}{{THANKS_LINK}}</p></div></li>
       <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chalice"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass.</p></div></li>
       <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
         <p class="next-acts"><button class="tlink" type="button" id="againBtn">Begin a new round</button><a class="tlink" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
@@ -1173,7 +1173,7 @@ var NV = {
   var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
   function placeNotes(low){
     var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
-    low = phone && (low || H0 < 600 || level() > 0);
+    low = phone && (low || H0 < (hnotes[1] ? 650 : 600) || level() > 0);
     if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
     if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
   }
@@ -1973,7 +1973,7 @@ var NV = {
     /* a quarter hour: the one nearest to when they prayed, or the next one when today is still to pray */
     rmLabel = rmKept() ? "Same as before" : rmMarked() ? "Same as today" : "Around now";
     rmSame = rmKept() ? state.rem.t : f.next && f.plan[f.next] === f.today ? clockTime(Math.min(1439, (Math.floor(nowMin() / 15) + 1) * 15)) : clockTime(Math.min(1425, Math.round((rmMarked() ? rmMark.m : nowMin()) / 15) * 15));
-    $("rmTime").value = rmSame; $("rmName").checked = !(rmKept() && state.rem.hide); paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
+    $("rmTime").value = rmSame; $("rmName").checked = rmKept() ? !state.rem.hide : !NV.CAL.private; paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
   }
   function closeRem(){
     function done(){
