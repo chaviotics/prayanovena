@@ -187,5 +187,9 @@ export default {
  "caring-for-parents": {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
+ },
+ "drought": {
+  "title": "Novena for Times of Drought",
+  "saints": "Our Lady, St. Elijah, St. Isidore the Farmer and St. Scholastica"
  }
 };

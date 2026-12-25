@@ -385,6 +385,19 @@
    {
     "slug": "protection-from-evil",
     "ask": "Afraid of evil, or of harm from other people?"
+   },
+   {
+    "slug": "drought",
+    "ask": "Is it a long dry spell, with no rain or little water?"
+   }
+  ]
+ },
+ "drought": {
+  "for": "For long dry spells, drought and water shortage, and for everyone who is waiting for rain.",
+  "see": [
+   {
+    "slug": "storms-and-calamities",
+    "ask": "Is the danger a storm, a flood or an earthquake?"
    }
   ]
  },
