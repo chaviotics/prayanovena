@@ -187,5 +187,10 @@ export default {
  "caring-for-parents": {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
+ },
+ "loved-one-in-addiction": {
+  "title": "Novena for a Loved One Struggling with Addiction",
+  "saints": "Our Lady, St. Mark Ji Tianxiang and St. John of God",
+  "quiet": true
  }
 };

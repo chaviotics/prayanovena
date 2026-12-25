@@ -772,7 +772,10 @@ def share(n):
 def calendar_words(n):
     """what a calendar reminder says about the novena: its title, and its saints for the notes ("The Good Thief" after a comma is dropped)"""
     names = ["Our Lady"] + [s["name"].split(",")[0] for s in n["saints"]]
-    return {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    words = {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    if n.get("calendarName") is False:   # the page starts with "Show the novena's name" off (dying-loved-one: it repeats daily, also after a death)
+        words["quiet"] = True
+    return words
 
 
 def og_title(n):
