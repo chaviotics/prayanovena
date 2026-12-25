@@ -22,10 +22,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Pray a Novena", "item": "https://prayanovena.com/"}, {"@type": "ListItem", "position": 2, "name": "Novena for a Desperate or Impossible Case", "item": "https://prayanovena.com/impossible-cases/"}]}</script>
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/1e9cc7ea9b.css">
+<link rel="stylesheet" href="../assets/38be858de8.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -56,13 +57,15 @@
   <div class="wrap"><p class="dcap" id="dCap" aria-hidden="true"></p><ol class="track" id="track"></ol></div>
 </nav>
 
+<div class="where" id="where" aria-hidden="true"><p></p><div><i></i><i></i><i></i><i></i><i></i></div></div>
+
 <main class="wrap" id="top">
   <div class="hero has-cover">
     <div class="cover" aria-hidden="true"><img class="cover-img" src="art/card.webp" alt="" width="720" height="360" fetchpriority="high"><div class="faces"><img src="../img/jude_face-dd18da22bb.webp" alt=""><img src="../img/rita_face-770e061bee.webp" alt=""></div></div>
     <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
     <p class="kicker">9 days of hope when all seems lost</p>
     <h1>Novena for a Desperate or Impossible Case</h1>
-    <p class="sub">through the intercession of<br><span class="l2"><span class="nb">St. Jude Thaddeus</span> <span class="nb">&amp; St. Rita of Cascia</span></span></p>
+    <p class="sub">through <span class="via">the intercession of<br></span><span class="l2"><span class="nb">St. Jude Thaddeus</span> <span class="nb">&amp; St. Rita of Cascia</span></span></p>
     <p class="epi">“The <span class="sc">Lord</span> is near to the brokenhearted, and saves the crushed in spirit.”<span class="cite">Psalm 34:18</span></p>
     <div class="faces" aria-hidden="true"><img src="../img/jude_face-dd18da22bb.webp" alt=""><img src="../img/rita_face-770e061bee.webp" alt=""></div>
   </div>
@@ -93,6 +96,7 @@
       <button class="link" type="button" id="resetAll" hidden>Start over</button>
     </div>
   </div>
+  <p class="epi epi-low">“The <span class="sc">Lord</span> is near to the brokenhearted, and saves the crushed in spirit.”<span class="cite">Psalm 34:18</span></p>
   <p class="side-pdf"><a class="printlink" href="impossible-cases-novena.pdf" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-printer"/></svg>Print or download (PDF)</a></p>
   <nav class="toc" aria-label="On this page">
     <p class="toc-h">Today’s prayers</p>
@@ -370,7 +374,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/81abbb2410.js"></script>
+<script src="../assets/5e8db52e17.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

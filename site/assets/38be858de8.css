@@ -106,8 +106,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
    Short, and shorter on short screens, so "Pray Day 1" stays in view on a phone */
 .hero.has-cover{padding-top:0}
 .cover{position:relative;margin:0 -20px 38px;height:min(25vw,12svh);min-height:72px;background:var(--wash)}
-.cover-img{display:block;width:100%;height:100%;object-fit:cover}
-.cover .faces{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
+.cover-img{display:block;width:100%;height:100%;object-fit:cover;view-transition-name:cover}
+.cover .faces{view-transition-name:faces;position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);margin:0;gap:0;padding-left:10px}
 .cover .faces img{width:52px;height:52px;margin-left:-10px;border:2.5px solid var(--paper);box-shadow:0 0 0 1px var(--frame)}
 .hero.has-cover .cross{display:none}
 .hero.has-cover>.faces{display:none}   /* the faces sit on the cover instead */
@@ -678,14 +678,19 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   #sizeBtn>span,#themeLabel,.barshare>span,.barsave>span{display:none}
   .bar .iconbtn{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
   .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
-  /* a shorter hero, so today's card and its button come into view sooner; the bar's arrow leads back */
-  .hero{padding-top:22px}
+  /* a shorter hero, so "Pray Day N" is on the first screen (Chav, 2026-12-24); the bar's arrow leads back */
+  .hero{padding:22px 0 0}
+  .cover{height:min(22vw,10svh);min-height:56px;margin-bottom:30px}
+  .sub{text-wrap:balance}
+  .sub .via{display:none}   /* "through St. Joseph …", as on the library cards */
+  .sub .l2{display:inline}
+  .heronote{margin-top:14px}
+  h1{margin:6px 0 4px}
   .hero .cross{display:none}
-  .kicker{margin-top:0}
-  .epi{margin-top:12px}
+  .kicker{margin-top:0;letter-spacing:.08em;text-wrap:balance}   /* one line on most phones */
   .faces{margin-top:14px}
   .faces img{width:48px;height:48px}
-  .today{margin-top:18px}
+  .today{margin-top:12px}
   /* the 9 days become a bottom tab bar, in thumb reach */
   .days{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--rule);box-shadow:0 -6px 18px rgb(0 0 0 / .06);padding-bottom:env(safe-area-inset-bottom)}
   .dcap{display:block}
@@ -704,10 +709,32 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 @media (max-width:420px){
   body{font-size:calc(17px * var(--scale))}
   .wrap{padding:0 16px}
-  .today{padding:18px 14px}
+  .today{padding:14px 14px 18px}
+  .today .cta{margin-top:12px}
   .daynum{font-size:52px}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
+}
+/* phones: while reading down through the prayer, the bar and the 9 days slide away and one slim line says which of the
+   5 parts this is. Any scroll up, "Mark Day N as prayed", or focus in a bar brings them back (script: "quiet") */
+.where{display:none}
+@media screen and (max-width:600px){
+  .bar,.days{transition:transform .25s ease-out}
+  .quiet .bar{transform:translateY(-101%)}
+  .quiet .days{transform:translateY(calc(100% + 20px))}
+  .where{display:block;position:fixed;top:0;left:0;right:0;z-index:4;padding:calc(5px + env(safe-area-inset-top)) 16px 6px;background:var(--paper);border-bottom:1px solid var(--rule);transform:translateY(-101%);visibility:hidden;transition:transform .25s ease-out,visibility 0s .25s;pointer-events:none}
+  .quiet .where{transform:none;visibility:visible;transition:transform .25s ease-out}
+  .where p{margin:0 0 4px;text-align:center;font-size:calc(13px * min(var(--scale),1.15));line-height:1.35;letter-spacing:.04em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .where b{color:var(--gold-text);font-weight:600}
+  .where div{display:flex;gap:4px}
+  .where i{flex:1;height:3px;border-radius:2px;background:var(--rule)}
+  .where i.on{background:var(--gold)}
+}
+/* phones: the opening verse sits under today's card instead of above it, so it doesn't push the button down */
+.epi-low{display:none}
+@media screen and (max-width:600px){
+  .hero .epi{display:none}
+  .epi-low{display:block;margin:20px auto 8px;text-align:center;text-wrap:balance}
 }
 /* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
 @media (max-width:480px){
@@ -798,6 +825,24 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .fit-alt:hover{border-color:var(--gold)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* from a library card to its novena and back, the card's painting grows into the cover and the rest fades. The script in
+   templates/library.html names the picture; browsers without page transitions just open the page.
+   Each page opts in with its own first <style>, which must be there before any stylesheet file arrives */
+/* the bar (and the faces on the cover) are lifted too, so the moving painting passes under them */
+.bar{view-transition-name:bar}
+::view-transition-group(*){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;overflow:clip}
+/* a tap answers: the bookmark swells once when saved; buttons and cards sink a little under the finger */
+@media (prefers-reduced-motion:no-preference){
+  .pop svg{animation:pop .3s ease-out}
+  @keyframes pop{45%{transform:scale(1.28)}}
+  .cta,.markdone{transition:transform .12s ease-out}
+  .cta:active,.markdone:active{transform:scale(.98)}
+  /* the day just marked fills with gold from the bottom, as the candle lights */
+  .track button.done.fresh{background:linear-gradient(var(--gold),var(--gold)) bottom/100% 100% no-repeat;animation:fill .6s ease-out}
+  @keyframes fill{from{background-size:100% 0;color:var(--ink)}}
+}
 @media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names

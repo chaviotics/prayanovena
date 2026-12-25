@@ -278,7 +278,7 @@
     $("resetAll").hidden = !count;
     if (armBtn !== $("resetAll")) $("resetAll").textContent = count === 9 ? "Begin a new round" : "Start over";
     var dn = $("doneNote"), msg = "";
-    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "Come back tomorrow for Day " + f.next + ".";
+    if (prayedToday && f.next && count < 9) msg = catchUp ? catchUp + (left ? " Both are fine." : "") : "God bless you. Come back tomorrow for Day " + f.next + ".";
     dn.textContent = msg; dn.hidden = !msg; $("litMark").hidden = !msg;
     $("nowBtn").hidden = !catchUp; $("nowBtn").textContent = catchUp ? "Pray Day " + f.next + " now" : "";
     $("after").hidden = count < 9;
@@ -316,7 +316,7 @@
       var list = savedList().filter(function(x){ return x !== SLUG; }), on = saveBtn.getAttribute("aria-pressed") !== "true";
       if (on) list.unshift(SLUG);
       try{ localStorage.setItem(SAVEDKEY, JSON.stringify(list)); }catch(e){ toast("This browser cannot save here, so it can\u2019t keep this novena.", 4000); return; }
-      paintSave();
+      paintSave(); saveBtn.classList.toggle("pop", on);
       toast(on ? "Saved. It now comes first in All novenas." : "Removed from your saved novenas.", 3200);
     });
     window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSave(); });
@@ -324,6 +324,7 @@
     paintSave();
   }
 
+  document.addEventListener("touchstart", function(){}, {passive: true});   /* iPhones show :active only on a page that listens for touches */
   $("beginBtn").addEventListener("click", function(){ goPrayer(true); });
   if ($("homeLink").getAttribute("href") === "#top") $("homeLink").addEventListener("click", function(e){ e.preventDefault(); window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"}); });
   if ($("instLater")) $("instLater").addEventListener("click", function(){
@@ -342,7 +343,9 @@
     state.done.push(sel); state.on[sel] = todayISO(); if (!state.start || state.start > todayISO()) state.start = todayISO(); picking = false;
     tally(); save(state); render();
     var lm = $("litMark"); lm.classList.remove("lit"); void lm.offsetWidth; lm.classList.add("lit");   /* the flame lights once */
-    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */ else toast("Day " + sel + " prayed. God bless you.");
+    if (facts().count === 9) setTimeout(function(){ openClosing($("markBtn")); }, reduce ? 0 : 300);   /* a beat to see the button turn gold */
+    else $("toast").textContent = "Day " + sel + " prayed.";   /* said to screen readers only: the button, candle and note already show it */
+    chips.forEach(function(c){ c.classList.toggle("fresh", +c.getAttribute("data-day") === sel); });
   });
   /* one anonymous count when a round begins (its first day marked) and when all 9 are marked: a hidden frame opens
      /tally/started|finished/<slug>/ and Cloudflare counts that address like a page (tally_page in tools/build.py). Only
@@ -745,6 +748,34 @@
     wb.addEventListener("click", function(){ want = !want; paintWake(); if (want) acquire(); else if (lock) lock.release(); });
     document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
   }
+
+  /* phones: a quieter screen while praying. Reading down through the prayer slides the bars away (.quiet); a scroll up of
+     a thumb's nudge, the end of the prayer, or focus in a bar (keyboard, screen reader) brings them back */
+  (function(){
+    var phone = matchMedia("(max-width:600px)"), bars = [document.querySelector(".bar"), document.querySelector(".days")];
+    var parts = [].slice.call(document.querySelectorAll(".steps > .step")), line = $("where"), marks = line.querySelectorAll("i");
+    var last = 0, turn = 0, tick = false, at = -1;
+    function quiet(on){ root.classList.toggle("quiet", on); }
+    function look(){
+      tick = false;
+      var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));   /* no bounce past the ends (iPhone) */
+      if ((y > last) !== (last > turn)) turn = last;   /* where this run up or down began */
+      last = y;
+      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || $("markBtn").getBoundingClientRect().top < innerHeight - 20) return quiet(false);
+      var f = document.activeElement, held = $("sizer").classList.contains("open") || bars.some(function(b){ return b.contains(f); }) && f.matches(":focus-visible");   /* in use */
+      if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
+      var k = 0; parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < innerHeight * .4) k = i; });
+      if (k === at) return;
+      at = k;
+      var name = parts[k].querySelector(".label").lastChild.textContent;
+      line.firstChild.innerHTML = "<b>" + (k + 1) + " of 5</b> \u00b7 "; line.firstChild.appendChild(document.createTextNode(name));
+      [].forEach.call(marks, function(m, i){ m.className = i <= k ? "on" : ""; });
+    }
+    window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    window.addEventListener("resize", look);
+    bars.forEach(function(b){ b.addEventListener("focusin", function(){ quiet(false); }); });
+    last = turn = Math.max(0, window.scrollY);
+  })();
 
   /* desktop sidebar: mark the part of the prayer on screen (the last one whose top has passed under the bar) */
   var tocLinks = [].slice.call(document.querySelectorAll(".toc a")).map(function(a){
