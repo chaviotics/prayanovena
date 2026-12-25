@@ -608,10 +608,11 @@ def page(n, mode):
         '<p class="meta">%s · %s</p><p class="pat">%s</p><p>%s</p>%s</div></article>' % (
             src(s["id"]), esc(s["alt"]), esc(s["name"]), esc(s["dates"]), esc(s["feast"]), esc(s["patron"]), esc(s["bio"]), also(s))
         for s in n["saints"])
-    # "heroNote": {"q": a question a reader may have before Day 1, "a": its short answer (HTML)}; app only, never print
-    hn = n.get("heroNote")
-    hero_note = ('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
-                 '<p>%s</p></details>\n' % (esc(hn["q"]), hn["a"])) if hn else ""
+    # "heroNote": {"q": a question a reader may have before Day 1, "a": its short answer (HTML)}, or a list of up to 2
+    # such questions; app only, never print
+    hn = n.get("heroNote") or []
+    hero_note = "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
+                        '<p>%s</p></details>\n' % (esc(h["q"]), h["a"]) for h in ([hn] if isinstance(hn, dict) else hn))
     tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), t["p"]) for t in n["tips"])
     mem = n["memorare"]
     mem_text = MARIAN_MEMORARE if mem.get("to") == "Mary" and not mem.get("text") else mem["text"]
