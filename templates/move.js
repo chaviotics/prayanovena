@@ -3,12 +3,14 @@
    backup file is a readable list with that same link as its last line. Browsers never send what follows # to a server, and
    this page carries no analytics, so nothing here is uploaded (the Privacy page says so: keep both true).
    data: "d" + base64url of deflated JSON, or "p" + base64url of plain JSON where the browser can't compress:
-     {v:1, d:"2026-12-25", n:[[key, base date, [day offsets], start, flags, intention, [past rounds]]], s:[saved slugs], m:mode, z:text size}
+     {v:1, d:"2026-12-25", n:[[key, base date, [day offsets], start, flags, intention, [past rounds]]], s:[saved slugs], m:mode, z:text size,
+      p:[this code, how many] when it takes more than one}
    A day's entry is null (not prayed), "" (prayed, no date kept) or the days since the base date.
    Whatever arrives is treated as untrusted: checked in unpack(), shown with textContent, and saved only on a tap. */
 (function(){
   var TITLES = {{TITLES}};   /* storage key without "novena-" -> card title, in library order */
   var QR_MAX = 1003;         /* longest link shown as a QR code: 105 squares across. Read in every simulated photo with the code only 290 px wide; past 117 some failed */
+  var CODES_MAX = 4;         /* past this many codes, scanning is a chore: the link or the file */
   var MAX_TEXT = 4e5, MAX_INTENT = 20000;
   var DEMO = window.MOVE_DEMO || null, box = DEMO ? DEMO.store : null;
   var $ = function(id){ return document.getElementById(id); };
@@ -87,6 +89,7 @@
     var j = {v: 1, d: o.d, n: rows, s: o.s};
     if (o.m) j.m = o.m;
     if (o.z) j.z = o.z;
+    if (o.p) j.p = o.p;
     var bytes = new TextEncoder().encode(JSON.stringify(j)), plain = function(){ return "p" + b64(bytes); }, c = null;
     try{ c = new CompressionStream("deflate-raw"); }catch(e){}
     return c ? squeeze(bytes, c).then(function(b){ return "d" + b64(b); }).catch(plain) : Promise.resolve(plain());
@@ -127,6 +130,7 @@
       });
       if (j.m === "light" || j.m === "dark") o.m = j.m;
       if ([1, 1.15, 1.35, 1.5].indexOf(j.z) >= 0) o.z = j.z;
+      if (Array.isArray(j.p) && j.p[0] % 1 === 0 && j.p[1] % 1 === 0 && j.p[0] >= 1 && j.p[0] <= j.p[1] && j.p[1] > 1 && j.p[1] <= 9) o.p = [j.p[0], j.p[1]];
       if (!o.ids.length && !o.s.length) throw new Error("empty");
       return o;
     }, function(e){ throw e && e.message === "too big" ? e : new Error("broken"); });
@@ -223,32 +227,83 @@
     for (y = 0; y < m; y++) for (x = 0; x < m; x++) if (q.isDark(y, x)) d += "M" + x + " " + y + "h1v1h-1z";
     $("qr").innerHTML = '<svg viewBox="-4 -4 ' + (m + 8) + " " + (m + 8) + '" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#000" d="' + d + '"/></svg>';
   }
+  /* off: the novenas the reader unticked; at: which code is showing, from 0 */
+  var off = Object.create(null), at = 0;
+  function only(o, ids, first){ var n = Object.create(null); ids.forEach(function(id){ n[id] = o.n[id]; }); return assign(o, {n: n, ids: ids, s: first ? o.s : []}); }
+  /* o over as few codes as it takes, each as full as a camera can read -> [{o, link}], or null when that is too many, or one
+     novena's intention is too long for any code. The new device keeps each code on its own, so the order scanned doesn't matter */
+  function split(o){
+    var out = [], cur = [], ids = o.ids.slice(), was = null;
+    function make(l){ return pack(l).then(function(c){ return {o: l, link: BASE + "#" + c}; }); }
+    function part(list){ return assign(only(o, list, !out.length), {p: [out.length + 1, CODES_MAX]}); }
+    function number(){ return out.length < 2 ? null : Promise.all(out.map(function(g){ return make(assign(g.o, {p: [g.o.p[0], out.length]})); })); }
+    return (function next(){
+      if (!ids.length){ out.push(was); return number(); }
+      return make(part(cur.concat(ids[0]))).then(function(g){
+        if (g.link.length <= QR_MAX - 8){ cur.push(ids.shift()); was = g; }   /* 8 to spare: the real number of codes goes in last */
+        else if (!cur.length || out.length + 1 >= CODES_MAX) return null;
+        else { out.push(was); cur = []; was = null; }
+        return next();
+      });
+    })();
+  }
+  /* o as the codes to show, or null */
+  function codes(o, link){ return link.length <= QR_MAX ? Promise.resolve([{o: o, link: link}]) : split(o); }
+  function paintTicks(o){
+    var ul = $("ticks"), key = JSON.stringify(o.ids.map(function(id){ return [id, where(o.n[id]), !!o.n[id].intention]; }));
+    if (ul.getAttribute("data-key") === key) return;
+    ul.setAttribute("data-key", key); ul.textContent = "";
+    o.ids.forEach(function(id){
+      var li = el("li"), l = el("label"), c = el("input"), t = el("span");
+      c.type = "checkbox"; c.checked = !off[id];
+      t.appendChild(el("b", "", name(id))); t.appendChild(el("small", "", where(o.n[id]) + (o.n[id].intention ? " · with your intention" : "")));
+      c.addEventListener("change", function(){ if (c.checked) delete off[id]; else off[id] = true; changed(); });
+      l.appendChild(c); l.appendChild(t); li.appendChild(l); ul.appendChild(li);
+    });
+  }
+  function changed(){ at = 0; say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); }
+  function blank(){ ["qr", "qrHow", "scanHow", "qrBig", "nextCode", "prevCode"].forEach(function(id){ show(id, false); }); say("part", ""); }
   function paintFrom(){
     var o = mine(), any = o.ids.length || o.s.length, withI = $("withI").getAttribute("aria-checked") === "true", me = ++turn;
     show("fromBody", any); show("fromNone", !any);
     if (!any !== $("cols").classList.contains("empty")) opening(any);
     if (!any) return;
-    var has = o.ids.some(function(id){ return o.n[id].intention; });
-    show("withI", has);
+    var has = o.ids.some(function(id){ return o.n[id].intention && !off[id]; });
+    show("withI", o.ids.some(function(id){ return o.n[id].intention; }));
     if (!withI) o = quiet(o);
-    var some = o.ids.length || o.s.length;   /* nothing left once the intentions are out: no code to show */
+    var total = o.ids.length, some = total || o.s.length;   /* nothing left once the intentions are out: no code to show */
+    show("choose", total > 1); paintTicks(o);
+    if (total > 1) o = only(o, o.ids.filter(function(id){ return !off[id]; }), true);
+    say("chosen", o.ids.length + " of " + total);
+    if (total && !o.ids.length) some = 0;
     show("noI", has && !withI && some); show("byLink", some); show("byFile", some);
-    if (!some){ ["qr", "qrHow", "scanHow", "qrBig"].forEach(function(id){ show(id, false); }); say("fromCount", "Only intentions are saved here, and they are left out."); return; }
+    if (!some){ ready = null; blank(); say("fromCount", total ? "Tick at least one novena to move." : "Only intentions are saved here, and they are left out."); return; }
     pack(o).then(function(c){
-      if (me !== turn) return;
-      var link = BASE + "#" + c, fits = link.length <= QR_MAX;
-      ready = {link: link, text: backup(o, link), name: "Novenas backup " + fmt(o.d).replace(",", "") + ".txt"};
-      say("fromCount", (count(o) || "Nothing but intentions here") + ".");
-      if (fits) try{ qr(link); }catch(e){ fits = false; }
-      show("qr", fits); show("qrHow", fits); show("scanHow", fits); show("qrBig", !fits);
-      if (fits) return;
-      /* some chat apps cut a message near 4,000 characters, and a link cut short can't be opened. Messenger's browser can't save a file */
-      var file = link.length > 4000 && !inApp;
-      $(file ? "byFile" : "byLink").open = true;
-      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "There are too many days for a camera to read. Use ")
-        + (file ? "the backup file below. Some chat apps cut off a link this long." : inApp ? "the link below." : "the link or the backup file below."));
-      show("qrLess", false);
-      if (has && withI) pack(quiet(o)).then(function(q){ if (me === turn) show("qrLess", quiet(o).ids.length > 0 && (BASE + "#" + q).length <= QR_MAX); });
+      var link = BASE + "#" + c;
+      return codes(o, link).then(function(list){
+        if (me !== turn) return;
+        ready = {link: link, text: backup(o, link), name: "Novenas backup " + fmt(o.d).replace(",", "") + ".txt"};
+        blank();
+        if (list) try{ at = Math.min(at, list.length - 1); qr(list[at].link); }catch(e){ list = null; }
+        if (list){
+          var n = list.length, more = at < n - 1;
+          show("qr", true); show("qrHow", true); show("scanHow", true); show("nextCode", more); show("prevCode", at > 0);
+          say("qrHow", n < 2 ? "Scan this code with your new phone or tablet." : at === 0 ? "Your novenas need " + n + " codes. Scan this one with your new phone or tablet, then tap “Show the next code”."
+            : more ? "Now scan this one, then tap “Show the next code”." : "Now scan this one. It is the last.");
+          if (n > 1) say("part", "Code " + (at + 1) + " of " + n);
+          say("fromCount", n > 1 ? list[at].o.ids.map(name).join(", ") + "." : (count(o) || "Nothing but intentions here") + ".");
+          return;
+        }
+        say("fromCount", (count(o) || "Nothing but intentions here") + ".");
+        show("qrBig", true);
+        /* some chat apps cut a message near 4,000 characters, and a link cut short can't be opened. Messenger's browser can't save a file */
+        var file = link.length > 4000 && !inApp;
+        $(file ? "byFile" : "byLink").open = true;
+        say("qrBigText", (has && withI ? "Your intentions are too long for a few codes. To bring everything, use " : "There are too many days for a few codes. Use ")
+          + (file ? "the backup file below. Some chat apps cut off a link this long." : inApp ? "the link below." : "the link or the backup file below."));
+        show("qrLess", false);
+        if (has && withI){ var q = quiet(o); if (q.ids.length) pack(q).then(function(c){ return codes(q, BASE + "#" + c); }).then(function(l){ if (me === turn) show("qrLess", !!l); }); }
+      });
     });
   }
   /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing. Scanning can't help a
@@ -292,6 +347,26 @@
     return unpack(c).then(function(o){ came = {o: o, c: c, picks: Object.create(null)}; paintCame(); return true; },
       function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bringSay").scrollIntoView({block: "center"}); return false; });
   }
+  /* how many codes there are, and that the next one is waiting on the other device */
+  function moreCodes(kept){
+    var p = came.o.p, next = p && p[0] < p[1];
+    show("more", !!next);
+    if (next){
+      say("moreHead", kept ? "Code " + p[0] + " of " + p[1] + " is in" : "There is another code");
+      say("moreText", (kept ? "Now go back to your other device. Tap" : "After you keep these, go back to your other device. Tap") + " “Show the next code”, then scan it with this one.");
+    }
+    return next;
+  }
+  /* what "Copy my progress" copies: this link, or after several codes everything they brought here */
+  var copyText = "";
+  function readyCopy(){
+    copyText = BASE + "#" + came.c;
+    var on = !standalone && (ios || inApp);
+    if (!came.o.p){ show("other", on); return; }
+    show("other", false);
+    if (!on || came.o.p[0] < came.o.p[1] || plan(came.o, came.picks).changes) return;   /* only once the last code is kept */
+    show("other", true); pack(mine()).then(function(c){ copyText = BASE + "#" + c; });
+  }
   function paintCame(again){
     var p = plan(came.o, came.picks), ul = $("cameList");
     ul.textContent = "";
@@ -315,13 +390,14 @@
     });
     if (p.saved.length){ var li = el("li"); li.appendChild(el("b", "", "Saved novenas")); li.appendChild(el("span", "", String(p.saved.length))); ul.appendChild(li); }
     say("h1", "Your progress is here");
-    say("lede", came.o.d ? "As they were on " + fmt(came.o.d) + "." : "From your other device.");
+    say("lede", (came.o.p ? "Code " + came.o.p[0] + " of " + came.o.p[1] + ". " : "") + (came.o.d ? "As they were on " + fmt(came.o.d) + "." : "From your other device."));
     var all = !p.changes, save = canSave(), clash = p.rows.some(function(r){ return r.from === "here"; });
     show("cols", false); show("came", true); show("keep", !all && save); show("cameAct", true);
     say("cameSay", all ? (clash ? "Nothing to change: this device keeps what it has." : "Everything here is already on this device.") : save ? "" : "This browser can’t save here. If you’re in a private tab, open the link in a normal one.");
-    show("undo", false); show("seeAll", all);
+    var next = moreCodes(all);
+    show("undo", false); show("seeAll", all && !next);
     /* the iPhone's home screen app, and Safari or Chrome when this is Messenger's own browser, keep their own copy */
-    show("other", !standalone && (ios || inApp));
+    readyCopy();
     if (inApp){
       say("otherHead", "Opened inside another app?");
       say("otherText", "This looks like the browser inside Messenger or a similar app, which keeps its own copy. Copy your progress here, open " + BASE.replace(/^https?:\/\//, "") + " in " + (ios ? "Safari" : "Chrome") + ", and paste it there.");
@@ -336,10 +412,15 @@
       say("cameSay", "This browser couldn’t save them. Nothing was changed on this device."); return;
     }
     undo = before;
-    show("keep", false); show("undo", true); show("seeAll", true);
+    show("keep", false); show("undo", true);
     [].forEach.call(document.querySelectorAll(".li-note,.li-swap"), function(n){ n.remove(); });
+    readyCopy();
     say("cameSay", $("other").hidden ? "Done. Your novenas continue on this device." : "Done. Your novenas continue in this browser.");
-    look(); $("seeAll").focus({preventScroll: true});
+    look();
+    var next = moreCodes(true);
+    show("seeAll", !next);
+    if (next){ say("cameSay", ""); $("moreHead").focus({preventScroll: true}); $("more").scrollIntoView({block: "nearest"}); }
+    else $("seeAll").focus({preventScroll: true});
   }
   function look(){ window.dispatchEvent(new Event("novenas-look")); }   /* repaint the theme and text size (templates/move.html) */
   $("keep").addEventListener("click", keep);
@@ -347,10 +428,13 @@
     Object.keys(undo).forEach(function(k){ try{ put(k, undo[k]); }catch(e){} });
     look(); paintCame(true); say("cameSay", "Undone. This device is as it was."); $("keep").focus({preventScroll: true});
   });
-  $("otherCopy").addEventListener("click", function(){ copy(BASE + "#" + came.c, "otherSay", inApp ? "Copied. Now open your browser, and paste." : "Copied. Now open Pray a Novena from your home screen, and paste."); });
+  $("otherCopy").addEventListener("click", function(){ copy(copyText, "otherSay", inApp ? "Copied. Now open your browser, and paste." : "Copied. Now open Pray a Novena from your home screen, and paste."); });
 
   $("qrLess").addEventListener("click", function(){ $("withI").click(); $("withI").focus({preventScroll: true}); $("from").scrollIntoView({block: "start"}); });
-  $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); });
+  $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); changed(); });
+  function step(by){ at += by; paintFrom(); $("from").scrollIntoView({block: "start"}); $("part").focus({preventScroll: true}); }
+  $("nextCode").addEventListener("click", function(){ step(1); });
+  $("prevCode").addEventListener("click", function(){ step(-1); });
   if (navigator.share && !DEMO) show("shareLink", true);
   show("picHow", !noScan);
   show("sameIphone", ios && !standalone && !inApp);
