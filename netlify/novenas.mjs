@@ -147,5 +147,9 @@ export default {
  "drawn-to-the-catholic-faith": {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
+ },
+ "loved-one-in-prison": {
+  "title": "Novena for a Loved One in Prison",
+  "saints": "Our Lady, St. Dismas, St. Joseph Cafasso and St. Thomas More"
  }
 };

@@ -1,0 +1,253 @@
+{
+  "slug": "loved-one-in-prison",
+  "storageKey": "novena-loved-one-in-prison",
+  "status": "published",
+  "order": 39,
+  "category": "hard-times",
+  "title": "Novena for a Loved One in Prison",
+  "cardTitle": "A Loved One in Prison",
+  "icon": "door-open",
+  "barTitle": "A Loved One in Prison",
+  "barShort": "In Prison",
+  "kicker": "9 days of prayer for them and those who wait",
+  "card": "For anyone who loves someone in prison or jail: 9 days of prayer for them, for those who wait at home, and for all who were hurt.",
+  "ogDescription": "9 days of prayer for a loved one in prison, through Our Lady of Ransom, St. Dismas, St. Joseph Cafasso and St. Thomas More.",
+  "description": "A 9-day Catholic novena for someone in prison or jail and those who love them, through Our Lady of Ransom, St. Dismas, St. Joseph Cafasso and St. Thomas More.",
+  "keywords": [
+    "prison",
+    "jail",
+    "prisoner",
+    "prisoners",
+    "someone in prison",
+    "in jail",
+    "incarcerated",
+    "incarceration",
+    "detained",
+    "detention",
+    "arrested",
+    "awaiting trial",
+    "trial",
+    "court case",
+    "court hearing",
+    "sentence",
+    "sentencing",
+    "justice",
+    "wrongly accused",
+    "falsely accused",
+    "innocent",
+    "husband in prison",
+    "wife in prison",
+    "son in prison",
+    "daughter in prison",
+    "father in prison",
+    "mother in prison",
+    "parole",
+    "release from prison",
+    "prison ministry",
+    "visiting prisoners",
+    "nakakulong",
+    "kulungan",
+    "bilanggo",
+    "bilangguan",
+    "preso",
+    "piitan",
+    "hustisya",
+    "kaso",
+    "st. dismas",
+    "good thief",
+    "st. joseph cafasso",
+    "st. thomas more",
+    "our lady of ransom",
+    "our lady of mercy",
+    "la merced"
+  ],
+  "ogSaints": [
+    "more",
+    "cafasso"
+  ],
+  "epigraph": {
+    "text": "Remember those who are in prison, as though in prison with them; and those who are ill-treated, since you also are in the body.",
+    "ref": "Hebrews 13:3"
+  },
+  "heroNote": {
+    "q": "What if they really did it?",
+    "a": "You can still pray. This novena doesn’t ask you to decide what happened, or to defend it. Jesus said, “I was in prison and you came to me” (Matthew&nbsp;25:36), with no word about guilt or innocence. God’s mercy doesn’t call wrong right: the Good Thief admitted what he had done, and Jesus promised him Paradise (Luke&nbsp;23:41–43). So these prayers are for the person inside, for those who wait, and for anyone who was hurt."
+  },
+  "closingVerse": {
+    "text": "So if the Son makes you free, you will be free indeed.",
+    "ref": "John 8:36"
+  },
+  "printTitle": [
+    "Novena for a Loved One",
+    "in Prison"
+  ],
+  "printClosing": [
+    "So if the Son makes you free,",
+    "you will be free indeed."
+  ],
+  "saints": [
+    {
+      "id": "dismas",
+      "name": "St. Dismas, the Good Thief",
+      "dates": "1st century",
+      "feast": "Commemorated · Mar 25",
+      "patron": "Patron of prisoners (traditional)",
+      "bio": "Crucified beside Jesus, he admitted his guilt and asked, “Jesus, remember me.” Jesus promised him Paradise that very day. The Gospels give no name; tradition calls him Dismas.",
+      "alt": "Painting: the Good Thief, detail of an anonymous panel, c. 1450–60",
+      "openingRole": "who asked Jesus to remember him"
+    },
+    {
+      "id": "cafasso",
+      "name": "St. Joseph Cafasso",
+      "dates": "1811–1860",
+      "feast": "Feast · Jun 23",
+      "patron": "Patron of Italian prisons",
+      "bio": "A priest in Turin who served prisoners for over 20 years. He accompanied 57 people condemned to death, hearing their confessions and staying beside them to the end. He also guided St. John Bosco.",
+      "alt": "Portrait: St. Joseph Cafasso in a black cassock, hands clasped, by Enrico Reffo",
+      "openingRole": "who visited prisoners and stayed beside the condemned"
+    },
+    {
+      "id": "more",
+      "name": "St. Thomas More",
+      "dates": "1478–1535",
+      "feast": "Feast · Jun 22",
+      "patron": "Patron of statesmen and politicians",
+      "bio": "A judge who became Lord Chancellor of England. He would not go against his conscience and was held in the Tower of London, where his daughter Margaret visited him. He was beheaded in 1535.",
+      "alt": "Painting: St. Thomas More in a black cap and a gold chain, by Hans Holbein the Younger",
+      "openingRole": "a judge who became a prisoner himself"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Our Lady of Ransom"
+    },
+    {
+      "img": "dismas",
+      "text": "St. Dismas, the Good Thief"
+    },
+    {
+      "img": "cafasso",
+      "text": "St. Joseph Cafasso"
+    },
+    {
+      "img": "more",
+      "text": "St. Thomas More"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, we come to You for N., who is in prison, and for all who love them and wait. You are with them where we cannot go, and You see our fear, our shame and our tiredness. Stay close to them and to us. Look with mercy on everyone who has been hurt, and on all who work for justice. Today we ask Our Lady of Ransom; St. Dismas, who asked Jesus to remember him; St. Joseph Cafasso, who visited prisoners and stayed beside the condemned; and St. Thomas More, a judge who became a prisoner himself, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, You were arrested, bound and judged. Be with all who are in prison, all who were hurt, and all who wait at home. Keep hope alive in us, and lead us to the freedom only You can give.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If you can, go to Confession and attend Mass during these 9 days. Ask the chaplain or a prison ministry how your loved one can receive the sacraments. For the case, look for an honest lawyer or a public defender, and beware of anyone who sells a release, calls themselves a “fixer” or asks for a bribe. Where the rules allow, you can send or bring in the printable PDF, so they can pray the same day. At “N.”, say their name; if they pray it themselves, they can say “me”."
+    },
+    {
+      "h": "If you fear for them",
+      "p": "If you fear for their safety or their life, tell the facility’s staff or chaplain now; don’t wait for the next visit. This is heavy for you too. If you ever think of harming yourself, reach out right away to someone you trust or a <a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">crisis helpline</a>."
+    }
+  ],
+  "intentionPlaceholder": "Write the name of the person in prison, and what you ask for them and for those who wait.",
+  "icons": [
+    "waves",
+    "shield-check",
+    "magnifying-glass",
+    "cross",
+    "bandaids",
+    "scales",
+    "envelope-simple",
+    "heart",
+    "music-notes"
+  ],
+  "credits": "Images: Anonymous, <em>The Good Thief (Saint Dismas)</em> (detail), 1450–60, Statens Museum for Kunst, Copenhagen · Enrico Reffo, <em>Saint Joseph Cafasso</em> (detail), 1895 · Hans Holbein the Younger, <em>Sir Thomas More</em> (detail), 1527, The Frick Collection · Vicente López Portaña, <em>Our Lady of Mercy, Redeemer of Captives</em> (detail), c. 1798–1803, Museo de Bellas Artes, Valencia. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "When the Door Closes",
+      "ref": "Psalm 69:32–33",
+      "verse": "Let the oppressed see it and be glad; / you who seek God, let your hearts revive. / For the LORD hears the needy, / and does not despise his own that are in bonds.",
+      "refl": "Psalm 69 begins like a cry from deep water: “Save me, O God!” Many of us know that feeling. A door closed between us and someone we love, and we were left with shock, fear, shame, and a grief that is hard to explain to anyone. The psalm does not hurry past the pain. But near its end it says that the Lord hears the needy, and does not despise “his own that are in bonds.” He does not look down on them, or on us. We can begin here, just as we are.",
+      "more": "Christians have long asked Mary’s help for captives as Our Lady of Ransom. The title comes from the Mercedarians, an order founded in Barcelona in the 1200s to ransom Christian captives. Its members vowed to give even their own lives, if needed, to free someone in danger of losing the faith. She is still traditionally invoked for people in prison, and we can ask her to stay close to the one we miss.",
+      "prayer": "Lord, You hear the needy, and You do not despise Your own who are in bonds. We bring You N., and the day the door closed. We bring You our shock, our fear, our shame and our grief, even what we cannot say to anyone else. Stay with them tonight, and stay with us. When we do not know what comes next, let our hearts revive in You. Our Lady of Ransom, pray for us.",
+      "step": "Tell God the hardest thing about today. Then say their name, and ask Him to stay with them."
+    },
+    {
+      "title": "God Is with Them Inside",
+      "ref": "Genesis 39:20–21",
+      "verse": "And Joseph’s master took him and put him into the prison, the place where the king’s prisoners were confined, and he was there in prison. But the LORD was with Joseph and showed him steadfast love, and gave him favor in the sight of the keeper of the prison.",
+      "refl": "Joseph had done nothing wrong. He was falsely accused, and he was locked up anyway. Scripture does not say that God opened the door that day. It says that “the LORD was with Joseph and showed him steadfast love,” right there in the prison, and gave him favor with the man in charge. Joseph was innocent, but God’s steadfast love is not kept only for the innocent. He is with the wrongly accused, with the guilty, and with those still waiting for an answer. No wall or locked door can keep Him out.",
+      "more": "Joseph’s wait was long. A fellow prisoner he had helped went free and forgot him, and two more years went by (Genesis 40:23–41:1). God was with him in those years too. The Church teaches that every person has a dignity that comes from being made in God’s image (CCC 1700), and a prison sentence does not erase it. So we pray for safety, for health, and for someone decent beside the one we love.",
+      "prayer": "Lord God, You were with Joseph in prison, and we ask You to be with N. now. Keep them safe from violence, sickness and despair. Give them sleep at night and strength for each day. Put someone decent beside them, and let them find kindness in those who hold them. When they feel forgotten, remind them that Your steadfast love has not left them. And when fear keeps us awake, help us trust You with the one we cannot reach.",
+      "step": "At bedtime, say their name and pray, “Lord, be with them tonight.” Then leave the night in His hands."
+    },
+    {
+      "title": "Not Ashamed of Their Chains",
+      "ref": "2 Timothy 1:16–18",
+      "verse": "May the Lord grant mercy to the household of Onesiphorus, for he often refreshed me; he was not ashamed of my chains, but when he arrived in Rome he searched for me eagerly and found me—may the Lord grant him to find mercy from the Lord on that Day—and you well know all the service he rendered at Ephesus.",
+      "refl": "When St. Paul was a prisoner, many turned away from him (2 Timothy 1:15). One friend did not. Onesiphorus came to Rome, searched for him eagerly and found him, and “was not ashamed of my chains.” Paul never forgot it. We may know the whispers, the questions, or the silence of people who used to call. We do not owe everyone the whole story, and choosing carefully whom to tell is not a lack of love. But with God there is nothing we need to hide. Loving someone in prison is no disgrace.",
+      "more": "St. Joseph Cafasso, a priest in Turin in the 1800s, was a friend like that to people others were ashamed to know. He accompanied fifty-seven people who had been condemned to death. He heard their confessions, gave them Holy Communion, and went with them to the place of execution. He stayed beside them to the very end, and he was not ashamed to be there.",
+      "prayer": "Lord Jesus, You were arrested and bound, and You know what it is to be looked down on. Take from us the shame that is not ours to carry. Guard us from gossip, and show us what to say and when to be silent. Send N. a friend who is not ashamed to find them, and send one to us too. St. Joseph Cafasso, who stayed beside the condemned, pray for us.",
+      "step": "Tell one person you trust how you really are. If no one comes to mind, ask God today for one such friend."
+    },
+    {
+      "title": "Jesus, Remember Me",
+      "ref": "Luke 23:42–43",
+      "verse": "And he said, “Jesus, remember me when you come in your kingly power.” And he said to him, “Truly, I say to you, today you will be with me in Paradise.”",
+      "refl": "Two others were crucified with Jesus. One mocked Him. The other said that the two of them were being punished justly, but this man had done nothing wrong. Then he asked for one thing: “Jesus, remember me.” He had no time left to repair what he had done. Yet Jesus gave him more than he asked: “Today you will be with me in Paradise.” Mercy did not call the wrong right. It met a man who told the truth and turned to Jesus. That same mercy is open to every one of us.",
+      "more": "The Gospels do not name this man; tradition calls him St. Dismas, the Good Thief, and honors him as a patron of prisoners. Some people in prison have much to be sorry for, and some are there for what they did not do. We cannot see into another heart, or repent in someone else’s place. But all of us need mercy, and “Jesus, remember me” is a prayer anyone can say, inside or outside.",
+      "prayer": "Jesus, remember N. You see the whole truth about them, and You love them. Where there is something to be sorry for, give them an honest heart and the grace to turn to You. Where they are blamed for what they did not do, be their peace. Remember us too, Lord. Show us our own sins, forgive us, and give us new hearts. St. Dismas, who turned to Jesus at the end, pray for them and for us.",
+      "step": "Pray the Good Thief’s words three times today: “Jesus, remember me,” then “remember N.,” then “remember us all.”"
+    },
+    {
+      "title": "For Everyone Who Was Hurt",
+      "ref": "Psalm 147:3–4",
+      "verse": "He heals the brokenhearted, / and binds up their wounds. / He determines the number of the stars, / he gives to all of them their names.",
+      "refl": "When harm was done, whoever did it, someone was hurt. This psalm says that God “heals the brokenhearted, and binds up their wounds.” Then it says that He gives every star its name. The God who names the stars knows the name of each person who was harmed, and of everyone who grieves with them. We may not know what to say about them, or we may be afraid to think of them. Today we bring them to Him. Loving someone in prison never means making their pain smaller. One heart can hold both.",
+      "more": "We do not ask those who were harmed to forgive quickly, or to make things easier for us. Their healing has its own time, and God is patient with them. Sometimes the hurt is also ours: a broken trust, a lie, or something worse. That wound belongs in this prayer too. We can love someone and still say honestly, “This hurt me.” God does not ask us to pretend.",
+      "prayer": "God of all comfort, You know by name each person who has been hurt, and everyone who grieves with them. Heal the brokenhearted, and bind up their wounds. Give them safety, justice, and people who will stay beside them for as long as it takes. If N. has caused harm, do not let us excuse it or look away, and lead them to repair what they can. Where we have been hurt too, heal us, and show us the next right step.",
+      "step": "Pray one Hail Mary for anyone who was hurt, known or unknown to you. There is no need to contact them."
+    },
+    {
+      "title": "Justice and Kindness",
+      "ref": "Micah 6:8",
+      "verse": "He has showed you, O man, what is good; / and what does the LORD require of you / but to do justice, and to love kindness, / and to walk humbly with your God?",
+      "refl": "Micah puts three things side by side: “to do justice, and to love kindness, and to walk humbly with your God.” We may be waiting for a hearing, living with a sentence, or unsure what to believe. So today we pray for everyone who has a part in it: judges, lawyers, police, witnesses, and the officers who keep the keys. Justice needs the truth, told fully and on time. If someone is innocent, we ask that the truth come out. If someone is guilty, we ask for a just sentence that leaves room to change.",
+      "more": "St. Thomas More knew the law from both sides. He was a judge in London and later Lord Chancellor of England, known for handling cases quickly and honestly. Then he would not go against his conscience, and he became a prisoner himself. The Church teaches that punishment should fit the wrong, protect people’s safety and, as far as possible, help correct the one who did it (CCC 2266). Justice and kindness belong together.",
+      "prayer": "God of justice and mercy, guide everyone who has a part in what happens to N. Give judges wisdom, lawyers honesty, witnesses courage, and officers patience and fairness. Let the truth be told and heard without delay. If N. is innocent, bring the truth to light. If N. is guilty, let the sentence be just, and leave room for a new start. Keep us honest too. St. Thomas More, judge and prisoner, pray for us.",
+      "step": "Pray for one person, by name or role, with a say in what happens to them: a judge, lawyer or officer."
+    },
+    {
+      "title": "You Came to Me",
+      "ref": "Matthew 25:34–36",
+      "verse": "Then the King will say to those at his right hand, ‘Come, O blessed of my Father, inherit the kingdom prepared for you from the foundation of the world; for I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me, I was naked and you clothed me, I was sick and you visited me, I was in prison and you came to me.’",
+      "refl": "“I was in prison and you came to me.” Jesus says nothing here about what the prisoner had done. He stands so close to people in prison that He counts a visit to them as a visit to Himself. Today we thank Him for everyone who goes: with a letter, a call, or an hour in a waiting line. Some of us cannot go: it is too far, it costs too much, the rules forbid it, or it would not be safe. That is not failing them. Prayer can go where we cannot.",
+      "more": "St. Joseph Cafasso served the prisoners of Turin for more than twenty years. He came to hear their confessions, and accounts say he also brought bread, fruit or tobacco. They say he took the young St. John Bosco with him, and that those visits marked Bosco deeply. Visiting the imprisoned is a work of mercy (CCC 2447), and chaplains and volunteers still go in today, sometimes to people no one else visits.",
+      "prayer": "Lord Jesus, You said, “I was in prison and you came to me.” Be with N. today in every way that we cannot. Bless those who visit, write and call, and the chaplains and volunteers who bring Your mercy inside. Be near to those who have no visitors at all. When distance, cost, rules or safety keep us away, comfort us, and lift the guilt we carry. St. Joseph Cafasso, friend of prisoners, pray for us.",
+      "step": "Write them a few lines. If you can’t or shouldn’t send them, keep the page and offer it to God as a prayer."
+    },
+    {
+      "title": "Held in the Heart",
+      "ref": "Philippians 1:7–8",
+      "verse": "It is right for me to feel thus about you all, because I hold you in my heart, for you are all partakers with me of grace, both in my imprisonment and in the defense and confirmation of the gospel. For God is my witness, how I yearn for you all with the affection of Christ Jesus.",
+      "refl": "St. Paul wrote these words from prison, to friends he could not see: “I hold you in my heart.” He yearned for them “with the affection of Christ Jesus.” Love can cross a wall in both directions. Meanwhile, life at home goes on: the bills, the empty chair, the birthday without them, the child who asks when they are coming back. It is tiring to be strong for everyone, and God sees it. If we need distance to be safe, we can hold them in prayer from there. No one should carry this alone.",
+      "more": "St. Thomas More was held in the Tower of London for more than a year. His daughter Margaret won leave to visit him. Her husband tells how, after the death sentence, she pushed through the guards on Tower Wharf to embrace and kiss her father, then came back to do it again. In his last letter More told her, “I never liked your manner toward me better than when you kissed me last.”",
+      "prayer": "Father, You hold in Your heart everyone kept apart by a prison wall. Be with N. on birthdays and on ordinary evenings, when we miss each other most. Give us what we need at home: daily bread, patience, rest, and honest words for any child who asks. When we are tired of being strong, send us help, and let us accept it. St. Thomas More, loving father and prisoner, pray for us.",
+      "step": "Do one kind thing today for someone else who misses them, or let someone do a kind thing for you."
+    },
+    {
+      "title": "Songs at Midnight",
+      "ref": "Acts 16:25–26",
+      "verse": "But about midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them, and suddenly there was a great earthquake, so that the foundations of the prison were shaken; and immediately all the doors were opened and every one’s fetters were unfastened.",
+      "refl": "Paul and Silas had been beaten and locked in the inner prison, their feet in the stocks. At midnight, with every door still shut, they prayed and sang. When the earthquake opened the doors, they did not run. Paul called out to the jailer, “Do not harm yourself, for we are all here” (Acts 16:28). Their freedom had begun in the singing, before any door moved. We do not know what comes next, or when. But we can thank God now, while it is still night, and trust Him with the morning.",
+      "more": "The other prisoners were listening to that song. We may never know what our prayers have meant to someone inside, or to someone who was hurt. Three saints have prayed with us: Dismas, who told the truth and asked for mercy; Joseph Cafasso, who kept going in; and Thomas More, who was held for his conscience. Whatever comes next, no one is beyond God’s reach, and we can keep praying one day at a time.",
+      "prayer": "Lord, on this ninth day we thank You for every grace, seen and unseen, and for staying with N. and with us. Thank you, Our Lady of Ransom, St. Dismas, St. Joseph Cafasso and St. Thomas More, for praying with us. Lord, we place N., all who were hurt, and all who wait in Your hands. Give us hope for a new start, whenever and however it comes. Teach us to sing in the night, and let Your will be done.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
