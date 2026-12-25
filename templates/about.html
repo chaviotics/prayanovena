@@ -96,7 +96,7 @@ em{font-style:italic}
 h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10.5vw,60px);line-height:1;margin:10px 0 12px;text-wrap:balance}
 .lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(19px,5vw,23px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
 /* ---- section menu (Chav, Dec 25 2026): one list, two shapes. Phones and tablets: a second bar under the top bar.
-   Computers: a contents list on the left. The script marks the section on screen; .ink is the gold mark that glides to it ---- */
+   Computers: a contents list on the left. The script marks the section on screen; .ink is the gold mark that glides to it. A new section needs its link in the list ---- */
 .secnav{position:sticky;top:calc(52px * var(--bs));z-index:4;margin:0 -20px;background:var(--paper);border-bottom:1px solid var(--rule);transition:transform .25s ease-out}
 .secnav p{display:none}
 .secnav ul{position:relative;list-style:none;margin:0;padding:0 10px;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
@@ -581,6 +581,7 @@ q,.q{font-style:italic}
   var EXPAND = '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrows-out-simple"/></svg>';
   function open(img, cap, from){
     opener = from; vImg.src = img.currentSrc || img.src; vImg.alt = img.alt; vCap.innerHTML = cap;
+    history.scrollRestoration = "manual";   /* closing steps back in history; don't let that jump to the section last tapped */
     viewer.showModal(); document.getElementById("vClose").focus();
   }
   [].forEach.call(document.querySelectorAll(".art .frame img"), function(img){
@@ -598,7 +599,8 @@ q,.q{font-style:italic}
   });
   document.getElementById("vClose").addEventListener("click", function(){ viewer.close(); });
   viewer.addEventListener("click", function(e){ if (e.target === viewer) viewer.close(); });
-  viewer.addEventListener("close", function(){ if (opener) opener.focus(); });
+  viewer.addEventListener("close", function(){ if (opener) opener.focus({preventScroll: true}); });
+  window.addEventListener("popstate", function(){ if (!(history.state && history.state.viewer)) setTimeout(function(){ history.scrollRestoration = "auto"; }, 100); });
 
   /* section menu: marks the section on screen and keeps its name in view. Without this script it is a plain row of links.
      Phones: reading down slides the top bar away (.quiet), as on the novena pages */
@@ -621,7 +623,10 @@ q,.q{font-style:italic}
       if (cur) cur.a.removeAttribute("aria-current"); else ink.classList.remove("glide");   /* from nothing it fades in where it belongs */
       cur = t; if (t) t.a.setAttribute("aria-current", "true");
       place(); ink.getBoundingClientRect(); ink.classList.add("glide");
-      if (!rail.matches) row.scrollTo({left: t ? t.a.parentNode.offsetLeft - (row.clientWidth - t.a.offsetWidth) / 2 : 0, behavior: slide && !still.matches ? "smooth" : "auto"});
+      keep(slide);
+    }
+    function keep(slide){   /* the current name in the middle of the row */
+      if (!rail.matches) row.scrollTo({left: cur ? cur.a.parentNode.offsetLeft - (row.clientWidth - cur.a.offsetWidth) / 2 : 0, behavior: slide && !still.matches ? "smooth" : "auto"});
     }
     function find(){
       var line = Math.max(innerHeight * .3, 150), t = null;
@@ -638,7 +643,7 @@ q,.q{font-style:italic}
       var f = document.activeElement, held = sizer.classList.contains("open") || bar.contains(f) && f.matches(":focus-visible");
       if (!phone.matches || y < 160) quiet(false); else if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
     }
-    function free(){ hold = 0; last = turn = Math.max(0, scrollY); }
+    function free(){ clearTimeout(hold); hold = 0; last = turn = Math.max(0, scrollY); }
     nav.addEventListener("click", function(e){
       var a = e.target.closest("a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var t = items.filter(function(i){ return i.a === a; })[0], top = t.el.getBoundingClientRect().top, h = t.el.querySelector(".h2");
@@ -650,8 +655,12 @@ q,.q{font-style:italic}
     });
     [].forEach.call(document.querySelectorAll(".h2"), function(h){ h.addEventListener("animationend", function(){ h.classList.remove("here"); }); });
     window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    ["wheel", "touchmove"].forEach(function(n){ window.addEventListener(n, function(){ if (hold) free(); }, {passive: true}); });   /* the reader takes over */
     bar.addEventListener("focusin", function(){ quiet(false); });
-    if ("ResizeObserver" in window) new ResizeObserver(function(){ ink.classList.remove("glide"); place(); }).observe(row);   /* text size, rotation, late fonts */
+    document.querySelector(".content").addEventListener("click", function(e){ if (e.target.closest('a[href^="#"]')) quiet(false); });   /* a link in the text: land clear of both bars */
+    function refit(){ ink.classList.remove("glide"); if (!hold) mark(find(), false); place(); keep(false); }
+    if ("ResizeObserver" in window) new ResizeObserver(refit).observe(row);   /* text size, rotation */
+    if (document.fonts) document.fonts.ready.then(refit);
     mark(find(), false);
   })();
 })();
