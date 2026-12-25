@@ -150,6 +150,7 @@ h1:focus{outline:none}
 .got li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.35}
 .got b{font-weight:600}.got span{color:var(--gold-text);font-weight:600}
 .got p{flex:0 0 100%;margin:3px 0 0;font-size:calc(16.5px * var(--scale));color:var(--muted);overflow-wrap:anywhere}
+.li-swap{min-height:44px;padding:0;border:0;background:none;color:var(--wine);font:inherit;font-size:calc(16.5px * var(--scale));text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .got .li-int{font-family:var(--italic);font-style:italic;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
 .box{margin:22px 0 4px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
 .box[hidden]{display:none}.box .h3{margin-top:0}.box p:last-child{margin-bottom:0}
@@ -196,7 +197,7 @@ h1:focus{outline:none}
     <div class="acts" id="cameAct"><button class="mv main" type="button" id="keep">Keep these on this device</button><a class="mv main" id="seeAll" href="{{HOME_HREF}}" hidden>See your novenas</a><button class="mv" type="button" id="undo" hidden>Undo</button></div>
     <div class="box" id="other" hidden>
       <h2 class="h3" id="otherHead">Praying from your home screen?</h2>
-      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your novenas here, open Pray a Novena from your home screen, and tap “Coming from another phone?” to paste them.</p>
+      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your novenas here, open Pray a Novena from your home screen, and tap “Coming from another phone?” (or “I’m changing phones” under Common questions) to paste them.</p>
       <button class="mv" type="button" id="otherCopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy my novenas</button>
       <p class="say" id="otherSay" role="status" style="margin-top:10px"></p>
     </div>
@@ -214,9 +215,11 @@ h1:focus{outline:none}
       <button class="sw" type="button" id="withI" role="switch" aria-checked="true"><span class="tx">Include my intentions<small>Anyone who has the code, link or file can read them.</small></span><span class="kn" aria-hidden="true"></span></button>
       <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
       <p class="say" id="linkSay" role="status"></p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, then choose “Coming from another phone?” and paste.</p>
       <h3 class="h3">Backup file</h3>
       <p>The same novenas in a small file. Keep it somewhere other than this device, in case the phone is lost. It holds what you had prayed up to today.</p>
       <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
+      <p class="small" id="fileInApp" hidden>To save a file, open this page in Safari or Chrome instead of inside this app. Copy link above works here.</p>
       <p class="say" id="fileSay" role="status"></p>
       <p class="small">Your novenas also stay on this device. After the move, each phone keeps its own progress.</p>
     </div>

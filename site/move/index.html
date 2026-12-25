@@ -237,6 +237,7 @@ h1:focus{outline:none}
 .got li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:11px 0;border-bottom:1px solid var(--rule);line-height:1.35}
 .got b{font-weight:600}.got span{color:var(--gold-text);font-weight:600}
 .got p{flex:0 0 100%;margin:3px 0 0;font-size:calc(16.5px * var(--scale));color:var(--muted);overflow-wrap:anywhere}
+.li-swap{min-height:44px;padding:0;border:0;background:none;color:var(--wine);font:inherit;font-size:calc(16.5px * var(--scale));text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .got .li-int{font-family:var(--italic);font-style:italic;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;white-space:pre-line}
 .box{margin:22px 0 4px;padding:18px 20px;background:var(--wash);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px}
 .box[hidden]{display:none}.box .h3{margin-top:0}.box p:last-child{margin-bottom:0}
@@ -283,7 +284,7 @@ h1:focus{outline:none}
     <div class="acts" id="cameAct"><button class="mv main" type="button" id="keep">Keep these on this device</button><a class="mv main" id="seeAll" href="../index.html" hidden>See your novenas</a><button class="mv" type="button" id="undo" hidden>Undo</button></div>
     <div class="box" id="other" hidden>
       <h2 class="h3" id="otherHead">Praying from your home screen?</h2>
-      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your novenas here, open Pray a Novena from your home screen, and tap “Coming from another phone?” to paste them.</p>
+      <p id="otherText">The iPhone keeps the home screen app separate from the browser. Copy your novenas here, open Pray a Novena from your home screen, and tap “Coming from another phone?” (or “I’m changing phones” under Common questions) to paste them.</p>
       <button class="mv" type="button" id="otherCopy"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy my novenas</button>
       <p class="say" id="otherSay" role="status" style="margin-top:10px"></p>
     </div>
@@ -301,9 +302,11 @@ h1:focus{outline:none}
       <button class="sw" type="button" id="withI" role="switch" aria-checked="true"><span class="tx">Include my intentions<small>Anyone who has the code, link or file can read them.</small></span><span class="kn" aria-hidden="true"></span></button>
       <div class="acts"><button class="mv" type="button" id="shareLink" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-export"/></svg>Share link</button><button class="mv" type="button" id="copyLink"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-link-simple"/></svg>Copy link</button></div>
       <p class="say" id="linkSay" role="status"></p>
+      <p class="small" id="sameIphone" hidden>Moving to the home screen app on this same iPhone? Tap Copy link, open the app, then choose “Coming from another phone?” and paste.</p>
       <h3 class="h3">Backup file</h3>
       <p>The same novenas in a small file. Keep it somewhere other than this device, in case the phone is lost. It holds what you had prayed up to today.</p>
       <div class="acts"><button class="mv" type="button" id="saveFile">Save backup file</button><button class="mv" type="button" id="fileSend" hidden>Send the file</button></div>
+      <p class="small" id="fileInApp" hidden>To save a file, open this page in Safari or Chrome instead of inside this app. Copy link above works here.</p>
       <p class="say" id="fileSay" role="status"></p>
       <p class="small">Your novenas also stay on this device. After the move, each phone keeps its own progress.</p>
     </div>
@@ -449,7 +452,7 @@ h1:focus{outline:none}
   function slugs(v){ return Array.isArray(v) ? v.filter(function(x, i){ return typeof x === "string" && KEYRE.test(x) && v.indexOf(x) === i; }).slice(0, 300) : []; }
   /* {n: {key: state}, s: [slugs], m, z}: everything here worth moving */
   function mine(){
-    var o = {n: {}, s: slugs(parse(get("novenas-saved") || "[]")), d: todayISO()}, order = Object.keys(TITLES);
+    var o = {n: Object.create(null), s: slugs(parse(get("novenas-saved") || "[]")), d: todayISO()}, order = Object.keys(TITLES);
     keys().forEach(function(k){
       var id = /^novena-/.test(k) ? k.slice(7) : "", s = KEYRE.test(id) ? tidy(parse(get(k))) : null;
       if (s) o.n[id] = s;
@@ -477,7 +480,7 @@ h1:focus{outline:none}
   function squeeze(bytes, how){ return drain(new Blob([bytes]).stream().pipeThrough(how), 4e6); }
   /* the same without the intentions; a novena with nothing else drops out */
   function quiet(o){
-    var n = {}; o.ids.forEach(function(id){ var s = tidy(assign(o.n[id], {intention: ""})); if (s) n[id] = s; });
+    var n = Object.create(null); o.ids.forEach(function(id){ var s = tidy(assign(o.n[id], {intention: ""})); if (s) n[id] = s; });
     return assign(o, {n: n, ids: o.ids.filter(function(id){ return n[id]; })});
   }
   function pack(o){
@@ -515,7 +518,7 @@ h1:focus{outline:none}
       var j = parse(new TextDecoder().decode(b));
       if (!j || typeof j !== "object" || !Array.isArray(j.n)) throw new Error("broken");
       if (j.v !== 1) throw new Error("newer");
-      var o = {n: {}, ids: [], s: slugs(j.s), d: realDate(j.d) ? j.d : null};
+      var o = {n: Object.create(null), ids: [], s: slugs(j.s), d: realDate(j.d) ? j.d : null};
       j.n.slice(0, 300).forEach(function(r){
         if (!Array.isArray(r) || typeof r[0] !== "string" || !KEYRE.test(r[0]) || o.ids.indexOf(r[0]) >= 0) return;
         var s = {done: [], on: {}, start: r[3], intention: r[5], prayed: r[6], ts: !!(r[4] & 1), tf: !!(r[4] & 2)}, base = realDate(r[1]) ? toDay(r[1]) : null;
@@ -540,11 +543,24 @@ h1:focus{outline:none}
     return a.done.join() === b.done.join() && a.start === b.start && (a.intention || "") === (b.intention || "") && (a.prayed || []).join() === (b.prayed || []).join()
       && a.done.every(function(k){ return a.on[k] === b.on[k]; });
   }
-  /* here: what this device has (or null), came: what arrives -> {s: the state to keep, from: "new" | "came" | "here" | "same"} */
-  function choose(here, came){
+  /* the last day prayed in any round */
+  function recent(s){ return (s.prayed || []).reduce(function(a, d){ return d > a ? d : a; }, last(s)); }
+  /* b has already closed the round a finished, so b is the later one */
+  function closed(a, b){ return a.done.length === 9 && !!last(a) && (b.prayed || []).indexOf(last(a)) >= 0; }
+  function newer(came, here){
+    if (closed(came, here)) return false;
+    if (closed(here, came)) return true;
+    var a = recent(came), b = recent(here);
+    if (a !== b) return a > b;
+    if (came.done.length !== here.done.length) return came.done.length > here.done.length;
+    return !here.done.length && !!came.start && !here.start;
+  }
+  /* here: what this device has (or null), came: what arrives, pick: "came" or "here" when the reader chose
+     -> {s: the state to keep, from: "new" | "came" | "here" | "same"} */
+  function choose(here, came, pick){
     if (!here) return {s: came, from: "new"};
     if (same(here, came) || (!came.intention && same(here, assign(came, {intention: here.intention})))) return {s: here, from: "same"};
-    var a = last(came), b = last(here), win = a !== b ? a > b : came.done.length !== here.done.length ? came.done.length > here.done.length : !here.done.length && !!came.start && !here.start;
+    var win = pick ? pick === "came" : newer(came, here);
     var w = win ? came : here, l = win ? here : came, s = assign(w, {}), rounds = (w.prayed || []).slice();
     if (!s.intention && l.intention) s.intention = l.intention;
     /* rounds prayed to the end on either phone stay on the record, each once */
@@ -552,15 +568,15 @@ h1:focus{outline:none}
     while (undated-- > 0) rounds.push("");
     (l.prayed || []).concat(l.done.length === 9 && last(l) ? [last(l)] : []).forEach(function(d){ if (d && rounds.indexOf(d) < 0 && !(w.done.length === 9 && last(w) === d)) rounds.push(d); });
     if (rounds.length) s.prayed = rounds.sort();
-    return {s: s, from: same(s, here) ? "here" : win ? "came" : "here"};
+    return {s: s, from: win ? "came" : "here"};
   }
   function assign(a, b){ var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
-  /* the changes keeping `o` would make: rows to show, and the storage keys to write */
-  function plan(o){
+  /* the changes keeping `o` would make: rows to show, and the storage keys to write; picks: {key: "came" | "here"} */
+  function plan(o, picks){
     var here = mine(), rows = [], write = {};
     o.ids.forEach(function(id){
-      var h = here.n[id] || null, c = choose(h, o.n[id]);
-      rows.push({id: id, s: c.s, from: c.from, here: h});
+      var h = here.n[id] || null, c = choose(h, o.n[id], picks[id]);
+      rows.push({id: id, s: c.s, from: c.from, here: h, came: o.n[id]});
       if (!h || !same(h, c.s)){
         var cur = parse(get("novena-" + id)), out = assign(cur && typeof cur === "object" && !Array.isArray(cur) ? cur : {}, c.s);
         ["ts", "tf", "prayed", "intention"].forEach(function(k){ if (!(k in c.s)) delete out[k]; });
@@ -657,28 +673,36 @@ h1:focus{outline:none}
     "too big": "That file is too large to be a Pray a Novena backup."
   };
   function receive(c){
-    return unpack(c).then(function(o){ came = {o: o, c: c}; paintCame(); return true; },
+    return unpack(c).then(function(o){ came = {o: o, c: c, picks: Object.create(null)}; paintCame(); return true; },
       function(e){ say("bringSay", WRONG[e.message] || WRONG.broken); $("bring").scrollIntoView({block: "nearest"}); return false; });
   }
-  function paintCame(){
-    var p = plan(came.o), ul = $("cameList");
+  function paintCame(again){
+    var p = plan(came.o, came.picks), ul = $("cameList");
     ul.textContent = "";
     p.rows.forEach(function(r){
       var li = el("li"), note = "";
       li.appendChild(el("b", "", name(r.id))); li.appendChild(el("span", "", where(r.s)));
       if (r.s.intention) li.appendChild(el("p", "li-int", r.s.intention));
-      if (r.from === "came") note = "Replaces what’s on this device (" + where(r.here) + ").";
-      else if (r.from === "here") note = "This device’s progress is newer, so it stays.";
+      /* on both: say which one stays, and let the reader take the other */
+      var alt = r.from === "came" ? r.here : r.came, twin = where(alt) === where(r.s) ? "the same days, written differently" : where(alt);
+      if (r.from === "came") note = "From your other phone. This device has: " + twin + ".";
+      else if (r.from === "here") note = "Kept from this device. Your other phone has: " + twin + ".";
       else if (r.from === "same") note = "Already on this device.";
       if (note) li.appendChild(el("p", "li-note", note));
+      if (r.from === "came" || r.from === "here"){
+        var b = el("button", "li-swap", r.from === "came" ? "Keep this device’s instead" : "Use the other phone’s instead");
+        b.type = "button"; b.id = "swap-" + r.id; b.setAttribute("aria-label", b.textContent + ": " + name(r.id));
+        b.addEventListener("click", function(){ came.picks[r.id] = r.from === "came" ? "here" : "came"; paintCame(true); var x = $("swap-" + r.id); if (x) x.focus({preventScroll: true}); });
+        li.appendChild(b);
+      }
       ul.appendChild(li);
     });
     if (p.saved.length){ var li = el("li"); li.appendChild(el("b", "", "Saved novenas")); li.appendChild(el("span", "", String(p.saved.length))); ul.appendChild(li); }
     say("h1", "Your novenas are here");
     say("lede", came.o.d ? "As they were on " + fmt(came.o.d) + "." : "From your other phone.");
-    var all = !p.changes, save = canSave();
+    var all = !p.changes, save = canSave(), clash = p.rows.some(function(r){ return r.from === "here"; });
     show("cols", false); show("came", true); show("keep", !all && save); show("cameAct", true);
-    say("cameSay", all ? "Everything here is already on this device." : save ? "" : "This browser can’t save here. If you’re in a private tab, open the link in a normal one.");
+    say("cameSay", all ? (clash ? "Nothing to change: this device keeps what it has." : "Everything here is already on this device.") : save ? "" : "This browser can’t save here. If you’re in a private tab, open the link in a normal one.");
     show("undo", false); show("seeAll", all);
     /* the iPhone's home screen app, and Safari or Chrome when this is Messenger's own browser, keep their own copy */
     show("other", !standalone && (ios || inApp));
@@ -686,31 +710,33 @@ h1:focus{outline:none}
       say("otherHead", "Opened inside another app?");
       say("otherText", "This looks like the browser inside Messenger or a similar app, which keeps its own copy. Copy your novenas here, open " + BASE.replace(/^https?:\/\//, "") + " in " + (ios ? "Safari" : "Chrome") + ", and paste them there.");
     }
-    window.scrollTo(0, 0); $("h1").focus({preventScroll: true});
+    if (!again){ window.scrollTo(0, 0); $("h1").focus({preventScroll: true}); }
   }
   function keep(){
-    var p = plan(came.o), before = {};
+    var p = plan(came.o, came.picks), before = {};
     try{ Object.keys(p.write).forEach(function(k){ before[k] = get(k); put(k, p.write[k]); }); }
     catch(e){   /* storage full or blocked part-way: put everything back */
       Object.keys(before).forEach(function(k){ try{ put(k, before[k]); }catch(x){} });
       say("cameSay", "This browser couldn’t save them. Nothing was changed on this device."); return;
     }
     undo = before;
-    show("keep", false); show("other", false); show("undo", true); show("seeAll", true);
-    [].forEach.call(document.querySelectorAll(".li-note"), function(n){ n.remove(); });
-    say("cameSay", "Done. Your novenas continue on this device.");
+    show("keep", false); show("undo", true); show("seeAll", true);
+    [].forEach.call(document.querySelectorAll(".li-note,.li-swap"), function(n){ n.remove(); });
+    say("cameSay", $("other").hidden ? "Done. Your novenas continue on this device." : "Done. Your novenas continue in this browser.");
     look(); $("seeAll").focus({preventScroll: true});
   }
   function look(){ window.dispatchEvent(new Event("novenas-look")); }   /* repaint the theme and text size (templates/move.html) */
   $("keep").addEventListener("click", keep);
   $("undo").addEventListener("click", function(){
     Object.keys(undo).forEach(function(k){ try{ put(k, undo[k]); }catch(e){} });
-    look(); paintCame(); say("cameSay", "Undone. This device is as it was."); $("keep").focus({preventScroll: true});
+    look(); paintCame(true); say("cameSay", "Undone. This device is as it was."); $("keep").focus({preventScroll: true});
   });
   $("otherCopy").addEventListener("click", function(){ copy(BASE + "#" + came.c, "otherSay", inApp ? "Copied. Now open your browser, and paste." : "Copied. Now open Pray a Novena from your home screen, and paste."); });
 
-  $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); paintFrom(); });
+  $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); });
   if (navigator.share && !DEMO) show("shareLink", true);
+  show("sameIphone", ios && !standalone && !inApp);
+  if (inApp){ show("saveFile", false); show("fileInApp", true); }   /* the browser inside Messenger and the like may drop a download without a word */
   $("shareLink").addEventListener("click", function(){ if (ready) navigator.share({title: "My novenas", url: ready.link}).catch(function(){}); });
   $("copyLink").addEventListener("click", function(){ if (ready) copy(ready.link, "linkSay", "Link copied. Send it only to yourself."); });
   $("saveFile").addEventListener("click", function(){
@@ -735,7 +761,8 @@ h1:focus{outline:none}
   $("pasteForm").addEventListener("submit", function(e){ e.preventDefault(); fromPaste(); });
   $("paste").addEventListener("paste", function(){ setTimeout(function(){ if (code($("paste").value)) fromPaste(); }, 0); });
 
-  /* opened from the code or link: take the data out of the address at once, so it doesn't stay in the history */
+  /* opened from the code or link: take the data out of the address at once, so a reload or a shared address doesn't carry it. (The browser's own history may
+     still list the link: the Privacy page says so.) */
   function arrive(){
     var c = /^#[dp][A-Za-z0-9_-]{8,}$/.test(location.hash) ? location.hash.slice(1) : null;
     if (!c && location.hash.length > 9 && location.hash !== "#bring") c = code(BASE + location.hash);   /* a link with something stuck to its end */
