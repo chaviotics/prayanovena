@@ -1120,8 +1120,9 @@ var NV = {
   var ENDS_ON = NV.ENDS_ON, SEASON = NV.SEASON;
   var KEY = NV.KEY, MODEKEY = "novenas-mode", canStore = true;
   var SLUG = NV.SLUG, SAVEDKEY = "novenas-saved"; /* saved novenas: slugs on this device only, newest first */
-  function load(){ try{ var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : {}; }catch(e){ canStore = false; return {}; } }
-  function save(s){ if (!canStore) return; try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){ canStore = false; noteStore(); } }
+  var seen = null;   /* what storage held when this page last read or wrote it */
+  function load(){ try{ var v = seen = localStorage.getItem(KEY); return v ? JSON.parse(v) : {}; }catch(e){ canStore = false; return {}; } }
+  function save(s){ if (!canStore) return; try{ var v = JSON.stringify(s); localStorage.setItem(KEY, v); seen = v; }catch(e){ canStore = false; noteStore(); } }
   var state = load(); if (!state || typeof state !== "object") state = {};
   state.done = Array.isArray(state.done) ? state.done : [];
   state.on = state.on && typeof state.on === "object" ? state.on : {};   /* the date each day was prayed (days ticked before Nov 2026 have none) */
@@ -1135,6 +1136,12 @@ var NV = {
     var sf = $("storeFoot"); sf.textContent = "This page cannot save here, so progress resets when you close it."; sf.hidden = false;
   }
   noteStore();
+  /* changed elsewhere since (another tab, or progress just brought from another device on /move/): read it again before
+     anything here is saved over it */
+  function reread(){ if (!canStore || document.hidden) return; try{ if (localStorage.getItem(KEY) !== seen) location.reload(); }catch(e){} }
+  document.addEventListener("visibilitychange", reread);
+  window.addEventListener("focus", reread);
+  window.addEventListener("pageshow", function(e){ if (e.persisted) reread(); });
 
   /* theme: follow the phone (or the host page) until someone picks one */
   function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
