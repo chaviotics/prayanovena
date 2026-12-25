@@ -24,6 +24,16 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script>
+/* early: the list waits for the script below the cards, so In season and Continue praying never push it down in sight.
+   hold: the top's letters and the first picture load first; the rest of the cards' letters and pictures wait until the page has loaded, or a scroll */
+(function(c){
+  function go(){ c.remove("hold"); }
+  c.add("early", "hold");
+  document.addEventListener("DOMContentLoaded", function(){ c.remove("early"); });   /* in case that script fails */
+  addEventListener("load", go); addEventListener("scroll", go, {once: true, passive: true});
+})(document.documentElement.classList);
+</script>
 {{FONTS}}
 <style>
 :root{
@@ -119,6 +129,10 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* the card picture: a 2:1 banner edge to edge across the top, the saints' faces on its lower right edge */
 .card .pic{position:relative;display:block;margin:-16px -18px 20px;aspect-ratio:2/1;background:var(--wash)}
 .card .pic>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px 13px 0 0}
+/* while the page opens (the script in the head) */
+.early #listRow,.early .lib{visibility:hidden}
+.hold .card:not(:first-child) .pic img{display:none}
+.hold .card{--italic:Garamond,Georgia,serif}   /* the saints' lines get their own letters (50 KB) after the first picture */
 .card.started a:has(.pic){padding-top:16px}
 .card.started .pic>img{border-radius:13px 13px 0 0 / 11px 11px 0 0}   /* inside the 3px gold top border */
 .card .pic .faces{position:absolute;right:14px;bottom:-14px;padding-left:12px}
@@ -605,7 +619,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <div class="sh"><h2 id="fSheetH">Filter by intention</h2><button type="button" class="x" id="fClose" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
   <ul class="opts" id="fOpts" role="radiogroup" aria-labelledby="fSheetH"></ul>
 </div>
-{{FOOTER}}
+{{SPRITE_REST}}
 <script>
 (function(){
   var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
@@ -1158,6 +1172,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   });
   paintCards();
   paintSaved();
+  root.classList.remove("early");
   /* opened from its icon with nothing kept yet: perhaps a new device, or an iPhone, whose home screen app starts empty */
   function paintNewPhone(){
     var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, any = savedList().length > 0;
@@ -1199,6 +1214,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   window.addEventListener("storage", function(e){ if (e.key === SAVEDKEY || e.key === null) paintSaved(); if (e.key === SEASKEY) paintCards(); });
 })();
 </script>
+{{FOOTER}}
 {{SW}}
 <script src="search.js" defer></script>
 </body>
