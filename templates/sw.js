@@ -89,7 +89,7 @@ function fresh(req, c, key){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
-  if (/^\/tally\//.test(new URL(req.url).pathname)) return;   /* the anonymous novena counts (begun, Day 2 to 8, finished, printed): network only, never saved */
+  if (/^\/(tally|remind)\//.test(new URL(req.url).pathname)) return;   /* the anonymous novena counts (begun, Day 2 to 8, finished, printed) and the calendar file: network only, never saved */
   if (isPage(req)){
     e.waitUntil(topUp());
     var reloaded = req.cache === "no-cache" || req.cache === "reload";

@@ -154,22 +154,27 @@ ul.list li::marker{color:var(--gold)}
       <li>the days you mark as prayed, and your start date</li>
       <li>the intention you type</li>
       <li>the novenas you save, so they come first in the library</li>
+      <li>when you were offered a calendar reminder, or that you chose &ldquo;Not now&rdquo;; if you add one, its time and dates and whether it shows the novena&rsquo;s name</li>
       <li>which &ldquo;In season&rdquo; novenas you&rsquo;ve opened or hidden, so the home page knows when to show that card</li>
       <li>your text size and light or dark choice, and whether you chose &ldquo;Not now&rdquo; when offered to add the site to your home screen</li>
       <li>on a phone, also when you last opened the site, how many visits you&rsquo;ve made, how many of them showed the bar that offers to add it to your home screen, and when you last closed it or tapped Add, so the bar waits until your second visit and doesn&rsquo;t keep coming back</li>
     </ul>
-    <p>These are saved in your browser’s storage on this device only. They are never sent to us or to anyone else. The only exception is a count when you begin a novena, mark each further day, finish it or open its PDF, which carries only the novena and how many days are marked (see <a href="#counts">Page counts</a>). There are no accounts and no sign-in. On a shared phone or computer, someone using the same browser could see them.</p>
+    <p>These are saved in your browser’s storage on this device only. They are never sent to us or to anyone else. There are two exceptions: a count when you begin a novena, mark each further day, finish it or open its PDF, which carries only the novena and how many days are marked (see <a href="#counts">Page counts</a>), and a <a href="#reminder">calendar reminder</a>, only if you add one. There are no accounts and no sign-in. On a shared phone or computer, someone using the same browser could see them.</p>
 
     <h2 class="h2">What this site does not do</h2>
     <p>No ads, no cookies, and nothing that follows you from site to site. The fonts and pictures come from this site itself, not from Google or other services.</p>
     <p>The Share button sends only the novena’s link, its title and a short line. It never includes your intention. Your progress stays out too, unless you turn on “Pray it with them” when sharing: then the link and the line carry one date, the day your novena began or begins, so the other person can begin with you.</p>
+
+    <h2 class="h2" id="reminder">If you add a calendar reminder</h2>
+    <p>The reminder lives in your own calendar, and your calendar app does the reminding. It names the novena and its saints, with a link to it. If you untick “Show the novena’s name”, it says only “Pray my novena” and links to our home page. Your intention is never included. If you share your calendar, other people may see the reminder.</p>
+    <p>For Apple, Outlook and most other calendars, your browser asks this site for a small calendar file. The request names the novena, the first date, the time, how many days are left, whether to show the name and whether you’re using the home-screen app. The file is made on the spot and we don’t save it, though the request can appear in Netlify’s logs like any page. If you choose Google Calendar, the same details and your time zone go to Google instead.</p>
 
     <h2 class="h2">Offline copy</h2>
     <p>So the novenas open without signal, your browser keeps a copy of this site’s pages, pictures and fonts. That copy holds nothing personal.</p>
 
     <h2 class="h2">Visits and hosting</h2>
     <p>The site is hosted by Netlify. Like any web host, Netlify’s servers log each page request so they can deliver the site and keep it secure. A request carries details such as the time, the page asked for, the site that linked you here, your browser type and your IP address.</p>
-    <p>From these logs we see visits only as simple totals, such as how many pages were requested and whether any failed. We don’t use them to find out who you are. Your intentions never leave your device, so they are never in them. The novena counts below reach Netlify like any page request, at the moment they happen: when you mark a day or open a PDF. Netlify keeps its logs for a limited time under its own <a href="https://www.netlify.com/privacy/">privacy policy</a>. Links to other websites follow those sites’ own policies.</p>
+    <p>From these logs we see visits only as simple totals, such as how many pages were requested and whether any failed. We don’t use them to find out who you are. Your intentions never leave your device, so they are never in them. The novena counts below reach Netlify like any page request, at the moment they happen: when you mark a day or open a PDF. If you ask for a <a href="#reminder">calendar reminder</a> file, that request also shows its first date, its time and how many days are left. Netlify keeps its logs for a limited time under its own <a href="https://www.netlify.com/privacy/">privacy policy</a>. Links to other websites follow those sites’ own policies.</p>
 
     <h2 class="h2" id="counts">Page counts</h2>
     <p>To learn which novenas people pray, each page loads a small counting script from Cloudflare Web Analytics. It notes the page you opened, the site that linked you here, your browser and device type, your country, and how fast the page loaded. It uses no cookies and stores nothing on your device. Cloudflare says it doesn’t use this to identify you or to follow you to other sites.</p>
@@ -182,7 +187,7 @@ ul.list li::marker{color:var(--gold)}
 
     <h2 class="h2" id="clear">Clear what is saved here</h2>
     <div class="clear">
-      <p>This deletes your progress, start dates, intentions, saved novenas and settings for every novena on this device. It cannot be undone.</p>
+      <p>This deletes your progress, start dates, intentions, saved novenas and settings for every novena on this device. It cannot be undone. Reminders you added stay in your calendar until you delete them there.</p>
       <button class="clearbtn" type="button" id="clearBtn">Clear my data on this device</button>
       <p class="clearstatus" id="clearStatus" role="status"></p>
     </div>

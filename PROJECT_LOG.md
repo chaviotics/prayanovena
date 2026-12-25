@@ -8,9 +8,9 @@ This file is the present state: read it at the start of a work session. Dated hi
 
 | What | Where |
 |---|---|
-| Live library | https://prayanovena.com (DNS at Cloudflare; free Netlify address prayanovena.netlify.app) |
-| Repo | `chaviotics/prayanovena` (renamed from catholic-novenas on 2026-11-21; GitHub forwards the old address), branch `main` |
-| Netlify project | `prayanovena` (id `3902d84c-0c49-48e4-a0ed-e1a0c45e5d75`, renamed from catholic-novenas): publishes `site/` on every push, no build step on Netlify (run `tools/build.py` and commit `site/`) |
+| Live library | https://prayanovena.com (DNS at Cloudflare; also prayanovena.netlify.app) |
+| Repo | `chaviotics/prayanovena` (was catholic-novenas until 2026-11-21; GitHub forwards it), branch `main` |
+| Netlify project | `prayanovena` (id `3902d84c-0c49-48e4-a0ed-e1a0c45e5d75`): publishes `site/` on every push, no build step (run `tools/build.py` and commit `site/`) |
 | How to make a novena | `skill/SKILL.md` (the novena-maker skill) |
 | Printable PDFs | `novenas/<slug>/<slug>-novena.pdf` from `tools/print_pdf.py`, linked on each novena page |
 | Older print docs | Google Drive folder "[12] 🙏 Faith" (debt and healing only). IDs are in `README.md` |
@@ -39,6 +39,7 @@ One row per novena in `log/novenas.csv` (slug, title, what it's for, intercessor
 - **Library browsing (Chav, 2026-12-01):** phones fold the intention chips into a Filter button and bottom sheet (one choice, applied on tap; computers keep the chips); a Cards / List switch remembered per device (`novenas-view`); the search hint shows `SEARCH_HINTS` once, then rests, and the box offers `SEARCH_SUGGEST` (both in `tools/build.py`, which warns if one finds no novena). Feeling words people type go in `novenas/search_words.json`, not novena.json (a novena.json edit makes its PDF stale). `?saint=<key>` (name-based `saint_key`; ids repeat across novenas) shows one saint's novenas: linked from About ("See all N novenas") and each intercessor ("Also in N other novenas"), never inside a day's prayer. No mascot; the one quiet mark is the line-art candle (`candle()`): empty search, a day prayed, all 9 prayed.
 - **Continue praying (home):** novenas in progress get their own section above "Choose a novena", shown only once one is started on this device; no nav item (Chav, 2026-11-29). A finished novena stays there the rest of the day it ends, then leaves (its list card says "All 9 days prayed" / "Pray again"); one untouched for 30 days leaves too. The list below no longer floats started novenas: saved first, then the library order. Built by the page script from the library cards (`paintContinue` in `templates/library.html`).
 - **After Day 9 (Chav, 2026-12-05):** the tap that completes all 9 days opens a one-time closing screen (`dialog.closing`: ring of 9, "You prayed all 9 days", their intention, a trust line, Numbers 6:24–26, Amen); Amen turns it into "What now?" (keep trusting and thanking, Mass, pray again; Done closes); the page keeps the ring and "See the blessing and next steps". Thanksgiving, not achievement: no "congrats", streaks or badges, never a promised answer.
+- **Calendar reminder:** one daily event, titled with the novena, never a day. `netlify/functions/remind.mjs` is the only server code.
 - **Add to home screen:** quiet by default: the offer under "Come back tomorrow" after a day is prayed, the footer button, and on phones only a dismissible bottom bar from the second visit (rests 30 days after X/Add/"Not now", or after 3 visits unanswered; on novena pages it leaves once the prayer is in view). Wording "Add to home screen", never "Download the app". All in `templates/install.js`.
 - **Theme and text size** are shared across the whole site (`novenas-mode`, `novenas-scale`); progress is saved per novena (`novena-<slug>`).
 - **Offline:** every build regenerates `site/sw.js` with a new version. Saved pages open at once (Chav, 2026-12-24), so a change shows from the next page opened, or on a reload by hand. Never edit `site/sw.js` by hand; change `templates/sw.js`. It saves the whole library on a first visit (pages and `assets/` must all arrive or the old copy stays; a failed picture is filled in later), about 3.5 MB on Dec 5 2026. Saint portraits and faces are served as WebP from `site/img/` (`site_img()`, portraits 300 px, named by content so shared saints are one file; the JPGs in `novenas/<slug>/img/` stay the source for print and link previews). Styles and scripts repeated across pages live once in `site/assets/` (`externalize()`; novena page words and settings stay inline in `var NV`). Fonts live in `site/fonts/` (no Google Fonts on the site; artifact previews still use Google Fonts). Body italics (verses, readings, responses, saint lines) use Crimson Pro italic via `--italic` (Chav, 2026-12-02: EB Garamond's italic "h" reads as "b"); headings and Cormorant italics unchanged. Print uses the same Crimson Pro italic (static 400 weight, `tools/print_fonts/crimson-pro-italic.woff2`; all PDFs rebuilt 2026-12-04).
@@ -55,7 +56,6 @@ One row per novena in `log/novenas.csv` (slug, title, what it's for, intercessor
 - **App icon:** the "9 days" mark: a wine cross inside a ring of 9 gold segments (one per day of the novena) on a cream or navy tile; "Bold" proportions (viewBox 64: cross 7.5 thick, y 16.5–47.5; ring r 25, stroke 4), about 7 units clear above and below the cross. No name or initials so it survives a rename. `tools/app_icons.py` writes `site/favicon.svg` (switches to navy and pale gold in a dark-mode browser), `favicon.ico` (16/32/48), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` (mark at 80% for Android's crop). Home-screen icons navy (2026-12-11); tab icons cream, navy in dark mode. The site follows the phone's Light/Dark (Chav kept this over navy-for-all). Run it only when the design changes, then `tools/build.py`.
 - **Workflow:** finish new work as a Claude artifact preview first; commit and push only after approval. Every new component or element gets a UI/UX pass (and an IA pass when it changes structure or navigation) before the preview: phone, tablet, desktop, light and dark, largest text, keyboard and screen reader, consistency with existing states and patterns (Chav, 2026-11-23).
 - **Name:** the site is **Pray a Novena**; tagline "Catholic novenas for every intention". Don't use "Catholic" as the name (canon 216); it belongs in the tagline and descriptions. Page titles end "| Pray a Novena". Share text keeps "9 days of prayer, one day at a time."
-- **Commits:** no Co-Authored-By lines.
 
 ## Log
 
@@ -66,7 +66,7 @@ Dated entries are in `log/YYYY-MM.md`, one file per month, newest at the bottom.
 1. **Decide:** should prayers, reflections and steps also use digits? (Now: words.)
 2. **Optional:** a personalized print copy of the healing novena with the person's name in place of "N.".
 3. **Optional cleanup:** the old `catholic-novenas` branch on the novena-finances repo, and the scratch Google Doc used for image imports (`1P0v5bN3QCc97elk4VFMVbsgMDIxItOIKzT5k9Z97Bys`).
-4. **Known v1 bug, left alone on purpose:** the novena-finances app drops "&" from day captions. Fixed in the library.
+4. **Known v1 bug, left alone on purpose:** the novena-finances app drops "&" from day captions.
 
 ## Ideas to weigh (not decided)
 

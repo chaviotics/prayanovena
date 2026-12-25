@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/2011d775b6.css">
+<link rel="stylesheet" href="../assets/cc61fa0c30.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -88,6 +88,7 @@
     <ol class="track grid9" id="track2" aria-label="The 9 days"></ol>
     <button class="cta" id="beginBtn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><span id="beginLabel">Pray Day 1</span></button>
     <button class="altbtn" id="altBtn" type="button" hidden></button>
+    <button class="altbtn rm-plan" id="rmPlan" type="button" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmPlanT"></span></button>
     <div class="startrow">
       <span id="startText"></span>
       <button class="link" type="button" id="pickStart">Choose a start date</button>
@@ -192,6 +193,9 @@
         <span class="litmark" id="litMark" hidden><svg class="candle" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="rays" style="stroke:var(--gold)" stroke-width="2" d="M14 18.5l3 1.5M50 18.5l-3 1.5M17 10l3 3M47 10l-3 3"/><path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/><path style="stroke:var(--wine)" stroke-width="2.4" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="2.6" x="25" y="27.5" width="14" height="25" rx="2"/><path style="stroke:var(--wine)" stroke-width="2.6" d="M18 56.5h28"/></svg></span>
         <p class="donenote" id="doneNote" hidden></p>
         <button class="altbtn" id="nowBtn" type="button" hidden></button>
+        <div class="rm-offer" id="rmOffer" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><div><p class="rm-t" id="rmOfferT"></p><p class="rm-s" id="rmOfferS"></p>
+          <div class="rm-btns"><button class="rm-btn" type="button" id="rmOpen">Add to calendar</button><button class="rm-later" type="button" id="rmLater">Not now</button></div></div></div>
+        <p class="rm-line" id="rmLine" hidden><span id="rmLineT"></span> <button class="tlink" type="button" id="rmAgain">Add it again</button></p>
         <div class="inst-offer" id="instOffer" data-inst="offer" hidden><img src="../icon-192.png" alt="" width="46" height="46"><div><p class="io-t" data-inst-title>Keep it on your home screen</p><p class="io-s" data-inst-sub>Tomorrow’s prayer will be one tap away, even without signal.</p><div class="io-btns"><button class="inst-btn" type="button" data-install><span data-inst-label>Add to home screen</span></button><button class="io-later" type="button" id="instLater">Not now</button></div></div></div>
         <div class="after" id="after" hidden>
           <svg class="ringmark" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round"><g style="stroke:var(--gold)" stroke-width="3.4"><path class="seg" style="animation-delay:0.15s" d="M35.05 7.19A25 25 0 0 1 45.62 11.03"/><path class="seg" style="animation-delay:0.24s" d="M50.28 14.95A25 25 0 0 1 55.91 24.69"/><path class="seg" style="animation-delay:0.33s" d="M56.97 30.69A25 25 0 0 1 55.01 41.77"/><path class="seg" style="animation-delay:0.42s" d="M51.97 47.05A25 25 0 0 1 43.35 54.28"/><path class="seg" style="animation-delay:0.51s" d="M37.62 56.36A25 25 0 0 1 26.38 56.36"/><path class="seg" style="animation-delay:0.60s" d="M20.65 54.28A25 25 0 0 1 12.03 47.05"/><path class="seg" style="animation-delay:0.69s" d="M8.99 41.77A25 25 0 0 1 7.03 30.69"/><path class="seg" style="animation-delay:0.78s" d="M8.09 24.69A25 25 0 0 1 13.72 14.95"/><path class="seg" style="animation-delay:0.87s" d="M18.38 11.03A25 25 0 0 1 28.95 7.19"/></g><g transform="translate(12.8 14.2) scale(.6)"><path class="flame" style="fill:var(--gold);stroke:var(--gold)" stroke-width="2" d="M32 7c4.6 5.4 6.2 9.6 4.4 13.2-1 2-2.6 3.1-4.4 3.1s-3.4-1.1-4.4-3.1C25.8 16.6 27.4 12.4 32 7z"/><path style="stroke:var(--wine)" stroke-width="3.6" d="M32 23.3v4.2"/><rect style="stroke:var(--wine)" stroke-width="3.8" x="25" y="27.5" width="14" height="25" rx="2"/></g></svg>
@@ -355,8 +359,26 @@
   <p class="sr" id="cvLive" aria-live="polite"></p>
   <div class="cv-foot">
     <p class="cv-sum" id="cvSum"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="cvSumText"></span></p>
+    <button class="rm-row" type="button" id="rmRow" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmRowT"></span><svg class="i go" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>
     <button class="cta cv-done" type="button" id="cvDone">Done</button>
   </div>
+</dialog>
+<dialog class="calv rem" id="rem" aria-labelledby="rmHead">
+  <div class="cv-grab" aria-hidden="true"></div>
+  <div class="cv-head">
+    <div><h2 id="rmHead" tabindex="-1">Remind me each day</h2><p class="cv-range" id="rmRange"></p></div>
+    <button class="cv-x" type="button" id="rmX" aria-label="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+  </div>
+  <p class="rm-q" id="rmQ">At what time?</p>
+  <div class="rm-times" role="radiogroup" aria-labelledby="rmQ" id="rmTimes"></div>
+  <p class="rm-own" id="rmOwn" hidden><label for="rmTime">Remind me at</label><input type="time" id="rmTime"></p>
+  <div class="rm-ev" aria-live="polite"><p><b id="rmTitle"></b></p><p class="rm-sum" id="rmSum"></p></div>
+  <label class="rm-name"><input type="checkbox" id="rmName" checked>Show the novena’s name</label>
+  <p class="rm-note" id="rmNote" hidden></p>
+  <a class="cta" id="rmGo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmGoT"></span></a>
+  <p class="rm-alt"><a class="tlink" id="rmAlt"></a></p>
+  <p class="rm-alt"><button class="tlink" type="button" id="rmAll" hidden></button></p>
+  <p class="rm-fine" id="rmFine"></p>
 </dialog>
 <dialog class="viewer" id="viewer" aria-labelledby="vCap"><div class="vbox"><div class="vstage"><img id="vImg" alt="" draggable="false"><p class="vhint" aria-hidden="true"></p><div class="vzoom" role="group" aria-label="Zoom"><button type="button" class="vin" aria-label="Zoom in" title="Zoom in"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button><button type="button" class="vout" aria-label="Zoom out" title="Zoom out" disabled><svg class="i" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button></div></div><div class="vtext"><p class="vlook" id="vLook" hidden></p><p class="vcap" id="vCap"></p></div><button class="vx" type="button" id="vClose" aria-label="Close" title="Close"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></dialog>
 <script src="../assets/acbd4b1c28.js"></script>
@@ -372,10 +394,11 @@ var NV = {
   SEASON: null, /* its dates and words when it belongs to a time of year (novenas/seasons.json), else null */
   KEY: "novena-rekindling-love",
   SLUG: "rekindling-love",
+  CAL: {"title": "Novena for Rekindling Love in a Relationship", "saints": "Our Lady, Sts. Louis & Zélie Martin and Sts. Priscilla & Aquila"}, /* its title and saints for the calendar reminder, as in netlify/novenas.mjs */
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/0a6d884181.js"></script>
+<script src="../assets/889ce28f40.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}
