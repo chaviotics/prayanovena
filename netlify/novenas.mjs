@@ -147,5 +147,9 @@ export default {
  "drawn-to-the-catholic-faith": {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
+ },
+ "waiting-to-adopt-or-foster": {
+  "title": "Novena for Those Waiting to Adopt or Foster",
+  "saints": "Our Lady, St. Joseph, St. Jerome Emiliani and St. Thomas More"
  }
 };
