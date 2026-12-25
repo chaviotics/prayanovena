@@ -136,10 +136,6 @@ export default {
   "title": "Novena to the Santo Niño",
   "saints": "Our Lady, St. Joseph and St. Thérèse of Lisieux"
  },
- "protection-from-evil": {
-  "title": "Novena for Protection from Evil",
-  "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
- },
  "after-a-breakup": {
   "title": "Novena for Healing After a Breakup",
   "saints": "Our Lady, St. Helena, St. Mary Magdalene and St. Raphael"
@@ -147,10 +143,6 @@ export default {
  "drawn-to-the-catholic-faith": {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
- },
- "forgiving-someone": {
-  "title": "Novena for Forgiving Someone Who Hurt You",
-  "saints": "Our Lady, St. Stephen, St. Josephine Bakhita and St. Maria Goretti"
  },
  "chronic-illness": {
   "title": "Novena for Those Living with Chronic Illness or Disability",
@@ -187,5 +179,32 @@ export default {
  "caring-for-parents": {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
+ },
+ "protection-from-evil": {
+  "title": "Novena for Protection from Evil",
+  "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
+ },
+ "forgiving-someone": {
+  "title": "Novena for Forgiving Someone Who Hurt You",
+  "saints": "Our Lady, St. Stephen, St. Josephine Bakhita and St. Maria Goretti"
+ },
+ "marriage-in-hard-years": {
+  "title": "Novena for a Marriage in Hard Years",
+  "saints": "Our Lady, St. Catherine of Genoa and St. Philip Howard"
+ },
+ "dying-loved-one": {
+  "title": "Novena for a Dying Loved One",
+  "saints": "Our Lady, St. Joseph, St. Camillus de Lellis and St. Elizabeth Ann Seton",
+  "private": true
+ },
+ "loved-one-in-addiction": {
+  "title": "Novena for a Loved One Struggling with Addiction",
+  "saints": "Our Lady, St. Mark Ji Tianxiang and St. John of God",
+  "private": true
+ },
+ "after-a-miscarriage": {
+  "title": "Novena for Parents After a Miscarriage or Stillbirth",
+  "saints": "Our Lady, St. Zélie Martin and St. Louis Martin",
+  "private": true
  }
 };

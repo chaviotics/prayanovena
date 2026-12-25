@@ -579,6 +579,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <ul class="cards" id="cards" aria-labelledby="listHead">
 {{CARDS}}
   </ul>
+  <template id="heldCards">
+{{HELD_CARDS}}
+  </template>
   <div class="empty" id="empty" hidden>{{CANDLE}}<p>No novena matches “<span id="emptyQ"></span>”. Try one of these, or a saint’s name.</p><div class="row">{{SUGG}}</div><button type="button" class="linkbtn" id="showAll">Show all novenas</button></div>
   </div>
 
@@ -666,6 +669,12 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   var SAVEDKEY = "novenas-saved";
   function savedList(){ try{ var v = JSON.parse(get(SAVEDKEY) || "[]"); return Array.isArray(v) ? v.filter(function(x){ return typeof x === "string"; }) : []; }catch(e){ return []; } }
   function isSaved(c){ return savedList().indexOf(c.getAttribute("data-slug")) >= 0; }
+
+  /* a novena on hold (now at /preview/) is in no list, except for a person who already began or saved it here */
+  [].forEach.call(document.getElementById("heldCards").content.children, function(c){
+    var s = null; try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
+    if (isSaved(c) || (s && (s.start || (s.done || []).length || (s.prayed || []).length))) document.getElementById("cards").appendChild(document.importNode(c, true));
+  });
 
   /* filters: intention chips (+ search box when present). The chip is kept in the address (#work-money) so it can be shared. */
   var cards = [].slice.call(document.querySelectorAll(".card")), chips = [].slice.call(document.querySelectorAll(".chip")),

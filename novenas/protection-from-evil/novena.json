@@ -1,7 +1,8 @@
 {
  "slug": "protection-from-evil",
  "storageKey": "novena-protection-from-evil",
- "status": "published",
+ "status": "held",
+ "heldFor": "a priest",
  "order": 34,
  "category": "spiritual-life",
  "title": "Novena for Protection from Evil",

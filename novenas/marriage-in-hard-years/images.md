@@ -1,0 +1,5 @@
+| Image | Used for | Credit (Commons page fields) | Licence |
+|---|---|---|---|
+| mary_face.jpg | Litany: Our Lady, Undoer of Knots | Copied from novenas/family-reconciliation/img. Johann Georg Melchior Schmidtner (1625–1705), *Mary Untier of Knots*, c. 1700 | Public domain (Commons); artist died 1705 |
+| catherine-genoa.jpg, catherine-genoa_face.jpg | St. Catherine of Genoa | Giovanni Agostino Ratti (1699–1775), painting of St Catherine of Genoa (no date or collection on Commons). Commons `Santa Caterina Fieschi Adorno-dipinto Giovanni Agostino Ratti.jpg`; photo Davide Papalini | Public domain (Commons: faithful photo of a 2D work); artist died 1775 |
+| philip-howard.jpg, philip-howard_face.jpg | St. Philip Howard | George Gower (c. 1540–1596), portrait of Philip Howard, Earl of Arundel, c. 1575, Arundel Castle. Commons `George Gower Philip Howard Earl of Arundel.jpg`; cropped, which also leaves out a picture-library watermark at the top left of the file | Public domain (Commons); artist died 1596 |

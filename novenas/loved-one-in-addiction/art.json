@@ -1,0 +1,185 @@
+{
+  "days": [
+    {
+      "file": "Gerrit Dou - Oude vrouw bij een kaars.jpg",
+      "width": 500,
+      "crop": [
+        0.12,
+        0.23,
+        0.88,
+        0.638
+      ],
+      "kind": "names",
+      "artist": "Gerrit Dou",
+      "title": "Old Woman with a Candle",
+      "year": "1661",
+      "place": "Wallraf-Richartz-Museum, Cologne",
+      "alt": "At night, a woman at a window shields a candle flame with her hand and looks out into the dark.",
+      "look": "Look again at her hand beside the flame as she peers into the dark. What fear keeps you awake, that you can tell the Lord tonight?",
+      "license": "Artist died 1675; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Brooklyn Museum - The Man with the Withered Hand (L'homme à la main desséchée) - James Tissot - overall.jpg",
+      "width": 1280,
+      "crop": [
+        0.06,
+        0.34,
+        0.7,
+        0.694
+      ],
+      "kind": "stretch",
+      "artist": "James Tissot",
+      "title": "The Man with the Withered Hand",
+      "year": "1886–94",
+      "place": "Brooklyn Museum",
+      "alt": "In a crowded synagogue, a man in a striped robe stretches out his arm toward Jesus, who stands in white.",
+      "look": "Look again at the arm held out to Jesus. This man’s hand was withered, and Jesus healed him; Matthew then quotes this very verse. What bruised part of them will you hold out?",
+      "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)",
+      "passage": "Matthew 12"
+    },
+    {
+      "file": "Saint John the Baptist Bearing Witness MET DP220449.jpg",
+      "width": 960,
+      "crop": [
+        0.2,
+        0.2,
+        0.9,
+        0.624
+      ],
+      "kind": "scene",
+      "artist": "Annibale Carracci",
+      "title": "Saint John the Baptist Bearing Witness",
+      "year": "c. 1600",
+      "place": "The Metropolitan Museum of Art, New York",
+      "alt": "John the Baptist looks out at us and points away to Jesus, who stands on a distant rise.",
+      "look": "Look again at John’s finger, pointing away from himself to the small figure of Jesus. What are you carrying that only He can carry?",
+      "license": "Artist died 1609; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Tintoretto, Jacopo - Christ washing the Feet of the Disciples - National Gallery London.jpg",
+      "width": 1920,
+      "crop": [
+        0.17,
+        0.18,
+        0.62,
+        0.868
+      ],
+      "kind": "stretch",
+      "artist": "Jacopo Tintoretto",
+      "title": "Christ Washing the Feet of the Disciples",
+      "year": "c. 1575–80",
+      "place": "National Gallery, London",
+      "alt": "Jesus kneels on the floor beside a basin to wash Peter’s foot, while other disciples look on.",
+      "look": "Look again at Jesus kneeling by the basin. He served Peter, and still told him the truth when Peter refused. What would love in deed, not just words, be today?",
+      "license": "Artist died 1594; faithful photo of a 2D work (Commons: public domain)",
+      "passage": "John 13"
+    },
+    {
+      "file": "Michal Gustave Doré.jpg",
+      "width": 1280,
+      "crop": [
+        0.0,
+        0.03,
+        1.0,
+        0.655
+      ],
+      "kind": "stretch",
+      "artist": "Gustave Doré",
+      "title": "David Escapes through the Window",
+      "year": "1865",
+      "place": "",
+      "alt": "In an engraving, a woman at a high window watches as a man climbs down the outside wall.",
+      "look": "Look again at David climbing down as Michal watches above. Saul meant to kill him, so she helped him get away. Where could you, or someone you love, be safe?",
+      "license": "Artist died 1883; faithful photo of a 2D work (Commons: public domain)",
+      "passage": "1 Samuel 19"
+    },
+    {
+      "file": "Nicolas Froment - The Raising of Lazarus - WGA8310.jpg",
+      "width": 1280,
+      "crop": [
+        0.0,
+        0.22,
+        1.0,
+        0.766
+      ],
+      "kind": "scene",
+      "artist": "Nicolas Froment",
+      "title": "The Raising of Lazarus",
+      "year": "1461",
+      "place": "Uffizi Gallery, Florence",
+      "alt": "Jesus raises his hand in blessing as an old man bends to untie the bound hands of Lazarus, who sits up in his tomb.",
+      "look": "Look again at the old man’s fingers loosening the cord on Lazarus’s hands. Jesus calls, and others help untie. Who could help with the untying for the one you love?",
+      "license": "Artist died about 1486; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Vincent van Gogh - First Steps, after Millet.jpg",
+      "width": 1280,
+      "crop": [
+        0.0,
+        0.015,
+        1.0,
+        0.984
+      ],
+      "kind": "stretch",
+      "artist": "Vincent van Gogh",
+      "title": "First Steps, after Millet",
+      "year": "1890",
+      "place": "The Metropolitan Museum of Art, New York",
+      "alt": "In a garden, a father kneels with open arms while a mother steadies their small child, who is about to walk to him.",
+      "look": "Look again at the open arms waiting for the child. God says of Israel, who kept turning away, “it was I who taught Ephraim to walk.” Can you trust Him with their next step?",
+      "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)",
+      "passage": "Hosea 11:3"
+    },
+    {
+      "file": "Brooklyn Museum - Woman Behold Thy Son (Stabat Mater) - James Tissot.jpg",
+      "width": 960,
+      "crop": [
+        0.05,
+        0.462,
+        0.95,
+        0.814
+      ],
+      "kind": "scene",
+      "artist": "James Tissot",
+      "title": "Woman, Behold Thy Son (Stabat Mater)",
+      "year": "1886–94",
+      "place": "Brooklyn Museum",
+      "alt": "John, in white, and Mary, in a veil with her hands clasped, stand on either side of the foot of the cross, while a woman kneels and clings to the wood.",
+      "look": "Look again at Mary on the right, her hands clasped, still standing though she could not stop this. She was not alone there. Who stands with you?",
+      "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)",
+      "full": [
+        0.045,
+        0.022,
+        0.955,
+        0.972
+      ]
+    },
+    {
+      "file": "Bernhard Plockhorst - Good Shephard.jpg",
+      "width": 960,
+      "crop": [
+        0.05778,
+        0.06,
+        0.84222,
+        0.46
+      ],
+      "kind": "stretch",
+      "passage": "John 10",
+      "artist": "Bernhard Plockhorst",
+      "title": "The Good Shepherd",
+      "year": "",
+      "place": "",
+      "alt": "Christ in a red robe holds a lamb in the crook of his arm, with a shepherd’s staff in his hand and a sunset behind him.",
+      "look": "Look again at the lamb held close in His arm. Jesus, the Good Shepherd, says that no one shall snatch His sheep out of His hand. Can you leave the one you love in that arm?",
+      "license": "Artist died 1907; faithful photo of a 2D work (Commons: public domain)"
+    }
+  ],
+  "card": {
+    "day": 7,
+    "focus": [
+      0.52,
+      0.6
+    ],
+    "zoom": 1
+  }
+}
