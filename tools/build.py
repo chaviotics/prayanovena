@@ -121,6 +121,20 @@ def local_fonts(up):
             '<link rel="stylesheet" href="{0}fonts/fonts.css?v=3">').format(up)
 
 
+def home_fonts():
+    """local_fonts for the home page, with fonts.css written into it: a first visit on a slow signal shows its words without
+    waiting for that one small file"""
+    css = read(os.path.join(ROOT, "site", "fonts", "fonts.css")).replace("url(", "url(fonts/")
+    head, link = local_fonts("").rsplit("\n", 1)
+    assert "fonts.css" in link, link
+    return head + "\n<style>\n" + css + "</style>"
+
+
+def drop_notes(t):
+    """a page without the CSS and JS comments that fill whole lines: they stay in the template, phones don't download them"""
+    return re.sub(r"^[ \t]*/\*(?:(?!\*/).)*\*/[ \t]*\n", "", t, flags=re.S | re.M)
+
+
 # Cloudflare Web Analytics (Chav, 2026-11-26): cookieless page counts. The site is DNS-only at Cloudflare and served by
 # Netlify, so the beacon is added by hand; netlify.toml's CSP allows its two hosts and the Privacy page says what it sees.
 # "spa": false so the library's filter chips (they rewrite the address) don't count as extra page views. Empty = no beacon.
@@ -860,6 +874,13 @@ def search_text(n, title):
     return re.sub(r"\s+", " ", t)
 
 
+def search_words(text):
+    """search_text for the home page's cards, each word once: the box looks for typed words one at a time, anywhere in this
+    text, so a repeated word, or one inside a longer word ("exam" in "exams"), finds nothing more"""
+    ws = list(dict.fromkeys(text.split()))
+    return " ".join(w for w in ws if not any(w != x and w in x for x in ws))
+
+
 def saint_list(pub):
     """every saint in the published novenas, most novenas first: key, name, id and slug of their first novena, count,
     label ("St. Rita" for St. Rita of Cascia, only when no other saint shares it) and pill (one of the "Pray with a
@@ -928,7 +949,7 @@ def library(novenas, search=None):
             # Save sits beside the card's link, not inside it (a button can't live in a link)
             '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_text(n, title)), sl, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
+                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), sl, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:
@@ -1001,12 +1022,15 @@ def library(novenas, search=None):
                                           "url": SITE_URL + "/", "inLanguage": "en"}))
     t = t.replace("{{CARDS}}", "\n".join(cards))
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
-    t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
-    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons." + "".join(
+    t = t.replace("{{FONTS}}", home_fonts()).replace("{{SW}}", sw_register(""))
+    t = drop_notes(t.replace("{{FOOTER_CSS}}", FOOTER_CSS))   # before the footer: its script is a file shared with the other pages, so it must stay word for word
+    t = t.replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons." + "".join(
         " The %s card is a photograph: %s, %s." % (n["barShort"], c["artist"].replace(", photograph", ""), c["license"].split(" (")[0])
         for n in pub for c in [(art_data(n["slug"]) or {}).get("card") or {}] if c.get("file"))]))  # a credited photo (art.py card "file")
-    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "prayed", "check",
-                                         "sliders-horizontal", "caret-down", "rows", "list-thumbs", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
+    # the first screen's icons come first; the rest wait until after the cards, so the words at the top arrive sooner
+    first = ["logo", "sun", "moon", "sliders-horizontal", "magnifying-glass", "x", "bookmarks-simple", "bookmark-simple", "caret-down", "rows", "list-thumbs", "arrow-right"]
+    rest = ["cross", "hands-praying", "calendar-check", "church", "bookmark-simple-fill", "prayed", "check", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS
+    t = t.replace("{{SPRITE}}", sprite(first)).replace("{{SPRITE_REST}}", sprite([i for i in rest if i not in first]))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t

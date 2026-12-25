@@ -30,22 +30,23 @@ function pageKey(u){
 function needed(p){ return /(^|\/)index\.html$/.test(p) || p === "404.html" || /^assets\//.test(p); }
 /* content-named files (img/, assets/) never change under the same name: reuse a copy from an older cache first */
 function named(p){ return /^(img|assets)\//.test(p); }
+/* one file at a time: the whole library at once took most of a slow signal from the page being read, so a novena tapped
+   during a first visit opened 2 seconds later. A save cut short goes on from where it stopped */
 function fill(c, strict){
+  function save(p){
+    var u = url(p), old = named(p) ? caches.match(u) : Promise.resolve(null);
+    return old.then(function(m){
+      if (m) return c.put(u, m);
+      return fetch(u, {cache: "no-cache"}).then(function(r){
+        if (!r.ok) throw new Error(p + " " + r.status);
+        return clean(r).then(function(cr){ return c.put(u, cr); });
+      });
+    }).catch(function(err){ if (strict && needed(p)) throw err; return null; });
+  }
   return c.keys().then(function(ks){
     var have = {};
     ks.forEach(function(k){ have[k.url] = true; });
-    return Promise.all(FILES.map(function(p){
-      var u = url(p);
-      if (have[u]) return null;
-      var old = named(p) ? caches.match(u) : Promise.resolve(null);
-      return old.then(function(m){
-        if (m) return c.put(u, m);
-        return fetch(u, {cache: "no-cache"}).then(function(r){
-          if (!r.ok) throw new Error(p + " " + r.status);
-          return clean(r).then(function(cr){ return c.put(u, cr); });
-        });
-      }).catch(function(err){ if (strict && needed(p)) throw err; return null; });
-    }));
+    return FILES.filter(function(p){ return !have[url(p)]; }).reduce(function(prev, p){ return prev.then(function(){ return save(p); }); }, Promise.resolve());
   });
 }
 var toppedUp = false;
