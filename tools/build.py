@@ -136,14 +136,15 @@ def analytics():
             'data-cf-beacon=\'{"token": "%s", "spa": false}\'></script>' % CF_ANALYTICS_TOKEN)
 
 
-# Finished novenas (Chav, 2026-12-15): marking Day 1 and marking all 9 days each count once, anonymously. The novena page
-# (tally() in templates/novena.html) opens /tally/started/<slug>/ or /tally/finished/<slug>/ in a hidden frame; _redirects
+# Finished novenas (Chav, 2026-12-15): marking Day 1 and marking all 9 days each count once, anonymously; since Dec 2026 so
+# do a round's 2nd to 8th marked day (day2..day8, to see where people stop) and opening the PDF (print). The novena page
+# (tally() and sendCount() in templates/novena.html) opens /tally/<kind>/<slug>/ in a hidden frame; _redirects
 # serves every such address from site/tally/index.html, whose beacon reports that path like any page view. Cloudflare
 # keeps paths but not query strings, so the novena rides in the path. Never precached, and the service worker leaves it alone.
 def tally_page():
     """site/tally/index.html: a near-empty page that only carries the beacon (no service worker, not for search)"""
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            '<title>Pray a Novena</title></head>\n<body><p>This address counts one novena begun or finished, '
+            '<title>Pray a Novena</title></head>\n<body><p>This address counts one novena begun, continued, finished or printed, '
             'with nothing about who. See <a href="/privacy/#counts">Privacy</a>.</p>%s\n</body></html>\n' % analytics())
 
 
@@ -833,7 +834,7 @@ def build_seo(novenas, site):
         f.write("# Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,\n"
                 "# and renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json).\n"
                 "https://prayanovena.netlify.app/* %s/:splat 301!\n" % SITE_URL + "".join(m + "\n" for m in moves) +
-                "# one anonymous count of a novena begun or finished (tally_page)\n/tally/* /tally/index.html 200\n")
+                "# one anonymous count of a novena begun, continued, finished or printed (tally_page)\n/tally/* /tally/index.html 200\n")
     print("built sitemap.xml (%d pages), robots.txt, _headers, _redirects" % len(pages))
 
 
