@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make forgiving-someone` from `novenas/forgiving-someone/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (names) | Rembrandt, *David in Prayer*, 1652. Commons `B041 Rembrandt.jpg`, 500px thumbnail; day crop [0.03, 0.35, 0.95, 0.818] | Artist died 1669; faithful photo of an etching (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (stretch) | Gustave Doré, *David Shows Saul How He Spared His Life*, 1866 (1 Samuel 24). Commons `074.David Shows Saul How He Spared His Life.jpg`, 1280px thumbnail; day crop [0, 0.15, 1, 0.751] | Artist died 1883; engraving published 1866 (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (scene) | Caspar Luyken, *David Finds Saul Asleep in His Tent*, 1698, Rijksmuseum. Commons `David, vergezeld door Abisai en Achimelech, vindt Saul slapend in zijn tent, RP-P-OB-44.669.jpg`, 960px thumbnail; day crop [0.03, 0.15, 0.945, 0.891] | Print of 1698 (Commons: public domain, Rijksmuseum) |
+| day4.webp, day4_full.webp | Day 4 (names) | Jacob van Ruisdael, *View of Haarlem with Bleaching Grounds*, Mauritshuis. Commons `Jacob van Ruisdael - View of Haarlem with Bleaching Grounds - 155 - Mauritshuis.jpg`, 960px thumbnail; day crop [0, 0.09, 1, 0.944] | Artist died 1682; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (stretch) | Claude Vignon, *The Parable of the Unforgiving Servant*, 1629, Musée des Beaux-Arts de Tours (Matthew 18:23–27). Commons `Claude Vignon - Parable of the Unforgiving Servant.jpg`, 1280px thumbnail; day crop [0.016, 0, 0.965, 1] | Artist died 1670; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (scene) | Fra Angelico, *The Stoning of Saint Stephen*, 1447–49, Niccoline Chapel, Vatican. Commons `Angelico, niccolina 24.jpg`, 960px thumbnail; day crop [0.162, 0.397, 0.985, 0.956] | Artist died 1455; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Gerbrand van den Eeckhout, *Hannah Presenting Her Son Samuel to the Priest Eli*, c. 1665, Louvre (1 Samuel 1). Commons `Gerbrand van den Eeckhout - Anna toont haar zoon Samuël aan de priester Eli.jpg`, original file; day crop [0.23, 0.305, 0.83, 0.861] | Artist died 1674; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (names) | Jean-François Millet, *Spring*, 1868–73, Musée d’Orsay. Commons `Jean-François Millet (II) 006.jpg`, 1280px thumbnail; day crop [0, 0, 1, 0.99] | Artist died 1875; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (stretch) | James Tissot, *Christ Appears on the Shore of Lake Tiberias*, 1886–94, Brooklyn Museum (John 21). Commons `Brooklyn Museum - Christ Appears on the Shore of Lake Tiberias (Apparition du Christ sur les bords du lac de Tibériade) - James Tissot.jpg`, original file; day crop [0.055, 0, 0.929, 1] | Artist died 1902; faithful photo of a 2D work (Commons: public domain, Brooklyn Museum) |
+| card.webp | Library card | Detail of Jean-François Millet, *Spring*, 1868–73 (this novena's Day 8) | Artist died 1875; faithful photo of a 2D work (Commons: public domain) |
