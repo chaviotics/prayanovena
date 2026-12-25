@@ -163,5 +163,9 @@ export default {
  "waiting-to-adopt-or-foster": {
   "title": "Novena for Those Waiting to Adopt or Foster",
   "saints": "Our Lady, St. Joseph, St. Jerome Emiliani and St. Thomas More"
+ },
+ "holy-spirit": {
+  "title": "Novena to the Holy Spirit",
+  "saints": "Our Lady, St. Philip Neri and St. Peter"
  }
 };

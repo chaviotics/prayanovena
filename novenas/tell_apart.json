@@ -302,5 +302,23 @@
     "ask": "Asking God to heal you or someone you love?"
    }
   ]
+ },
+ "holy-spirit": {
+  "for": "For all 7 gifts of the Holy Spirit, before Pentecost, before Confirmation, or at any time.",
+  "see": [
+   {
+    "slug": "gift-of-knowledge",
+    "ask": "Drawn to science, study and the wonder of creation?"
+   }
+  ]
+ },
+ "gift-of-knowledge": {
+  "for": "For anyone who loves to learn and wonder, asking for one gift: knowledge.",
+  "see": [
+   {
+    "slug": "holy-spirit",
+    "ask": "Asking for all 7 gifts of the Holy Spirit?"
+   }
+  ]
  }
 }
