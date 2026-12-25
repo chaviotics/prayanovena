@@ -7,7 +7,8 @@
    or logged here. This is the site's only code that runs on a server; everything else is plain files in site/.
 
    - The title names the novena, but never a day: one repeating event has one title, and it must stay right after a
-     missed day. name=0 leaves the name out, for shared calendars (the link in the notes still shows it).
+     missed day. name=0 leaves the name out, for shared calendars, and links to the home page instead,
+     which lists it under "Continue praying".
    - The words match rmTitle and rmLinks in the page. Titles and saints come from netlify/novenas.mjs, which tools/build.py writes.
    - Times have no time zone on purpose ("floating"), so 8:45 PM stays 8:45 PM when the person travels.
    - The same choice gives the same UID, so tapping twice doesn't add a second reminder where the calendar checks it.
@@ -42,14 +43,14 @@ export default (req) => {
   const novena = Object.hasOwn(NOVENAS, slug || "") && NOVENAS[slug];
   if (!novena || !real || !t || !days) return sorry(novena && slug);
 
-  const day = d[1] + d[2] + d[3], app = q.get("app") === "1", named = q.get("name") !== "0", page = `${SITE}/${slug}/`;
+  const day = d[1] + d[2] + d[3], app = q.get("app") === "1", named = q.get("name") !== "0", page = named ? `${SITE}/${slug}/` : `${SITE}/`;
   const title = "🕯️ " + (named ? "Pray the " + novena.title : "Pray my novena");
   const notes = "📖 " + (app ? "Open Pray a Novena from your home screen (about 10 minutes)" : `Open today’s prayer (about 10 minutes)\n${page}`)
     + (named ? `\n\n🙏 With the prayers of ${novena.saints}` : "") + "\n\n🤍 Missed a day? Simply pick up where you left off.";
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Pray a Novena//prayanovena.com//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${slug}-${day}-${t[1]}${t[2]}-${days}@prayanovena.com`,
+    `UID:${named ? slug : "novena"}-${day}-${t[1]}${t[2]}-${days}@prayanovena.com`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`,
     `DTSTART:${day}T${t[1]}${t[2]}00`, "DURATION:PT15M",
     ...(days > 1 ? [`RRULE:FREQ=DAILY;COUNT=${days}`] : []),

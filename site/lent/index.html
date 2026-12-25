@@ -26,7 +26,7 @@
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../assets/83ce7040ec.css">
+<link rel="stylesheet" href="../assets/cc61fa0c30.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -88,7 +88,7 @@
     <ol class="track grid9" id="track2" aria-label="The 9 days"></ol>
     <button class="cta" id="beginBtn" type="button"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><span id="beginLabel">Pray Day 1</span></button>
     <button class="altbtn" id="altBtn" type="button" hidden></button>
-    <button class="altbtn rm-plan" id="rmPlan" type="button" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg>Add a reminder to my calendar</button>
+    <button class="altbtn rm-plan" id="rmPlan" type="button" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmPlanT"></span></button>
     <div class="startrow">
       <span id="startText"></span>
       <button class="link" type="button" id="pickStart">Choose a start date</button>
@@ -359,7 +359,7 @@
   <p class="sr" id="cvLive" aria-live="polite"></p>
   <div class="cv-foot">
     <p class="cv-sum" id="cvSum"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="cvSumText"></span></p>
-    <button class="rm-row" type="button" id="rmRow" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmRowT"></span><svg class="go" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>
+    <button class="rm-row" type="button" id="rmRow" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmRowT"></span><svg class="i go" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></button>
     <button class="cta cv-done" type="button" id="cvDone">Done</button>
   </div>
 </dialog>
@@ -374,6 +374,7 @@
   <p class="rm-own" id="rmOwn" hidden><label for="rmTime">Remind me at</label><input type="time" id="rmTime"></p>
   <div class="rm-ev" aria-live="polite"><p><b id="rmTitle"></b></p><p class="rm-sum" id="rmSum"></p></div>
   <label class="rm-name"><input type="checkbox" id="rmName" checked>Show the novena’s name</label>
+  <p class="rm-note" id="rmNote" hidden></p>
   <a class="cta" id="rmGo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-calendar-check"/></svg><span id="rmGoT"></span></a>
   <p class="rm-alt"><a class="tlink" id="rmAlt"></a></p>
   <p class="rm-alt"><button class="tlink" type="button" id="rmAll" hidden></button></p>
@@ -397,7 +398,7 @@ var NV = {
   START_HINT: "Begin on Ash Wednesday, or on any day of Lent. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../assets/25e81eb443.js"></script>
+<script src="../assets/4096fcca78.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

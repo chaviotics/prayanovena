@@ -885,6 +885,8 @@ dialog.rem .rm-q{margin:16px 0 8px;font-weight:600;font-size:calc(16px * min(var
 .rm-name input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--wine)}
 dialog.rem .cta{margin-top:6px;text-decoration:none}
 dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
+.rm-note{margin:4px 0 10px;color:var(--ink);font-size:calc(15px * min(var(--scale),1.15));line-height:1.4}
+.rm-note[hidden]{display:none}
 .rm-alt{display:flex;justify-content:center;margin:4px 0 0}
 .rm-alt[hidden],.rm-alt .tlink[hidden]{display:none}
 .rm-fine{margin:8px 0 0;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15));line-height:1.45;text-align:center}
