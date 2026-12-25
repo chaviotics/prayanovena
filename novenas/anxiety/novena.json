@@ -1,0 +1,239 @@
+{
+  "slug": "anxiety",
+  "storageKey": "novena-anxiety",
+  "status": "published",
+  "order": 43,
+  "category": "hard-times",
+  "title": "Novena for Anxiety and Peace of Mind",
+  "cardTitle": "Anxiety and Peace of Mind",
+  "icon": "leaf",
+  "barTitle": "Anxiety & Peace of Mind",
+  "barShort": "Peace of Mind",
+  "kicker": "9 days of handing our worries to God",
+  "card": "For anyone who worries, overthinks or can’t rest: 9 days of handing God each fear, and asking for peace and good help.",
+  "ogDescription": "9 days of prayer for anxiety and peace of mind, through Our Lady, St. Dymphna, St. Claude and St. Alphonsus.",
+  "description": "A 9-day Catholic novena for anxiety, worry and peace of mind, through Mary, Undoer of Knots, St. Dymphna, St. Claude La Colombière and St. Alphonsus.",
+  "keywords": [
+    "anxiety",
+    "anxious",
+    "worry",
+    "worries",
+    "worried",
+    "overthinking",
+    "overthink",
+    "panic",
+    "panic attack",
+    "fear",
+    "stress",
+    "peace of mind",
+    "can't sleep",
+    "insomnia",
+    "restless mind",
+    "mental health",
+    "scruples",
+    "scrupulosity",
+    "nerbiyos",
+    "kaba",
+    "balisa",
+    "pag-aalala",
+    "takot",
+    "kapayapaan ng isip",
+    "st. dymphna",
+    "claude la colombiere",
+    "st. alphonsus",
+    "undoer of knots"
+  ],
+  "ogSaints": [
+    "dymphna",
+    "claude"
+  ],
+  "epigraph": {
+    "text": "Cast all your anxieties on him, for he cares about you.",
+    "ref": "1 Peter 5:7"
+  },
+  "heroNote": {
+    "q": "Is anxiety a sin, or a sign of weak faith?",
+    "a": "No. Feeling anxious isn’t a sin, and it doesn’t mean your faith is weak. Jesus Himself was in agony (Day&nbsp;2). These 9 days don’t ask you to stop feeling afraid. You can pray them afraid.</p><p>If you might harm yourself, or can’t get through the day, please don’t wait. Tell someone now, or contact a crisis helpline: <a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a>."
+  },
+  "closingVerse": {
+    "text": "Now may the Lord of peace himself give you peace at all times in all ways. The Lord be with you all.",
+    "ref": "2 Thessalonians 3:16"
+  },
+  "printTitle": [
+    "Novena for Anxiety",
+    "and Peace of Mind"
+  ],
+  "printClosing": [
+    "Now may the Lord of peace himself give you peace",
+    "at all times in all ways. The Lord be with you all."
+  ],
+  "saints": [
+    {
+      "id": "dymphna",
+      "name": "St. Dymphna",
+      "dates": "7th century (by tradition)",
+      "feast": "Feast · May 30 (formerly May 15)",
+      "patron": "Traditional patron of people with mental illness",
+      "bio": "Tradition tells of an Irish king’s daughter who fled danger at home and died a martyr at Geel, Belgium. People with troubled minds came to her shrine, and families there welcomed them into their homes.",
+      "alt": "Painting: St. Dymphna in a pink dress and black headdress, eyes lowered, hands joined, detail of an altarpiece panel by Goswin van der Weyden",
+      "openingRole": "whose shrine became a place of welcome"
+    },
+    {
+      "id": "claude",
+      "name": "St. Claude La Colombière",
+      "dates": "1641–1682",
+      "feast": "Feast · Feb 15",
+      "patron": "Loved for his trust in the Heart of Jesus",
+      "bio": "French Jesuit who guided St. Margaret Mary Alacoque and helped spread devotion to the Sacred Heart. He knew sadness, false accusation and prison, and his Act of Confidence hands God every care.",
+      "alt": "Engraving: St. Claude La Colombière as a young priest in a surplice, by Pierre Mathieu Ogier",
+      "openingRole": "who placed his cares in Your hands"
+    },
+    {
+      "id": "alphonsus",
+      "name": "St. Alphonsus Liguori",
+      "dates": "1696–1787",
+      "feast": "Feast · Aug 1",
+      "patron": "Patron of confessors & moral theologians",
+      "bio": "Naples lawyer who became a priest, founded the Redemptorists and was made a bishop. A Doctor of the Church and a wise guide to others, he lived with scruples himself and leaned on his directors.",
+      "alt": "Engraving: St. Alphonsus Liguori as an old bishop, bent over a crucifix he holds in his hands",
+      "openingRole": "who leaned on You through his own fears"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Mary, Undoer of Knots"
+    },
+    {
+      "img": "dymphna",
+      "text": "St. Dymphna"
+    },
+    {
+      "img": "claude",
+      "text": "St. Claude La Colombière"
+    },
+    {
+      "img": "alphonsus",
+      "text": "St. Alphonsus Liguori"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, You know the worries we carry and the thoughts that won’t let us rest. You know them before we can name them. We come to You as we are, even if we are afraid. Give us Your peace, strength for this one day, and the courage to accept good help. Today we ask Mary, Undoer of Knots; St. Dymphna, whose shrine became a place of welcome; St. Claude La Colombière, who placed his cares in Your hands; and St. Alphonsus Liguori, who leaned on You through his own fears, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, You said “Peace to you” to friends who were still afraid. Say it to us, by day and by night. Carry what is too heavy for us, and lead us to the help we need.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Praying for someone else",
+      "p": "Say their name at “Name your intention,” and let “we” include them. If you can, ask how they are, and listen. Listening helps more than advice."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "Go to Mass if you are able, and to Confession as you normally would. If scruples trouble you, keep to one confessor and follow his guidance; you don’t need to repeat confessions you have already made. Small habits can help, too: regular sleep and meals, a short walk, less caffeine, less scrolling at night. Be wary of charms, and of anyone who promises a sure cure."
+    },
+    {
+      "h": "When you need more than prayer",
+      "p": "Therapy and medicine are good gifts, and using them is not weak faith. See a doctor or counselor if worry has lasted for months, disturbs your sleep or work, or brings panic. Keep taking prescribed medicine, and change it only with your doctor. If you ever think of harming yourself, tell someone today and contact a crisis helpline (<a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a>). In the Philippines, call the NCMH Crisis Hotline any time: 0917-899-8727, or 1553 (toll-free, Luzon landlines only). If you are in danger now, call emergency services."
+    }
+  ],
+  "intentionPlaceholder": "Write one worry you want to hand to God, or the name of the person you are praying for.",
+  "icons": [
+    "heartbeat",
+    "cross",
+    "flower",
+    "hands-praying",
+    "bird",
+    "chats",
+    "moon",
+    "hand-heart",
+    "shield-check"
+  ],
+  "credits": "Images: Goswin van der Weyden, <em>The Baptism of St. Dymphna</em>, 16th century · Pierre Mathieu Ogier, <em>Claude La Colombière</em>, 1683 · Unknown artist, <em>St. Alphonsus Liguori</em> · Johann Georg Melchior Schmidtner, <em>Mary Untier of Knots</em>, c. 1700. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "My Heart Is in Anguish",
+      "ref": "Psalm 55:4–5",
+      "verse": "My heart is in anguish within me, / the terrors of death have fallen upon me. / Fear and trembling come upon me, / and horror overwhelms me.",
+      "refl": "The Bible has words for this. The psalmist’s heart is in anguish. Fear and trembling come over him, and he feels overwhelmed. He doesn’t hide it or tidy it up. He says it to God, and his words became part of the Church’s prayer. Some of us know these lines in our own bodies: a racing heart, tight breath, a dread we can’t explain. We don’t have to calm down before we pray. We can begin these nine days afraid. God is not shocked by our fear, and He is not disappointed in us.",
+      "more": "The psalm does not stop here. The same person goes on praying, “evening and morning and at noon,” and says of God, “he will hear my voice” (Psalm 55:17). He is still in trouble when he says it. In a few days we will pray another line from near the end of this psalm (Day 4). For today, this much is enough. We have told God the truth, and He has heard us.",
+      "prayer": "Heavenly Father, we come to You as we are. Our hearts are troubled, and sometimes fear comes so quickly that we can hardly speak. You see it all, and You are not angry with us. Thank You for giving us words when we have none. Be near to us in this hour. Help us to breathe, and to rest in Your care. Hear us, even when all we can say is Your name.",
+      "step": "Tell Jesus one fear in one plain sentence. You don’t need to explain it."
+    },
+    {
+      "title": "Jesus Knows Anguish",
+      "ref": "Luke 22:43–44",
+      "verse": "And there appeared to him an angel from heaven, strengthening him. And being in an agony he prayed more earnestly; and his sweat became like great drops of blood falling down upon the ground.",
+      "refl": "On the night before He died, Jesus knelt and asked His Father to take the cup away. Then He was in agony, and His sweat fell like drops of blood. Jesus never sinned, and He never stopped trusting His Father. So anguish itself is not a sin, and it is not proof of weak faith. The Father did not take the cup away. He sent an angel to strengthen His Son. We may not be spared everything we dread. But we can ask for strength, and Jesus knows from the inside what we are asking.",
+      "more": "St. Luke says that “being in an agony he prayed more earnestly.” That is not a rule about how hard we must pray. It shows us that agony and prayer can be in the same heart at the same time. The words St. Luke gives us are few and honest. He said what He wanted, and He put Himself in His Father’s hands. His friends had fallen asleep nearby. He will not fall asleep on us.",
+      "prayer": "Lord Jesus, You were in agony, and You prayed. Thank You for not hiding it from us. When dread comes over us, remind us that You are with us. We ask You to take away what we fear, if it is the Father’s will. And if the cup is not taken away, send us strength, as the Father sent it to You. Stay with us until this hour has passed.",
+      "step": "Look at a crucifix, or a picture of one, for one minute. You don’t need to say anything."
+    },
+    {
+      "title": "Greatly Troubled",
+      "ref": "Luke 1:29",
+      "verse": "But she was greatly troubled at the saying, and considered in her mind what sort of greeting this might be.",
+      "refl": "The angel’s greeting was good news, and still Mary was “greatly troubled.” She turned it over in her mind and wondered what it could mean. The angel did not scold her. He said, “Do not be afraid, Mary,” and he gave her a reason: she had found favor with God (Luke 1:30). Then she asked him a plain question, and he answered it. Being troubled was not a failure on Mary’s part, and neither was asking. We, too, can bring God the questions that keep going around in our minds.",
+      "more": "Worry can feel like a knot: the harder we pull at it, the tighter it gets. When we call Mary the Undoer of Knots, we aren’t using a charm. We are asking a mother to pray for us. She knows what it is to be troubled, and to say yes to God before she could see the whole road. We can put one knot in her hands, and she will bring it to her Son.",
+      "prayer": "Heavenly Father, You did not turn Mary away when she was troubled, and You do not turn us away. We bring You the thoughts that go around and around, and the questions we can’t answer. Mary, Undoer of Knots, take this knot from our hands and bring it to Jesus. Pray for us when we can’t find the end of the thread. Father, quiet our minds, and give us patience with what we don’t yet understand.",
+      "step": "Name one worry that feels like a knot. Pray one Hail Mary, and leave it with her."
+    },
+    {
+      "title": "Cast Your Burden",
+      "ref": "Psalm 55:22",
+      "verse": "Cast your burden on the LORD, / and he will sustain you; / he will never permit / the righteous to be moved.",
+      "refl": "This line comes from the same psalm as Day 1. The person who wrote “horror overwhelms me” also wrote “Cast your burden.” He doesn’t say the burden will be gone by morning. He says God “will sustain you.” To sustain is to hold someone up. Sometimes God takes a burden away, and sometimes He holds us up while we still carry it. Feeling shaken doesn’t mean we aren’t “the righteous,” or that He has let go. We may have to hand Him the same worry many times in one day. That isn’t failing. It is praying.",
+      "more": "St. Claude La Colombière wrote a prayer called the Act of Confidence. It begins, “My God, I am so convinced that You watch over all who hope in You,” and hands God all his cares. Yet he knew deep sadness. It would have carried him to despair, he wrote in his retreat notes, “if God did not sustain me.” Trust can be a direction we turn in, not a feeling we must have first.",
+      "prayer": "Lord, this is too heavy for us. We put it in Your hands: the worry, the what-ifs, the things we can’t fix. We may pick it up again in an hour. When we do, help us to hand it back to You without shame. Hold us up when we feel shaken. St. Claude, who gave his cares to God, pray for us. Lord, help us to trust You with this one day.",
+      "step": "When the weight comes, say, “Lord, this is too heavy for me. Hold it with me.”"
+    },
+    {
+      "title": "Only Today",
+      "ref": "Luke 12:25–26",
+      "verse": "And which of you by being anxious can add a cubit to his span of life? If then you are not able to do as small a thing as that, why are you anxious about the rest?",
+      "refl": "Jesus asks a simple question: can worry add anything to the length of our life? A cubit is about as long as a forearm. Worry can’t add even that. He doesn’t ask this to shame us. He asks it to take a weight off us, because so much of what we worry about was never ours to control. Tomorrow isn’t in our hands. It is in the Father’s. What we have been given is today, and He is already here in it, with enough help for the next small thing.",
+      "more": "Around this question, Jesus points to the ravens God feeds and the lilies God clothes. He says, “Of how much more value are you than the birds!” (Luke 12:24). Then He calls His disciples “little flock” (Luke 12:32). He speaks to worried people like a shepherd who loves his sheep. It is good to plan for tomorrow. But we can’t live it until it comes, and we won’t live it without Him.",
+      "prayer": "Father, You feed the birds and clothe the lilies, and You know what we need. Our minds run ahead to tomorrow, next month, next year. Slow us down, and turn our eyes to today. Show us the next small thing to do, and help us do it. What we can’t finish or fix, we leave with You. Jesus, Shepherd of Your little flock, stay beside us today.",
+      "step": "Do the next small thing in front of you. Leave one other thing for tomorrow."
+    },
+    {
+      "title": "A Good Word",
+      "ref": "Proverbs 12:25",
+      "verse": "Anxiety in a man’s heart weighs him down, / but a good word makes him glad.",
+      "refl": "Proverbs says in one line what worry does: it weighs us down. Then it says what can help: “a good word.” Often that word has to come from someone else, because our own minds keep telling us the same frightening things. We weren’t meant to carry this alone. A good word may come from a friend, a priest, a doctor or a counselor. Medicine can be God’s gift, too: “The Lord created medicines from the earth” (Sirach 38:4). Asking for help is not weak faith. It is one way to let God care for us.",
+      "more": "Tradition says that St. Dymphna fled danger at home and died a martyr at Geel, in today’s Belgium. People with troubled minds came to pray at her shrine, so many that its lodgings overflowed. So the townspeople took them into their own homes. For more than five hundred years, families there have welcomed guests to live with them and share their daily life. Prayer and human care can go together for us, too.",
+      "prayer": "Lord Jesus, You don’t ask us to carry our worries alone. Thank You for every good word that has helped us. Give us the courage to say how we really are, and lead us to people who will listen. Bless the friends, doctors and counselors who care for anxious hearts. St. Dymphna, pray for us and for all who are afraid today. Lord, when we are able, let us be a good word for someone else.",
+      "step": "Tell one person you trust how you really are. A short message is enough."
+    },
+    {
+      "title": "In the Night",
+      "ref": "Psalm 77:2",
+      "verse": "In the day of my trouble I seek the Lord; / in the night my hand is stretched out without wearying; / my soul refuses to be comforted.",
+      "refl": "This verse is for the hours when everyone else seems to be asleep. The psalmist stretches out his hand to God in the dark, and still his soul “refuses to be comforted.” He can’t close his eyes, and he is too troubled to speak (Psalm 77:4). He doesn’t tell us that he fell asleep. He tells us that he kept reaching. We may be too tired for many words, and our reaching may be very small: an open hand, one word, the name of Jesus. That is prayer, and God does not sleep.",
+      "more": "In 1678 St. Claude La Colombière was falsely accused in what was called the Popish Plot, and he was held for about three weeks in a London prison. His lungs were already weak, and they got worse. We don’t know what those nights were like for him. But he knew what it is to wait, unwell, for something he could not control. We can ask him to pray with us when the hours are long.",
+      "prayer": "Lord, stay near us in the night. When sleep won’t come and our thoughts won’t stop, help us to reach for You, even with one word. We ask You for rest. And if we are still awake, let us be awake with You, and not alone. St. Claude, pray for us, and for everyone who is lying awake tonight. Lord, watch over all who are afraid, and bring us to the morning.",
+      "step": "Keep one short prayer by your bed: “Jesus, stay with me.” If tonight feels too hard, wake or call someone."
+    },
+    {
+      "title": "Why Are You Troubled?",
+      "ref": "Luke 24:36–39",
+      "verse": "As they were saying this, Jesus himself stood among them, and said to them, “Peace to you.” But they were startled and frightened, and supposed that they saw a spirit. And he said to them, “Why are you troubled, and why do questionings rise in your hearts? See my hands and my feet, that it is I myself; handle me, and see; for a spirit has not flesh and bones as you see that I have.”",
+      "refl": "The disciples are talking together when Jesus stands among them and says, “Peace to you.” They are frightened. He doesn’t wait for them to calm down first, and He doesn’t leave because they are afraid. He asks about the questions in their hearts. He shows them His hands and His feet, and then He asks for something to eat (Luke 24:41). The peace He gives is more than a calm feeling. It is Jesus Himself, alive, still bearing His wounds, in the room with frightened people. He can stand among our questions, too.",
+      "more": "St. Alphonsus Liguori was a bishop and a Doctor of the Church. Yet from his earliest years, one account says, he had “an anxious fear about committing sin,” and scruples troubled him to the end of his life. He guided others wisely, but for his own soul he had to lean on his directors “like a little child.” His fears did not keep him from becoming a saint. Even he needed help.",
+      "prayer": "Lord Jesus, You came to Your friends while they were still afraid. Come into our questions, too, and say to us, “Peace to you.” When we can’t tell a real fault from a fear, remind us of Your mercy, and lead us to someone wise who can help us. Give us the humility to listen. St. Alphonsus, who knew this fear, pray for us. Jesus, risen and alive, stay with us, whatever we feel today.",
+      "step": "When a fear returns, say, “Jesus, I trust in You,” once. Then go on with what you were doing."
+    },
+    {
+      "title": "With Thanksgiving",
+      "ref": "Philippians 4:6–7",
+      "verse": "Have no anxiety about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God, which passes all understanding, will keep your hearts and your minds in Christ Jesus.",
+      "refl": "“Have no anxiety about anything.” St. Paul isn’t scolding us. Just before this he writes, “The Lord is at hand” (Philippians 4:5). Because the Lord is near, we can bring Him everything, with thanks for what He has already given. Then Paul says that the peace of God “will keep” our hearts and minds. To keep, here, means to guard. We don’t have to stand guard over our own minds day and night. God’s peace can hold us even when we don’t feel it. Today we thank Him, and we put tomorrow in His hands.",
+      "more": "Perhaps we feel lighter than we did on the first day. Perhaps we are as worried as ever. If so, these nine days were not wasted, and it doesn’t mean our faith is weak. If we missed a day, or our thoughts wandered through every prayer, God received what we gave. It is still good to ask for help. We can go on as we began: one day, one small prayer at a time.",
+      "prayer": "Lord, on this ninth day we thank You: for hearing us when we prayed afraid, for each good word, and for strength we didn’t know we were given. Thank you, Mary, Undoer of Knots, St. Dymphna, St. Claude and St. Alphonsus, for praying with us. Lord, we give You the worries that are still here, and the days we can’t see yet. Guard our hearts and our minds in Christ Jesus. Let Your will be done in us.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
