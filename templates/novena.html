@@ -580,7 +580,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .sub .l2{display:inline}
   .heronote{margin-top:10px}
   .side>.heronote{margin:10px 0 0}   /* moved under today's card by the script (placeNotes) */
-  .invited .cover{display:none}   /* a shared link on a short phone: the note needs the room */
+  .invited .cover{display:none}   /* a shared link on a short phone: the note needs the room, so no painting or faces */
   .invited .hero.has-cover{padding-top:16px}
   h1{margin:4px 0 2px}
   .hero .cross{display:none}
@@ -1196,7 +1196,7 @@ var NV = {
   $("sizeBtn").addEventListener("click", function(e){ e.stopPropagation(); var o = $("sizer").classList.toggle("open"); $("sizeBtn").setAttribute("aria-expanded", String(o)); });
   steps.forEach(function(b){ b.addEventListener("click", function(e){
     e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
-    state.scale = SCALES[i]; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale();
+    state.scale = SCALES[i]; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale(); placeNotes(facts().count > 0 || !!INVITE);
     $("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
   }); });
   document.addEventListener("click", closeSizer);

@@ -74,7 +74,7 @@
   $("sizeBtn").addEventListener("click", function(e){ e.stopPropagation(); var o = $("sizer").classList.toggle("open"); $("sizeBtn").setAttribute("aria-expanded", String(o)); });
   steps.forEach(function(b){ b.addEventListener("click", function(e){
     e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
-    state.scale = SCALES[i]; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale();
+    state.scale = SCALES[i]; save(state); try{ localStorage.setItem("novenas-scale", state.scale); }catch(e){} paintScale(); placeNotes(facts().count > 0 || !!INVITE);
     $("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
   }); });
   document.addEventListener("click", closeSizer);
