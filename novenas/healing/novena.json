@@ -3,13 +3,17 @@
  "storageKey": "novena-healing",
  "status": "published",
  "order": 2,
- "title": "Novena for the Healing of the Sick",
+ "title": "Novena for Healing of the Sick",
  "barTitle": "Novena for Healing",
  "barShort": "Healing Novena",
  "kicker": "9 days of hope in Christ who heals",
  "card": "For a friend or loved one who is ill: 9 days asking for healing, strength for caregivers and peace in God’s will.",
  "ogDescription": "9 days of prayer for the healing of the sick, through Our Lady of Lourdes, St. Raphael, St. Camillus and St. Bernadette.",
- "description": "A 9-day Catholic novena for the healing of the sick, through Our Lady of Lourdes, St. Raphael, St. Camillus de Lellis and St. Bernadette.",
+ "description": "A 9-day novena for healing: Catholic prayers for the sick (printable PDF), through Our Lady of Lourdes, St. Raphael, St. Camillus and St. Bernadette.",
+ "heroNote": {
+  "q": "Can I pray this for my own healing?",
+  "a": "Yes. You can pray this novena for healing, for yourself or for anyone who is sick, near or far. Where the prayers say “N.”, say the name of the person who is ill, or your own name if it is you. We ask God to heal body and spirit, and we entrust the outcome to Him."
+ },
  "epigraph": {
   "text": "But for you who fear my name the sun of righteousness shall rise, with healing in its wings.",
   "ref": "Malachi 4:2"
@@ -80,7 +84,7 @@
   },
   {
    "h": "Alongside prayer",
-   "p": "If you can, go to Confession and attend Mass during these 9 days. Ask a priest about the Anointing of the Sick, which is for anyone seriously ill or facing major surgery, not only the dying. Pair prayer with good care: follow medical advice, offer practical help (Day&nbsp;6), and be wary of anyone who promises a sure cure. At “N.”, say the sick person’s name; if you are praying for yourself, say “me”."
+   "p": "If you can, go to Confession and attend Mass during these 9 days. Ask a priest about the Anointing of the Sick, which is for anyone seriously ill or facing major surgery, not only the dying. Pair prayer with good care: follow medical advice, offer practical help (Day&nbsp;6), and be wary of anyone who promises a sure cure. At “N.”, say the sick person’s name; if you are praying for yourself, say your own name."
   }
  ],
  "intentionPlaceholder": "Write the name of the person you are praying for and the healing you ask.",
@@ -180,7 +184,7 @@
   }
  ],
  "printTitle": [
-  "Novena for the Healing",
+  "Novena for Healing",
   "of the Sick"
  ],
  "printClosing": [
