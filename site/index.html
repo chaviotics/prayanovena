@@ -754,7 +754,10 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 
   [].forEach.call(document.getElementById("heldCards").content.children, function(c){
     var s = null; try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
-    if (isSaved(c) || (s && (s.start || (s.done || []).length || (s.prayed || []).length))) document.getElementById("cards").appendChild(document.importNode(c, true));
+    if (isSaved(c) || (s && (s.start || (s.done || []).length || (s.prayed || []).length))) {
+      document.getElementById("cards").appendChild(document.importNode(c, true));
+      if (window.fetch) fetch(c.querySelector("a").getAttribute("href")).catch(function(){});   /* so the service worker keeps it for offline */
+    }
   });
 
   var cards = [].slice.call(document.querySelectorAll(".card")), chips = [].slice.call(document.querySelectorAll(".chip")),

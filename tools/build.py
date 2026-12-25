@@ -890,6 +890,9 @@ def build_seo(novenas, site):
                       "/%s /%s/ 301!" % (old, n["slug"]), "/%s/* /%s/:splat 301!" % (old, n["slug"])]
     for n in held:  # its usual address leads to the preview (302: it comes back), so saved links and calendar reminders still open
         moves += ["/%s /preview/%s/ 302!" % (n["slug"], n["slug"]), "/%s/* /preview/%s/:splat 302!" % (n["slug"], n["slug"])]
+    for n in pub:  # live again (its "heldFor" stays in novena.json): links given to its readers lead home
+        if n.get("heldFor"):
+            moves += ["/preview/%s /%s/ 301!" % (n["slug"], n["slug"]), "/preview/%s/* /%s/:splat 301!" % (n["slug"], n["slug"])]
     with open(os.path.join(site, "_redirects"), "w", encoding="utf-8") as f:
         f.write("# Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,\n"
                 "# renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json), and novenas on hold to /preview/.\n"

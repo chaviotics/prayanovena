@@ -673,7 +673,10 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   /* a novena on hold (now at /preview/) is in no list, except for a person who already began or saved it here */
   [].forEach.call(document.getElementById("heldCards").content.children, function(c){
     var s = null; try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
-    if (isSaved(c) || (s && (s.start || (s.done || []).length || (s.prayed || []).length))) document.getElementById("cards").appendChild(document.importNode(c, true));
+    if (isSaved(c) || (s && (s.start || (s.done || []).length || (s.prayed || []).length))) {
+      document.getElementById("cards").appendChild(document.importNode(c, true));
+      if (window.fetch) fetch(c.querySelector("a").getAttribute("href")).catch(function(){});   /* so the service worker keeps it for offline */
+    }
   });
 
   /* filters: intention chips (+ search box when present). The chip is kept in the address (#work-money) so it can be shared. */

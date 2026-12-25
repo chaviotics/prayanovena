@@ -11,3 +11,8 @@ Scripture: all passages (epigraph, closing verse, Days 1–9) checked by tools/c
 - Day 8 prayer: added "Our Lady of Sorrows, who stood by the cross, pray for us."
 - printClosing rebalanced at "all faces,".
 - description now names Our Lady of Sorrows.
+
+## Deep review, 2026-12-26
+- Day 8 and Hard losses: "grave psychological disturbances, anguish" can diminish responsibility (CCC 2282); hope for those who took their own lives (CCC 2283).
+- Mass "Catholic or not": a priest may apply the Mass for anyone, living or dead (canon 901).
+- NCMH Crisis Hotline 0917-899-8727 and 1553 (mb.com.ph, 3 Jan 2026; 1553 toll-free from Luzon landlines, DepEd).
