@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What is a novena? Meaning and how to pray one | Pray a Novena</title>
+<meta name="apple-mobile-web-app-title" content="Pray a Novena">
+<meta name="description" content="A novena is 9 days of prayer for one intention. What the word means, what you pray each day, the kinds of novena, and how to begin.">
+<meta name="theme-color" content="#FFFDF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
+{{HEAD_META}}
+{{FONTS}}
+<style>
+:root{
+  --paper:#FFFDF9; --sheet:#FFFFFF; --ink:#221D1A; --muted:#5C534C; --wine:#6E1F2B; --gold:#94702A;
+  --rule:#E3D8C6; --wash:#F6F0E6; --gold-text:#896725; --rule-strong:#9C8B70; --cta:#6E1F2B; --on-cta:#FFFDF9;
+  --display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --body:"EB Garamond",Garamond,Georgia,"Times New Roman",serif;
+  --italic:"Crimson Pro","EB Garamond",Garamond,Georgia,serif;  /* italic text: its "h" stays open, so "he" never reads as "be" (Dec 2026) */
+  --scale:1;
+  --bs:min(var(--scale),1.15);  /* the top bar follows the text size, up to 1.15x so it still fits a phone */
+  --card-shadow:0 1px 2px rgb(42 37 33 / .05),0 4px 14px rgb(42 37 33 / .05);
+  --art-shadow:0 2px 6px rgb(42 37 33 / .10),0 14px 34px rgb(42 37 33 / .12);
+  --text-weight:450; --smooth:auto;  /* light mode: a touch heavier, and the OS's normal smoothing (antialiased thins dark-on-light text on Macs) */
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-mode="light"]){
+    --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+    --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --cta:#C9A45A; --on-cta:#0E1524;
+    --card-shadow:none; --art-shadow:0 10px 30px rgb(0 0 0 / .35); --text-weight:400; --smooth:antialiased; color-scheme:dark;
+  }
+}
+:root[data-mode="dark"]{
+  --paper:#0E1524; --sheet:#162036; --ink:#ECE6DA; --muted:#A7B0C2; --wine:#EBCF95; --gold:#C9A45A;
+  --rule:#26324C; --wash:#1B2740; --gold-text:#D0AD66; --rule-strong:#5E6E90; --cta:#C9A45A; --on-cta:#0E1524;
+  --card-shadow:none; --art-shadow:0 10px 30px rgb(0 0 0 / .35); --text-weight:400; --smooth:antialiased; color-scheme:dark;
+}
+
+/* ---- base (same as the library) ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:calc(16px + 52px * var(--bs))}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:calc(18px * var(--scale));line-height:1.6;font-weight:var(--text-weight);-webkit-font-smoothing:var(--smooth);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+em,i,q,.q,.honor .la{font-family:var(--italic)}
+a{color:var(--wine);text-underline-offset:3px}
+svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.nb{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+em{font-style:italic}
+
+/* Learn the Faith answer page (templates/learn-novena.html, built by learn() in tools/build.py): tokens, top bar and script as on the About page. */
+/* ---- top bar: back to the library, then the 2 reading controls ---- */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar .wrap{position:relative;display:flex;align-items:center;gap:10px;height:calc(52px * var(--bs))}
+.home{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:calc(44px * var(--bs));text-decoration:none}
+.home .back-ic{font-size:calc(16px * var(--bs));color:var(--gold);margin-right:-4px}
+.bar .mark{color:var(--wine);font-size:calc(28px * var(--bs))}
+.bar .name{font-family:var(--display);font-weight:600;font-size:calc(19px * var(--bs));color:var(--wine);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:calc(44px * var(--bs));height:calc(44px * var(--bs));padding:0 12px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);color:var(--ink);cursor:pointer;font:inherit;font-size:calc(15px * var(--bs))}
+.iconbtn svg{font-size:calc(19px * var(--bs));color:var(--gold)}
+.iconbtn:hover{border-color:var(--gold)}
+.sizer{display:none;position:absolute;right:20px;top:calc(56px * var(--bs));background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:8px;gap:6px;box-shadow:0 8px 24px rgb(0 0 0 / .12);z-index:6}
+.sizer.open{display:flex}
+.sizer button{height:44px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);cursor:pointer;color:var(--wine)}
+
+/* text size and theme in one row (Chav, Dec 19 2026): A−, 4 dots, A+ | sun, moon */
+.sizer{align-items:center;gap:10px;border-radius:16px}
+.sz-size,.sz-theme{display:flex;align-items:center;gap:6px}
+.sz-step{width:52px;font-family:var(--display);font-weight:700;font-size:17px;line-height:1}
+.sz-step[data-step="1"]{font-size:22px}
+.sz-step[aria-disabled="true"]{opacity:.35;cursor:default}
+@media (hover:hover){.sz-step:not([aria-disabled="true"]):hover{border-color:var(--gold)}}
+.sz-dots{display:flex;gap:5px;padding:0 2px}
+.sz-dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
+.sz-dots i.on{background:var(--gold)}
+.sz-sep{width:1px;align-self:stretch;background:var(--rule)}
+.sz-theme{gap:2px;border-radius:12px;background:var(--wash)}
+.sizer .sz-mode{width:46px;border:0;background:none;color:var(--muted);display:grid;place-items:center}
+.sz-mode svg.i{width:20px;height:20px;fill:currentColor}
+.sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
+@media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
+@media (max-width:600px){
+  #themeLabel,#sizeBtn>span{display:none}
+  .iconbtn{padding:0;width:calc(44px * var(--bs))}
+  .bar .mark{font-size:calc(30px * var(--bs))}
+  .bar .name{font-size:calc(18px * var(--bs))}
+  .sizer{right:16px}
+}
+
+/* ---- hero ---- */
+.hero{padding:30px 0 6px;text-align:center}
+.cross{color:var(--wine);font-size:48px;line-height:1}
+.kicker{margin:10px 0 0;font-size:calc(12px * var(--scale));letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(40px,10.5vw,60px);line-height:1;margin:10px 0 12px;text-wrap:balance}
+.lede{text-wrap:balance;font-family:var(--display);font-style:italic;font-size:calc(clamp(19px,5vw,23px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto;max-width:30ch}
+/* jump links */
+.jump{list-style:none;margin:22px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:520px}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--sheet);font-size:calc(15.5px * var(--scale));text-decoration:none;color:var(--ink)}
+.jump a:hover{border-color:var(--gold)}
+
+/* ---- sections ---- */
+section{padding-top:8px}
+.h2{font-family:var(--display);font-weight:700;font-size:calc(clamp(28px,7.4vw,34px) * var(--scale));line-height:1.12;color:var(--wine);margin:40px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--gold);text-wrap:balance}
+.h2 .n{display:block;font-family:var(--body);font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--gold-text);text-transform:uppercase;margin-bottom:4px}
+p{margin:0 0 14px}
+.lead{font-size:calc(19.5px * var(--scale));line-height:1.55}
+q,.q{font-style:italic}
+.ref{white-space:nowrap;color:var(--muted);font-size:.86em}
+
+.h3{font-family:var(--display);font-weight:700;font-size:calc(24px * var(--scale));line-height:1.2;color:var(--wine);margin:26px 0 8px}
+
+/* ---- the short answer, first thing under the title ---- */
+.answer{max-width:60ch;margin:24px auto 0;padding:18px 20px;text-align:left;background:var(--sheet);border:1.5px solid var(--gold);border-top-width:4px;border-radius:14px;box-shadow:var(--card-shadow)}
+.answer p{margin:0;font-size:calc(19.5px * var(--scale));line-height:1.5}
+.facts{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule);display:grid;gap:8px}
+.facts div{display:grid;grid-template-columns:4.8em 1fr;gap:12px;align-items:baseline}
+.facts dt{font-size:calc(12px * var(--scale));letter-spacing:.1em;font-weight:600;color:var(--gold-text);text-transform:uppercase}
+.facts dd{margin:0;font-size:calc(17px * var(--scale));line-height:1.4}
+.hero .cta{margin-top:20px}
+
+/* ---- numbered steps (as on the About page) ---- */
+.steps{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.steps .num{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--gold);border-radius:50%;font-weight:600;color:var(--wine)}
+.steps h3{margin:3px 0 2px;font-family:var(--display);font-size:calc(22px * var(--scale));font-weight:700;line-height:1.2;color:var(--wine)}
+.steps p{margin:0}
+
+/* ---- the 4 kinds ---- */
+.kinds{list-style:none;margin:20px 0 14px;padding:0;display:grid;gap:12px}
+.kinds li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px 18px;box-shadow:var(--card-shadow)}
+.kinds .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--wash);color:var(--gold)}
+.kinds .ic svg{width:26px;height:26px}
+.kinds h3{margin:0 0 4px;font-family:var(--display);font-size:calc(24px * var(--scale));font-weight:700;line-height:1.15;color:var(--wine)}
+.kinds p{margin:0;font-size:calc(17px * var(--scale));line-height:1.5}
+.kinds .eg{margin-top:8px;color:var(--muted);font-size:calc(15.5px * var(--scale))}
+
+/* small phones: the icon sits in the card's corner, so the words get the full width (as on the Dogma and doctrine page) */
+@media (max-width:480px){
+  .kinds li{position:relative;grid-template-columns:1fr}
+  .kinds .ic{position:absolute;top:14px;right:14px;width:42px;height:42px}
+  .kinds .ic svg{width:23px;height:23px}
+  .kinds h3{padding-right:50px;min-height:36px;display:flex;align-items:center}
+}
+
+/* ---- novenas to start with: the Learn page's rows (› always opens a page) ---- */
+.rows{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.rows a{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;min-height:56px;padding:12px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.rows a:hover .rt{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.rows .rt{font-weight:600;font-size:calc(18px * var(--scale));line-height:1.3}
+.rows .a{grid-column:1;color:var(--muted);font-size:calc(15.5px * var(--scale));line-height:1.4}
+.rows .go{grid-column:2;grid-row:1 / span 2;color:var(--gold);font-size:22px;line-height:1}
+.see{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:4px;font-weight:600;font-size:calc(16.5px * var(--scale));text-decoration:none}
+.see .i{font-size:16px}
+.disc{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:calc(14.5px * var(--scale));line-height:1.5;color:var(--muted);text-align:center}
+.disc a{color:inherit}
+.kicker a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-10px 0}
+.kicker a:hover{text-decoration:underline}
+/* ---- close ---- */
+.close{text-align:center;padding:44px 0 4px}
+.close .cross{font-size:36px}
+.close blockquote{margin:10px auto 0;max-width:30ch;font-family:var(--display);font-style:italic;color:var(--wine);font-size:calc(23px * var(--scale));line-height:1.35;text-wrap:balance}
+.cite{display:block;font-style:normal;font-family:var(--body);font-size:12px;letter-spacing:.12em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--cta);color:var(--on-cta);font-weight:600;font-size:calc(17px * var(--scale));text-decoration:none}
+.cta:hover{filter:brightness(1.08)}
+{{FOOTER_CSS}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- wider screens ---- */
+@media (min-width:760px){
+  .wrap{max-width:1080px;padding:0 32px}
+  .hero{padding:56px 0 12px}
+  .lede{max-width:34ch}
+  .jump{max-width:720px}
+  .textonly{max-width:66ch;margin-left:auto;margin-right:auto}
+  .h2{margin-top:64px}
+  .wide{max-width:66ch;margin-left:auto;margin-right:auto}
+  .close{padding-top:72px}
+  .close blockquote{font-size:calc(27px * var(--scale));max-width:34ch}
+  .answer{padding:22px 26px}
+}
+@media (min-width:960px){
+  .wide{max-width:880px}
+  .kinds,.rows{grid-template-columns:repeat(2,1fr);gap:16px}
+  .rows{display:grid;gap:0 32px;border-top:0}
+}
+
+/* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
+   stay for screen readers (aria-label) and show as a tooltip on hover (title) */
+#sizeBtn>span,#themeLabel{display:none}
+#sizeBtn,.barsearch{width:calc(44px * var(--bs));min-width:calc(44px * var(--bs));padding:0}
+/* top bar buttons without frames: the icon alone, a soft wash on hover, press or when on (Chav, Dec 2 2026); taps keep 44px */
+.bar .iconbtn{border-color:transparent;background:transparent}
+.bar .iconbtn+.iconbtn{margin-left:-6px}
+.bar .iconbtn:active,.bar .iconbtn[aria-expanded="true"],.bar .barsave[aria-pressed="true"],.bar .savedbtn.on{background:var(--wash)}
+@media (hover:hover){.bar .iconbtn:hover{border-color:transparent;background:var(--wash)}}
+</style>
+</head>
+<body>
+{{SPRITE}}
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="{{HOME_HREF}}"><svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><svg class="i mark" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg><span class="name">Pray a Novena</span><span class="sr"> (all novenas)</span></a>
+    <a class="iconbtn barsearch" href="{{HOME_HREF}}?search" aria-label="Search novenas" title="Search novenas"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg></a>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-expanded="false" aria-controls="sizer" aria-label="Text size and theme" title="Text size and theme"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders-horizontal"/></svg><span>Text</span></button>
+    <div class="sizer" id="sizer" role="group" aria-label="Text size and theme">
+      <div class="sz-size" id="szSize" role="group" aria-label="Text size">
+        <button type="button" class="sz-step" data-step="-1" aria-label="Smaller text" title="Smaller text">A−</button>
+        <span class="sz-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="sz-step" data-step="1" aria-label="Larger text" title="Larger text">A+</button>
+      </div>
+      <span class="sz-sep" aria-hidden="true"></span>
+      <div class="sz-theme" role="group" aria-label="Theme">
+        <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
+        <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+    <span class="sr" id="szSay" aria-live="polite"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="cross" aria-hidden="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-logo"/></svg></div>
+    <p class="kicker"><a href="{{UP}}learn/index.html">Learn the Faith</a></p>
+    <h1>What is a novena?</h1>
+    <div class="answer">
+      <p>A novena is a Catholic devotion: 9&nbsp;days of prayer to God, usually for one intention, and often asking Mary or another saint to pray for us.</p>
+      <dl class="facts">
+        <div><dt>Meaning</dt><dd>From the Latin <em lang="la">novem</em>, “nine”</dd></div>
+        <div><dt>Say it</dt><dd>noh-VEE-nuh</dd></div>
+        <div><dt>Begin</dt><dd>Any day you like</dd></div>
+        <div><dt>For</dt><dd>Anyone who wants to pray</dd></div>
+      </dl>
+    </div>
+    <a class="cta" href="{{HOME_HREF}}">Choose a novena<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#began">Why 9 days?</a></li>
+      <li><a href="#prayers">What you pray</a></li>
+      <li><a href="#how">How to begin</a></li>
+      <li><a href="#kinds">Kinds of novena</a></li>
+      <li><a href="#questions">Questions</a></li>
+      <li><a href="#start">Novenas to start with</a></li>
+    </ul>
+  </div>
+
+  <section id="began" class="textonly">
+    <h2 class="h2">Why 9 days?</h2>
+    <p class="lead">Christians look to the apostles. After Jesus ascended into heaven, they went back to the upper room to wait for the Holy Spirit He had promised.</p>
+    <p><q>All these with one accord devoted themselves to prayer, together with the women and Mary the mother of Jesus</q> <span class="ref">(Acts 1:14)</span>. By the Church’s calendar, 9&nbsp;days lie between Ascension Thursday and Pentecost Sunday, when the Spirit came. Those days of waiting in prayer are often called the first novena.</p>
+    <p>The word “novena” is not in the Bible, and Scripture does not command one. What it does teach is the heart of a novena: to pray together, to wait on God, and to <q>pray and not lose heart</q> <span class="ref">(Luke 18:1)</span>.</p>
+    <a class="see" href="{{UP}}about/index.html#began">More on where novenas began<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+  </section>
+
+  <section id="prayers" class="textonly">
+    <h2 class="h2">What is a novena prayer?</h2>
+    <p class="lead">There is no single novena prayer. Some novenas repeat the same prayer for all 9&nbsp;days. Others, like the ones here, have a new prayer for each day.</p>
+    <p>On this site a day takes about 10&nbsp;minutes and has 5&nbsp;parts:</p>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><div><h3>Opening Prayer</h3><p>The Sign of the Cross, a line to the Holy Spirit, and a prayer that places the intention before God.</p></div></li>
+      <li><span class="num" aria-hidden="true">2</span><div><h3>Scripture and reflection</h3><p>A short Bible passage and a few thoughts on what it says to this need.</p></div></li>
+      <li><span class="num" aria-hidden="true">3</span><div><h3>The day’s prayer</h3><p>New each day. This is where you name your intention.</p></div></li>
+      <li><span class="num" aria-hidden="true">4</span><div><h3>Closing Prayer</h3><p>We ask the saints of the novena to pray for us, then pray the closing prayer and the Memorare.</p></div></li>
+      <li><span class="num" aria-hidden="true">5</span><div><h3>Our Father, Hail Mary, Glory Be</h3><p>The prayers Catholics everywhere know by heart.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="how" class="textonly">
+    <h2 class="h2">How to begin a novena</h2>
+    <ol class="steps">
+      <li><span class="num" aria-hidden="true">1</span><div><h3>Choose your intention</h3><p>One need, one person, one decision, or one thing to thank God for.</p></div></li>
+      <li><span class="num" aria-hidden="true">2</span><div><h3>Choose a day and a time</h3><p>Any day is a good day to begin. To finish on the eve of a feast, begin 9&nbsp;days before it: a Christmas novena runs from December&nbsp;16 to 24. A time you already keep, such as after breakfast or before bed, is the easiest to return to.</p></div></li>
+      <li><span class="num" aria-hidden="true">3</span><div><h3>Pray one day at a time</h3><p>If you miss a day, pick up where you left off. It is not a sin, and your prayers are not lost.</p></div></li>
+      <li><span class="num" aria-hidden="true">4</span><div><h3>Leave the answer to God</h3><p>On Day&nbsp;9, thank Him and keep trusting Him with it, whatever comes.</p></div></li>
+    </ol>
+    <a class="see" href="{{UP}}about/index.html#pray">More on praying a novena well<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+  </section>
+
+  <section id="kinds">
+    <div class="textonly">
+      <h2 class="h2">Kinds of novena</h2>
+      <p class="lead">Catholics have prayed novenas for different reasons over the centuries. An older list names 4&nbsp;kinds, and one novena can be more than one of them.</p>
+    </div>
+    <div class="wide">
+      <ul class="kinds">
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-hands-praying"/></svg></span><div><h3>Prayer</h3><p>To bring God a need, often through the prayers of a saint. This is what most people mean by a novena.</p><p class="eg">Here: <a href="{{UP}}healing/index.html">Healing of the Sick</a>, <a href="{{UP}}impossible-cases/index.html">Desperate or Impossible Case</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-calendar-check"/></svg></span><div><h3>Preparation</h3><p>To make ready for a feast, as the apostles waited for Pentecost.</p><p class="eg">Here: <a href="{{UP}}christmas/index.html">Christmas, with Simbang Gabi</a>, <a href="{{UP}}santo-nino/index.html">Santo Niño</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-flame"/></svg></span><div><h3>Mourning</h3><p>To pray for someone who has died, and for those who miss them. In the Philippines, many pray the <em lang="tl">pasiyam</em>, 9&nbsp;days of prayer after a death.</p><p class="eg">Here: <a href="{{UP}}grieving/index.html">Those Grieving a Loved One</a></p></div></li>
+        <li><span class="ic" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-church"/></svg></span><div><h3>Indulgenced</h3><p>A novena to which the Church attaches an indulgence, such as a public novena before Christmas or Pentecost. An indulgence is the Church’s help, through what Christ has done for us, in healing what sin leaves behind after it is forgiven <span class="ref">(CCC 1471)</span>. It cannot be bought, and it asks for a heart turned to God.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="questions" class="textonly">
+    <h2 class="h2">Common questions</h2>
+    <h3 class="h3">Do the 9 days have to be in a row?</h3>
+    <p>That is the usual way. Some novenas are prayed once a week instead, like the Wednesday novena to Our Mother of Perpetual Help, loved in the Philippines. What matters is coming back to God, not a perfect count.</p>
+    <h3 class="h3">Does a novena always work?</h3>
+    <p>God always hears, but no novena guarantees the answer we hope for. It is prayer, not a formula. His answer may be yes, not yet, or a grace we did not know to ask for.</p>
+    <h3 class="h3">Is a novena the same as the Rosary?</h3>
+    <p>No. The Rosary is one particular prayer, said on beads while thinking of the life of Jesus with Mary. A novena is any prayer kept up for 9&nbsp;days, so you can pray the Rosary as a novena.</p>
+    <h3 class="h3">Can I pray a novena if I am not Catholic?</h3>
+    <p>Yes. Anyone may pray one. If asking the saints is new to you, here is <a href="{{UP}}about/index.html#saints">why Catholics do it</a>. We worship God alone.</p>
+    <h3 class="h3">Do Catholics have to pray novenas?</h3>
+    <p>No. A novena is a devotion, freely chosen, and it never takes the place of Sunday Mass. <a href="{{UP}}learn/dogma-and-doctrine/index.html#novena">Where a novena fits</a></p>
+  </section>
+
+  <section id="start">
+    <div class="textonly">
+      <h2 class="h2">Novenas to start with</h2>
+      <p class="lead">Each one is free, with a prayer page for your phone and a PDF to print.</p>
+    </div>
+    <div class="wide">
+      <ul class="rows">
+        <li><a href="{{UP}}healing/index.html"><span class="rt">Healing of the Sick</span><span class="a">For someone who is ill, and those who care for them.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}impossible-cases/index.html"><span class="rt">A Desperate or Impossible Case</span><span class="a">For a need that seems beyond help.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}finding-a-job/index.html"><span class="rt">Finding a Job</span><span class="a">For anyone looking for work.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}passing-an-exam/index.html"><span class="rt">Passing an Exam</span><span class="a">For students and exam takers.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}finding-love/index.html"><span class="rt">Finding Love</span><span class="a">For those who hope to meet the right person.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}safe-travels/index.html"><span class="rt">Safe Travels</span><span class="a">For a journey, near or far.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}grieving/index.html"><span class="rt">Those Grieving a Loved One</span><span class="a">For anyone who has lost someone.</span><span class="go" aria-hidden="true">›</span></a></li>
+        <li><a href="{{UP}}thanksgiving/index.html"><span class="rt">Giving Thanks</span><span class="a">For a gift received or a prayer answered.</span><span class="go" aria-hidden="true">›</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="close">
+    <a class="cta" href="{{HOME_HREF}}">See all novenas<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>
+  </div>
+  <p class="disc">The new prayers and answers here were written with the help of AI and have not yet been reviewed by a priest. <a href="{{UP}}about/index.html#site">About this site</a> · Questions: <a href="mailto:hey.there.chav@gmail.com?subject=Learn%20the%20Faith">hey.there.chav@gmail.com</a></p>
+</main>
+{{FOOTER}}
+<script>
+(function(){
+  var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
+  var mem = {};
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] || null; } }
+  function set(k, v){ mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+  function isDark(){ try{ return getComputedStyle(root).colorScheme.indexOf("dark") >= 0; }catch(e){ return false; } }
+  /* text size, shared with every page */
+  var SCALES = [1, 1.15, 1.35, 1.5], steps = [].slice.call(document.querySelectorAll("#sizer .sz-step")), dots = [].slice.call(document.querySelectorAll("#sizer .sz-dots i")),
+      sizer = document.getElementById("sizer"), sizeBtn = document.getElementById("sizeBtn");
+  function level(){ var i = SCALES.indexOf(parseFloat(get(SCALEKEY))); return i < 0 ? 0 : i; }
+  function paintScale(){
+    var i = level();
+    root.style.setProperty("--scale", SCALES[i]);
+    steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
+    dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
+    document.getElementById("szSize").setAttribute("aria-label", "Text size, " + (i + 1) + " of " + SCALES.length);
+  }
+  function closeSizer(){ sizer.classList.remove("open"); sizeBtn.setAttribute("aria-expanded", "false"); }
+  sizeBtn.addEventListener("click", function(e){ e.stopPropagation(); sizeBtn.setAttribute("aria-expanded", String(sizer.classList.toggle("open"))); });
+  steps.forEach(function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); var i = level() + +b.getAttribute("data-step"); if (i < 0 || i >= SCALES.length) return;
+    set(SCALEKEY, SCALES[i]); paintScale(); document.getElementById("szSay").textContent = "Text size " + (i + 1) + " of " + SCALES.length;
+  }); });
+  document.addEventListener("click", closeSizer);
+  document.addEventListener("focusin", function(e){ if (e.target !== sizeBtn && !sizer.contains(e.target)) closeSizer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && sizer.classList.contains("open")){ closeSizer(); sizeBtn.focus(); } });
+  paintScale();
+  /* light or dark, shared with every page */
+  function paint(){
+    var m = get(MODEKEY); if (m) root.setAttribute("data-mode", m); else root.removeAttribute("data-mode");
+    var d = isDark();
+    [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.setAttribute("aria-pressed", String((b.getAttribute("data-mode") === "dark") === d)); });
+    [].forEach.call(document.querySelectorAll('meta[name="theme-color"]'), function(m){ m.setAttribute("content", d ? "#0E1524" : "#FFFDF9"); });
+  }
+  [].forEach.call(document.querySelectorAll(".sz-mode"), function(b){ b.addEventListener("click", function(e){
+    e.stopPropagation(); set(MODEKEY, b.getAttribute("data-mode")); paint();
+  }); });
+  if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paint); }
+  paint();
+})();
+</script>
+{{SW}}
+{{SEARCH_JS}}
+</body>
+</html>

@@ -1,0 +1,190 @@
+{
+ "days": [
+  {
+   "file": "B041 Rembrandt.jpg",
+   "width": 500,
+   "crop": [
+    0.03,
+    0.35,
+    0.95,
+    0.818
+   ],
+   "kind": "names",
+   "artist": "Rembrandt",
+   "title": "David in Prayer",
+   "year": "1652",
+   "place": "",
+   "alt": "David kneels beside a curtained bed with his hands joined and his face lifted in prayer.",
+   "look": "Look again at David on his knees, hands joined and face lifted. What happened that you have not yet told God in your own words?",
+   "license": "Artist died 1669; faithful photo of an etching (Commons: public domain)",
+   "full": [
+    0.03,
+    0.02,
+    0.97,
+    0.98
+   ]
+  },
+  {
+   "file": "074.David Shows Saul How He Spared His Life.jpg",
+   "width": 1280,
+   "crop": [
+    0,
+    0.15,
+    1,
+    0.751
+   ],
+   "kind": "stretch",
+   "artist": "Gustave Doré",
+   "title": "David Shows Saul How He Spared His Life",
+   "year": "1866",
+   "place": "",
+   "alt": "From a rock below, David holds up a piece of cloth toward King Saul, who looks down from the cliff with his mounted soldiers.",
+   "look": "Look again at David holding up the piece he cut from Saul’s robe. Hunted by Saul, he would not strike back and asked God to judge between them. What can you leave with God today?",
+   "license": "Artist died 1883; engraving published 1866 (Commons: public domain)",
+   "passage": "1 Samuel 24"
+  },
+  {
+   "file": "David, vergezeld door Abisai en Achimelech, vindt Saul slapend in zijn tent, RP-P-OB-44.669.jpg",
+   "width": 960,
+   "crop": [
+    0.03,
+    0.15,
+    0.945,
+    0.8911
+   ],
+   "full": [
+    0.02,
+    0.035,
+    0.955,
+    0.905
+   ],
+   "kind": "scene",
+   "artist": "Caspar Luyken",
+   "title": "David Finds Saul Asleep in His Tent",
+   "year": "1698",
+   "place": "Rijksmuseum",
+   "alt": "Three men in helmets stand by an open tent where King Saul lies asleep. One holds a spear and another reaches for a cup.",
+   "look": "Look again at King Saul asleep and the spear beside him. David took the spear, not Saul’s life, and then went his own way. Where do you need both mercy and distance?",
+   "license": "Print of 1698 (Commons: public domain, Rijksmuseum)"
+  },
+  {
+   "file": "Jacob van Ruisdael - View of Haarlem with Bleaching Grounds - 155 - Mauritshuis.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.09,
+    1,
+    0.944
+   ],
+   "kind": "names",
+   "artist": "Jacob van Ruisdael",
+   "title": "View of Haarlem with Bleaching Grounds",
+   "year": "",
+   "place": "Mauritshuis",
+   "alt": "A very tall sky full of clouds stretches over sunlit fields, a few houses and the distant town of Haarlem.",
+   "look": "Look again at how much higher the sky is than everything below it. Can you let God’s mercy toward you be that large today?",
+   "license": "Artist died 1682; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Claude Vignon - Parable of the Unforgiving Servant.jpg",
+   "width": 1280,
+   "crop": [
+    0.0156,
+    0,
+    0.965,
+    1
+   ],
+   "kind": "stretch",
+   "artist": "Claude Vignon",
+   "title": "The Parable of the Unforgiving Servant",
+   "year": "1629",
+   "place": "Musée des Beaux-Arts de Tours",
+   "alt": "A crowned king leans at a table of coins and account books and points to an old servant who stands before him with a hand on his chest.",
+   "look": "Look again at the account books on the table. In the story Jesus tells Peter next, a king forgives a servant a huge debt. What would you like God’s help to lay down?",
+   "license": "Artist died 1670; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Matthew 18:23–27"
+  },
+  {
+   "file": "Angelico, niccolina 24.jpg",
+   "width": 960,
+   "crop": [
+    0.162,
+    0.397,
+    0.985,
+    0.956
+   ],
+   "kind": "scene",
+   "artist": "Fra Angelico",
+   "title": "The Stoning of Saint Stephen",
+   "year": "1447–49",
+   "place": "Niccoline Chapel, Vatican",
+   "alt": "Saint Stephen kneels with his hands joined in prayer while a man behind him raises a stone and others look on.",
+   "look": "Look again at Stephen on his knees, his hands joined while a stone is raised behind him. Whom can you only hand over to God for now?",
+   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Gerbrand van den Eeckhout - Anna toont haar zoon Samuël aan de priester Eli.jpg",
+   "width": 0,
+   "crop": [
+    0.23,
+    0.305,
+    0.83,
+    0.861
+   ],
+   "kind": "stretch",
+   "artist": "Gerbrand van den Eeckhout",
+   "title": "Hannah Presenting Her Son Samuel to the Priest Eli",
+   "year": "c. 1665",
+   "place": "Louvre",
+   "alt": "Hannah kneels beside her little son Samuel and presents him to the old priest Eli, seated on his chair.",
+   "look": "Look again at Hannah kneeling beside her son. Deeply hurt by a rival’s taunts, she wept before God, and later her heart sang for joy. What ache could you bring Him?",
+   "license": "Artist died 1674; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "1 Samuel 1"
+  },
+  {
+   "file": "Jean-François Millet (II) 006.jpg",
+   "width": 1280,
+   "crop": [
+    0,
+    0,
+    1,
+    0.99
+   ],
+   "kind": "names",
+   "artist": "Jean-François Millet",
+   "title": "Spring",
+   "year": "1868–73",
+   "place": "Musée d’Orsay",
+   "alt": "After rain, sunlight falls on an orchard in blossom and a garden path, with a rainbow in the dark sky.",
+   "look": "Look again at the rainbow, where sun and rain meet over every tree alike. What good could you ask God to give the one who hurt you?",
+   "license": "Artist died 1875; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Brooklyn Museum - Christ Appears on the Shore of Lake Tiberias (Apparition du Christ sur les bords du lac de Tibériade) - James Tissot.jpg",
+   "width": 0,
+   "crop": [
+    0.055,
+    0,
+    0.929,
+    1
+   ],
+   "kind": "stretch",
+   "artist": "James Tissot",
+   "title": "Christ Appears on the Shore of Lake Tiberias",
+   "year": "1886–94",
+   "place": "Brooklyn Museum",
+   "alt": "The risen Jesus stands on the lakeshore beside a small fire and raises his hands toward the disciples in their boat.",
+   "look": "Look again at Jesus calling from the shore beside his fire. That morning He restored Peter, who had denied Him three times. What has He already begun to restore in you?",
+   "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain, Brooklyn Museum)",
+   "passage": "John 21"
+  }
+ ],
+ "card": {
+  "day": 8,
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1
+ }
+}
