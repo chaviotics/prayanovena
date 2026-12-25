@@ -1399,6 +1399,31 @@ def not_found(mode="site"):
     return t
 
 
+def previews(novenas, mode="site"):
+    """site/preview/: the novenas on hold and who still has to read each, one link to give a reader (Chav, 2026-12-26).
+    Like their pages it is noindex, and nothing on the site links to it"""
+    t = read(os.path.join(ROOT, "templates", "preview.html"))
+    up = "../" if mode == "site" else SITE_URL + "/"
+    head = "\n".join([
+        '<link rel="icon" href="../favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
+        '<link rel="manifest" href="../manifest.webmanifest">',
+    ]) if mode == "site" else ""
+    rows = "\n".join('    <li><a href="%s/"><h2>%s</h2><p>%s</p><p class="needs"><b>Waiting for</b> %s</p>'
+                     '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a></li>'
+                     % (n["slug"] if mode == "site" else SITE_URL + "/preview/" + n["slug"], esc(n["cardTitle"]), esc(n["card"]), esc(n["heldFor"]))
+                     for n in novenas if n.get("status") == "held")
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{ROWS}}", rows)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")   # the top bar's search panel
+    t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register("../") if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, scripture=False))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right"]))
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
 def build_site(search=None):
     novenas = load_novenas()
     site = os.path.join(ROOT, "site")
@@ -1440,6 +1465,9 @@ def build_site(search=None):
     build_privacy(site)
     build_support(site)
     build_move(novenas, site)
+    if any(n.get("status") == "held" for n in novenas):
+        with open(os.path.join(site, "preview", "index.html"), "w", encoding="utf-8") as f:
+            f.write(previews(novenas))
     with open(os.path.join(site, "404.html"), "w", encoding="utf-8") as f:
         f.write(not_found())
     print("built 404.html")
@@ -1539,6 +1567,8 @@ if __name__ == "__main__":
             html_out = move(load_novenas(), "artifact", MOVE_DEMO)
         elif sys.argv[2] == "about":
             html_out = about(load_novenas(), "artifact")
+        elif sys.argv[2] == "preview":   # the list of novenas on hold
+            html_out = previews(load_novenas(), "artifact")
         else:
             html_out = page([x for x in load_novenas() if x["slug"] == sys.argv[2]][0], "artifact")
         with open(p, "w", encoding="utf-8") as f:
