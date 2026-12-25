@@ -1,5 +1,5 @@
 {
- "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line (starts 'For ', shown as 'This novena is for ...') and a small card for the other, with its picture, the 'ask' question and its title (build.py, tell_apart()); hidden once a day is prayed. Keep both directions.",
+ "_how": "Similar novenas, told apart. Only for pairs a reader could mix up: each page shows its 'for' line (starts 'For ', shown as 'This novena is for ...') and a small card for the other, with its picture, the 'ask' question and its title (build.py, tell_apart()); hidden once a day is prayed. Keep both directions; \"oneWay\": true only where the way back could hurt (from a loss to hoping for a child). A novena on hold shows no card on the others until it is live again.",
  "peace-in-the-family": {
   "for": "For a family under strain, where people still talk but keep clashing.",
   "see": [
@@ -173,6 +173,10 @@
   "for": "For a sin you keep falling back into, like lust, drunkenness or reckless gambling.",
   "see": [
    {
+    "slug": "loved-one-in-addiction",
+    "ask": "Praying for someone else who has an addiction?"
+   },
+   {
     "slug": "discipline",
     "ask": "Not a sin, but a habit like putting things off, poor sleep or too much screen time?"
    },
@@ -290,6 +294,11 @@
  "longing-for-a-child": {
   "for": "For married couples who long to conceive a child, or who grieve a pregnancy they lost.",
   "see": [
+   {
+    "slug": "after-a-miscarriage",
+    "ask": "Grieving a baby you lost before birth?",
+    "oneWay": true
+   },
    {
     "slug": "waiting-to-adopt-or-foster",
     "ask": "Hoping to adopt or foster a child?"
@@ -420,6 +429,46 @@
    {
     "slug": "chronic-illness",
     "ask": "Are you the one living with the illness?"
+   }
+  ]
+ },
+ "after-a-miscarriage": {
+  "for": "For parents who lost a baby before birth, through a miscarriage, an ectopic pregnancy or a stillbirth.",
+  "see": [
+   {
+    "slug": "grieving",
+    "ask": "Did your child die after birth, or are you mourning someone else?"
+   }
+  ]
+ },
+ "dying-loved-one": {
+  "for": "For anyone keeping watch with a loved one who is near death.",
+  "see": [
+   {
+    "slug": "grieving",
+    "ask": "Praying for someone who has died?"
+   }
+  ]
+ },
+ "grieving": {
+  "for": "For anyone grieving someone who has died, whether today or years ago.",
+  "see": [
+   {
+    "slug": "dying-loved-one",
+    "ask": "Keeping watch with someone near death?"
+   },
+   {
+    "slug": "after-a-miscarriage",
+    "ask": "Did you lose a baby before birth?"
+   }
+  ]
+ },
+ "loved-one-in-addiction": {
+  "for": "For anyone who loves someone with an addiction, whether or not they want help yet.",
+  "see": [
+   {
+    "slug": "habitual-sin",
+    "ask": "Is it your own struggle you are praying about?"
    }
   ]
  }
