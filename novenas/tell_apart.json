@@ -79,6 +79,10 @@
    {
     "slug": "drawn-to-the-catholic-faith",
     "ask": "Finding yourself drawn to the Catholic faith?"
+   },
+   {
+    "slug": "anxiety",
+    "ask": "Is your mind too full of worry, more than empty?"
    }
   ]
  },
@@ -154,6 +158,10 @@
    {
     "slug": "hearts-desire",
     "ask": "Not desperate, just longing for something good?"
+   },
+   {
+    "slug": "anxiety",
+    "ask": "Is it the worry itself that won’t let you rest?"
    }
   ]
  },
@@ -322,6 +330,19 @@
    {
     "slug": "holy-spirit",
     "ask": "Asking for all 7 gifts of the Holy Spirit?"
+    }
+   ]
+  },
+ "anxiety": {
+  "for": "For anyone whose mind won’t rest: worry, dread or panic, with or without a clear cause.",
+  "see": [
+   {
+    "slug": "impossible-cases",
+    "ask": "Is it one situation that feels hopeless?"
+   },
+   {
+    "slug": "feeling-lost",
+    "ask": "Do you feel empty or adrift, more than worried?"
    }
   ]
  },
