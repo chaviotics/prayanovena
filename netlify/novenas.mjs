@@ -132,6 +132,10 @@ export default {
   "title": "Novena for a Holy Lent",
   "saints": "Our Lady, St. Peter and St. Dismas"
  },
+ "santo-nino": {
+  "title": "Novena to the Santo Niño",
+  "saints": "Our Lady, St. Joseph and St. Thérèse of Lisieux"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"

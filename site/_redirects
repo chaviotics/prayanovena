@@ -4,5 +4,5 @@ https://prayanovena.netlify.app/* https://prayanovena.com/:splat 301!
 /work-and-livelihood/work-and-livelihood-novena.pdf /strength-and-growth-at-work/strength-and-growth-at-work-novena.pdf 301!
 /work-and-livelihood /strength-and-growth-at-work/ 301!
 /work-and-livelihood/* /strength-and-growth-at-work/:splat 301!
-# one anonymous count of a novena begun or finished (tally_page)
+# one anonymous count of a novena begun, continued, finished or printed (tally_page)
 /tally/* /tally/index.html 200

@@ -1,0 +1,179 @@
+{
+ "days": [
+  {
+   "file": "Geertgen tot Sint Jans, The Nativity at Night, c 1490.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.262,
+    1,
+    0.815
+   ],
+   "kind": "names",
+   "artist": "Geertgen tot Sint Jans",
+   "title": "The Nativity at Night",
+   "year": "c. 1490",
+   "place": "National Gallery, London",
+   "alt": "At night, light shines from the newborn Child in the manger onto the faces of Mary and the angels.",
+   "look": "Look again at the light: it comes from the Child and falls on every face around Him. Who first showed you His light, and how will you thank God for them?",
+   "license": "Artist died c. 1495; faithful photo of a 2D work"
+  },
+  {
+   "file": "Barocci, Federico ~ The Nativity, 1597, oil on canvas, Museo del Prado, Madrid.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0.125,
+    1,
+    0.7125
+   ],
+   "kind": "scene",
+   "artist": "Federico Barocci",
+   "title": "The Nativity",
+   "year": "1597",
+   "place": "Museo del Prado, Madrid",
+   "alt": "Mary kneels with open hands before the Child lying in the manger, while Joseph points the way to the door.",
+   "look": "Look again at Mary on her knees before a manger, the only bed there was for her Son. Where is Christ asking you to find Him among those with little?",
+   "license": "Artist died 1612; faithful photo of a 2D work"
+  },
+  {
+   "file": "Giotto di Bondone - No. 19 Scenes from the Life of Christ - 3. Presentation of Christ at the Temple - WGA09197.jpg",
+   "width": 500,
+   "crop": [
+    0.032,
+    0.208,
+    0.968,
+    0.903
+   ],
+   "kind": "scene",
+   "artist": "Giotto",
+   "title": "The Presentation of Christ in the Temple",
+   "year": "c. 1305",
+   "place": "Scrovegni Chapel, Padua",
+   "alt": "Simeon holds the Child in the Temple as He reaches back to Mary, and the old prophetess Anna stands at the right with a scroll.",
+   "look": "Look again at Anna on the right, old in years, her hand held out toward the Child she waited for. Whom will you keep praying for, however long it takes?",
+   "license": "Artist died 1337; faithful photo of a 2D work"
+  },
+  {
+   "file": "Giotto di Bondone - No. 20 Scenes from the Life of Christ - 4. Flight into Egypt - WGA09198.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0.1,
+    1,
+    0.82727
+   ],
+   "kind": "scene",
+   "artist": "Giotto",
+   "title": "The Flight into Egypt",
+   "year": "c. 1304–1306",
+   "place": "Scrovegni Chapel, Padua",
+   "alt": "Mary rides a donkey holding the Child close, while Joseph walks with them and an angel leads the way.",
+   "look": "Look again at Mary holding her Son close, and Joseph walking beside them into a strange land. Who far from home, or in danger, will you place in God’s care today?",
+   "license": "Artist died 1337; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Sagrada Familia del pajarito (Murillo).jpg",
+   "width": 960,
+   "crop": [
+    0.03,
+    0.03,
+    0.97,
+    0.97
+   ],
+   "kind": "names",
+   "artist": "Bartolomé Esteban Murillo",
+   "title": "The Holy Family with a Little Bird",
+   "year": "c. 1650",
+   "place": "Museo del Prado, Madrid",
+   "alt": "At home, the young Jesus leans against Joseph and holds a little bird up away from a small dog, while Mary watches from her spinning.",
+   "look": "Look again at the boy Jesus leaning on Joseph, and Mary pausing over her thread to watch. Which ordinary part of your day will you offer to God to grow in?",
+   "license": "Artist died 1682; faithful photo of a 2D work"
+  },
+  {
+   "file": "Simone Martini - Christ Discovered in the Temple - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0.08,
+    0.261,
+    0.915,
+    0.706
+   ],
+   "kind": "scene",
+   "artist": "Simone Martini",
+   "title": "Christ Discovered in the Temple",
+   "year": "1342",
+   "place": "Walker Art Gallery, Liverpool",
+   "alt": "Mary, seated, holds out her hand to her Son, while Joseph brings the boy Jesus to face her.",
+   "look": "Look again at Mary’s outstretched hand and the boy’s crossed arms. They have found Him at last. Who are you still looking for, or how have you drifted yourself?",
+   "license": "Artist died 1344; faithful photo of a 2D work"
+  },
+  {
+   "file": "Fritz von Uhde - Lasset die Kinderlein zu mir kommen, 1884 (Leipzig).jpg",
+   "width": 0,
+   "crop": [
+    0.32,
+    0.22,
+    0.937,
+    0.934
+   ],
+   "kind": "scene",
+   "artist": "Fritz von Uhde",
+   "title": "Let the Little Children Come to Me",
+   "year": "1884",
+   "place": "Museum der bildenden Künste, Leipzig",
+   "alt": "In a simple village room, Jesus sits on a chair while children come up to Him and one little girl gives Him her hand.",
+   "look": "Look again at the little girl putting her hand in His, in a room like any village home. Which child will you bring to Jesus by name today?",
+   "license": "Artist died 1911; faithful photo of a 2D work"
+  },
+  {
+   "file": "Andrea Mantegna 108.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.192,
+    1,
+    0.744
+   ],
+   "kind": "names",
+   "artist": "Andrea Mantegna",
+   "title": "Madonna and Sleeping Child",
+   "year": "c. 1455–60",
+   "place": "Gemäldegalerie, Berlin",
+   "alt": "Mary holds the sleeping Child, wrapped in cloth, close against her cheek.",
+   "look": "Look again at the Child asleep against His mother, with nothing to prove and nothing to fear. What worry can you let go of into your Father’s arms?",
+   "license": "Artist died 1506; faithful photo of a 2D work"
+  },
+  {
+   "file": "Georges de La Tour - Adoration of the Shepherds - WGA12348.jpg",
+   "width": 0,
+   "crop": [
+    0,
+    0.02,
+    1,
+    0.947
+   ],
+   "kind": "names",
+   "artist": "Georges de La Tour",
+   "title": "The Adoration of the Shepherds",
+   "year": "c. 1645",
+   "place": "Musée du Louvre, Paris",
+   "alt": "By candlelight, Mary prays with folded hands as shepherds and a young woman gather around the swaddled Child in the manger, and Joseph shields a candle.",
+   "look": "Look again at the shepherds gathered close around the Child they came to see, before they go home praising God. What have you seen God do that you can thank Him for aloud?",
+   "license": "Artist died 1652; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ],
+ "card": {
+  "file": "Original Image of the Santo Niño de Cebu.jpg",
+  "width": 960,
+  "focus": [
+   0.39,
+   0.37
+  ],
+  "zoom": 1.4,
+  "artist": "Angelo Bacani (Cofradiabsn), photograph",
+  "title": "The Santo Niño de Cebu",
+  "year": "2014",
+  "license": "CC BY-SA 4.0, via Wikimedia Commons (credited in the novena's footer)"
+ }
+}

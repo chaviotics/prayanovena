@@ -136,14 +136,15 @@ def analytics():
             'data-cf-beacon=\'{"token": "%s", "spa": false}\'></script>' % CF_ANALYTICS_TOKEN)
 
 
-# Finished novenas (Chav, 2026-12-15): marking Day 1 and marking all 9 days each count once, anonymously. The novena page
-# (tally() in templates/novena.html) opens /tally/started/<slug>/ or /tally/finished/<slug>/ in a hidden frame; _redirects
+# Finished novenas (Chav, 2026-12-15): marking Day 1 and marking all 9 days each count once, anonymously; since Dec 2026 so
+# do a round's 2nd to 8th marked day (day2..day8, to see where people stop) and opening the PDF (print). The novena page
+# (tally() and sendCount() in templates/novena.html) opens /tally/<kind>/<slug>/ in a hidden frame; _redirects
 # serves every such address from site/tally/index.html, whose beacon reports that path like any page view. Cloudflare
 # keeps paths but not query strings, so the novena rides in the path. Never precached, and the service worker leaves it alone.
 def tally_page():
     """site/tally/index.html: a near-empty page that only carries the beacon (no service worker, not for search)"""
     return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            '<title>Pray a Novena</title></head>\n<body><p>This address counts one novena begun or finished, '
+            '<title>Pray a Novena</title></head>\n<body><p>This address counts one novena begun, continued, finished or printed, '
             'with nothing about who. See <a href="/privacy/#counts">Privacy</a>.</p>%s\n</body></html>\n' % analytics())
 
 
@@ -593,9 +594,10 @@ def page(n, mode):
         cover = ""
     faces_row = '    <div class="faces" aria-hidden="true">%s</div>\n' % faces  # hidden while the cover shows
     litany = "\n".join(
-        '          <p>%s%s, <span class="resp">pray for us.</span></p>' % (
+        '          <p>%s%s, <span class="resp">%s</span></p>' % (
             ('<img class="av" src="%s" alt="">' % src(l["img"] + "_face")) if l.get("img") else
-            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]))
+            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]),
+            esc(l.get("resp", "pray for us.")))  # "resp": only for a line addressed to the Lord ("have mercy on us.")
         for l in n["litany"])
     def also(s):
         # a saint who prays in other novenas too: one quiet link to the library showing just theirs (in the guide, never in the day's prayer)
@@ -842,7 +844,7 @@ def build_seo(novenas, site):
         f.write("# Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,\n"
                 "# and renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json).\n"
                 "https://prayanovena.netlify.app/* %s/:splat 301!\n" % SITE_URL + "".join(m + "\n" for m in moves) +
-                "# one anonymous count of a novena begun or finished (tally_page)\n/tally/* /tally/index.html 200\n")
+                "# one anonymous count of a novena begun, continued, finished or printed (tally_page)\n/tally/* /tally/index.html 200\n")
     print("built sitemap.xml (%d pages), robots.txt, _headers, _redirects" % len(pages))
 
 
@@ -996,7 +998,9 @@ def library(novenas, search=None):
     t = t.replace("{{CARDS}}", "\n".join(cards))
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
-    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons." + "".join(
+        " The %s card is a photograph: %s, %s." % (n["barShort"], c["artist"].replace(", photograph", ""), c["license"].split(" (")[0])
+        for n in pub for c in [(art_data(n["slug"]) or {}).get("card") or {}] if c.get("file"))]))  # a credited photo (art.py card "file")
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "prayed", "check",
                                          "sliders-horizontal", "caret-down", "rows", "list-thumbs", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
