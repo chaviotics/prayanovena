@@ -145,11 +145,11 @@ def tally_page():
             'with nothing about who. See <a href="/privacy/#counts">Privacy</a>.</p>%s\n</body></html>\n' % analytics())
 
 
-def sw_register(up):
-    """register the service worker, and say so once the library is saved on this device; then the analytics beacon"""
+def sw_register(up, count=True):
+    """register the service worker, and say so once the library is saved on this device; then the analytics beacon (count)"""
     return ('<script>\nif ("serviceWorker" in navigator && window.isSecureContext){\n'
             '  try{ navigator.serviceWorker.register("%ssw.js").then(function(){ return navigator.serviceWorker.ready; })'
-            '.then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}\n}\n</script>') % up + analytics()
+            '.then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}\n}\n</script>') % up + (analytics() if count else "")
 
 
 RSV_NOTICE = ("Scripture quotations are from The Catholic Edition of the Revised Standard Version of the Bible, copyright © 1965, 1966 "
@@ -1214,6 +1214,58 @@ def build_support(site):
     print("built support")
 
 
+def move(novenas, mode="site", demo=""):
+    """/move/: carry progress, intentions and saved novenas to another phone by QR code, link or backup file
+    (templates/move.js says how). No analytics on this page, since its address can hold someone's intentions; noindex and
+    not in the sitemap. mode 'artifact': demo is the script that sets window.MOVE_DEMO, a pretend phone"""
+    t = read(os.path.join(ROOT, "templates", "move.html"))
+    up = "../" if mode == "site" else SITE_URL + "/"
+    url = SITE_URL + "/move/"
+    head = "\n".join([
+        '<meta name="referrer" content="no-referrer">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="Pray a Novena">',
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:title" content="Move to a new phone | Pray a Novena">',
+        '<link rel="canonical" href="%s">' % url,
+        '<link rel="icon" href="../favicon.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
+        '<link rel="manifest" href="../manifest.webmanifest">',
+    ]) if mode == "site" else ""
+    titles = {re.sub(r"^novena-", "", n["storageKey"]): n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
+              for n in novenas if n.get("status") == "published"}
+    js = read(os.path.join(ROOT, "templates", "move.js")).replace("{{TITLES}}", json.dumps(titles, ensure_ascii=False).replace("</", "<\\/"))
+    qr = "<script>\n%s</script>" % read(os.path.join(ROOT, "pages", "move", "qrcode.js")) if mode != "site" else '<script src="qrcode.js"></script>'
+    t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
+    t = t.replace("{{SEARCH_JS}}", '<script src="%ssearch.js" defer></script>' % up if mode == "site" else "")
+    t = t.replace("{{FONTS}}", local_fonts("../") if mode == "site" else GOOGLE_FONTS)
+    t = t.replace("{{SW}}", sw_register("../", count=False) if mode == "site" else "")
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="move/index.html", scripture=False, install=mode == "site"))
+    t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "paper-plane-tilt", "link-simple"] + INSTALL_ICONS))
+    t = t.replace("{{DEMO}}\n", demo).replace("{{QR_JS}}", qr).replace("{{MOVE_JS}}", js)
+    left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
+    assert not left, left
+    return t
+
+
+# the pretend phone of `build.py --artifact move`: store = its localStorage, came = data that just arrived ("p..." or "d...")
+MOVE_DEMO = """<script>
+window.MOVE_DEMO = {ios: false, standalone: false, came: null, base: "%s/move/", store: {
+  "novena-healing": JSON.stringify({done: [1, 2, 3], on: {1: "2026-12-22", 2: "2026-12-23", 3: "2026-12-24"}, start: "2026-12-22", intention: "For Lola’s recovery, and strength for those caring for her."}),
+  "novenas-saved": '["grieving", "friendship"]'}};
+</script>
+""" % SITE_URL
+
+
+def build_move(novenas, site):
+    d = os.path.join(site, "move")
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(move(novenas))
+    shutil.copy(os.path.join(ROOT, "pages", "move", "qrcode.js"), os.path.join(d, "qrcode.js"))   # Kazuhiko Arase's qrcode-generator 2.0.4, MIT, unchanged
+    print("built move")
+
+
 def not_found(mode="site"):
     """site/404.html: the page Netlify shows (with a 404 status) for any address the site doesn't have, and the one the
     service worker shows offline for a page it never saved. It can open at any depth, so every path is from the root (/).
@@ -1295,6 +1347,7 @@ def build_site(search=None):
     print("built learn:", len(LEARN_PAGES), "pages")
     build_privacy(site)
     build_support(site)
+    build_move(novenas, site)
     with open(os.path.join(site, "404.html"), "w", encoding="utf-8") as f:
         f.write(not_found())
     print("built 404.html")
@@ -1386,6 +1439,8 @@ if __name__ == "__main__":
             html_out = not_found("artifact")
         elif sys.argv[2].startswith("learn"):   # a Learn the Faith page: learn, learn/dogma-and-doctrine
             html_out = learn("artifact", sys.argv[2])
+        elif sys.argv[2] == "move":
+            html_out = move(load_novenas(), "artifact", MOVE_DEMO)
         elif sys.argv[2] == "about":
             html_out = about(load_novenas(), "artifact")
         else:

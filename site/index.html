@@ -163,6 +163,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* Continue praying: the novenas someone is praying now, above the library. Shows only once one is started on this
    device; built by the script from the library's own cards. 1 or 2 stack; 3 or more become a row on phones */
 .cont[hidden]{display:none}
+.newph{margin:12px 0 0;font-size:calc(16.5px * var(--scale))}.newph[hidden]{display:none}.newph a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}   /* the home screen app with nothing saved yet */
 .cont .h2{margin-top:28px}
 .cc-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cc a{display:flex;flex-direction:column;gap:10px;height:100%;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:13px 16px 14px;box-shadow:var(--card-shadow);transition:border-color .15s,background-color .15s}
@@ -584,6 +585,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
     <h1>Pray a Novena</h1>
     <p class="lede">Catholic novenas for every intention.</p>
     <div class="finder"><div class="search" role="search"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-magnifying-glass"/></svg><label class="sr" for="q">Search novenas</label><input id="q" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search"><span class="ph" id="qHint" aria-hidden="true">Search by intention or saint</span><button type="button" class="clear" id="qClear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div><div class="sugg" id="sugg"><div class="sg-idle"><div class="sg-sec"><p class="sg-h" id="sgH1">What are you praying for?</p><div class="pills" role="group" aria-labelledby="sgH1"><button type="button" class="pill" data-q="exam"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-exam"/></svg>Exam</button><button type="button" class="pill" data-q="money"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-coins"/></svg>Money</button><button type="button" class="pill" data-q="sick"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heartbeat"/></svg>Sickness</button><button type="button" class="pill" data-q="grief"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart-break"/></svg>Grief</button><button type="button" class="pill" data-q="work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>Work</button><button type="button" class="pill" data-q="lonely"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Lonely</button><button type="button" class="pill" data-q="decision"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>A big decision</button></div></div><div class="sg-sec"><p class="sg-h" id="sgH2">Pray with a saint</p><div class="pills" role="group" aria-labelledby="sgH2"><button type="button" class="pill face" data-saint="joseph" aria-label="St. Joseph, 10 novenas"><img src="img/joseph_face-3c48ba43c3.webp" alt="" width="32" height="32" loading="lazy">St. Joseph<span class="n" aria-hidden="true">10</span></button><button type="button" class="pill face" data-saint="augustine-of-hippo" aria-label="St. Augustine of Hippo, 5 novenas"><img src="img/augustine_face-40529b735c.webp" alt="" width="32" height="32" loading="lazy">St. Augustine<span class="n" aria-hidden="true">5</span></button><button type="button" class="pill face" data-saint="therese-of-lisieux" aria-label="St. Thérèse of Lisieux, 5 novenas"><img src="img/therese_face-2bb937bc4a.webp" alt="" width="32" height="32" loading="lazy">St. Thérèse<span class="n" aria-hidden="true">5</span></button><button type="button" class="pill face" data-saint="francis-of-assisi" aria-label="St. Francis of Assisi, 4 novenas"><img src="img/francis_face-5d955ddc7e.webp" alt="" width="32" height="32" loading="lazy">St. Francis<span class="n" aria-hidden="true">4</span></button><button type="button" class="pill face" data-saint="raphael" aria-label="St. Raphael, 4 novenas"><img src="img/raphael_face-4d43b688d2.webp" alt="" width="32" height="32" loading="lazy">St. Raphael<span class="n" aria-hidden="true">4</span></button><button type="button" class="pill face" data-saint="john-bosco" aria-label="St. John Bosco, 3 novenas"><img src="img/bosco_face-2536a575c2.webp" alt="" width="32" height="32" loading="lazy">St. John Bosco<span class="n" aria-hidden="true">3</span></button><button type="button" class="pill face" data-saint="monica" aria-label="St. Monica, 3 novenas"><img src="img/monica_face-53c6f8fa21.webp" alt="" width="32" height="32" loading="lazy">St. Monica<span class="n" aria-hidden="true">3</span></button></div></div></div><div class="sg-live" id="sgLive" role="listbox" aria-label="Suggestions"></div><p class="sg-foot" id="sgFoot" aria-hidden="true"></p></div></div>
+    <p class="newph" id="newPh" hidden><a href="move/index.html#bring">Coming from another phone? Bring your novenas</a></p>
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
@@ -657,6 +659,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   <div class="faq">
     <details><summary>How do I keep my novenas at the top?</summary><p>A novena you are praying shows at the top, under Continue praying. To keep others at hand, tap the bookmark on a novena’s card, or Save at the top of its page: saved novenas come first in the list, and Saved at the top of the page shows just those. Like your progress, they are kept only on this device.</p></details>
     <details><summary>Where do the novenas I finished go?</summary><p>Once all 9 days are prayed, a novena leaves Continue praying. Its card in the list shows a ring and the date you finished, and Prayed (beside Saved) shows just those. You can pray any of them again; the record stays. Like your progress, it is kept only on this device.</p></details>
+    <details id="newPhone"><summary>I’m changing phones. Can I bring my novenas?</summary><p>Yes. Your old phone shows a code, and your new one scans it. A link or a backup file works too. <a href="move/index.html">Move to a new phone</a></p></details>
     <details><summary>Where is my intention saved?</summary><p>Only on your phone or computer. Your progress, start date and intention are never uploaded, and there are no accounts. <a href="privacy/index.html">Privacy</a></p></details>
   </div>
   </div>
@@ -708,7 +711,7 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 </dialog>
 <div class="ibar-space" id="ibarSpace" hidden></div>
 <aside class="ibar" id="ibar" aria-label="Add to home screen" hidden><button class="ib-x" type="button" id="ibarX" aria-label="Not now"><svg aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button><img src="icon-192.png" alt="" width="40" height="40"><p class="ib-txt"><span class="ib-t">Pray a Novena, one tap away</span><span class="ib-s">Add it to your home screen.</span></p><button class="inst-btn" type="button" data-install>Add</button></aside>
-<script src="assets/428441e0ee.js"></script>
+<script src="assets/2f18980204.js"></script>
 <script>
 (function(){
   var root = document.documentElement, MODEKEY = "novenas-mode", SCALEKEY = "novenas-scale";
@@ -1223,6 +1226,14 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
   });
   paintCards();
   paintSaved();
+  /* opened from its icon with nothing kept yet: perhaps a new phone, or an iPhone, whose home screen app starts empty */
+  function paintNewPhone(){
+    var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, any = savedList().length > 0;
+    try{ for (var i = 0; i < localStorage.length; i++) if (/^novena-/.test(localStorage.key(i))) any = true; }catch(e){}
+    document.getElementById("newPh").hidden = !app || any;
+  }
+  paintNewPhone();
+  window.addEventListener("pageshow", function(e){ if (e.persisted) paintNewPhone(); });
   /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
   var params = null; try{ params = new URLSearchParams(location.search); }catch(e){}
   var sk = params && params.get("saint"), sq = params && params.get("q");

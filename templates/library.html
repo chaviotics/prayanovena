@@ -161,6 +161,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* Continue praying: the novenas someone is praying now, above the library. Shows only once one is started on this
    device; built by the script from the library's own cards. 1 or 2 stack; 3 or more become a row on phones */
 .cont[hidden]{display:none}
+.newph{margin:12px 0 0;font-size:calc(16.5px * var(--scale))}.newph[hidden]{display:none}.newph a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}   /* the home screen app with nothing saved yet */
 .cont .h2{margin-top:28px}
 .cc-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .cc a{display:flex;flex-direction:column;gap:10px;height:100%;text-decoration:none;color:inherit;background:var(--sheet);border:1px solid var(--rule);border-top:3px solid var(--gold);border-radius:14px;padding:13px 16px 14px;box-shadow:var(--card-shadow);transition:border-color .15s,background-color .15s}
@@ -505,6 +506,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     <h1>Pray a Novena</h1>
     <p class="lede">Catholic novenas for every intention.</p>
     {{SEARCH}}
+    <p class="newph" id="newPh" hidden><a href="move/index.html#bring">Coming from another phone? Bring your novenas</a></p>
   </div>
 
   <section class="cont" id="cont" aria-labelledby="contHead" hidden>
@@ -543,6 +545,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   <div class="faq">
     <details><summary>How do I keep my novenas at the top?</summary><p>A novena you are praying shows at the top, under Continue praying. To keep others at hand, tap the bookmark on a novena’s card, or Save at the top of its page: saved novenas come first in the list, and Saved at the top of the page shows just those. Like your progress, they are kept only on this device.</p></details>
     <details><summary>Where do the novenas I finished go?</summary><p>Once all 9 days are prayed, a novena leaves Continue praying. Its card in the list shows a ring and the date you finished, and Prayed (beside Saved) shows just those. You can pray any of them again; the record stays. Like your progress, it is kept only on this device.</p></details>
+    <details id="newPhone"><summary>I’m changing phones. Can I bring my novenas?</summary><p>Yes. Your old phone shows a code, and your new one scans it. A link or a backup file works too. <a href="move/index.html">Move to a new phone</a></p></details>
     <details><summary>Where is my intention saved?</summary><p>Only on your phone or computer. Your progress, start date and intention are never uploaded, and there are no accounts. <a href="privacy/index.html">Privacy</a></p></details>
   </div>
   </div>
@@ -1074,6 +1077,14 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   });
   paintCards();
   paintSaved();
+  /* opened from its icon with nothing kept yet: perhaps a new phone, or an iPhone, whose home screen app starts empty */
+  function paintNewPhone(){
+    var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true, any = savedList().length > 0;
+    try{ for (var i = 0; i < localStorage.length; i++) if (/^novena-/.test(localStorage.key(i))) any = true; }catch(e){}
+    document.getElementById("newPh").hidden = !app || any;
+  }
+  paintNewPhone();
+  window.addEventListener("pageshow", function(e){ if (e.persisted) paintNewPhone(); });
   /* opened from a saint's link (?saint=joseph) or with a search (?q=exam): show those, from the list's heading */
   var params = null; try{ params = new URLSearchParams(location.search); }catch(e){}
   var sk = params && params.get("saint"), sq = params && params.get("q");
