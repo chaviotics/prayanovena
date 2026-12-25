@@ -594,9 +594,10 @@ def page(n, mode):
         cover = ""
     faces_row = '    <div class="faces" aria-hidden="true">%s</div>\n' % faces  # hidden while the cover shows
     litany = "\n".join(
-        '          <p>%s%s, <span class="resp">pray for us.</span></p>' % (
+        '          <p>%s%s, <span class="resp">%s</span></p>' % (
             ('<img class="av" src="%s" alt="">' % src(l["img"] + "_face")) if l.get("img") else
-            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]))
+            '<span class="av av-none" aria-hidden="true"><svg class="i" focusable="false"><use href="#i-cross"/></svg></span>', esc(l["text"]),
+            esc(l.get("resp", "pray for us.")))  # "resp": only for a line addressed to the Lord ("have mercy on us.")
         for l in n["litany"])
     def also(s):
         # a saint who prays in other novenas too: one quiet link to the library showing just theirs (in the guide, never in the day's prayer)
@@ -987,7 +988,9 @@ def library(novenas, search=None):
     t = t.replace("{{CARDS}}", "\n".join(cards))
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", local_fonts("")).replace("{{SW}}", sw_register(""))
-    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons."]))
+    t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer("", current="index.html", install=True, credits=["Card pictures: details of public-domain paintings, via Wikimedia Commons." + "".join(
+        " The %s card is a photograph: %s, %s." % (n["barShort"], c["artist"].replace(", photograph", ""), c["license"].split(" (")[0])
+        for n in pub for c in [(art_data(n["slug"]) or {}).get("card") or {}] if c.get("file"))]))  # a credited photo (art.py card "file")
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "arrow-right", "hands-praying", "calendar-check", "church", "magnifying-glass", "x", "bookmark-simple", "bookmark-simple-fill", "bookmarks-simple", "prayed", "check",
                                          "sliders-horizontal", "caret-down", "rows", "list-thumbs", "paper-plane-tilt"] + [ic for _, _, ic in SEARCH_SUGGEST] + icons + INSTALL_ICONS))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)

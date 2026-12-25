@@ -134,7 +134,8 @@ def fill(n, size, layout="classic", tips_at="end", saints_at=(2, 2, 0), notes_pa
             '<p class="pat">%s</p></div>' % (img, s["id"], esc(s["name"]), esc(s["dates"]), esc(s["feast"]), esc(s["patron"]))
             for s in n["saints"])
     tips = "\n".join('    <p class="cap">%s</p><p class="tip">%s</p>' % (esc(t["h"]), rich(t["p"])) for t in n["tips"])
-    litany = "\n".join('      <p>%s, <span class="resp">pray for us.</span></p>' % esc(l["text"]) for l in n["litany"])
+    litany = "\n".join('      <p>%s, <span class="resp">%s</span></p>' % (esc(l["text"]), esc(l.get("resp", "pray for us.")))
+                        for l in n["litany"])
     mem = n["memorare"]
     days = []
     for k, d in enumerate(n["days"]):
