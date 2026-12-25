@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make anxiety` from `novenas/anxiety/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (names) | Hendrick Bloemaert, *The Penitent King David*, 1633, National Gallery, Prague. Commons `Hendrick Bloemaert - Penitent King David - O 1647 - National Gallery Prague.jpg`, 960px thumbnail; day crop [0.1, 0.12, 1.0, 0.68] | Artist died 1672; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (scene) | Correggio, *The Agony in the Garden*, c. 1525, Apsley House, London. Commons `Antonio Allegri, called Correggio - The Agony in the Garden - WM.1585-1948 - Apsley House.jpg`, 960px thumbnail; day crop [0.0, 0.0, 0.833, 0.654] | Artist died 1534; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (scene) | Sandro Botticelli, *The Annunciation (Cestello)*, c. 1489–1490, Uffizi, Florence. Commons `Sandro Botticelli - Annunciazione di Cestello.jpg`, 960px thumbnail; day crop [0.0, 0.105, 1.0, 0.897] | Artist died 1510; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (stretch) | Attributed to Jean-Baptiste de Champaigne, *The Good Shepherd*, 17th century, Palais des Beaux-Arts, Lille (Luke 15). Commons `Champaigne shepherd.jpg`, 960px thumbnail; day crop [0.01, 0.003, 0.99, 0.338] | Artist died 1681; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (stretch) | Fra Angelico, *The Sermon on the Mount*, Museo di San Marco, Florence (Matthew 5–7). Commons `Fra Angelico - Die Bergpredigt.jpeg`, 960px thumbnail; day crop [0.0, 0.119, 1.0, 0.834] | Artist died 1455; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (stretch) | Rembrandt, *David and Jonathan*, 1642, Hermitage Museum, Saint Petersburg (1 Samuel 20). Commons `Rembrandt Harmensz. van Rijn 031.jpg`, 960px thumbnail; day crop [0.26, 0.27, 0.969, 0.713] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (practice) | Rembrandt, *David in Prayer*, 1652. Commons `B041 Rembrandt.jpg`, 960px thumbnail; day crop [0.03, 0.35, 0.95, 0.818] | Artist died 1669; faithful photo of an etching (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (scene) | Luca Signorelli, *The Resurrected Christ Appearing to His Disciples*, Detroit Institute of Arts. Commons `Luca Signorelli - The Resurrected Christ Appearing to His Disciples - 29.42 - Detroit Institute of Arts.jpg`, 960px thumbnail; day crop [0.224, 0.023, 0.8, 0.981] | Artist died 1523; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (names) | Jan Lievens, *The Apostle Paul*, c. 1627–1629, Nationalmuseum, Stockholm. Commons `Jan Lievens, Painting of St Paul, ca. 1627-29. Oil on canvas. Nationalmuseum Sweden.jpg`, 960px thumbnail; day crop [0.0, 0.12, 1.0, 0.786] | Artist died 1674; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Correggio, *The Agony in the Garden*, c. 1525 (this novena's Day 2) | Artist died 1534; faithful photo of a 2D work (Commons: public domain) |

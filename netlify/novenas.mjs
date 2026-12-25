@@ -167,5 +167,9 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "anxiety": {
+  "title": "Novena for Anxiety and Peace of Mind",
+  "saints": "Our Lady, St. Dymphna, St. Claude La Colombière and St. Alphonsus Liguori"
  }
 };
