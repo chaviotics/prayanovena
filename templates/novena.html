@@ -1037,6 +1037,7 @@ var NV = {
   ART: {{ART}}, /* the day pictures (null for a plain day), or [] when the novena has none */
   SHARE: {{SHARE}}, /* the novena's public link and a short message: never the intention; "Pray it with them" may add one date */
   ENDS_ON: {{ENDS_ON}}, /* "MM-DD" for a novena with a fixed last day (Christmas), else null */
+  SEASON: {{SEASON}}, /* its dates and words when it belongs to a time of year (novenas/seasons.json), else null */
   KEY: {{KEY}},
   SLUG: {{SLUG}},
   START_HINT: {{START_HINT_JS}} /* the status line before Day 1 */
@@ -1048,7 +1049,7 @@ var NV = {
   var ICONS = NV.ICONS;
   var ART = NV.ART;
   var SHARE = NV.SHARE;
-  var ENDS_ON = NV.ENDS_ON;
+  var ENDS_ON = NV.ENDS_ON, SEASON = NV.SEASON;
   var KEY = NV.KEY, MODEKEY = "novenas-mode", canStore = true;
   var SLUG = NV.SLUG, SAVEDKEY = "novenas-saved"; /* saved novenas: slugs on this device only, newest first */
   function load(){ try{ var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : {}; }catch(e){ canStore = false; return {}; } }
@@ -1113,6 +1114,13 @@ var NV = {
   function todayISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function daysBetween(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
+{{SEASON_JS}}
+  /* opened once its In season card is on the home page: the card leaves until next year, or, opened before the start day,
+     until that day (paintSeason in library.html reads this) */
+  if (SEASON) try{
+    var now = todayISO(), sd = seasonDates(SEASON, now), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
+    if (now >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = now < sd.start ? sd.from : sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
+  }catch(e){}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }
   function facts(){
@@ -1129,12 +1137,22 @@ var NV = {
     open.forEach(function(k, i){ plan[k] = addDays(base, i); });
     var finish = open.length ? plan[open[open.length - 1]] : last;
     /* a dated novena (Christmas: "endsOn": "12-24") keeps its fixed last day; others have no deadline */
-    var target = ENDS_ON ? (state.start || today).slice(0, 4) + "-" + ENDS_ON : null;
+    var recent = state.start && daysBetween(state.start, today) <= 30;   /* an old start (last year's) doesn't hold this season's last day */
+    var target = SEASON ? seasonDates(SEASON, recent ? state.start : today).end : null;
     return {today:today, count:count, open:open, next:open[0] || null, plan:plan, finish:finish, future:future,
             last:last, lastDay:lastDay, first:(undated || !first) && state.start && (!first || state.start < first) ? state.start : first, todayCount:todayCount,
             behind:target && open.length ? daysBetween(target, finish) : 0, target:target,
             gap:last ? daysBetween(last, today) : 0,
             now:!future && !todayCount && open.length && (count || state.start) ? open[0] : null};   /* the day marked "today" */
+  }
+  /* the line before Day 1. A dated novena already under way says so, that today is fine, and when it would end */
+  function startHint(f){
+    var began = f.target ? seasonDates(SEASON, f.today).start : null;
+    if (!began || f.today < began) return NV.START_HINT;
+    if (f.today === began) return "Begin today to end on " + SEASON.goal + ". Each day takes about 10 minutes.";
+    return "This novena began on " + fmtShort(began) + ", and starting today is fine. " + (f.behind <= 9 - f.behind
+      ? "To end on " + SEASON.goal + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left."
+      : "One day at a time, you\u2019ll end on " + fmt(f.finish) + ", " + SEASON.after + ".");
   }
   function suggested(){ var f = facts(); return f.todayCount && f.lastDay ? f.lastDay : (f.next || 9); }
   function fmt(iso){ try{ return new Date(iso + "T00:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); }catch(e){ return iso; } }
@@ -1228,7 +1246,7 @@ var NV = {
                                        : "Day " + sel + " comes after Day " + f.next + ". You can read ahead any time.";
     else if (inv && !mine) st = ahead ? "Begin together on " + fmt(inv) + ", or start on your own day." : "Begin with Day 1 today.";
     else if (f.future) st = "Your novena begins on " + fmt(state.start) + ". You can also begin early.";
-    else if (!count && !state.start) st = NV.START_HINT;
+    else if (!count && !state.start) st = startHint(f);
     else if (!count && state.start < f.today) st = "You planned to begin on " + fmt(state.start) + ". Begin with Day 1 today.";
     else if (f.todayCount) st = "You’ve prayed Day " + f.lastDay + " today. Praying Day " + sel + " now as well is fine.";
     else if (f.gap >= 8){ st = "Welcome back. Pick up with Day " + sel + ", or start again from Day 1. Either is fine."; alt = armR ? "Tap again to start from Day 1" : "Start again from Day 1"; }
@@ -1238,7 +1256,7 @@ var NV = {
     if (count < 9 && (count || state.start)){
       if (f.future) plan = "Day 9 falls on " + fmt(f.finish) + ".";
       else if (f.behind > 0 && f.behind <= left) plan = "To end on " + fmtShort(f.target) + ", pray 2 days at once on " + (f.behind === 1 ? "one" : f.behind) + " of the days left. One a day is fine too, ending " + fmt(f.finish) + ".";
-      else plan = "Ends " + fmt(f.finish) + ".";
+      else plan = "Ends " + fmt(f.finish) + (f.behind > 0 && f.behind <= 12 ? ", " + SEASON.after : "") + ".";   /* past the fixed last day; much later, the season is over too */
     }
     else if (count === 9 && f.first && f.last) plan = "Prayed " + (f.first === f.last ? fmtShort(f.first) : fmtShort(f.first) + " – " + fmtShort(f.last)) + ".";   /* the calendar stays as a record */
     if (inv && !mine){   /* the note says when they begin; once they have begun, say when this phone ends beside them */
