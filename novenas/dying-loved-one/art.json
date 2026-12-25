@@ -14,8 +14,8 @@
    "title": "The Road to Emmaus (Maestà)",
    "year": "1308–11",
    "place": "",
-   "alt": "Jesus, dressed as a pilgrim, stands on a road with two disciples; the one in red points toward the open gate of a town.",
-   "look": "Look again at the disciple in red, pointing to the open gate. It is getting late, and he wants Jesus to come in with them. Where do you want Jesus to stay tonight?",
+   "alt": "Jesus, dressed as a pilgrim, stands on a road with two disciples; the one in red holds out an open hand toward the gate of a town.",
+   "look": "Look again at the disciple in red, holding out his hand toward the open gate. It is getting late, and he wants Jesus to come in with them. Where do you want Jesus to stay tonight?",
    "license": "Artist died c. 1319; faithful photo of a 2D work (Commons: public domain)"
   },
   {
@@ -33,7 +33,7 @@
    "year": "1308–11",
    "place": "",
    "alt": "Jesus stands on a hillside and speaks to three seated disciples, while the other disciples sleep close together below.",
-   "look": "Look again at the three disciples sitting up while Jesus speaks to them. They are tired, and He wants them near. Where are you keeping watch today?",
+   "look": "Look again at the three disciples sitting up while Jesus speaks to them. They are tired, and He wants them near. Where are you praying from today?",
    "license": "Artist died c. 1319; faithful photo of a 2D work (Commons: public domain)"
   },
   {
@@ -47,12 +47,12 @@
    ],
    "kind": "scene",
    "artist": "Julius Schnorr von Carolsfeld",
-   "title": "Die Bibel in Bildern, plate 234",
+   "title": "Paul’s Farewell to the Ephesians (Die Bibel in Bildern, plate 234)",
    "year": "1860",
    "place": "",
-   "alt": "Black-and-white print: a friend throws both arms around St. Paul beside a boat, while two others kneel and hold on to him.",
-   "look": "Look again at the friend with both arms around Paul, and the two kneeling beside him. Nobody is hiding what they feel. What do you want your loved one to know?",
-   "license": "Artist died 1872; published 1860, so out of copyright (Commons file page not opened: Wikimedia refused the request on 2026-12-25)"
+   "alt": "Black-and-white print: by the sea, a friend throws both arms around St. Paul, while two others bend low and press their faces to his hands.",
+   "look": "Look again at the friend with both arms around Paul, and the two bent over his hands. They don’t hide their sorrow. What do you want your loved one to know?",
+   "license": "Artist died 1872; published 1860 (Commons: public domain)"
   },
   {
    "file": "Guercino - Jesus and the Samaritan Woman at the Well - WGA10946.jpg",
@@ -69,8 +69,8 @@
    "year": "c. 1640–41",
    "place": "",
    "passage": "John 4",
-   "alt": "Jesus sits at a well and speaks to a woman who holds a water jar.",
-   "look": "Look again at the water jar in her hands. Tired from the road, Jesus sat at a well and asked this Samaritan woman for a drink. Who has helped you and the one you love?",
+   "alt": "Jesus, at the stone edge of a well, raises one hand as He turns to a woman holding a water jar and the well rope.",
+   "look": "Look again at the water jar she holds. Tired from the road, Jesus sat at a well and asked this Samaritan woman for a drink. Who has helped you and the one you love?",
    "license": "Artist died 1666; faithful photo of a 2D work (Commons: public domain)"
   },
   {
@@ -85,10 +85,10 @@
    "kind": "stretch",
    "artist": "Paolo Veronese",
    "title": "Christ in the Garden of Gethsemane",
-   "year": "1583–84",
+   "year": "1582–83",
    "place": "",
    "passage": "Luke 22:43",
-   "alt": "Under a beam of light, an angel holds up Jesus, who leans back with His eyes closed.",
+   "alt": "At night, an angel looks up into a beam of light and holds Jesus, who has sunk down with His head bowed and His eyes closed.",
    "look": "Look again at the angel holding Jesus up. On the night before He died, He prayed in anguish, and an angel came to strengthen Him. What feels too heavy for words today?",
    "license": "Artist died 1588; faithful photo of a 2D work (Commons: public domain)"
   },
@@ -96,10 +96,10 @@
    "file": "Return of the Prodigal Son 1667-1670 Murillo.jpg",
    "width": 1280,
    "crop": [
-    0.15,
-    0.22,
-    0.77,
-    0.7349
+    0.215,
+    0.245,
+    0.69,
+    0.64
    ],
    "kind": "stretch",
    "artist": "Bartolomé Esteban Murillo",
@@ -107,7 +107,7 @@
    "year": "1667–70",
    "place": "",
    "passage": "Luke 15",
-   "alt": "An old father bends down and wraps his arms around his ragged son, who kneels and looks up at him.",
+   "alt": "An old father bends over his ragged son and holds him with both hands. The son, his own hands clasped, looks up into his father’s face.",
    "look": "Look again at the father’s arms around his son. In Jesus’ story, the son had left home and wasted everything, and his father ran to meet him. Who do you want God to hold like this?",
    "license": "Artist died 1682; faithful photo of a 2D work (Commons: public domain)"
   },
@@ -126,8 +126,8 @@
    "year": "c. 1896–1902",
    "place": "",
    "passage": "Deuteronomy 31:14–15",
-   "alt": "Two men, seen from behind, kneel side by side with their hands raised before the golden ark of the covenant.",
-   "look": "Look again at the two men kneeling side by side. Moses is near the end of his life, and God is with him and with Joshua, who will go on. Who do you want God to go with today?",
+   "alt": "Moses and Joshua, seen from behind, kneel side by side with their hands raised before the golden ark of the covenant.",
+   "look": "Look again at Moses and Joshua, kneeling side by side. Moses is near the end of his life, and God is with them both. Where do you need God to be when you can’t?",
    "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)"
   },
   {
@@ -144,18 +144,24 @@
    "title": "The Death of Saint Joseph",
    "year": "1787",
    "place": "",
-   "alt": "St. Joseph lies in bed with his eyes closed. Mary leans close behind him, and Jesus stands at his side, in a beam of light.",
-   "look": "Look again at Jesus’ hand, reaching toward Joseph’s. Scripture doesn’t describe this moment, but Christians have long pictured it. Who do you want close to your loved one today?",
+   "alt": "St. Joseph lies in bed with his eyes closed and his hands folded. Mary leans in from the far side and looks up at Jesus, who stands at the bedside. A beam of light slants down toward Joseph’s pillow.",
+   "look": "Look again at Jesus’ open hand beside Joseph’s folded hands. Scripture doesn’t describe this moment, but Christians have long pictured it. What would you like St. Joseph to pray for?",
    "license": "Artist died 1828; faithful photo of a 2D work (Commons: public domain)"
   },
   {
    "file": "Champaigne shepherd.jpg",
    "width": 0,
    "crop": [
-    0,
+    0.01,
     0.03,
-    1,
-    0.3715
+    0.99,
+    0.3646
+   ],
+   "full": [
+    0.01,
+    0.006,
+    0.99,
+    0.994
    ],
    "kind": "stretch",
    "artist": "Attributed to Jean-Baptiste de Champaigne",
@@ -169,10 +175,10 @@
   }
  ],
  "card": {
-  "day": 9,
+  "day": 1,
   "focus": [
    0.5,
-   0.334
+   0.37
   ],
   "zoom": 1
  }
