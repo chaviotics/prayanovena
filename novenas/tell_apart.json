@@ -19,6 +19,10 @@
    {
     "slug": "forgiving-someone",
     "ask": "Do you want to forgive, but getting back in touch isn’t possible or safe?"
+   },
+   {
+    "slug": "left-the-faith",
+    "ask": "Are you praying for someone who left the faith?"
    }
   ]
  },
@@ -254,6 +258,10 @@
    {
     "slug": "feeling-lost",
     "ask": "Is it your whole life that feels adrift, more than a question of faith?"
+   },
+   {
+    "slug": "left-the-faith",
+    "ask": "Are you praying for someone who left the faith?"
    }
   ]
  },
@@ -330,9 +338,9 @@
    {
     "slug": "holy-spirit",
     "ask": "Asking for all 7 gifts of the Holy Spirit?"
-    }
-   ]
-  },
+   }
+  ]
+ },
  "anxiety": {
   "for": "For anyone whose mind won’t rest: worry, dread or panic, with or without a clear cause.",
   "see": [
@@ -343,6 +351,19 @@
    {
     "slug": "feeling-lost",
     "ask": "Do you feel empty or adrift, more than worried?"
+   }
+  ]
+ },
+ "left-the-faith": {
+  "for": "For anyone praying for someone they love who stopped believing or left the Church.",
+  "see": [
+   {
+    "slug": "drawn-to-the-catholic-faith",
+    "ask": "Are you the one searching for God?"
+   },
+   {
+    "slug": "family-reconciliation",
+    "ask": "Have you and the one you love stopped speaking?"
    }
   ]
  },
