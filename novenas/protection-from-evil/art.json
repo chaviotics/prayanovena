@@ -1,0 +1,187 @@
+{
+  "days": [
+    {
+      "file": "Alessandro Allori - St Peter Walking on the Water - WGA00184.jpg",
+      "width": 960,
+      "crop": [
+        0,
+        0.34,
+        1,
+        0.984
+      ],
+      "kind": "scene",
+      "artist": "Alessandro Allori",
+      "title": "Saint Peter Walking on the Water",
+      "year": "1590s",
+      "place": "",
+      "alt": "Christ reaches down and takes the hand of Peter, who is sinking into the dark water, while the boat waits behind them.",
+      "look": "Look again at Christ’s hand closing on Peter’s above the dark water. What fear do you want to hand to him tonight?",
+      "license": "Artist died 1607; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Christ Taking Leave of the Apostles.jpg",
+      "width": 0,
+      "crop": [
+        0.0236,
+        0.1844,
+        0.9423,
+        0.9836
+      ],
+      "kind": "scene",
+      "artist": "Duccio di Buoninsegna",
+      "title": "Christ Taking Leave of the Apostles (Maestà)",
+      "year": "1308–11",
+      "place": "",
+      "alt": "Jesus sits by a doorway and speaks to the apostles, who sit close together and listen.",
+      "look": "Look again at the apostles leaning in to hear Jesus on the night before he died. Which of his words do you need to keep with you?",
+      "license": "Artist died c. 1318; faithful photo of a 2D work (public domain)"
+    },
+    {
+      "file": "Bermejo-Miquel.jpeg",
+      "width": 960,
+      "crop": [
+        0.0,
+        0.0945,
+        1.0,
+        0.4348
+      ],
+      "kind": "scene",
+      "artist": "Bartolomé Bermejo",
+      "title": "Saint Michael Triumphs over the Devil",
+      "year": "1468",
+      "place": "National Gallery, London",
+      "alt": "Saint Michael, in golden armor with a red cloak and a calm face, raises his sword high.",
+      "look": "Look again at Michael’s raised sword and quiet face. His name asks, “Who is like God?” Where do you need to trust God’s strength more than your own?",
+      "license": "Artist died c. 1501; faithful photo of a 2D work (public domain)",
+      "full": [
+        0.02,
+        0.008,
+        0.98,
+        0.992
+      ]
+    },
+    {
+      "file": "Rembrandt St. Paul in Prison.jpg",
+      "width": 1920,
+      "crop": [
+        0,
+        0.12,
+        1,
+        0.736
+      ],
+      "kind": "saint",
+      "artist": "Rembrandt",
+      "title": "Saint Paul in Prison",
+      "year": "1627",
+      "place": "Staatsgalerie Stuttgart",
+      "alt": "St. Paul, an old man with a white beard, sits in a prison cell, pausing with a pen over an open book, his sword beside him.",
+      "look": "Look again at Paul’s sword set aside and the pen in his hand. Which piece of God’s armor, truth, peace or faith, will you take up today?",
+      "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Duccio - The Temptation on the Mount.jpg",
+      "width": 960,
+      "crop": [
+        0.4,
+        0.0,
+        1.0,
+        0.479
+      ],
+      "kind": "scene",
+      "artist": "Duccio di Buoninsegna",
+      "title": "The Temptation of Christ on the Mountain",
+      "year": "1308–1311",
+      "place": "Frick Collection",
+      "alt": "Jesus stands on a mountaintop and sends the tempter away, while two angels come to Him.",
+      "look": "Look again at the angels coming to Jesus once He has said no. After your own struggle, where do you need God’s strength?",
+      "license": "Artist died 1319; faithful photo of a 2D work (public domain)"
+    },
+    {
+      "file": "Giuseppe Maria Crespi - Confession - WGA05764.jpg",
+      "width": 0,
+      "crop": [
+        0.18,
+        0.2526,
+        0.9,
+        0.65379
+      ],
+      "kind": "practice",
+      "artist": "Giuseppe Maria Crespi",
+      "title": "Confession",
+      "year": "1712",
+      "place": "Gemäldegalerie Alte Meister, Dresden",
+      "alt": "In a dim church, a priest in a confessional raises his hand toward a man who leans in close beside him.",
+      "look": "Look again at the man leaning close to the confessional. What would it mean for you to draw near to God like this?",
+      "license": "Artist died 1747; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "La Fuite en Égypte Rembrandt Tours.jpg",
+      "width": 960,
+      "crop": [
+        0,
+        0.15,
+        1,
+        0.812
+      ],
+      "kind": "scene",
+      "artist": "Rembrandt",
+      "title": "The Flight into Egypt",
+      "year": "1627",
+      "place": "",
+      "alt": "Joseph walks ahead with a staff leading the donkey, on which Mary sits holding the Child, in a dark night.",
+      "look": "Look again at Joseph leading Mary and the Child through the dark. What sensible step would help keep your loved ones safe?",
+      "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Carl Bloch - The Sermon on the Mount.jpg",
+      "width": 1280,
+      "crop": [
+        0.25,
+        0.1,
+        0.95,
+        0.581
+      ],
+      "kind": "scene",
+      "artist": "Carl Bloch",
+      "title": "The Sermon on the Mount",
+      "year": "1877",
+      "place": "Frederiksborg Museum, Hillerød",
+      "alt": "Seated on a rock above a crowd, Jesus raises one hand as he teaches, while people sit close and listen.",
+      "look": "Look again at Jesus teaching with his hand raised to heaven. Who has hurt you that you could bless by name today?",
+      "license": "Artist died 1890; faithful photo of a 2D work (Commons: public domain)"
+    },
+    {
+      "file": "Brooklyn Museum - He Sent them out Two by Two (Il les envoya deux à deux) - James Tissot - overall.jpg",
+      "width": 960,
+      "crop": [
+        0.0729,
+        0.0307,
+        0.8302,
+        0.9591
+      ],
+      "kind": "stretch",
+      "artist": "James Tissot",
+      "title": "He Sent Them Out Two by Two",
+      "year": "1886–1894",
+      "place": "Brooklyn Museum",
+      "alt": "Jesus stands on a hill among his disciples while others set out in pairs with their staffs across the valley.",
+      "look": "Look again at the pairs setting out from Jesus. The seventy came back rejoicing, and He showed them their truest joy. Can you thank Him that you are His?",
+      "license": "Artist died 1902; faithful photo of a 2D work (public domain)",
+      "passage": "Luke 10:1",
+      "full": [
+        0.018,
+        0.03,
+        0.978,
+        0.965
+      ]
+    }
+  ],
+  "card": {
+    "day": 3,
+    "focus": [
+      0.5,
+      0.45
+    ],
+    "zoom": 1
+  }
+}

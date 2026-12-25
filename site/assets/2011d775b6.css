@@ -130,6 +130,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
 .heronote[open] summary svg{transform:rotate(180deg)}
 .heronote p{margin:0;padding:2px 16px 14px;font-size:calc(17px * var(--scale));line-height:1.5}
+.heronote+.heronote{margin-top:10px}
 /* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed.
    Under the today card on phones and tablets, so "Pray Day 1" stays above the day bar; under the title on desktop */
 .fit{margin:16px 0 8px;background:var(--wash);border-radius:12px;padding:16px 18px 18px}
@@ -771,6 +772,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
   .epi .cite{margin-top:6px}
   .heronote{grid-row:6;margin:22px 0 0;max-width:none}
+  .heronote+.heronote{grid-row:7;margin-top:10px}
   /* the cover heads the prayer column like a page header; the faces sit on its lower left edge, Notion style */
   .hero.has-cover{padding-top:32px}
   .cover{grid-row:1}
