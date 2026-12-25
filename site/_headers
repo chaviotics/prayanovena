@@ -67,14 +67,10 @@
   Link: <https://prayanovena.com/lent/>; rel="canonical"
 /santo-nino/santo-nino-novena.pdf
   Link: <https://prayanovena.com/santo-nino/>; rel="canonical"
-/protection-from-evil/protection-from-evil-novena.pdf
-  Link: <https://prayanovena.com/protection-from-evil/>; rel="canonical"
 /after-a-breakup/after-a-breakup-novena.pdf
   Link: <https://prayanovena.com/after-a-breakup/>; rel="canonical"
 /drawn-to-the-catholic-faith/drawn-to-the-catholic-faith-novena.pdf
   Link: <https://prayanovena.com/drawn-to-the-catholic-faith/>; rel="canonical"
-/forgiving-someone/forgiving-someone-novena.pdf
-  Link: <https://prayanovena.com/forgiving-someone/>; rel="canonical"
 /chronic-illness/chronic-illness-novena.pdf
   Link: <https://prayanovena.com/chronic-illness/>; rel="canonical"
 /loved-one-in-prison/loved-one-in-prison-novena.pdf
@@ -95,3 +91,5 @@
   Link: <https://prayanovena.com/caring-for-parents/>; rel="canonical"
 /justice/justice-novena.pdf
   Link: <https://prayanovena.com/justice/>; rel="canonical"
+/preview/*
+  X-Robots-Tag: noindex

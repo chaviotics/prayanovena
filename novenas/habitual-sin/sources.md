@@ -52,3 +52,9 @@ Born 1858 in Strasbourg, orphaned young, lost his faith as a teenager; cavalry o
 ## Recheck, 2026-12-25
 - Day 8: Monica followed Augustine over land and sea (Confessions 6.1, newadvent.org/fathers/110106.htm); Simplicianus told him of Victorinus, and he burned to imitate him (Confessions 8.5, newadvent.org/fathers/110108.htm). The bishop's "son of these tears" story is no longer used here.
 - Day 5: stopping suddenly is dangerous for a heavy daily drinker (nhs.uk/conditions/alcohol-use-disorder).
+
+## Deep review, 2026-12-26
+- Question box: "pathological disorders" can lessen responsibility (CCC 1860); habit and inordinate attachments (CCC 1735).
+- Day 9: Augustine, already a bishop, writes that images of his old habits still trouble him, and hopes in God to perfect His mercies in him (Confessions 10.30, logoslibrary.org/augustine/confessions/1030.html).
+- Alongside prayer: fearing another fall doesn't undo a sincere resolve (John Paul II, letter to the Apostolic Penitentiary, 22 March 1996, no. 5).
+- NCMH Crisis Hotline 0917-899-8727 (mb.com.ph, 3 Jan 2026); 911 is the one Philippine emergency number.

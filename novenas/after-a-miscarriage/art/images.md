@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make after-a-miscarriage` from `novenas/after-a-miscarriage/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (names) | Luigi Mayer, *The Sepulchre of Rachel*, 1801–04. Commons `Sepulchre of Rachel 1803, by Luigi Mayer.jpg`, 500px thumbnail; day crop [0.08, 0.067, 0.92, 0.909] | Print published 1801–04; artist died 1803 (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (stretch) | Unknown painter, *The Woman Who Touched Jesus’ Cloak*, 4th century, Catacombs of Marcellinus and Peter, Rome (Mark 5:25–34). Commons `Healing of a bleeding women Marcellinus-Peter-Catacomb.jpg`, 960px thumbnail; day crop [0, 0.198, 1, 0.76] | Wall painting of the 4th century; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (stretch) | Nikolai Ge, *Mary, Sister of Lazarus, Meets Jesus*, 1864 (John 11:28–32). Commons `Nikolay Ge 015.jpeg`, 500px thumbnail; day crop [0.04, 0, 0.97, 1] | Artist died 1894; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (scene) | James Tissot, *Jacob Mourns His Son Joseph*, c. 1896–1902, The Jewish Museum, New York. Commons `Tissot Jacob Mourns His Son Joseph.jpg`, 500px thumbnail; day crop [0, 0.364, 1, 0.948] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (stretch) | James Tissot, *Jesus and the Little Child*, Brooklyn Museum (Matthew 18:1–5). Commons `Brooklyn Museum - Jesus and the Little Child (Jésus et le petit enfant) - James Tissot - overall.jpg`, original file; day crop [0.03, 0.29, 0.51, 0.813] | Artist died 1902; faithful photo of a 2D work (Commons: public domain, Brooklyn Museum) |
+| day6.webp, day6_full.webp | Day 6 (scene) | James Tissot, *The Two Marys Watch the Tomb*, Brooklyn Museum. Commons `Brooklyn Museum - The Two Marys Watch the Tomb (Les deux Maries observent le tombeau) - James Tissot.jpg`, 500px thumbnail; day crop [0.131, 0.182, 0.948, 0.609] | Artist died 1902; faithful photo of a 2D work (Commons: public domain, Brooklyn Museum) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Attributed to Dieric Bouts, *Moses and the Burning Bush*, Philadelphia Museum of Art (Exodus 3:1–6). Commons `Bouts moses.jpg`, 960px thumbnail; day crop [0, 0.115, 1, 0.715] | Artist died 1475; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | Robert Zünd, *The Road to Emmaus*, 1877 (Luke 24:13–35). Commons `Zünd Gang nach Emmaus 1877.jpg`, original file; day crop [0.42, 0.52, 0.82, 0.939] | Artist died 1909; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (names) | Sassoferrato, *The Virgin in Prayer*, 17th century. Commons `Sassoferrato - Jungfrun i bön.jpg`, 960px thumbnail; day crop [0, 0.14, 1, 0.737] | Artist died 1685; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Sassoferrato, *The Virgin in Prayer*, 17th century (this novena's Day 9) | Artist died 1685; faithful photo of a 2D work (Commons: public domain) |
