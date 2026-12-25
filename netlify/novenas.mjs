@@ -180,6 +180,10 @@ export default {
   "title": "Novena for Times of Storm and Calamity",
   "saints": "Our Lady, St. Paul, St. Vincent de Paul and St. Gregory the Great"
  },
+ "surgery-or-medical-results": {
+  "title": "Novena for Surgery or Medical Results",
+  "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
+ },
  "dying-loved-one": {
   "title": "Novena for a Dying Loved One",
   "saints": "Our Lady, St. Joseph, St. Camillus de Lellis and St. Elizabeth Ann Seton",
