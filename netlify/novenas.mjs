@@ -184,6 +184,10 @@ export default {
   "title": "Novena for Surgery or Medical Results",
   "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
  },
+ "caring-for-parents": {
+  "title": "Novena for Those Caring for Aging or Sick Parents",
+  "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
+ },
  "dying-loved-one": {
   "title": "Novena for a Dying Loved One",
   "saints": "Our Lady, St. Joseph, St. Camillus de Lellis and St. Elizabeth Ann Seton",
