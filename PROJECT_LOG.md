@@ -65,7 +65,7 @@ Dated entries are in `log/YYYY-MM.md`, one file per month, newest at the bottom.
 
 1. **Decide:** should prayers, reflections and steps also use digits? (Now: words.)
 2. **Optional:** a personalized print copy of the healing novena with the person's name in place of "N.".
-3. **Each Dec.:** santo-nino startHint/endsOn for the next feast.
+3. **Each Dec.:** santo-nino startHint/endsOn for next feast.
 4. **Optional cleanup:** the old `catholic-novenas` branch on the novena-finances repo, and the scratch Google Doc used for image imports (`1P0v5bN3QCc97elk4VFMVbsgMDIxItOIKzT5k9Z97Bys`).
 5. **Known v1 bug, left alone on purpose:** the novena-finances app drops "&" from day captions. Fixed in the library.
 
