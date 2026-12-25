@@ -152,6 +152,10 @@ export default {
   "title": "Novena for Forgiving Someone Who Hurt You",
   "saints": "Our Lady, St. Stephen, St. Josephine Bakhita and St. Maria Goretti"
  },
+ "loved-one-in-prison": {
+  "title": "Novena for a Loved One in Prison",
+  "saints": "Our Lady, St. Dismas, St. Joseph Cafasso and St. Thomas More"
+ },
  "waiting-to-adopt-or-foster": {
   "title": "Novena for Those Waiting to Adopt or Foster",
   "saints": "Our Lady, St. Joseph, St. Jerome Emiliani and St. Thomas More"
