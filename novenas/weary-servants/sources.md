@@ -42,3 +42,7 @@ All texts are RSV-CE, checked word for word on 2026-11-24 against the RSVCE chap
 | 1591: left without office after the Madrid chapter; letter to M. María de la Encarnación (6 July 1591): do not grieve over what is happening to me … "where there is no love, put love, and you will draw out love" | Day 5 | *Letters* 26 (Kavanaugh–Rodriguez numbering) |
 | Teresa of Calcutta: interior darkness for nearly 50 years, revealed in letters to her spiritual directors published in *Mother Teresa: Come Be My Light* (2007); call on the train to Darjeeling, 10 September 1946; "I thirst" beside the crucifix in Missionaries of Charity chapels; born in Skopje 1910; canonized 2016, memorial 5 September | Days 3, 7, bio | *Come Be My Light* (ed. B. Kolodiejchuk); Missionaries of Charity |
 | "Comforter of the Afflicted" (Consolatrix afflictorum) | Litany | Litany of Loreto |
+
+## Recheck, 2026-12-25 (replaces the older notes above where they differ)
+
+- Day 5: in the letter of 6 July 1591 St. John says that God "ordains all" (excerpt only: https://carmelitequotes.blog/2022/07/05/juan-ltrs25-26/).
