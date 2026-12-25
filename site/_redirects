@@ -1,8 +1,20 @@
 # Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,
-# and renamed novenas forward from their old slugs ("oldSlugs" in novena.json).
+# renamed novenas forward from their old slugs ("oldSlugs" in novena.json), and novenas on hold to /preview/.
 https://prayanovena.netlify.app/* https://prayanovena.com/:splat 301!
 /work-and-livelihood/work-and-livelihood-novena.pdf /strength-and-growth-at-work/strength-and-growth-at-work-novena.pdf 301!
 /work-and-livelihood /strength-and-growth-at-work/ 301!
 /work-and-livelihood/* /strength-and-growth-at-work/:splat 301!
+/protection-from-evil /preview/protection-from-evil/ 302!
+/protection-from-evil/* /preview/protection-from-evil/:splat 302!
+/forgiving-someone /preview/forgiving-someone/ 302!
+/forgiving-someone/* /preview/forgiving-someone/:splat 302!
+/marriage-in-hard-years /preview/marriage-in-hard-years/ 302!
+/marriage-in-hard-years/* /preview/marriage-in-hard-years/:splat 302!
+/dying-loved-one /preview/dying-loved-one/ 302!
+/dying-loved-one/* /preview/dying-loved-one/:splat 302!
+/loved-one-in-addiction /preview/loved-one-in-addiction/ 302!
+/loved-one-in-addiction/* /preview/loved-one-in-addiction/:splat 302!
+/after-a-miscarriage /preview/after-a-miscarriage/ 302!
+/after-a-miscarriage/* /preview/after-a-miscarriage/:splat 302!
 # one anonymous count of a novena begun, continued, finished or printed (tally_page)
 /tally/* /tally/index.html 200

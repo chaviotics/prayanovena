@@ -79,7 +79,7 @@ Copy an example's shape. Field rules:
 | `card` | One sentence for the library card, up to 140 characters |
 | `description` | Meta description, up to 160 characters |
 | `ogDescription` | Link-preview description, under 125 characters: "9 days of prayer for …, through …" with short saint names |
-| `status` | `"draft"` (page builds, no library card) until the user approves, then `"published"` |
+| `status` | `"draft"` (page builds, no library card) until the user approves, then `"published"`. `"held"` with `heldFor` ("a priest and a counselor"): made, but waiting for a reader, so its page is `/preview/<slug>/` and in no list |
 | `order` | Position on the library page |
 | `epigraph`, `closingVerse` | RSV-CE text, up to about 25 words each: `{"text", "ref"}` |
 | `printTitle`, `printClosing` | Two lines each, for the print title and the closing verse |
@@ -88,6 +88,7 @@ Copy an example's shape. Field rules:
 | `openingPrayer` | 85–110 words. Addresses the Father, names the burden plainly, names each intercessor with a short role, ends "through Christ our Lord." The template adds "Amen." |
 | `closingPrayer` | 25–40 words, addressed to Jesus. The template adds "Amen." |
 | `tips` | Keep the "Praying with others" text from the examples word for word. "Alongside prayer" names the sacraments that fit (Confession, Mass, Anointing of the Sick…) and one prudent action for this intention, plus a warning against false shortcuts if relevant (loan sharks, "sure cures") |
+| `nameHint`, `afterDay9`, `calPrivate` | Optional, for a loss: other words for the "N." line; for the screen after Day 9, when there is no answer to wait for; and a calendar reminder that starts without the novena’s name (example: `after-a-miscarriage`) |
 | `icons` | 9 Phosphor "regular" icon names, one per day. They must exist in `tools/icons/`. Add new ones from `@phosphor-icons/core` (npm, assets/regular) |
 | `credits` | Image credits: artist, *title*, date, collection, then "Public domain, via Wikimedia Commons." |
 | `days[9]` | See below |

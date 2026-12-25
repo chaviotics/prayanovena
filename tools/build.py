@@ -537,6 +537,12 @@ def art_parts(n, mode):
             "ART_VIEWER": viewer, "HOW_PICTURE": how}
 
 
+def web_path(n):
+    """a novena's place on the site: <slug>, or preview/<slug> while it is on hold (status "held"): made, but waiting for a
+    reader ("heldFor"), so it is in no list, search or sitemap and only its link opens it (Chav, 2026-12-25)"""
+    return ("preview/" if n.get("status") == "held" else "") + n["slug"]
+
+
 def tell_apart(n, mode):
     """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, then each other novena as a small
     card (its library picture, the question that sends a reader there, its title), so it reads as a different novena and not
@@ -549,7 +555,9 @@ def tell_apart(n, mode):
     for a in t["see"]:
         other = json.loads(read(os.path.join(ROOT, "novenas", a["slug"], "novena.json")))
         back = any(b["slug"] == n["slug"] for b in TELL_APART.get(a["slug"], {}).get("see", []))
-        assert other.get("status") == "published" and back, (n["slug"], "tell_apart: link a published novena, both ways", a["slug"])
+        assert back or a.get("oneWay"), (n["slug"], "tell_apart: link both ways", a["slug"])
+        if other.get("status") != "published":  # on hold: its card comes back when it does
+            continue
         href = ("../%s/index.html" if mode == "site" else SITE_URL + "/%s/") % a["slug"]
         card = os.path.join(ROOT, "novenas", a["slug"], "art", "card.webp")
         pic = ""
@@ -564,6 +572,8 @@ def tell_apart(n, mode):
         alts.append('<a class="fit-alt" href="%s">%s<span class="fit-txt"><span class="fit-ask">%s</span> <span class="fit-name">%s</span></span>'
                     '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></a>'
                     % (href, pic, esc(a["ask"]), esc(other["title"])))
+    if not alts:
+        return ""
     head = "Another novena may fit better" if len(alts) == 1 else "Other novenas may fit better"
     return ('\n  <div class="fit" id="fit"><p class="fit-for">This novena is f%s</p><p class="fit-h">%s</p>%s</div>'
             % (esc(t["for"][1:]), head, "".join(alts)))
@@ -635,13 +645,15 @@ def page(n, mode):
     hn = n.get("heroNote") or []
     hero_note = "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
                         '<p>%s</p></details>\n' % (esc(h["q"]), h["a"]) for h in ([hn] if isinstance(hn, dict) else hn))
+    held = ('    <p class="held"><b>Preview.</b> This novena is on hold until %s can read it. If you are already praying it, you can go on.</p>\n'
+            % esc(n["heldFor"])) if n.get("status") == "held" else ""
     tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), t["p"]) for t in n["tips"])
     mem = n["memorare"]
     mem_text = MARIAN_MEMORARE if mem.get("to") == "Mary" and not mem.get("text") else mem["text"]
     mem_title = "Memorare" if mem.get("to") == "Mary" else "Memorare to " + mem["to"]
     how_mem = "<strong>Memorare</strong>" + ("" if mem.get("to") == "Mary" else " to " + esc(mem["to"]))
 
-    url = "%s/%s/" % (SITE_URL, slug)
+    url = "%s/%s/" % (SITE_URL, web_path(n))
     if mode == "site":
         head = "\n".join([
             '<meta name="description" content="%s">' % esc(n["description"]),
@@ -675,7 +687,14 @@ def page(n, mode):
 
     # a rubric for "N." wherever a prayer asks for a name, so nobody stumbles over it when praying aloud
     texts = [n["openingPrayer"], n["closingPrayer"]] + [d["prayer"] for d in n["days"]]
-    name_rubric = " Where you see N., say the name of the person you are praying for." if any(re.search(r"\bN\.", t) for t in texts) else ""
+    # "nameHint" replaces the usual words, when "N." is not the person prayed for, or may have no name (grieving, after-a-miscarriage)
+    name_rubric = (" " + esc(n.get("nameHint", "Where you see N., say the name of the person you are praying for."))
+                   if any(re.search(r"\bN\.", t) for t in texts) else "")
+    # "afterDay9": {"trust", "nextHead", "keepHead", "keep"} replaces the closing screen's words about waiting for an answer, where there
+    # is none to wait for (a death); its first "What now?" item then has no Thanksgiving link
+    after9 = n.get("afterDay9") or {}
+    thanks_link = "" if after9 or slug in ("thanksgiving", "dying-loved-one") else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % (
+        "../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/")
     printing = print_link(n, mode)
     vals = {
         "TITLE_TAG": title_tag, "HEAD_META": head, "BAR_TITLE": esc(n["barTitle"]), "BAR_SHORT": esc(n["barShort"]),
@@ -697,7 +716,7 @@ def page(n, mode):
         "SEASON": json.dumps({k: v for k, v in SEASONS.get(slug, {}).items() if k not in ("pic", "crop")} or None, ensure_ascii=False), "SEASON_JS": SEASON_JS,
         "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
-        "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips, "HERO_NOTE": hero_note,
+        "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips, "HERO_NOTE": hero_note, "HELD": held,
         "SIGN_OF_THE_CROSS": esc(PRAYERS["signOfTheCross"]), "COME_HOLY_SPIRIT": esc(PRAYERS["comeHolySpirit"]),
         "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CANDLE": candle("candle"), "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
@@ -705,7 +724,11 @@ def page(n, mode):
         # once all 9 days are prayed: the closing screen (blessing) and the "What now?" list under the Mark button
         "RING": ring_candle(), "BLESS_TEXT": verse_html(CLOSING_BLESSING["text"]), "BLESS_REF": esc(CLOSING_BLESSING["ref"]),
         "LIBRARY_HREF": "../index.html" if mode == "site" else SITE_URL + "/",
-        "THANKS_LINK": "" if slug == "thanksgiving" else ' The <a href="%s">Novena of Thanksgiving</a> can help.' % ("../thanksgiving/index.html" if mode == "site" else SITE_URL + "/thanksgiving/"),
+        "THANKS_LINK": thanks_link,
+        "CL_TRUST": esc(after9.get("trust", "God heard every day of your prayer. Trust him with the answer, in his time and in his way.")),
+        "CL_NEXT_HEAD": esc(after9.get("nextHead", "What now?")),
+        "CL_KEEP_HEAD": esc(after9.get("keepHead", "Keep trusting and thanking")),
+        "CL_KEEP": esc(after9.get("keep", "God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, and thank him for each grace you see.")),
         "ICONS": json.dumps(n["icons"]), "KEY": json.dumps(n["storageKey"] + ("-artifact" if mode == "artifact" else "")),
         "DAYS": json.dumps(n["days"], ensure_ascii=False),
         "SPRITE": sprite(BASE_ICONS + n["icons"] + (["arrows-out-simple"] + VIEWER_ICONS if art_data(slug) else []) + (["arrow-right"] if slug in TELL_APART else []) + ["hand-heart", "chalice", "gift", "x"]
@@ -735,6 +758,8 @@ def pdf_path(n):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from print_pdf import print_version, VERSIONS
     made = json.loads(read(VERSIONS)).get(n["slug"]) if os.path.exists(VERSIONS) else None
+    if n.get("status") == "held":  # remade when it goes live
+        return p
     if made != print_version(n["slug"]) and n["slug"] not in STALE_PDFS:  # once per novena (this runs 3 times per page)
         STALE_PDFS.add(n["slug"])
         print("WARNING: %s PDF is out of date; run python3 tools/print_pdf.py %s" % (n["slug"], n["slug"]))
@@ -765,14 +790,17 @@ def share(n):
     """what the Share button sends: the novena's public link (never the page's own address, so no day, intention
     or progress can ride along), its title and a short message. The one exception is opt-in: the share sheet's
     "Pray it with them" switch adds ?start=<Day 1> and its own message (templates/novena.html)"""
-    return {"url": "%s/%s/" % (SITE_URL, n["slug"]), "title": n["title"],
+    return {"url": "%s/%s/" % (SITE_URL, web_path(n)), "title": n["title"],
             "text": "Sharing this novena with you: %s. 9 days of prayer, one day at a time." % n["title"]}
 
 
 def calendar_words(n):
     """what a calendar reminder says about the novena: its title, and its saints for the notes ("The Good Thief" after a comma is dropped)"""
     names = ["Our Lady"] + [s["name"].split(",")[0] for s in n["saints"]]
-    return {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    words = {"title": n["title"], "saints": ", ".join(names[:-1]) + " and " + names[-1]}
+    if n.get("calPrivate"):  # the reminder starts without the novena's name, which others could read on a lock screen
+        words["private"] = True
+    return words
 
 
 def og_title(n):
@@ -827,12 +855,13 @@ def build_seo(novenas, site):
     sending the free netlify.app address to prayanovena.com (one address in search results) and each renamed novena's
     old slugs ("oldSlugs" in novena.json) to its new address"""
     pub = [n for n in novenas if n.get("status") == "published"]
+    held = [n for n in novenas if n.get("status") == "held"]
     nov = lambda n: os.path.join(ROOT, "novenas", n["slug"])
     tmpl = lambda name: os.path.join(ROOT, "templates", name)
     # the calendar reminder's words, for the one server function (netlify/functions/remind.mjs)
     with open(os.path.join(ROOT, "netlify", "novenas.mjs"), "w", encoding="utf-8") as f:
         f.write("/* written by tools/build.py (calendar_words); don't edit */\nexport default %s;\n"
-                % json.dumps({n["slug"]: calendar_words(n) for n in pub}, ensure_ascii=False, indent=1))
+                % json.dumps({n["slug"]: calendar_words(n) for n in pub + held}, ensure_ascii=False, indent=1))
     pages = [(SITE_URL + "/", last_changed(tmpl("library.html"), *[nov(n) for n in pub]))]
     pages += [("%s/%s/" % (SITE_URL, n["slug"]), last_changed(nov(n))) for n in pub]
     pages += [(SITE_URL + "/about/", last_changed(tmpl("about.html"), ABOUT_DIR)),
@@ -851,6 +880,7 @@ def build_seo(novenas, site):
         p = pdf_path(n)
         if p:
             heads += ["/%s/%s" % (n["slug"], os.path.basename(p)), '  Link: <%s/%s/>; rel="canonical"' % (SITE_URL, n["slug"])]
+    heads += ["/preview/*", "  X-Robots-Tag: noindex"]  # novenas on hold, their PDFs and pictures too
     with open(os.path.join(site, "_headers"), "w", encoding="utf-8") as f:
         f.write("\n".join(heads) + "\n")
     moves = []  # a renamed novena lists its old slugs in "oldSlugs"; old links (page, PDF, images) forward to the new address
@@ -858,9 +888,14 @@ def build_seo(novenas, site):
         for old in n.get("oldSlugs", []):
             moves += ["/%s/%s-novena.pdf /%s/%s-novena.pdf 301!" % (old, old, n["slug"], n["slug"]),
                       "/%s /%s/ 301!" % (old, n["slug"]), "/%s/* /%s/:splat 301!" % (old, n["slug"])]
+    for n in held:  # its usual address leads to the preview (302: it comes back), so saved links and calendar reminders still open
+        moves += ["/%s /preview/%s/ 302!" % (n["slug"], n["slug"]), "/%s/* /preview/%s/:splat 302!" % (n["slug"], n["slug"])]
+    for n in pub:  # live again (its "heldFor" stays in novena.json): links given to its readers lead home
+        if n.get("heldFor"):
+            moves += ["/preview/%s /%s/ 301!" % (n["slug"], n["slug"]), "/preview/%s/* /%s/:splat 301!" % (n["slug"], n["slug"])]
     with open(os.path.join(site, "_redirects"), "w", encoding="utf-8") as f:
         f.write("# Made by tools/build.py (build_seo): the free Netlify address forwards to the real domain,\n"
-                "# and renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json).\n"
+                "# renamed novenas forward from their old slugs (\"oldSlugs\" in novena.json), and novenas on hold to /preview/.\n"
                 "https://prayanovena.netlify.app/* %s/:splat 301!\n" % SITE_URL + "".join(m + "\n" for m in moves) +
                 "# one anonymous count of a novena begun, continued, finished or printed (tally_page)\n/tally/* /tally/index.html 200\n")
     print("built sitemap.xml (%d pages), robots.txt, _headers, _redirects" % len(pages))
@@ -921,7 +956,9 @@ def library(novenas, search=None):
     cards, icons = [], []
     pub = [n for n in novenas if n.get("status") == "published"]
     labels = {v["key"]: v["label"] for v in saint_list(pub)}
-    for n in pub:
+    # novenas on hold: their cards wait in a <template>, and the page's script adds one only for a person who has begun it
+    held = [n for n in novenas if n.get("status") == "held"]
+    for n in pub + held:
         icons.append(n.get("icon", "cross"))
         # the first card is on the first screen: its painting loads at once, and the other cards' pictures wait their turn
         faces = "".join('<img src="%s" alt="" width="36" height="36"%s>' % (site_img(n["slug"], s["id"] + "_face"), ' loading="lazy"' if cards else "") for s in n["saints"])
@@ -929,7 +966,7 @@ def library(novenas, search=None):
         if a and a.get("card"):
             # the card picture (tools/art.py card) with the saints' faces on its edge; the icon then shows only under Continue praying
             top = ('<span class="pic" aria-hidden="true"><img src="%s/art/card.webp" alt="" width="720" height="360" %s>'
-                   '<span class="faces">%s</span></span>' % (n["slug"], 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))
+                   '<span class="faces">%s</span></span>' % (web_path(n), 'loading="lazy" decoding="async"' if cards else 'fetchpriority="high"', faces))
         else:
             top = ('<div class="top"><span class="ic" aria-hidden="true"><svg class="i"><use href="#i-%s"/></svg></span>'
                    '<div class="faces" aria-hidden="true">%s</div></div>' % (n.get("icon", "cross"), faces))
@@ -937,7 +974,7 @@ def library(novenas, search=None):
         names = ['<span class="nb">%s</span>' % esc(x["name"]) for x in n["saints"]]
         through = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " &amp;&nbsp;" + names[-1]
         # List view's line instead: the short names ("St. Rita"), dot-separated, each kept whole, wrapping so none is cut off
-        short = " · ".join('<span class="nb">%s</span>' % esc(labels[saint_key(x)]) for x in n["saints"])
+        short = " · ".join('<span class="nb">%s</span>' % esc(labels.get(saint_key(x), x["name"])) for x in n["saints"])
         blurb = re.sub(r"(\d) ", r"\1&nbsp;", esc(n["card"]))
         sl = n["slug"]
         cards.append(
@@ -949,7 +986,7 @@ def library(novenas, search=None):
             # Save sits beside the card's link, not inside it (a button can't live in a link)
             '<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button></li>' % (
-                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), sl, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
+                esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), web_path(n), sl, sl, sl, top, sl, esc(title), through, short, blurb, sl, sl, esc(title)))
     used = [n["category"] for n in pub]
     chips = ""
     if len(pub) >= CHIPS_MIN and len(set(used)) > 1:
@@ -1020,7 +1057,7 @@ def library(novenas, search=None):
     t = t.replace("{{JSON_LD}}", json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": "Pray a Novena",
                                           "alternateName": ["prayanovena.com", "Pray a Novena: Catholic novenas for every intention"],
                                           "url": SITE_URL + "/", "inLanguage": "en"}))
-    t = t.replace("{{CARDS}}", "\n".join(cards))
+    t = t.replace("{{CARDS}}", "\n".join(cards[:len(pub)])).replace("{{HELD_CARDS}}", "\n".join(cards[len(pub):]))
     t = t.replace("{{OG_VER}}", og_ver(os.path.join(ROOT, "site", "og.jpg")))
     t = t.replace("{{FONTS}}", home_fonts()).replace("{{SW}}", sw_register(""))
     t = drop_notes(t.replace("{{FOOTER_CSS}}", FOOTER_CSS))   # before the footer: its script is a file shared with the other pages, so it must stay word for word
@@ -1288,7 +1325,7 @@ def move(novenas, mode="site", demo=""):
         '<link rel="manifest" href="../manifest.webmanifest">',
     ]) if mode == "site" else ""
     titles = {re.sub(r"^novena-", "", n["storageKey"]): n.get("cardTitle") or re.sub(r"^Novena for (the )?", "", n["title"])
-              for n in novenas if n.get("status") == "published"}
+              for n in novenas if n.get("status") in ("published", "held")}
     js = read(os.path.join(ROOT, "templates", "move.js")).replace("{{TITLES}}", json.dumps(titles, ensure_ascii=False).replace("</", "<\\/"))
     qr = "<script>\n%s</script>" % read(os.path.join(ROOT, "pages", "move", "qrcode.js")) if mode != "site" else '<script src="qrcode.js"></script>'
     t = t.replace("{{HEAD_META}}", head).replace("{{HOME_HREF}}", up + "index.html").replace("{{UP}}", up)
@@ -1365,12 +1402,12 @@ def not_found(mode="site"):
 def build_site(search=None):
     novenas = load_novenas()
     site = os.path.join(ROOT, "site")
+    shutil.rmtree(os.path.join(site, "preview"), ignore_errors=True)
     for n in novenas:
-        d = os.path.join(site, n["slug"])
-        if os.path.isdir(d):
-            shutil.rmtree(d)
-        if n.get("status") not in ("published", "draft"):
+        shutil.rmtree(os.path.join(site, n["slug"]), ignore_errors=True)
+        if n.get("status") not in ("published", "draft", "held"):
             continue
+        d = os.path.join(site, web_path(n))
         os.makedirs(d)
         art = os.path.join(ROOT, "novenas", n["slug"], "art")
         if art_data(n["slug"]):
@@ -1385,7 +1422,7 @@ def build_site(search=None):
         if pdf:
             shutil.copy(pdf, os.path.join(d, os.path.basename(pdf)))
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
-            f.write(page(n, "site"))
+            f.write(page(n, "site").replace("../", "../../") if n.get("status") == "held" else page(n, "site"))   # one folder deeper
         print("built", n["slug"], n.get("status"))
     with open(os.path.join(site, "index.html"), "w", encoding="utf-8") as f:
         f.write(library(novenas, search))
@@ -1469,6 +1506,10 @@ def build_sw(site):
         for f in sorted(fs):
             rel = os.path.relpath(os.path.join(d, f), site).replace(os.sep, "/")
             if f in ("sw.js", "og.png", "og.jpg", "_headers", "_redirects", "robots.txt", "sitemap.xml") or rel.startswith("tally/"):
+                continue
+            if rel.startswith("preview/"):  # novenas on hold: kept by a phone only once opened
+                with open(os.path.join(d, f), "rb") as fh:
+                    h.update(rel.encode() + fh.read())
                 continue
             # PDFs and the day pictures (<slug>/art/) are not precached: a phone keeps each one once it is opened or
             # seen, so the offline download stays small. They still count in the version, so a changed file reaches phones.

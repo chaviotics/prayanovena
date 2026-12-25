@@ -1,0 +1,249 @@
+{
+ "slug": "dying-loved-one",
+ "storageKey": "novena-dying-loved-one",
+ "status": "held",
+ "heldFor": "a priest",
+ "order": 48,
+ "category": "hard-times",
+ "title": "Novena for a Dying Loved One",
+ "cardTitle": "A Dying Loved One",
+ "icon": "flame",
+ "barTitle": "A Dying Loved One",
+ "barShort": "Keeping Watch",
+ "kicker": "9 days of keeping watch in prayer",
+ "card": "For anyone whose loved one is near death: 9 days asking God for comfort, mercy and peace for them, and strength to keep watch.",
+ "ogDescription": "9 days of prayer for a dying loved one, through Our Lady, St. Joseph, St. Camillus and St. Elizabeth Ann Seton.",
+ "description": "A 9-day Catholic novena for a dying loved one, asking for comfort, mercy and peace, through St. Joseph, St. Camillus and St. Elizabeth Ann Seton.",
+ "keywords": [
+  "dying",
+  "near death",
+  "end of life",
+  "hospice",
+  "palliative care",
+  "comfort care",
+  "terminal illness",
+  "terminally ill",
+  "last rites",
+  "anointing of the sick",
+  "viaticum",
+  "happy death",
+  "peaceful death",
+  "deathbed",
+  "vigil",
+  "dying parent",
+  "dying mother",
+  "dying father",
+  "dying spouse",
+  "dying child",
+  "life support",
+  "coma",
+  "prayers for the dying",
+  "agaw-buhay",
+  "naghihingalo",
+  "may taning",
+  "malubha",
+  "mapayapang kamatayan",
+  "gate of heaven",
+  "st. joseph",
+  "st. camillus",
+  "elizabeth ann seton"
+ ],
+ "ogSaints": [
+  "seton",
+  "joseph"
+ ],
+ "calPrivate": true,
+ "epigraph": {
+  "text": "The eternal God is your dwelling place, and underneath are the everlasting arms.",
+  "ref": "Deuteronomy 33:27"
+ },
+ "heroNote": {
+  "q": "Is praying this giving up?",
+  "a": "No. You can ask God to heal them and ask Him for a peaceful death in the same prayer. Good pain relief isn’t giving up either. If they are Catholic, call a priest today, even if you hope they’ll recover. If there isn’t time for all 9 days, pray what you can. God isn’t counting. And if they have already died, you can still pray this for them."
+ },
+ "closingVerse": {
+  "text": "And night shall be no more; they need no light of lamp or sun, for the Lord God will be their light, and they shall reign for ever and ever.",
+  "ref": "Revelation 22:5"
+ },
+ "printTitle": [
+  "Novena for a Loved One",
+  "at the End of Life"
+ ],
+ "printClosing": [
+  "And night shall be no more; they need no light of lamp or sun,",
+  "for the Lord God will be their light, and they shall reign for ever and ever."
+ ],
+ "saints": [
+  {
+   "id": "joseph",
+   "name": "St. Joseph",
+   "dates": "1st century",
+   "feast": "Feasts · Mar 19 & May 1",
+   "patron": "Patron of a happy death",
+   "bio": "Husband of Mary and foster father of Jesus, a carpenter by trade. Christians have long pictured him dying with Jesus and Mary beside him, so he is the patron of a happy death.",
+   "alt": "Painting: St. Joseph holding the Infant Jesus, by Guido Reni",
+   "openingRole": "who watched over Jesus and Mary"
+  },
+  {
+   "id": "camillus",
+   "name": "St. Camillus de Lellis",
+   "dates": "1550–1614",
+   "feast": "Feast · Jul 14",
+   "patron": "Patron of the sick, nurses & hospitals",
+   "bio": "A former soldier who went on to care for the sick. Called at every hour, day and night, he wept and prayed with them. His companions were called the Fathers of a Good Death.",
+   "alt": "Painting: St. Camillus de Lellis wearing the red cross of his order, by Cristóbal Lozano",
+   "openingRole": "who cared for the sick day and night"
+  },
+  {
+   "id": "seton",
+   "name": "St. Elizabeth Ann Seton",
+   "dates": "1774–1821",
+   "feast": "Feast · Jan 4",
+   "patron": "First native-born American saint",
+   "bio": "New York wife and mother. In 1803 she nursed her husband through weeks in a cold quarantine room in Italy, reading Scripture and praying with him. She was with him when he died.",
+   "alt": "Engraving: Elizabeth Seton in profile, her curled hair tied with a ribbon, by Saint-Mémin",
+   "openingRole": "who kept watch beside her husband"
+  }
+ ],
+ "litany": [
+  {
+   "img": "mary",
+   "text": "Mary, Gate of Heaven"
+  },
+  {
+   "img": "joseph",
+   "text": "St. Joseph"
+  },
+  {
+   "img": "camillus",
+   "text": "St. Camillus de Lellis"
+  },
+  {
+   "img": "seton",
+   "text": "St. Elizabeth Ann Seton"
+  }
+ ],
+ "openingPrayer": "Heavenly Father, You made N., and You love them. You know everything they have been through. You see us too, just as we are. We bring You all that we hope for N. Hold them in Your mercy, and give them Your peace. Today we ask Mary, Gate of Heaven; St. Joseph, who watched over Jesus and Mary; St. Camillus, who cared for the sick day and night; and St. Elizabeth Ann Seton, who kept watch beside her husband, to join their prayers with ours, through Christ our Lord.",
+ "closingPrayer": "Lord Jesus, keep N. close to You. Be with everyone who loves them, near or far. Give rest to all who are tired, and hold us in Your mercy, today and always.",
+ "memorare": {
+  "to": "Mary"
+ },
+ "tips": [
+  {
+   "h": "Praying with others",
+   "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+  },
+  {
+   "h": "How to pray it",
+   "p": "Say their name at “N.” The prayers use gentle words, so you can say them aloud at the bedside, even if you can’t tell how much they hear. The rest speaks more plainly about death, so you may want to read it silently and put printed pages away. If you have only a few minutes, pray just the day’s prayer."
+  },
+  {
+   "h": "Alongside prayer",
+   "p": "If they are Catholic, call a priest early for Confession, Anointing and Communion. Not sure you’re in time? Call anyway. Only a priest can anoint, and he can anoint an unconscious person who would have wanted it. If they, or a child’s parents, want Baptism, ask him now, and ask how to do it yourself in an emergency (CCC 1256). If they don’t want a priest, respect that and pray for them. The Church lets us decline or stop burdensome treatment while everyday care goes on, but never end a life on purpose (CCC 2277–2279). The Church also has <a href=\"https://www.usccb.org/prayers/prayers-death-and-dying\" rel=\"noopener noreferrer\" target=\"_blank\">prayers for the dying</a>."
+  },
+  {
+   "h": "If they die before Day 9",
+   "p": "Nothing has failed. However they died, you can keep praying from the day you’re on. Skip any step that doesn’t fit. You can add: “Eternal rest grant unto them, O Lord, and let perpetual light shine upon them.” Ask your parish about a Mass for them. You may also stop, or pray the <em>pasiyam</em> instead (9 days of prayer after a death). When you are ready, there is the <a href=\"/grieving/\">Novena for Those Grieving a Loved One</a>. You can delete any calendar reminder."
+  },
+  {
+   "h": "Care for yourself too",
+   "p": "Eat, rest and take turns if you can. If it becomes too much, tell someone you trust, or contact a crisis helpline (<a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a>)."
+  }
+ ],
+ "intentionPlaceholder": "Write their name, and what you ask for. At the bedside, you can name it silently.",
+ "icons": [
+  "sun-horizon",
+  "moon",
+  "chat-circle-text",
+  "drop",
+  "bird",
+  "door-open",
+  "path",
+  "house-line",
+  "hand-heart"
+ ],
+ "credits": "Images: Sassoferrato, <em>The Virgin in Prayer</em>, 17th century · Guido Reni, <em>St Joseph with the Infant Jesus</em>, c. 1635, Hermitage · Cristóbal Lozano, <em>The Ecstasy of St. Camillus de Lellis</em>, 18th century · Charles Balthazar Julien Févret de Saint-Mémin, <em>Elizabeth Ann Bayley Seton</em>, 1797. Public domain, via Wikimedia Commons.",
+ "days": [
+  {
+   "title": "Stay with Us",
+   "ref": "Luke 24:28–30",
+   "verse": "So they drew near to the village to which they were going. He appeared to be going further, but they constrained him, saying, “Stay with us, for it is toward evening and the day is now far spent.” So he went in to stay with them. When he was at table with them, he took the bread and blessed, and broke it, and gave it to them.",
+   "refl": "Two disciples are walking to a village, sad because Jesus has died. The risen Jesus is walking beside them, but they don’t recognize Him. It is getting dark, so they ask Him, “Stay with us,” and He goes in with them. We begin these nine days with the same words. We may be afraid of tonight, or of the next phone call. What we feared may have already happened. We don’t need to be calm to begin. We can say, “Stay with us,” and ask Jesus to be with N. and all who love them.",
+   "more": "St. Camillus was called to the sick at every hour of the day and night. He wept with them and prayed with them. We can call someone too. Calling a priest isn’t giving up on N., and the Anointing of the Sick isn’t only for the last hour (CCC 1514). If no priest came in time, God was still there. We can trust N. to His mercy.",
+   "prayer": "Lord Jesus, stay with us. There is so much we can’t control, and we need You. Stay with N., whom You know and love. Stay with us when it is quiet, when we can’t sleep, and when we don’t know what to do next. St. Camillus, who stayed close to the sick, pray for us. Lord Jesus, let N. know that You are near, and keep us close to You and to one another.",
+   "step": "Call a priest or chaplain today. If N. is Catholic, ask a priest for Confession, Anointing and Communion. If they have died, ask for prayers."
+  },
+  {
+   "title": "Watch with Me",
+   "ref": "Matthew 26:38",
+   "verse": "Then he said to them, “My soul is very sorrowful, even to death; remain here, and watch with me.”",
+   "refl": "On the night before He died, Jesus asked His friends to stay near and keep awake. He didn’t ask them to fix anything. They fell asleep, and He knew why: “the spirit indeed is willing, but the flesh is weak” (Matthew 26:41). He didn’t stop loving them. We wish we could fix this for N., and we can’t. But we can stay near: tired, with nothing to say, or praying from another city. Many of us already have. If we slept, went home or looked away, Jesus understands.",
+   "more": "In 1803, St. Elizabeth Ann Seton sailed to Italy with her sick husband, William, and their daughter Anna, who was eight. The port officials feared yellow fever and kept them for weeks in a cold stone room. Elizabeth couldn’t make William well. She nursed him, read Scripture with him, and prayed with him and Anna. We may know days like that.",
+   "prayer": "Lord Jesus, You asked Your friends to watch with You, so You know how much it matters to us. Watch over N. Keep us near them in love, wherever we are. When we have nothing to say, let our silence be a prayer. When we feel weak, hold us close. St. Elizabeth Ann Seton, who kept watch beside your husband, pray for us. Lord Jesus, stay close to N., and stay close to us.",
+   "step": "Sit with N. for a few quiet minutes, or stop and be still where you are. You don’t have to fix anything."
+  },
+  {
+   "title": "What We Want to Say",
+   "ref": "Acts 20:36–38",
+   "verse": "And when he had spoken thus, he knelt down and prayed with them all. And they all wept and embraced Paul and kissed him, sorrowing most of all because of the word he had spoken, that they should see his face no more. And they brought him to the ship.",
+   "refl": "Paul is leaving, and his friends know they won’t see his face again. They kneel down and pray with him. They cry, hold him and kiss him, and then they walk with him to the ship. We may have something to say to N. too, and we may not know how to begin. The words don’t have to be perfect, and it’s all right to cry. If N. can’t answer, we can still say them. If N. has died, we can say them to God.",
+   "more": "Hospice workers often teach four things to say: please forgive me, I forgive you, thank you, I love you. Then there is goodbye. We don’t have to say them all. A letter or a prayer is enough, even now. Some of us were badly hurt by the person we are praying for. We don’t have to go to the bedside. Forgiving takes time, and doesn’t mean what happened was all right.",
+   "prayer": "Lord Jesus, You know what we want to say to N. Take the words we have said and the ones we couldn’t say. Forgive us what we have done wrong, and teach us to forgive. Thank You for every good thing we have received through them. Let N. know how much they are loved. Lord, be gentle with all of us, and heal what we can’t repair by ourselves.",
+   "step": "Say or write one that’s true, to N. or in prayer: I’m sorry. I forgive you. Thank you. I love you."
+  },
+  {
+   "title": "“I Thirst”",
+   "ref": "John 19:28",
+   "verse": "After this Jesus, knowing that all was now finished, said (to fulfil the scripture), “I thirst.”",
+   "refl": "On the cross, Jesus said, “I thirst.” The Son of God had a body that hurt, and He said so. Someone held a sponge of sour wine to His mouth, and He drank. He needed help, and there is no shame in that, for Him, for N. or for any of us. Asking for good pain relief isn’t giving up on anyone, and the Church supports it (CCC 2279). Nurses, doctors and caregivers do holy work when they wash, lift and comfort someone. Today we pray for everyone who has cared for N.",
+   "more": "A sick man once begged St. Camillus to make up his hard bed. An old account says that Camillus told him to give orders instead, because he was his servant. That is how he saw the sick. Jesus says that when we care for someone who is thirsty or sick, we do it for Him (Matthew 25:35–40). He sees all of it: a clean sheet, a phone call, a hand to hold.",
+   "prayer": "Lord Jesus, You were thirsty on the cross, and You know what it is to hurt. Be close to N., and give them rest from all pain. Bless the nurses, doctors and caregivers who have looked after them, and everyone who has helped in small ways. St. Camillus, friend of the sick, pray for us. Lord Jesus, make us gentle with one another and with ourselves, and hold N. in Your love.",
+   "step": "Do one kindness: hold a hand or make a call. Ask a nurse or doctor about a dry mouth, and before giving food or drink."
+  },
+  {
+   "title": "When We Don’t Know What to Ask",
+   "ref": "Romans 8:26",
+   "verse": "Likewise the Spirit helps us in our weakness; for we do not know how to pray as we ought, but the Spirit himself intercedes for us with sighs too deep for words.",
+   "refl": "What do we ask for? A cure? More time? An end to the pain? Many of us have asked for all three. Some of us have wished it were over, and felt terrible for thinking it. Wanting someone’s suffering to end doesn’t mean we love them less. Others are angry with God, or numb, or relieved. We can tell Him all of it. St. Paul says that when we don’t know how to pray, the Spirit prays for us “with sighs too deep for words.” We don’t have to find the right thing to ask.",
+   "more": "In Gethsemane, Jesus asked His Father to let the cup of suffering pass from Him. In the same prayer, He asked for His Father’s will to be done (Matthew 26:39). We can ask for both too. His suffering still came, and His Father had not stopped loving Him. If N. isn’t healed, or has died, it isn’t because we said the wrong words or didn’t have enough faith.",
+   "prayer": "Holy Spirit, we don’t know what to ask for. We want so many things for N., and we can’t always say them. You know what is in our hearts. Pray in us when we have no words. Take everything we feel, and bring it to the Father. Give N. what they need most. Give us peace about the things we can’t choose, and remind us that You are praying in us, even now.",
+   "step": "Sit in silence for one minute. With each slow breath, say the name of Jesus in your heart."
+  },
+  {
+   "title": "Never Cast Out",
+   "ref": "John 6:37",
+   "verse": "All that the Father gives me will come to me; and him who comes to me I will not cast out.",
+   "refl": "Jesus says that He will not cast out anyone who comes to Him. Some of us are afraid for N.’s soul. Maybe they stopped praying long ago, or never believed, or did something that was never made right. We can’t see into another person’s heart, and it isn’t our job to judge where they stand with God. Jesus says that His Father wants Him to lose nothing He has been given (John 6:39). So we ask for mercy, we go on loving N., and we leave the rest to Him.",
+   "more": "William Seton had not been religious. In quarantine, with Elizabeth and Anna praying beside him, he came to faith in Christ. He said he’d always think of that time as “blessed.” He died soon after they were released. N.’s story may look nothing like his. We often can’t see what God is doing in someone. The Church prays for people after death too (CCC 1032), so we can always ask for mercy.",
+   "prayer": "Lord Jesus, You promised not to cast out anyone who comes to You. We bring You N. You know their whole life and their heart, and You love them. Have mercy on them, and have mercy on us too. St. Elizabeth Ann Seton, who prayed beside the one you loved, pray for us. Lord Jesus, hold N. in Your mercy, and help us trust You with the people we love.",
+   "step": "Pray one line in your heart, slowly: “Jesus, have mercy on N.” You don’t need to argue with anyone about faith today."
+  },
+  {
+   "title": "Where We Cannot Go",
+   "ref": "Deuteronomy 31:8",
+   "verse": "It is the LORD who goes before you; he will be with you, he will not fail you or forsake you; do not fear or be dismayed.",
+   "refl": "Moses says this to Joshua before the people cross the Jordan. Moses won’t be crossing. He can’t go with Joshua, so he tells him who will: “It is the LORD who goes before you.” We can’t go everywhere with N. either. Some of us can’t even be in the room: we live far away, we have to work, or we aren’t allowed in. We also have to eat and sleep. Some people die while no one is in the room, and that is nobody’s fault. Love isn’t measured by being in the room.",
+   "more": "In every Hail Mary, we ask Mary to pray for us “now and at the hour of our death.” She stood by the cross of Jesus (John 19:25), and the Church calls her Gate of Heaven. Pope Francis said, “Mary is always present at the bedside of her children when they depart this world” (March 24, 2021). If we can’t be there, or weren’t there, we can ask her to care for N.",
+   "prayer": "Heavenly Father, You are near even when we can’t be. When we are not beside N., be beside them Yourself. Lift the guilt we feel for what we couldn’t do, and comfort everyone who loves N. from far away. Mary, Gate of Heaven, you stayed with your Son; stay close to N. and pray for us. Father, You have promised not to fail us or forsake us. Help us not to be afraid.",
+   "step": "Pray one Hail Mary for N., very slowly, stopping for a breath after each line."
+  },
+  {
+   "title": "A House Not Made with Hands",
+   "ref": "2 Corinthians 5:1",
+   "verse": "For we know that if the earthly tent we live in is destroyed, we have a building from God, a house not made with hands, eternal in the heavens.",
+   "refl": "St. Paul made tents for a living (Acts 18:3), and a tent isn’t made to last. He calls the body “the earthly tent we live in.” We may have watched N.’s body change, and that is hard to see. Paul says there is more than the tent: “a house not made with hands, eternal in the heavens.” This is our hope for N. and for ourselves. It rests on God’s mercy. The body matters to Him too. We believe that He will raise it to life again (CCC 990).",
+   "more": "St. Joseph worked with his hands too; he was a carpenter. Scripture doesn’t tell us how he died. Christians have long pictured him with Jesus on one side and Mary on the other, so he is the patron of a happy death (CCC 1014). “Happy” doesn’t mean that nothing hurts and nobody cries. It means being at peace with God. St. Joseph can ask that for N., however hard these days have been.",
+   "prayer": "Heavenly Father, You have made a home for us that nothing can destroy. Thank You for N.’s face, and for everything about them that we love. Keep N. in Your care, body and soul. St. Joseph, who lived close to Jesus and Mary, pray for us. Father, when it is hard to hope, help us. Bring us all home to You, and let us be together there.",
+   "step": "Play or hum a hymn or song that reminds you of N. Let it be your prayer of hope today."
+  },
+  {
+   "title": "We Are the Lord’s",
+   "ref": "Romans 14:7–8",
+   "verse": "None of us lives to himself, and none of us dies to himself. If we live, we live to the Lord, and if we die, we die to the Lord; so then, whether we live or whether we die, we are the Lord’s.",
+   "refl": "St. Paul speaks of living and dying in one sentence, and he says the same thing about both: “we are the Lord’s.” N. was God’s before they were ours, and N. is God’s today. That doesn’t depend on how these nine days went, or on how well we prayed. So we thank God for N., and we ask for His will to be done. That may be the hardest thing we have asked in this novena. We can ask it through tears. If we can’t say it yet, we can ask Him to help us.",
+   "more": "The next verse says that Christ died and lived again, “that he might be Lord both of the dead and of the living” (Romans 14:9). If N. is still with us, we can begin these prayers again tomorrow. If N. has died, we can keep praying for them, and we can rest. Either way, this novena has not failed. Today’s step asks for three graces. If that is too hard today, it can wait.",
+   "prayer": "Lord God, on this ninth day we thank You for N. Thank You for making them, for loving them, and for letting us love them too. Thank you, Mary, Gate of Heaven, St. Joseph, St. Camillus and St. Elizabeth Ann Seton, for keeping watch with us. Lord, we trust N. to You, with everything we hope for and everything we fear. Let Your will be done. We are Yours, and N. is Yours.",
+   "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+  }
+ ]
+}

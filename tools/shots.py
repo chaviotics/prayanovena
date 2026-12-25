@@ -55,7 +55,8 @@ async def main(slug):
         for scheme in ("light", "dark"):
             pg = await b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2, color_scheme=scheme)
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            url = base + (slug + "/" if slug else "")
+            held = slug and os.path.isdir(os.path.join(ROOT, "site", "preview", slug))   # a novena on hold
+            url = base + ("preview/" if held else "") + (slug + "/" if slug else "")
             await pg.goto(url); await pg.add_style_tag(content=css); await pg.wait_for_timeout(700)
             tag = (slug or "library") + "_" + scheme
             await pg.screenshot(path=os.path.join(OUT, tag + "_0top.png"))
