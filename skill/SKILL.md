@@ -78,6 +78,7 @@ Copy an example's shape. Field rules:
 | `kicker` | "9 days of …", up to 45 characters |
 | `card` | One sentence for the library card, up to 140 characters |
 | `description` | Meta description, up to 160 characters |
+| `searchTitle` | Optional: the page title for Google (up to 60 characters), only when Search Console shows people use other words than `title` |
 | `ogDescription` | Link-preview description, under 125 characters: "9 days of prayer for …, through …" with short saint names |
 | `status` | `"draft"` (page builds, no library card) until the user approves, then `"published"` |
 | `order` | Position on the library page |

@@ -647,7 +647,8 @@ def page(n, mode):
         ] + ([] if n.get("status") == "published" else ['<meta name="robots" content="noindex">']))
         back = ('    <a class="back" href="../index.html"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>'
                 'All novenas</a>\n')
-        title_tag = esc(og_title(n))  # the full title ("Novena for the Healing of the Sick | Pray a Novena") is what people search for
+        # the full title ("Novena for the Healing of the Sick | Pray a Novena") is what people search for; "searchTitle" replaces it for Google
+        title_tag = esc(n.get("searchTitle") or og_title(n))
         back = ""  # the top bar reads "← All novenas › <title>" on every size, so the hero needs no back link of its own
         home = ('href="../index.html"', '<svg class="i back-ic" aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg>')
     else:
