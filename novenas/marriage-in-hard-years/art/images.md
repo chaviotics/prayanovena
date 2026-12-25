@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make marriage-in-hard-years` from `novenas/marriage-in-hard-years/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (stretch) | Jan Victors, *Hannah Prays in the Temple*, 1643, Dordrechts Museum (1 Samuel 1). Commons `Jan Victors - Hanna, moeder van Samuel, biddend in de tempel - DM-861-327 - Dordrechts Museum.jpg`, 960px thumbnail; day crop [0, 0.08, 1, 0.699] | Artist died 1676; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (scene) | Rembrandt, *Tobit and Anna with the Kid*, 1626, Rijksmuseum, Amsterdam. Commons `Tobit en Anna met het bokje Rijksmuseum SK-A-4717.jpeg`, 960px thumbnail; day crop [0.0, 0.08, 0.85, 0.562] | Artist died 1669; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (scene) | Duccio di Buoninsegna, *The Road to Emmaus (Maestà)*, 1308–11. Commons `Duccio di Buoninsegna - Road to Emmaus - WGA06821.jpg`, 960px thumbnail; day crop [0, 0.1, 1, 0.957] | Artist died c. 1318; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (stretch) | James Tissot, *Jethro and Moses*, c. 1896–1902, Jewish Museum, New York (Exodus 18). Commons `Tissot Jethro and Moses.jpg`, original file; day crop [0.06, 0, 0.965, 1] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (scene) | James Tissot, *The Pharisee and the Publican*, 1886–94, Brooklyn Museum. Commons `Tissot The Pharisee and the publican Brooklyn.jpg`, original file; day crop [0.02, 0.34, 0.98, 0.819] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (saint) | Pier Francesco Sacchi, *Saint Paul Writing*, 1520s, National Gallery, London. Commons `Saint Paul Writing, 1520s, Pier Francesco Sacchi.jpg`, 1920px thumbnail; day crop [0, 0.1, 1, 0.68] | Faithful photo of a 2D work by an artist who died over 100 years ago (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Claude Vignon, *The Parable of the Unforgiving Servant*, 1629, Musée des Beaux-Arts de Tours (Matthew 18:23–27). Commons `Claude Vignon - Parable of the Unforgiving Servant.jpg`, 960px thumbnail; day crop [0.016, 0, 0.965, 1] | Artist died 1670; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | Julius Schnorr von Carolsfeld, *The Rebuilding of the Temple in Jerusalem*, 1847 (Ezra 3:10–13). Commons `Schnorr von Carolsfeld Wiederaufbau des Tempels zu Jerusalem.jpg`, 500px thumbnail; day crop [0.02, 0.045, 0.98, 0.75] | Artist died 1872; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (stretch) | James Tissot, *Moses and Joshua in the Tabernacle*, c. 1896–1902, Jewish Museum, New York (Deuteronomy 31:14). Commons `Tissot Moses and Joshua in the Tabernacle.jpg`, 960px thumbnail; day crop [0, 0, 1, 0.881] | Artist died 1902; faithful photo of a 2D work (Commons: public domain) |
+| card.webp | Library card | Detail of Duccio di Buoninsegna, *The Road to Emmaus (Maestà)*, 1308–11 (this novena's Day 3) | Artist died c. 1318; faithful photo of a 2D work (Commons: public domain) |

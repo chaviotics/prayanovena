@@ -133,6 +133,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .cover-img{border-radius:14px}
 }
 /* an optional question a reader may have before Day 1 ("heroNote" in novena.json), closed by default so "Pray Day 1" stays near the top */
+.held{margin:14px auto 0;max-width:34em;padding:10px 16px;border:1px solid var(--rule-strong);border-radius:12px;font-size:calc(16px * var(--scale));line-height:1.45;color:var(--ink)}
 .heronote{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;text-align:left}
 .heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3}
 .heronote summary::-webkit-details-marker{display:none}
@@ -674,8 +675,9 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .sub{grid-column:2;grid-row:4;font-size:20px;margin:0}
   .epi{grid-row:5;margin:20px 0 0;max-width:none;font-size:18px;padding-left:14px;border-left:2px solid var(--gold)}
   .epi .cite{margin-top:6px}
-  .heronote{grid-row:6;margin:22px 0 0;max-width:none}
-  .heronote+.heronote{grid-row:7;margin-top:10px}
+  .held{grid-row:6;margin:20px 0 0;max-width:none}
+  .heronote{grid-row:7;margin:22px 0 0;max-width:none}
+  .heronote+.heronote{grid-row:8;margin-top:10px}
   /* the cover heads the prayer column like a page header; the faces sit on its lower left edge, Notion style */
   .hero.has-cover{padding-top:32px}
   .cover{grid-row:1}
@@ -793,7 +795,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
 .rm-alt{display:flex;justify-content:center;margin:4px 0 0}
 .rm-alt[hidden],.rm-alt .tlink[hidden]{display:none}
 .rm-fine{margin:8px 0 0;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15));line-height:1.45;text-align:center}
-@media print{.cover,.fit,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.rm-offer,.rm-line,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.fit,.held,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.rm-offer,.rm-line,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
@@ -843,7 +845,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
     <h1>{{TITLE}}</h1>
     <p class="sub">through <span class="via">the intercession of<br></span><span class="l2">{{SAINT_LINE}}</span></p>
     <p class="epi">“{{EPI_TEXT}}”<span class="cite">{{EPI_REF}}</span></p>
-{{FACES_ROW}}{{HERO_NOTE}}  </div>
+{{FACES_ROW}}{{HELD}}{{HERO_NOTE}}  </div>
 
   <div class="layout">
   <aside class="side" aria-label="Your novena">
@@ -1049,7 +1051,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
       <h2 id="clHead" tabindex="-1">You prayed all 9 days</h2>
       <p class="cl-thanks">Thanks be to God.</p>
       <div class="cl-intent" id="clIntent" hidden><p class="cl-lbl">Your intention</p><p id="clIntentText"></p></div>
-      <p class="cl-trust">God heard every day of your prayer. Trust him with the answer, in his time and in his way.</p>
+      <p class="cl-trust">{{CL_TRUST}}</p>
       <div class="cl-rule" aria-hidden="true"></div>
       <p class="cl-bless">{{BLESS_TEXT}}</p>
       <p class="cl-ref">{{BLESS_REF}}</p>
@@ -1058,9 +1060,9 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
   </div>
   <div class="cl-in cl-next" id="clNext" hidden>
     <p class="cl-kick">{{BAR_TITLE}}</p>
-    <h2 id="clNextHead" tabindex="-1">What now?</h2>
+    <h2 id="clNextHead" tabindex="-1">{{CL_NEXT_HEAD}}</h2>
     <ul class="next">
-      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>Keep trusting and thanking</b><p>God hears every prayer and answers in his time and in his way. Keep bringing this intention to him, and thank him for each grace you see.{{THANKS_LINK}}</p></div></li>
+      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg><div><b>{{CL_KEEP_HEAD}}</b><p>{{CL_KEEP}}{{THANKS_LINK}}</p></div></li>
       <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-chalice"/></svg><div><b>Bring it to Mass</b><p>Offer your intention at your next Mass.</p></div></li>
       <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-hands-praying"/></svg><div><b>Pray again</b><p>Some pray a novena more than once for the same intention.</p>
         <p class="next-acts"><button class="tlink" type="button" id="againBtn">Begin a new round</button><a class="tlink" href="{{LIBRARY_HREF}}">Find another novena</a></p></div></li>
@@ -1173,7 +1175,7 @@ var NV = {
   var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
   function placeNotes(low){
     var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
-    low = phone && (low || H0 < 600 || level() > 0);
+    low = phone && (low || H0 < (hnotes[1] ? 650 : 600) || level() > 0);
     if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
     if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
   }
@@ -1973,7 +1975,7 @@ var NV = {
     /* a quarter hour: the one nearest to when they prayed, or the next one when today is still to pray */
     rmLabel = rmKept() ? "Same as before" : rmMarked() ? "Same as today" : "Around now";
     rmSame = rmKept() ? state.rem.t : f.next && f.plan[f.next] === f.today ? clockTime(Math.min(1439, (Math.floor(nowMin() / 15) + 1) * 15)) : clockTime(Math.min(1425, Math.round((rmMarked() ? rmMark.m : nowMin()) / 15) * 15));
-    $("rmTime").value = rmSame; $("rmName").checked = !(rmKept() && state.rem.hide); paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
+    $("rmTime").value = rmSame; $("rmName").checked = rmKept() ? !state.rem.hide : !NV.CAL.private; paintSheet(); rm.showModal(); rm.scrollTop = 0; try{ $("rmHead").focus({preventScroll: true}); }catch(e){}
   }
   function closeRem(){
     function done(){
