@@ -147,5 +147,9 @@ export default {
  "drawn-to-the-catholic-faith": {
   "title": "Novena for Those Drawn to the Catholic Faith",
   "saints": "Our Lady, St. John Henry Newman, St. Teresa Benedicta of the Cross and St. Justin Martyr"
+ },
+ "chronic-illness": {
+  "title": "Novena for Those Living with Chronic Illness or Disability",
+  "saints": "Our Lady, St. Margaret of Castello, St. Lidwina of Schiedam and St. Paul"
  }
 };

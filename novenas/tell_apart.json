@@ -253,5 +253,23 @@
     "ask": "Fighting one sin you keep falling back into?"
    }
   ]
+ },
+ "healing": {
+  "for": "For anyone asking God to heal someone who is ill.",
+  "see": [
+   {
+    "slug": "chronic-illness",
+    "ask": "Living with an illness or disability that lasts?"
+   }
+  ]
+ },
+ "chronic-illness": {
+  "for": "For anyone living with a lasting illness or a disability, asking God for strength for today.",
+  "see": [
+   {
+    "slug": "healing",
+    "ask": "Asking God to heal you or someone you love?"
+   }
+  ]
  }
 }

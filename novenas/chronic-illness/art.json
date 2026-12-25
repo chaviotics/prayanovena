@@ -1,0 +1,177 @@
+{
+ "days": [
+  {
+   "file": "Bellini,Giovanni - Agony in the Garden - National Gallery.jpg",
+   "width": 1280,
+   "crop": [
+    0.03,
+    0,
+    0.8706,
+    1
+   ],
+   "kind": "stretch",
+   "artist": "Giovanni Bellini",
+   "title": "The Agony in the Garden",
+   "year": "c. 1459",
+   "place": "National Gallery, London",
+   "alt": "Jesus kneels in prayer on a rocky rise under a dawn-streaked sky while three disciples sleep below him.",
+   "look": "Look again at Jesus awake while His friends sleep. The night before He died, He told His Father plainly what He dreaded. What would you tell God about your long nights?",
+   "license": "Artist died 1516; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Mark 14"
+  },
+  {
+   "file": "Duccio di Buoninsegna 037.jpg",
+   "width": 960,
+   "kind": "scene",
+   "artist": "Duccio di Buoninsegna",
+   "title": "The Healing of the Man Born Blind",
+   "year": "1307–1311",
+   "place": "",
+   "crop": [
+    0.28125,
+    0.40217,
+    1.0,
+    0.96467
+   ],
+   "alt": "Jesus touches the eyes of a blind man who holds a staff; to the right the same man looks up, his staff leaning beside him.",
+   "look": "Look again at Jesus’ hand reaching to the man’s face. He would not let anyone blame this man for being blind. What blame do you need to set down?",
+   "license": "Artist died about 1319; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Gabriël Metsu - The Sick Child - WGA15091.jpg",
+   "width": 500,
+   "kind": "names",
+   "artist": "Gabriël Metsu",
+   "title": "The Sick Child",
+   "year": "c. 1660–1665",
+   "place": "Rijksmuseum, Amsterdam",
+   "crop": [
+    0.14,
+    0.25748,
+    0.99,
+    0.78696
+   ],
+   "alt": "A woman bends her head over a pale child who leans back across her lap, looking out, with her arm around the child.",
+   "look": "Look again at the woman bending over the sick child in her arms. God says He remembers you even more faithfully than this. Where do you need to hear that?",
+   "license": "Artist died 1667; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Valentin de Boulogne - Saint Paul Writing His Epistles - BF.1991.4 - Museum of Fine Arts.jpg",
+   "width": 960,
+   "crop": [
+    0.01042,
+    0.0,
+    0.99062,
+    1.0
+   ],
+   "kind": "saint",
+   "artist": "Valentin de Boulogne",
+   "title": "Saint Paul Writing His Epistles",
+   "year": "c. 1620",
+   "place": "Museum of Fine Arts, Houston",
+   "alt": "St. Paul, bearded and wrapped in a red cloak, bends over a table of books and papers, writing with a quill.",
+   "look": "Look again at Paul, pen in hand. He wrote openly that he had asked three times for relief. What are you still asking God for?",
+   "license": "Artist died 1632; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Dieric Bouts - The Gathering of the Manna - WGA03012.jpg",
+   "width": 1280,
+   "kind": "scene",
+   "artist": "Dieric Bouts",
+   "title": "The Gathering of the Manna",
+   "year": "1464–1467",
+   "place": "",
+   "crop": [
+    0.0,
+    0.29814,
+    1.0,
+    0.89441
+   ],
+   "alt": "Two men and a woman, crouching and kneeling, gather manna from the ground beside a small jug, while another woman stands with a child.",
+   "look": "Look again at the fingers gathering manna one small grain at a time. What is enough for you to gather today, and what can wait?",
+   "license": "Artist died 1475; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Millais Victory O Lord.jpg",
+   "width": 960,
+   "kind": "scene",
+   "artist": "John Everett Millais",
+   "title": "Victory, O Lord!",
+   "year": "1871",
+   "place": "Manchester Art Gallery",
+   "crop": [
+    0.0,
+    0.05228,
+    1.0,
+    0.58999
+   ],
+   "alt": "Moses, his head bowed, has both arms held up by Aaron and Hur, who stand on either side of him.",
+   "look": "Look again at the two friends holding up Moses’ tired arms. Whose help could you let yourself accept this week?",
+   "license": "Artist died 1896; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Comunione degli apostoli, cella 35.jpg",
+   "width": 1280,
+   "crop": [
+    0.2,
+    0.25,
+    0.7,
+    0.74281
+   ],
+   "kind": "stretch",
+   "artist": "Fra Angelico",
+   "title": "Institution of the Eucharist",
+   "year": "c. 1441–42",
+   "place": "Convent of San Marco, Florence",
+   "passage": "Luke 22",
+   "alt": "Christ, holding a gold chalice, places the Host on the lips of an apostle at the long table while the others wait with hands joined.",
+   "look": "Look again at the apostle receiving Jesus at the Last Supper. Jesus gave His friends His own Body and made them one in Him. Who needs what you can give today?",
+   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Titian, Christ Carrying the Cross. Oil on canvas, 67 x 77 cm, c. 1565. Madrid, Museo Nacional del Prado.jpg",
+   "width": 1280,
+   "kind": "stretch",
+   "artist": "Titian",
+   "title": "Christ Carrying the Cross",
+   "year": "c. 1565",
+   "place": "Museo del Prado, Madrid",
+   "passage": "Luke 23",
+   "crop": [
+    0.0,
+    0.01357,
+    1.0,
+    0.88235
+   ],
+   "alt": "Christ, crowned with thorns, bears the cross on his shoulder and looks out, while an old man behind him takes hold of the wood.",
+   "look": "Look again at the old man’s hand on the cross. Simon of Cyrene was made to carry it behind Jesus. What are you carrying that He can carry with you?",
+   "license": "Artist died 1576; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Nicolaes Maes - Old Woman Saying Grace - WGA13820.jpg",
+   "width": 960,
+   "crop": [
+    0.05,
+    0.12,
+    0.95,
+    0.6757
+   ],
+   "kind": "practice",
+   "artist": "Nicolaes Maes",
+   "title": "Old Woman Saying Grace",
+   "year": "c. 1656",
+   "place": "Rijksmuseum, Amsterdam",
+   "alt": "An old woman sits at a simple table with folded hands and bowed head, giving thanks before her meal.",
+   "look": "Look again at the old woman’s folded hands over her plain portion. What small grace from these nine days will you thank God for?",
+   "license": "Artist died 1693; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)"
+  }
+ ],
+ "card": {
+  "day": 7,
+  "focus": [
+   0.5,
+   0.42
+  ],
+  "zoom": 1
+ }
+}
