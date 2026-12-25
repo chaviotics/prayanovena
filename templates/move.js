@@ -32,7 +32,8 @@
   function todayISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function fmt(s){ return new Date(s + "T12:00:00").toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); }
 
-  /* one novena's saved state, with only the parts that move (never the old per-novena theme and text size) */
+  /* one novena's saved state, with only the parts that move (never the old per-novena theme and text size, nor the
+     calendar reminder, which lives in that device's own calendar) */
   function tidy(s){
     if (!s || typeof s !== "object" || Array.isArray(s)) return null;
     var o = {done: [], on: {}, start: realDate(s.start) ? s.start : null}, on = s.on && typeof s.on === "object" ? s.on : {};
