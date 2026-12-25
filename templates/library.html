@@ -1073,8 +1073,9 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
   /* In season: one card, from 10 days before a novena's season until its last day. It leaves for the rest of that season
-     once the novena is started, its page is opened (novena.html notes that) or the X is tapped. SEASKEY keeps, per novena,
-     the start date of the season it left for, so it is back next year */
+     once the novena is started, its page is opened (novena.html notes that) or the X is tapped. An early
+     look, before the start day, hides it only until that day. SEASKEY keeps, per novena, the start date of the season it
+     left for ("from" after an early look), so it is back next year */
   var SEASONS = {{SEASONS}}, sea = document.getElementById("sea"), SEASKEY = "novenas-season";
   function seasonSeen(){ try{ return JSON.parse(get(SEASKEY) || "{}") || {}; }catch(e){ return {}; } }
 {{SEASON_JS}}
@@ -1083,7 +1084,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     order.forEach(function(c){
       var slug = c.getAttribute("data-slug"), S = SEASONS[slug]; if (!S) return;
       var d = seasonDates(S, t), s = null;
-      if (t < d.from || seen[slug] === d.start || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
+      if (t < d.from || seen[slug] === d.start || (seen[slug] === d.from && t < d.start) || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
       try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null"); }catch(e){}
       pick = {c: c, slug: slug, S: S, d: d, begun: s && Array.isArray(s.done) && s.done.length > 0};
     });

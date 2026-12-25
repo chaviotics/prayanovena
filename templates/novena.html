@@ -1064,10 +1064,11 @@ var NV = {
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function daysBetween(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
 {{SEASON_JS}}
-  /* opened during its season: the home page's In season card has done its job until next year (paintSeason in library.html) */
+  /* opened once its In season card is on the home page: the card leaves until next year, or, opened before the start day,
+     until that day (paintSeason in library.html reads this) */
   if (SEASON) try{
-    var sd = seasonDates(SEASON, todayISO()), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
-    if (todayISO() >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
+    var now = todayISO(), sd = seasonDates(SEASON, now), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
+    if (now >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = now < sd.start ? sd.from : sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
   }catch(e){}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }

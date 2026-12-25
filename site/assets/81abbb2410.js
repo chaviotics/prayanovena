@@ -87,10 +87,11 @@
       if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
     }
   }
-  /* opened during its season: the home page's In season card has done its job until next year (paintSeason in library.html) */
+  /* opened once its In season card is on the home page: the card leaves until next year, or, opened before the start day,
+     until that day (paintSeason in library.html reads this) */
   if (SEASON) try{
-    var sd = seasonDates(SEASON, todayISO()), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
-    if (todayISO() >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
+    var now = todayISO(), sd = seasonDates(SEASON, now), seen = JSON.parse(localStorage.getItem("novenas-season") || "{}") || {};
+    if (now >= sd.from && seen[SLUG] !== sd.start){ seen[SLUG] = now < sd.start ? sd.from : sd.start; localStorage.setItem("novenas-season", JSON.stringify(seen)); }
   }catch(e){}
   function isDone(i){ return state.done.indexOf(i) >= 0; }
   function firstOpen(){ for (var i = 1; i <= 9; i++) if (!isDone(i)) return i; return 9; }
