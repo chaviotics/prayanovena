@@ -8,7 +8,7 @@
    Whatever arrives is treated as untrusted: checked in unpack(), shown with textContent, and saved only on a tap. */
 (function(){
   var TITLES = {{TITLES}};   /* storage key without "novena-" -> card title, in library order */
-  var QR_MAX = 930;          /* longest link shown as a QR code (about 105 squares across, still easy for a phone camera) */
+  var QR_MAX = 1003;         /* longest link shown as a QR code: 105 squares across. Read in every simulated photo with the code only 290 px wide; past 117 some failed */
   var MAX_TEXT = 4e5, MAX_INTENT = 20000;
   var DEMO = window.MOVE_DEMO || null, box = DEMO ? DEMO.store : null;
   var $ = function(id){ return document.getElementById(id); };
@@ -226,18 +226,34 @@
   function paintFrom(){
     var o = mine(), any = o.ids.length || o.s.length, withI = $("withI").getAttribute("aria-checked") === "true", me = ++turn;
     show("fromBody", any); show("fromNone", !any);
-    $("cols").classList.toggle("empty", !any);
+    if (!any !== $("cols").classList.contains("empty")) opening(any);
     if (!any) return;
-    show("withI", o.ids.some(function(id){ return o.n[id].intention; }));
+    var has = o.ids.some(function(id){ return o.n[id].intention; });
+    show("withI", has);
     if (!withI) o = quiet(o);
     pack(o).then(function(c){
       if (me !== turn) return;
       var link = BASE + "#" + c, fits = link.length <= QR_MAX;
       ready = {link: link, text: backup(o, link), name: "Novenas backup " + fmt(o.d).replace(",", "") + ".txt"};
-      say("fromCount", (count(o) || "Nothing but intentions here") + ".");
+      say("fromCount", (count(o) || "Nothing but intentions here") + "." + (has && !withI ? " Your intentions are left out." : ""));
       if (fits) try{ qr(link); }catch(e){ fits = false; }
-      show("qr", fits); show("qrHow", fits); show("qrBig", !fits);
+      show("qr", fits); show("qrHow", fits); show("scanHow", fits); show("qrBig", !fits);
+      if (fits) return;
+      var long = link.length > 4000;   /* some chat apps cut a message near this length, and a link cut short can't be opened */
+      $(long ? "byFile" : "byLink").open = true;
+      say("qrBigText", (has && withI ? "Your intentions make the code too full for a camera to read. To bring everything, use " : "To bring everything, use ")
+        + (long ? "the backup file below. Some chat apps cut off a link this long." : "the link or the backup file below."));
+      show("qrLess", false);
+      if (has && withI) pack(quiet(o)).then(function(q){ if (me === turn) show("qrLess", quiet(o).ids.length > 0 && (BASE + "#" + q).length <= QR_MAX); });
     });
+  }
+  /* which parts start open. Nothing saved here: this is the new device, so the pictures are always showing, except where scanning
+     can't help (a computer, or the iPhone's home screen app, since a scanned link opens Safari): there the link and file are */
+  function opening(any){
+    var paste = !any && ((ios && standalone) || (window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches));
+    $("cols").classList.toggle("empty", !any);
+    $("picHow").classList.toggle("showing", !any && !paste);
+    $("picHow").open = !any && !paste; $("bringOther").open = paste;
   }
   function shareFile(){ try{ var f = new File([ready.text], ready.name, {type: "text/plain"}); return navigator.canShare && navigator.canShare({files: [f]}) ? f : null; }catch(e){ return null; } }
   function sendFile(f){
@@ -329,6 +345,7 @@
   });
   $("otherCopy").addEventListener("click", function(){ copy(BASE + "#" + came.c, "otherSay", inApp ? "Copied. Now open your browser, and paste." : "Copied. Now open Pray a Novena from your home screen, and paste."); });
 
+  $("qrLess").addEventListener("click", function(){ $("withI").click(); $("withI").focus({preventScroll: true}); $("from").scrollIntoView({block: "start"}); });
   $("withI").addEventListener("click", function(){ this.setAttribute("aria-checked", String(this.getAttribute("aria-checked") !== "true")); say("linkSay", ""); say("fileSay", ""); show("fileSend", false); show("byHand", false); paintFrom(); });
   if (navigator.share && !DEMO) show("shareLink", true);
   show("sameIphone", ios && !standalone && !inApp);
