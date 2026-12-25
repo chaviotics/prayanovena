@@ -253,5 +253,23 @@
     "ask": "Fighting one sin you keep falling back into?"
    }
   ]
+ },
+ "waiting-to-adopt-or-foster": {
+  "for": "For anyone hoping to adopt or foster, or waiting for a match, a placement or the papers.",
+  "see": [
+   {
+    "slug": "longing-for-a-child",
+    "ask": "Are you a married couple hoping to conceive?"
+   }
+  ]
+ },
+ "longing-for-a-child": {
+  "for": "For married couples who long to conceive a child, or who grieve a pregnancy they lost.",
+  "see": [
+   {
+    "slug": "waiting-to-adopt-or-foster",
+    "ask": "Hoping to adopt or foster a child?"
+   }
+  ]
  }
 }
