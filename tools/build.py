@@ -170,6 +170,7 @@ FOOTER_CSS = """
 .foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
+.foot-move a{display:inline-block;padding:6px 2px;color:var(--wine)}
 .fnote.warn{font-size:calc(15px * var(--scale));color:var(--ink)}
 .fnote.credits{font-size:calc(13px * var(--scale))}
 .amdg{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 0;font-family:var(--display);font-style:italic;font-weight:500;font-size:calc(20px * var(--scale));line-height:1.3;color:var(--wine)}
@@ -265,13 +266,16 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
              '  });\n})();\n</script>\n' % (up, json.dumps(SITE_URL + "/"))) if install else ""
     if install and current != "support/index.html":
         share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html">Ways to support this site</a></p>\n' % up
+    # under "Saved on this device", because that line is what raises the question (Chav, Dec 25 2026)
+    move = ('\n    <p class="fnote foot-move">Changing phones? <a href="%smove/index.html">Move your novenas</a></p>' % up
+            if install and current != "move/index.html" else "")
     return ('<footer class="site-foot">\n  <div class="wrap">\n'
             '    <nav class="foot-nav" aria-label="Site">%s</nav>\n'
             '%s%s'
             '    <p class="fnote" id="offlineNote" hidden>Saved on this device, so it opens even without signal.</p>%s\n'
             '%s'
             '    <p class="amdg">To God be the glory</p>\n'
-            '  </div>\n</footer>%s') % (''.join(links), share, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", notes,
+            '  </div>\n</footer>%s') % (''.join(links), share, '    <p class="fnote warn" id="storeFoot" hidden></p>\n' if store_id else "", move + notes,
                                        '    <p class="fnote credits">%s</p>\n' % RSV_NOTICE if scripture else "", install_kit(up) if install else "")
 
 
