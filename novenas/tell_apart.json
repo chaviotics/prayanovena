@@ -284,5 +284,23 @@
     "ask": "Hoping to make peace with someone in your family?"
    }
   ]
+ },
+ "healing": {
+  "for": "For anyone asking God for healing, for themselves or for someone who is ill.",
+  "see": [
+   {
+    "slug": "chronic-illness",
+    "ask": "Living with an illness or disability that lasts?"
+   }
+  ]
+ },
+ "chronic-illness": {
+  "for": "For anyone living with a lasting illness or a disability, asking God for strength for today.",
+  "see": [
+   {
+    "slug": "healing",
+    "ask": "Asking God to heal you or someone you love?"
+   }
+  ]
  }
 }

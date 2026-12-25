@@ -1,0 +1,16 @@
+# Day pictures (app only, all public domain)
+
+Made by `tools/art.py make chronic-illness` from `novenas/chronic-illness/art.json`.
+
+| Files | Used for | Work | Why public domain |
+|---|---|---|---|
+| day1.webp, day1_full.webp | Day 1 (stretch) | Giovanni Bellini, *The Agony in the Garden*, c. 1459, National Gallery, London (Mark 14). Commons `Bellini,Giovanni - Agony in the Garden - National Gallery.jpg`, 1280px thumbnail; day crop [0.03, 0, 0.871, 1] | Artist died 1516; faithful photo of a 2D work (Commons: public domain) |
+| day2.webp, day2_full.webp | Day 2 (scene) | Duccio di Buoninsegna, *The Healing of the Man Born Blind*, 1307–1311. Commons `Duccio di Buoninsegna 037.jpg`, 960px thumbnail; day crop [0.281, 0.402, 1.0, 0.965] | Artist died about 1319; faithful photo of a 2D work (Commons: public domain) |
+| day3.webp, day3_full.webp | Day 3 (names) | Gabriël Metsu, *The Sick Child*, c. 1660–1665, Rijksmuseum, Amsterdam. Commons `Gabriël Metsu - The Sick Child - WGA15091.jpg`, 500px thumbnail; day crop [0.14, 0.257, 0.99, 0.787] | Artist died 1667; faithful photo of a 2D work (Commons: public domain) |
+| day4.webp, day4_full.webp | Day 4 (saint) | Valentin de Boulogne, *Saint Paul Writing His Epistles*, c. 1620, Museum of Fine Arts, Houston. Commons `Valentin de Boulogne - Saint Paul Writing His Epistles - BF.1991.4 - Museum of Fine Arts.jpg`, 960px thumbnail; day crop [0.01, 0.0, 0.991, 1.0] | Artist died 1632; faithful photo of a 2D work (Commons: public domain) |
+| day5.webp, day5_full.webp | Day 5 (scene) | Dieric Bouts, *The Gathering of the Manna*, 1464–1467. Commons `Dieric Bouts - The Gathering of the Manna - WGA03012.jpg`, 1280px thumbnail; day crop [0.0, 0.298, 1.0, 0.894] | Artist died 1475; faithful photo of a 2D work (Commons: public domain) |
+| day6.webp, day6_full.webp | Day 6 (scene) | John Everett Millais, *Victory, O Lord!*, 1871, Manchester Art Gallery. Commons `Millais Victory O Lord.jpg`, 960px thumbnail; day crop [0.0, 0.052, 1.0, 0.59] | Artist died 1896; faithful photo of a 2D work (Commons: public domain) |
+| day7.webp, day7_full.webp | Day 7 (stretch) | Fra Angelico, *Institution of the Eucharist*, c. 1441–42, Convent of San Marco, Florence (Luke 22). Commons `Comunione degli apostoli, cella 35.jpg`, 1280px thumbnail; day crop [0.2, 0.25, 0.7, 0.743] | Artist died 1455; faithful photo of a 2D work (Commons: public domain) |
+| day8.webp, day8_full.webp | Day 8 (stretch) | Titian, *Christ Carrying the Cross*, c. 1565, Museo del Prado, Madrid (Luke 23). Commons `Titian, Christ Carrying the Cross. Oil on canvas, 67 x 77 cm, c. 1565. Madrid, Museo Nacional del Prado.jpg`, 1280px thumbnail; day crop [0.0, 0.014, 1.0, 0.882] | Artist died 1576; faithful photo of a 2D work (Commons: public domain) |
+| day9.webp, day9_full.webp | Day 9 (practice) | Nicolaes Maes, *Old Woman Saying Grace*, c. 1656, Rijksmuseum, Amsterdam. Commons `Nicolaes Maes - Old Woman Saying Grace - WGA13820.jpg`, 960px thumbnail; day crop [0.05, 0.12, 0.95, 0.676] | Artist died 1693; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art) |
+| card.webp | Library card | Detail of Fra Angelico, *Institution of the Eucharist*, c. 1441–42 (this novena's Day 7) | Artist died 1455; faithful photo of a 2D work (Commons: public domain) |
