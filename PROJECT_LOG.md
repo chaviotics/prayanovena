@@ -8,7 +8,7 @@ This file is the present state: read it at the start of a work session. Dated hi
 
 | What | Where |
 |---|---|
-| Live library | https://prayanovena.com (DNS at Cloudflare; free Netlify address prayanovena.netlify.app) |
+| Live library | https://prayanovena.com (DNS at Cloudflare; also prayanovena.netlify.app) |
 | Repo | `chaviotics/prayanovena` (was catholic-novenas until 2026-11-21; GitHub forwards it), branch `main` |
 | Netlify project | `prayanovena` (id `3902d84c-0c49-48e4-a0ed-e1a0c45e5d75`): publishes `site/` on every push, no build step (run `tools/build.py` and commit `site/`) |
 | How to make a novena | `skill/SKILL.md` (the novena-maker skill) |
