@@ -1025,7 +1025,7 @@ ABOUT_IMAGES = ("Images: El Greco, <i>Pentecost</i>, Museo del Prado; Jean-Fran√
 
 
 def about(novenas, mode="site"):
-    """the About page: what a novena is, how to pray one, the saints. mode 'artifact' inlines images and links to the live site."""
+    """the About page: how novenas began, how to pray one, the saints (the short "What is a novena?" answer is a LEARN_PAGES entry). mode 'artifact' inlines images and links to the live site."""
     t = read(os.path.join(ROOT, "templates", "about.html"))
     pub = [n for n in novenas if n.get("status") == "published"]
     live = SITE_URL + "/"
@@ -1088,8 +1088,8 @@ def about(novenas, mode="site"):
             '<meta property="og:type" content="website">',
             '<meta property="og:site_name" content="Pray a Novena">',
             '<meta property="og:url" content="%s">' % url,
-            '<meta property="og:title" content="What is a novena? | Pray a Novena">',
-            '<meta property="og:description" content="What a novena is, how to pray one, and why Catholics ask the saints to pray for us.">',
+            '<meta property="og:title" content="About novenas and the saints | Pray a Novena">',
+            '<meta property="og:description" content="Where novenas began, how to pray one well, and why Catholics ask the saints to pray for us.">',
             '<meta property="og:image" content="%sog.jpg?v=%s">' % (live, og_ver(os.path.join(ROOT, "site", "og.jpg"))),
             '<meta property="og:image:alt" content="Pray a Novena: Catholic novenas for every intention">',
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
@@ -1098,7 +1098,7 @@ def about(novenas, mode="site"):
             '<link rel="icon" href="../favicon.svg" type="image/svg+xml">',
             '<link rel="apple-touch-icon" href="../apple-touch-icon.png">',
             '<link rel="manifest" href="../manifest.webmanifest">',
-            breadcrumbs("What is a novena?", url),
+            breadcrumbs("About novenas and the saints", url),
         ])
     else:
         head = ""
@@ -1131,6 +1131,7 @@ def build_about(novenas, site):
 # Chav chose "heart first" (plan: https://claude.ai/artifact/XeeZHPxsDmVUTmiUGoAX7T); a "Start here" page and the Creed come later.
 LEARN_PAGES = {
     "learn": ("learn.html", "Learn the Faith", "Short answers about novenas and the Catholic faith, with Scripture and the Catechism."),
+    "learn/what-is-a-novena": ("learn-novena.html", "What is a novena?", "9 days of prayer for one intention: what the word means, what you pray each day, and how to begin."),
     "learn/dogma-and-doctrine": ("learn-teaching.html", "Dogma, doctrine and devotion", "What never changes, what can, and where a novena fits."),
 }
 
@@ -1166,7 +1167,7 @@ def learn(mode="site", path="learn"):
     t = t.replace("{{FOOTER_CSS}}", FOOTER_CSS).replace("{{FOOTER}}", site_footer(up, current="learn/index.html" if path == "learn" else None,
                                                                                      credits=[CCC_NOTICE], install=mode == "site"))
     t = t.replace("{{SPRITE}}", sprite(["logo", "cross", "sun", "moon", "sliders-horizontal", "magnifying-glass", "arrow-left", "arrow-right", "paper-plane-tilt",
-                                         "anchor", "plant", "scales", "hands-praying"] + (INSTALL_ICONS if mode == "site" else [])))
+                                         "anchor", "plant", "scales", "hands-praying", "calendar-check", "flame", "church"] + (INSTALL_ICONS if mode == "site" else [])))
     left = re.findall(r"\{\{[A-Z0-9_]+\}\}", t)
     assert not left, left
     return t
