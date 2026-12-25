@@ -167,5 +167,9 @@ export default {
  "holy-spirit": {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
+ },
+ "storms-and-calamities": {
+  "title": "Novena for Times of Storm and Calamity",
+  "saints": "Our Lady, St. Paul, St. Vincent de Paul and St. Gregory the Great"
  }
 };
