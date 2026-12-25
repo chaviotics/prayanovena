@@ -23,13 +23,19 @@ Quoted or paraphrased in the prose, read in the same files: Psalm 77:4 ("I am so
 - Day 2 and Day 8: letter to her brother, March 6 1870 (CF 53), 12 days after Hélène died: "I continually reproach myself for the death of my little Hélène" (quoted); "I have for all my life to mourn my little Hélène" (paraphrased).
 - Day 4: Louis "burst out sobbing", "My little Hélène! My little Hélène!", and the offering to God together, as Zélie told it: "Zélie Martin: A Mother's Heart", EWTN library.
 - She kept her lace business through these years (Day 8).
+- Day 7, for whoever checks it: her nephew Paul was born and died at birth on Oct 16 1871. She believed he had been baptized (CF 71), so her line was surer than what the Church says of children who die without Baptism. The page doesn't mention it; the next sentence says what "the Church lets us hope".
 - Left out on purpose: her worry about a child's baptism, her words about a child seeing from heaven, and any miscarriage of hers (unconfirmed).
 
 ## St. Gianna Beretta Molla (Day 2 only, no card, not in the litany)
 
-- 1922–1962, doctor, canonized May 16 2004. 2 miscarriages after her third child, told by her daughter Gianna Emanuela: it.aleteia.org, June 11 2021.
+- 1922–1962, doctor, canonized May 16 2004. 2 miscarriages after her third child, told by her daughter Gianna Emanuela: it.aleteia.org, June 11 2021; also fr.aleteia.org, Oct 3 2023.
 - Left out on purpose: how she bore them (nothing is known here), and her death after her last birth.
 
 ## Medicine
 
-- Most miscarriages happen because the unborn baby isn't developing properly; routine activities such as exercise and work don't cause them (Day 2): Mayo Clinic, mayoclinic.org, "Miscarriage: symptoms and causes". Worded "most early losses", never "all"; nothing is said about the causes of stillbirth.
+- Most miscarriages happen because the unborn baby isn't developing properly; routine activities such as exercise and work don't cause them (Day 2): Mayo Clinic, mayoclinic.org, "Miscarriage: symptoms and causes". Worded "most early losses", never "all"; of stillbirth only that the reason often cannot be found (NHS, "Causes of stillbirth"; NICHD). Warning signs in the tip (heavy bleeding, fever, strong or worsening pain, faintness): NHS and Kaiser Permanente care instructions.
+
+## Reviews
+
+- Independent AI review, 2026-12-25 (as a priest, as bereaved parents, as a doctor): 25 wording fixes applied. The largest: Day 7 now says the baby boy died "at birth"; stronger warning signs; "loves your child even more than you do" became "loves your child too"; Day 5 gives the Church's reasons to hope, not only the limits; the screen after Day 9 no longer says "Trust him with the answer".
+- **No priest, bereaved parent, midwife or doctor has read it yet.** It goes live only after a priest and a parent who lost a baby have read it, and Chav says yes (Chav, 2026-12-25).

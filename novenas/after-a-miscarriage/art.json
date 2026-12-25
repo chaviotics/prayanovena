@@ -14,7 +14,7 @@
       "title": "The Sepulchre of Rachel",
       "year": "1801–04",
       "place": "",
-      "alt": "Rachel’s tomb, an old stone monument beside a road, with travellers passing on foot and on donkeys under a wide cloudy sky.",
+      "alt": "Rachel’s tomb, an old stone monument beside a road, with travelers passing on foot and on donkeys under a wide cloudy sky.",
       "look": "Look again at the old stones of Rachel’s tomb beside the road. Her weeping is still remembered. What would you like God to remember with you today?",
       "license": "Print published 1801–04; artist died 1803 (Commons: public domain)"
     },
@@ -29,7 +29,7 @@
       ],
       "kind": "stretch",
       "artist": "Unknown painter",
-      "title": "The Healing of the Woman with a Flow of Blood",
+      "title": "The Woman Who Touched Jesus’ Cloak",
       "year": "4th century",
       "place": "Catacombs of Marcellinus and Peter, Rome",
       "passage": "Mark 5:25–34",
@@ -96,7 +96,7 @@
       "place": "Brooklyn Museum",
       "passage": "Matthew 18:1–5",
       "alt": "Jesus sits on a stone step holding a child close on His lap, His hand resting on the child’s head.",
-      "look": "Look again at Jesus’ hand on the child’s head. He told His disciples that whoever receives such a child receives Him. What would you tell Him about our child?",
+      "look": "Look again at Jesus’ hand on the child’s head. When His disciples asked who was the greatest, He called a child to Him. What would you tell Him about your child?",
       "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain, Brooklyn Museum)"
     },
     {
@@ -138,8 +138,8 @@
       "year": "",
       "place": "Philadelphia Museum of Art",
       "passage": "Exodus 3:1–6",
-      "alt": "Moses kneels with his hand raised as God speaks to him from the burning bush, with green hills and grazing sheep behind.",
-      "look": "Look again at Moses on his knees. At this bush God called Himself the God of Abraham, and Jesus says that Abraham lives to Him. What would you ask the God of the living?",
+      "alt": "Moses raises his hand as God speaks to him from the burning bush. At right he is painted again, taking off his shoes, with sheep grazing behind.",
+      "look": "Look again at Moses’ raised hand. At this bush God called Himself the God of Abraham, and Jesus says that Abraham lives to Him. What would you ask the God of the living?",
       "license": "Artist died 1475; faithful photo of a 2D work (Commons: public domain)"
     },
     {
@@ -183,9 +183,9 @@
   "card": {
     "day": 9,
     "focus": [
-      0.5,
-      0.36
+      0.615,
+      0.38
     ],
-    "zoom": 1
+    "zoom": 1.3
   }
 }
