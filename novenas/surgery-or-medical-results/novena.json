@@ -1,0 +1,242 @@
+{
+  "slug": "surgery-or-medical-results",
+  "storageKey": "novena-surgery-or-medical-results",
+  "status": "published",
+  "order": 45,
+  "category": "healing",
+  "title": "Novena for Surgery or Medical Results",
+  "cardTitle": "Surgery or Medical Results",
+  "icon": "hourglass-medium",
+  "barTitle": "Surgery or Medical Results",
+  "barShort": "With Courage",
+  "kicker": "9 days of trust, whatever the news",
+  "card": "For anyone facing surgery or waiting for medical results, and those who wait with them: 9 days asking for courage, skilled hands and peace.",
+  "ogDescription": "9 days of prayer for surgery or medical results, through Our Lady, St. Peregrine, St. Ezequiel and Sts. Cosmas and Damian.",
+  "description": "A 9-day Catholic novena for surgery, a biopsy, a scan or medical results, with St. Peregrine, St. Ezequiel Moreno and Sts. Cosmas and Damian.",
+  "keywords": [
+    "surgery",
+    "operation",
+    "operasyon",
+    "opera",
+    "biopsy",
+    "scan",
+    "mri",
+    "ct scan",
+    "ultrasound",
+    "lab results",
+    "test results",
+    "medical results",
+    "resulta",
+    "diagnosis",
+    "tumor",
+    "bukol",
+    "cancer",
+    "cesarean",
+    "c-section",
+    "anesthesia",
+    "hospital",
+    "ospital",
+    "waiting for results",
+    "st. peregrine",
+    "st. ezequiel moreno",
+    "cosmas and damian",
+    "health of the sick"
+  ],
+  "ogSaints": [
+    "peregrine",
+    "ezequiel"
+  ],
+  "epigraph": {
+    "text": "But as for me, I will look to the LORD, I will wait for the God of my salvation; my God will hear me.",
+    "ref": "Micah 7:7"
+  },
+  "heroNote": {
+    "q": "What if the surgery or results come before Day 9?",
+    "a": "Begin anyway. God isn’t counting the days, and a prayer after the operation is not a late one. You can pray more than one day at a time, or read ahead: Day 6 is for the night before surgery, and Day 8 is for when the news comes. Then carry on from where you were. Every day is written for good news and for hard news."
+  },
+  "closingVerse": {
+    "text": "Have I not commanded you? Be strong and of good courage; be not frightened, neither be dismayed; for the LORD your God is with you wherever you go.",
+    "ref": "Joshua 1:9"
+  },
+  "printTitle": [
+    "Novena for Surgery",
+    "or Medical Results"
+  ],
+  "printClosing": [
+    "Have I not commanded you? Be strong and of good courage; be not frightened,",
+    "neither be dismayed; for the LORD your God is with you wherever you go."
+  ],
+  "saints": [
+    {
+      "id": "peregrine",
+      "name": "St. Peregrine Laziosi",
+      "dates": "Died 1345",
+      "feast": "Feast · May 1",
+      "patron": "Patron of people with cancer",
+      "bio": "Servite friar of Forlì, Italy. An early account says that he prayed before the cross on the night before his leg was to be amputated, and woke healed. Canonized in 1726.",
+      "alt": "Painting: St. Peregrine in a black Servite habit, his head tilted and one hand on his chest, by Giacomo Zampa",
+      "openingRole": "who turned to the cross when he faced surgery"
+    },
+    {
+      "id": "ezequiel",
+      "name": "St. Ezequiel Moreno",
+      "dates": "1848–1906",
+      "feast": "Feast · Aug 19",
+      "patron": "Invoked by people with cancer",
+      "bio": "Spanish Augustinian Recollect, ordained in Manila. He served about 15 years in the Philippines, then as a bishop in Colombia. He had 2 operations for cancer, and died months later, his eyes on the crucifix.",
+      "alt": "Photograph: St. Ezequiel Moreno in his friar’s habit, looking toward us",
+      "openingRole": "who put himself in Your hands when hard news came"
+    },
+    {
+      "id": "cosmas",
+      "name": "Sts. Cosmas & Damian",
+      "dates": "Died early 300s",
+      "feast": "Feast · Sep 26",
+      "patron": "Patrons of physicians & surgeons",
+      "bio": "Martyrs in Syria. By tradition they were brothers, both physicians, who took no payment from the sick. They are named together in the First Eucharistic Prayer.",
+      "alt": "Painting on 2 panels: Sts. Cosmas and Damian in red caps against patterned gold, attributed to Bonifacio Bembo",
+      "openingRole": "remembered as physicians who took no payment from the sick"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Our Lady, Health of the Sick"
+    },
+    {
+      "img": "peregrine",
+      "text": "St. Peregrine Laziosi"
+    },
+    {
+      "img": "ezequiel",
+      "text": "St. Ezequiel Moreno"
+    },
+    {
+      "img": "cosmas",
+      "text": "Sts. Cosmas and Damian"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, You know the operation, the test or the answer on our minds, and You know when we are afraid or grieving. We ask You for good news for all who are waiting, for skilled hands, and for peace. Whatever the news is, keep us close to You. Today we ask Our Lady, Health of the Sick; St. Peregrine, who turned to the cross when he faced surgery; St. Ezequiel, who put himself in Your hands when hard news came; and Sts. Cosmas and Damian, remembered as physicians who took no payment from the sick, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, in the garden of Gethsemane, Your own heart was troubled. Stay with us in our fear, guide the hands that care for us, and whatever the news is, never let us be parted from You.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "Go to Confession and Mass if you are able. Ask a priest about the Anointing of the Sick: it is fitting before a serious operation (CCC 1515), and not only for the dying. Follow your care team’s instructions on food and medicine, and ask the nurse before receiving Communion on the morning of an operation. Be wary of anyone who promises a sure cure or tells you to put off treatment."
+    },
+    {
+      "h": "If the date comes early",
+      "p": "Read ahead: Day&nbsp;6 for the night before, Day&nbsp;8 for when the news comes. Then carry on from where you were."
+    },
+    {
+      "h": "On the day itself",
+      "p": "One short prayer is enough for the way in: “Jesus, I trust in You.” Jewelry usually comes off, so hand your rosary or medal to someone who is waiting, or ask a nurse where to keep it. If cost is a worry, ask for the hospital’s social worker."
+    },
+    {
+      "h": "If the news is hard",
+      "p": "Don’t be alone with it; tell someone you trust, or ask for the hospital chaplain. If you ever feel you can’t go on, or think of harming yourself, contact a crisis helpline (<a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">findahelpline.com</a>). If you are in danger now, call emergency services."
+    }
+  ],
+  "intentionPlaceholder": "Write whose surgery or results you are praying for, the date if you know it, and what you hope for.",
+  "icons": [
+    "chat-circle-text",
+    "drop",
+    "envelope-simple",
+    "stethoscope",
+    "flame",
+    "moon",
+    "waves",
+    "anchor",
+    "sun-horizon"
+  ],
+  "credits": "Images: Giacomo Zampa, <em>San Pellegrino</em> (detail), 18th century · St. Ezequiel Moreno, photograph, by 1906 · Attributed to Bonifacio Bembo, <em>Saint Cosmas and Saint Damian</em> (details), c. 1454–1458 · Sassoferrato, <em>The Virgin in Prayer</em> (detail), 17th century. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "The Whole Truth",
+      "ref": "Mark 5:33",
+      "verse": "But the woman, knowing what had been done to her, came in fear and trembling and fell down before him, and told him the whole truth.",
+      "refl": "For twelve years this woman had been ill. She had seen many doctors and spent all she had. Now she comes to Jesus “in fear and trembling” and tells Him the whole truth. Jesus had already healed her, and He still stopped to hear her. He stops for us too, whether or not healing comes. We may be shaking over an operation, a scan, or a phone call that hasn’t come, or one that has. We can begin these nine days afraid. He wants to hear all of it, in whatever words we have.",
+      "more": "St. Peregrine was a Servite friar in Forlì, Italy. An early account says that his leg was badly diseased, and was to be amputated the next day. That night he dragged himself to the foot of the cross in the friars’ meeting room. We leave him there for now, and will come back to him on the fifth day. We can begin where he is, in front of Jesus, hiding nothing.",
+      "prayer": "Lord Jesus, we come to You as we are, even if we are trembling. You know what we are afraid to hear, and what we have already heard. We ask You for good news, for healing and for courage. When fear tells us to hide, help us to tell You the whole truth. St. Peregrine, who came to the foot of the cross at night, pray for us. Lord, stay with us, and with everyone who is waiting.",
+      "step": "Tell Jesus plainly what you are afraid of. Then ask one person to wait or pray with you. A nurse or chaplain counts too."
+    },
+    {
+      "title": "Call for the Priest",
+      "ref": "James 5:14–15",
+      "verse": "Is any among you sick? Let him call for the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord; and the prayer of faith will save the sick man, and the Lord will raise him up; and if he has committed sins, he will be forgiven.",
+      "refl": "St. James doesn’t leave the sick to manage alone: “Let him call for the elders of the church.” The Church still answers that call in the Anointing of the Sick. It is not only for the dying, and it is fitting just before a serious operation (CCC 1515). It gives strength, peace and courage, and sometimes healing of the body. Not everyone gets well, and that never means our faith was too weak. But “the Lord will raise him up” is a promise about the last day too, and that hope is for us all.",
+      "more": "About 1882, cholera struck Cavite, in the Philippines, where St. Ezequiel Moreno was serving as a priest. He worked to bring the Last Rites to as many people as he could. Priests still want to be called. We are not bothering them, and we don’t have to wait until things are very bad. And if no priest came in time for someone we love, God’s mercy was not late.",
+      "prayer": "Lord Jesus, You come to the sick through the hands of Your priests. Give us the courage to call for them, and send them wherever they are needed. Forgive our sins, strengthen us in body and soul, and heal us if it is Your will. St. Ezequiel, who brought the sacraments to the sick, pray for us. Lord, stay close to all who are ill today, and raise us up on the last day, with everyone we love.",
+      "step": "Call your parish or the hospital chaplain. Ask about Anointing, Confession or Communion, or a blessing if you are facing a test."
+    },
+    {
+      "title": "What We Don’t Know Yet",
+      "ref": "Daniel 2:21–22",
+      "verse": "He changes times and seasons; he removes kings and sets up kings; he gives wisdom to the wise and knowledge to those who have understanding; he reveals deep and mysterious things; he knows what is in the darkness, and the light dwells with him.",
+      "refl": "The king wanted an answer that nobody could give him, and Daniel’s life depended on it. Not knowing is hard to carry. We check the phone, search online, and try to read the nurse’s face. Daniel says that God “knows what is in the darkness, and the light dwells with him.” The result nobody has read to us is already known to God. That doesn’t tell us what it says. It tells us that He is there ahead of us. And if our answer has come and brought new questions, He knows those too.",
+      "more": "Daniel prayed these words after his answer came. Before it came, he went home, told his three companions everything, and asked them to seek God’s mercy with him (Daniel 2:17–18). He didn’t wait until he had something to report. We can ask for prayers in the same way, even if all we can say is, “We don’t know yet.” Praying together may not bring the answer sooner, but it helps us carry the question.",
+      "prayer": "Father, You know what is in the darkness. You know what we are still waiting to learn, and what we have learned and can’t yet understand. We ask You for a clear answer, and for good news. When our minds run ahead of us, bring us back to You. Give us friends who will pray with us, as Daniel’s friends prayed with him. Whatever we don’t know, You are there already, and we trust ourselves to You.",
+      "step": "Write down your questions for the doctor, and choose someone to be with you, or to call, when there is news."
+    },
+    {
+      "title": "Hands We Have to Trust",
+      "ref": "Sirach 38:12",
+      "verse": "And give the physician his place, for the Lord created him; let him not leave you, for there is need of him.",
+      "refl": "“Give the physician his place,” Sirach says, “for there is need of him.” It can be hard to be the one in need. We sign the form, hold out an arm for the needle, and lie still while people we have just met do their work. Or we let them take someone we love through the doors. Sirach doesn’t call this a lack of faith. God made the physician and medicines, and by them “he heals and takes away pain” (Sirach 38:4–7). When we let ourselves be cared for, we are receiving something from Him.",
+      "more": "Sts. Cosmas and Damian were martyred in Syria in the early 300s. Little else about them is certain, but by tradition they were brothers and physicians who took no payment from the sick. Many people today put off a test or an operation because of what it costs. We can ask these two saints to pray for them, and for everyone who works in the clinics, labs and operating rooms we depend on.",
+      "prayer": "Father, You made the physician, and we have need of one. Bless the surgeons, the nurses, the technicians, and the people in the lab whose names we may never know. Give them steady hands and clear eyes. Help us to accept their care, and to speak up when something worries us. Open a way for those who can’t afford the care they need. Sts. Cosmas and Damian, pray for us. Lord, be with every patient today, and with all who are grieving.",
+      "step": "Thank by name one person who has cared for you or someone you love. If you can’t today, pray for them."
+    },
+    {
+      "title": "But If Not",
+      "ref": "Daniel 3:17–18",
+      "verse": "If it be so, our God whom we serve is able to deliver us from the burning fiery furnace; and he will deliver us out of your hand, O king. But if not, be it known to you, O king, that we will not serve your gods or worship the golden image which you have set up.",
+      "refl": "“Our God whom we serve is able to deliver us,” say three men facing a king’s furnace. They even say that He will. Then they add, “But if not.” They will stay with God either way. They were thrown in, and the king saw a fourth walking with them in the fire. They came out unharmed. Rescue doesn’t always come like that, and when it doesn’t, it is not because faith was too small. So we ask for good news with our whole hearts, and we pray “but if not,” even in a shaking voice.",
+      "more": "St. Peregrine fell asleep at the foot of the cross, an early account says, and woke healed. St. Ezequiel had two operations for cancer, and died months later, his eyes on the crucifix. One was healed, one was not, and neither was loved less. Jesus Himself asked His Father to let the cup of suffering pass, and added, “not as I will” (Matthew 26:39). It did not pass, and on the third day He rose.",
+      "prayer": "Lord our God, You are able to save us, and we ask You to. Give us the good news we long for, and more time with the people we love. But if not, stay with us, and help us to stay with You. If our hearts are already broken, hold us now. Never let us believe that You love us less. St. Peregrine and St. Ezequiel, pray for us. Lord, whatever the answer is, we are Yours.",
+      "step": "Tell God aloud what you hope for, and add, “But if not, stay with me.” If your heart is already broken, say, “Stay with me now.”"
+    },
+    {
+      "title": "Asleep in God’s Hands",
+      "ref": "Psalm 3:5",
+      "verse": "I lie down and sleep; I wake again, for the LORD sustains me.",
+      "refl": "The heading of this psalm says that David prayed it while he was running from his own son. He had good reason to lie awake, and yet he says, “I lie down and sleep.” He could stop keeping watch because God was keeping it. The night before an operation can feel long, and if we can’t sleep, we haven’t failed at trusting. God holds us either way. He holds us under anesthesia too, while others watch over us and we can do nothing for ourselves. We were never the ones holding everything up.",
+      "more": "St. Augustine heard the voice of Jesus in this verse, for Jesus slept in death and rose again. He is with us tonight. We can say His words before we sleep, or beside someone in a hospital bed. If we are grieving, we can say them too, because death did not have the last word over Him. He gave Himself into His Father’s hands, and we are in those same hands, waking and sleeping.",
+      "prayer": "Father, You keep us when we sleep. We give You the things we can’t control: the hour, the procedure, the answer, the people we worry about. Give us rest, and be near to anyone who lies awake. Watch over all who are under anesthesia, guide those who look after them, and wake them safely. Give us a new morning. Comfort all who grieve, and bring those who have fallen asleep in Christ to the joy of seeing Your face.",
+      "step": "Before you sleep, name one thing you can’t control tonight, and say, “Father, I leave this in Your hands.”"
+    },
+    {
+      "title": "Standing at a Distance",
+      "ref": "Exodus 2:4",
+      "verse": "And his sister stood at a distance, to know what would be done to him.",
+      "refl": "A baby lies in a basket among the reeds, and his sister, whom tradition calls Miriam, stands where she can see. She can’t be at his side. She doesn’t know what will be done to him. Many of us know that distance: a closed door, a chair in the corridor, a silent phone. Waiting there can feel like doing nothing, but she was there because she loved him. When we are the patient, someone may be standing like that for us. And if nobody can come, God is not at a distance.",
+      "more": "Mary stood by the Cross of Jesus (John 19:25). She could not change what was happening to her Son. She could only stay, and she did. She is our Mother too, and we can ask her to stay with us, above all when no one else is there. We can also ask for company: a nurse, the chaplain, someone from the parish. That is not asking too much. Nobody should have to wait alone.",
+      "prayer": "Lord Jesus, from the Cross You saw Your Mother standing near. Look with love on everyone who waits beside a bed, outside a door or far away by the phone. When all we can do is wait, help us to stay. Send someone kind to everyone who is alone. Comfort those whose waiting has ended in sorrow. Mary, Health of the Sick, who would not leave your Son, pray for us and keep us company now.",
+      "step": "Tell someone who is waiting, “I’m here.” If you are the one alone, ask a nurse or chaplain to sit with you."
+    },
+    {
+      "title": "When the News Comes",
+      "ref": "Psalm 112:7",
+      "verse": "He is not afraid of evil tidings; his heart is firm, trusting in the LORD.",
+      "refl": "“He is not afraid of evil tidings.” We may read that and feel ashamed, because we are afraid. But the psalm never says that bad news won’t come. It says that the heart is firm, “trusting in the LORD.” A firm heart can still pound and shake and cry; it is firm because of the One who holds it. If the news is good, we can cry with relief and thank Him. If it is hard, we don’t have to make sense of it. We only need to take the next step, with Him.",
+      "more": "In October 1905, St. Ezequiel, by then a bishop in Colombia, was told that he had cancer. He said, “I have put myself in God’s hands. He will do His holy will.” His calm was a grace from God, not a test that we have to pass. Some of us will have no words at all. Then we can borrow his, or let someone else pray them for us, that day or long after.",
+      "prayer": "Lord, be with us when the news comes, and in the hours and days after it. If it is good, let us thank You, and remember those who are still waiting. If it is unclear, help us to wait again. If it is hard, hold our hearts while they shake. Give our doctors honest and gentle words, and give us someone to hear them with us. St. Ezequiel, who put himself in God’s hands, pray for us. Lord, show us the next step, and take it with us.",
+      "step": "Let someone be with you when the news comes. If it has already come, tell one person today. Decide only the next step."
+    },
+    {
+      "title": "Gratitude & Surrender",
+      "ref": "Psalm 16:8–9",
+      "verse": "I keep the LORD always before me; / because he is at my right hand, I shall not be moved. / Therefore my heart is glad, and my soul rejoices; / my body also dwells secure.",
+      "refl": "“My body also dwells secure.” Those are bold words for a hospital bed, or for the week of a funeral. But David has told us why he can say them: God is at his right hand. A good report is a gift, and we thank God for it gladly. Still, our hope never rested on the report alone. God was beside us on the first day, when we came afraid, and He is beside us now, whether we are relieved, still waiting, or grieving. We can thank Him for that, even through tears.",
+      "more": "At Pentecost, St. Peter stood before a crowd and quoted this psalm (Acts 2:25–32). David, he said, was speaking of the Resurrection of Christ, whose body God did not leave in the grave. Peter had met Him alive. So the psalm is true on every kind of day. Our bodies are precious to God, the ones that mend and the ones that don’t, and we hope to be raised with Jesus.",
+      "prayer": "Lord, on this ninth day we thank You for being at our right hand: in the waiting, in the news, and in whatever is still ahead. Thank you, Mary, Health of the Sick, St. Peregrine, St. Ezequiel and Sts. Cosmas and Damian, for carrying our prayers to Jesus. Lord, we give You our bodies, our hopes and everyone we love. Let Your will be done, and let us dwell secure in You.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}

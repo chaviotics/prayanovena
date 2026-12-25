@@ -291,6 +291,10 @@
    {
     "slug": "chronic-illness",
     "ask": "Living with an illness or disability that lasts?"
+   },
+   {
+    "slug": "surgery-or-medical-results",
+    "ask": "Waiting for results, or facing an operation?"
    }
   ]
  },
@@ -318,6 +322,15 @@
    {
     "slug": "holy-spirit",
     "ask": "Asking for all 7 gifts of the Holy Spirit?"
+   }
+  ]
+ },
+ "surgery-or-medical-results": {
+  "for": "For anyone waiting for medical results or facing surgery, and for those who wait with them.",
+  "see": [
+   {
+    "slug": "healing",
+    "ask": "Already have a diagnosis, and asking God for healing?"
    }
   ]
  }
