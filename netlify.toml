@@ -9,6 +9,9 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
+    # Phone and computer features the site never uses, switched off for every script on it. Sharing, copying and "keep screen on"
+    # are used, so they are left out of this list. A feature that needs one of these (say, scanning a QR code) must remove it here.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     # Only this site's own files may load, plus Cloudflare Web Analytics (its beacon script and where it reports page counts),
     # so the "nothing leaves your device" promise holds even if another third-party script is ever pasted in.
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
