@@ -1,0 +1,183 @@
+{
+ "card": {
+  "day": 2,
+  "focus": [
+   0.5,
+   0.31
+  ],
+  "zoom": 1
+ },
+ "days": [
+  {
+   "file": "Hendrick Bloemaert - Penitent King David - O 1647 - National Gallery Prague.jpg",
+   "width": 960,
+   "crop": [
+    0.1,
+    0.11988,
+    1.0,
+    0.68013
+   ],
+   "kind": "names",
+   "artist": "Hendrick Bloemaert",
+   "title": "The Penitent King David",
+   "year": "1633",
+   "place": "National Gallery, Prague",
+   "alt": "King David kneels in his royal robes, one hand on his chest and the other raised, looking up in prayer.",
+   "look": "Look again at David’s hand on his heart. Many of the psalms, this one too, carry his name. What is your heart holding today that you could tell God?",
+   "license": "Artist died 1672; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Antonio Allegri, called Correggio - The Agony in the Garden - WM.1585-1948 - Apsley House.jpg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.0,
+    0.83333,
+    0.65359
+   ],
+   "kind": "scene",
+   "artist": "Correggio",
+   "title": "The Agony in the Garden",
+   "year": "c. 1525",
+   "place": "Apsley House, London",
+   "alt": "Jesus, in white and blue, looks up in the dark garden, light around His head, as an angel leans down to Him from above.",
+   "look": "Look again at the light on Jesus’ face, there in the dark. The angel has come close, and the night isn’t over yet. Where do you need strength today?",
+   "license": "Artist died 1534; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Sandro Botticelli - Annunciazione di Cestello.jpg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.10451,
+    1.0,
+    0.89659
+   ],
+   "kind": "scene",
+   "artist": "Sandro Botticelli",
+   "title": "The Annunciation (Cestello)",
+   "year": "c. 1489–1490",
+   "place": "Uffizi, Florence",
+   "alt": "The angel Gabriel kneels at the left with one hand raised, and Mary at the right sways back, her hand held out toward him.",
+   "look": "Look again at Mary’s hand, held out as if to say, “Wait.” The angel stays on his knees and gives her time. What question would you like to ask God?",
+   "license": "Artist died 1510; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Champaigne shepherd.jpg",
+   "width": 960,
+   "crop": [
+    0.01,
+    0.003,
+    0.99,
+    0.3376
+   ],
+   "kind": "stretch",
+   "passage": "Luke 15",
+   "artist": "Attributed to Jean-Baptiste de Champaigne",
+   "title": "The Good Shepherd",
+   "year": "17th century",
+   "place": "Palais des Beaux-Arts, Lille",
+   "alt": "Jesus carries a sheep across His shoulders and holds it steady with His hand.",
+   "look": "Look again at the sheep on Jesus’ shoulders. In His parable, the shepherd doesn’t ask the lost sheep to walk home. He carries it. What would you let Him carry today?",
+   "license": "Artist died 1681; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Fra Angelico - Die Bergpredigt.jpeg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.11917,
+    1.0,
+    0.83416
+   ],
+   "kind": "stretch",
+   "passage": "Matthew 5–7",
+   "artist": "Fra Angelico",
+   "title": "The Sermon on the Mount",
+   "year": "",
+   "place": "Museo di San Marco, Florence",
+   "alt": "Jesus sits on a rocky hill with one hand raised, teaching His disciples, who sit in a circle below Him.",
+   "look": "Look again at the friends sitting close around Jesus. On this mountain, too, He told them not to be anxious. If you sat in this circle, what would you hear Him say to you?",
+   "license": "Artist died 1455; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Rembrandt Harmensz. van Rijn 031.jpg",
+   "width": 960,
+   "crop": [
+    0.26042,
+    0.26957,
+    0.96875,
+    0.71304
+   ],
+   "kind": "stretch",
+   "passage": "1 Samuel 20",
+   "artist": "Rembrandt",
+   "title": "David and Jonathan",
+   "year": "1642",
+   "place": "Hermitage Museum, Saint Petersburg",
+   "alt": "Jonathan, in a turban, holds David, who hides his face against his friend’s chest.",
+   "look": "Look again at David’s face, hidden against his friend. David was in danger, and Jonathan did not leave him to face it alone. Who could you lean on this week?",
+   "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "B041 Rembrandt.jpg",
+   "width": 960,
+   "crop": [
+    0.03,
+    0.35,
+    0.95,
+    0.818
+   ],
+   "full": [
+    0.03,
+    0.02,
+    0.97,
+    0.98
+   ],
+   "kind": "practice",
+   "artist": "Rembrandt",
+   "title": "David in Prayer",
+   "year": "1652",
+   "place": "",
+   "alt": "David kneels in prayer beside a curtained bed, his hands joined and his face lifted.",
+   "look": "Look again at David kneeling beside his bed, his covers still rumpled. What one word could you say to God from your own bed tonight?",
+   "license": "Artist died 1669; faithful photo of an etching (Commons: public domain)"
+  },
+  {
+   "file": "Luca Signorelli - The Resurrected Christ Appearing to His Disciples - 29.42 - Detroit Institute of Arts.jpg",
+   "width": 960,
+   "crop": [
+    0.22396,
+    0.02309,
+    0.8,
+    0.98095
+   ],
+   "kind": "scene",
+   "artist": "Luca Signorelli",
+   "title": "The Resurrected Christ Appearing to His Disciples",
+   "year": "",
+   "place": "Detroit Institute of Arts",
+   "alt": "The risen Jesus stands among His disciples and holds out His hands to them.",
+   "look": "Look again at Jesus’ open hands as His friends crowd in to see. What question in your heart would you like to bring that close to Him?",
+   "license": "Artist died 1523; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Jan Lievens, Painting of St Paul, ca. 1627-29. Oil on canvas. Nationalmuseum Sweden.jpg",
+   "width": 960,
+   "crop": [
+    0.0,
+    0.12015,
+    1.0,
+    0.78558
+   ],
+   "kind": "names",
+   "artist": "Jan Lievens",
+   "title": "The Apostle Paul",
+   "year": "c. 1627–1629",
+   "place": "Nationalmuseum, Stockholm",
+   "alt": "St. Paul, an old man with a long beard, bends over an open book with a pen in his hand.",
+   "look": "Look again at Paul, pen in hand, over the bright page. He wrote about peace while he was in prison. What would you like to thank God for today, even here?",
+   "license": "Artist died 1674; faithful photo of a 2D work (Commons: public domain)"
+  }
+ ]
+}

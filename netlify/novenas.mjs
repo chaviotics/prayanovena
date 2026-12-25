@@ -168,6 +168,22 @@ export default {
   "title": "Novena to the Holy Spirit",
   "saints": "Our Lady, St. Philip Neri and St. Peter"
  },
+ "left-the-faith": {
+  "title": "Novena for a Loved One Who Left the Faith",
+  "saints": "Our Lady, St. Monica, St. Augustine of Hippo and St. Bartolo Longo"
+ },
+ "anxiety": {
+  "title": "Novena for Anxiety and Peace of Mind",
+  "saints": "Our Lady, St. Dymphna, St. Claude La Colombière and St. Alphonsus Liguori"
+ },
+ "storms-and-calamities": {
+  "title": "Novena for Times of Storm and Calamity",
+  "saints": "Our Lady, St. Paul, St. Vincent de Paul and St. Gregory the Great"
+ },
+ "surgery-or-medical-results": {
+  "title": "Novena for Surgery or Medical Results",
+  "saints": "Our Lady, St. Peregrine Laziosi, St. Ezequiel Moreno and Sts. Cosmas & Damian"
+ },
  "caring-for-parents": {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
