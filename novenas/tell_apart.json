@@ -271,6 +271,10 @@
    {
     "slug": "habitual-sin",
     "ask": "Fighting one sin you keep falling back into?"
+   },
+   {
+    "slug": "storms-and-calamities",
+    "ask": "Is the danger a storm, a flood or an earthquake?"
    }
   ]
  },
@@ -339,9 +343,9 @@
    {
     "slug": "holy-spirit",
     "ask": "Asking for all 7 gifts of the Holy Spirit?"
-    }
-   ]
-  },
+   }
+  ]
+ },
  "anxiety": {
   "for": "For anyone whose mind won’t rest: worry, dread or panic, with or without a clear cause.",
   "see": [
@@ -383,6 +387,15 @@
    {
     "slug": "family-reconciliation",
     "ask": "Have you and the one you love stopped speaking?"
+   }
+  ]
+ },
+ "storms-and-calamities": {
+  "for": "For times when nature is the danger: storms, floods, earthquakes and fires, before, during or after.",
+  "see": [
+   {
+    "slug": "protection-from-evil",
+    "ask": "Afraid of evil, or of harm from other people?"
    }
   ]
  }
