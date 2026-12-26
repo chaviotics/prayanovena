@@ -192,6 +192,10 @@ export default {
   "title": "Novena for Times of Drought",
   "saints": "Our Lady, St. Elijah, St. Isidore the Farmer and St. Scholastica"
  },
+ "peace-in-the-world": {
+  "title": "Novena for Peace in the World",
+  "saints": "Our Lady, St. Elizabeth of Portugal and St. Nicholas of Flüe"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"

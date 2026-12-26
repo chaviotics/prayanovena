@@ -1,0 +1,215 @@
+{
+  "slug": "peace-in-the-world",
+  "storageKey": "novena-peace-in-the-world",
+  "status": "published",
+  "order": 52,
+  "category": "hard-times",
+  "title": "Novena for Peace in the World",
+  "cardTitle": "Peace in the World",
+  "icon": "bird",
+  "barTitle": "Peace in the World",
+  "barShort": "World Peace",
+  "kicker": "9 days of prayer in times of war and tension",
+  "card": "For anyone troubled by war or tension between countries, near or far: 9 days of prayer for a just peace and for all who suffer.",
+  "ogDescription": "9 days of prayer for peace in times of war, through Our Lady, St. Elizabeth of Portugal and St. Nicholas of Flüe.",
+  "description": "A 9-day Catholic novena for peace in times of war and world tension, through Mary, Queen of Peace, St. Elizabeth of Portugal and St. Nicholas of Flüe.",
+  "keywords": [
+    "war",
+    "wars",
+    "world peace",
+    "peace",
+    "conflict",
+    "invasion",
+    "refugees",
+    "soldiers",
+    "military",
+    "ceasefire",
+    "geopolitics",
+    "geopolitical tension",
+    "nuclear fear",
+    "peace talks",
+    "digmaan",
+    "giyera",
+    "kapayapaan",
+    "queen of peace",
+    "st. elizabeth of portugal",
+    "st. nicholas of flue",
+    "brother klaus",
+    "bruder klaus"
+  ],
+  "ogSaints": [
+    "nicholas-flue",
+    "elizabeth-portugal"
+  ],
+  "epigraph": {
+    "text": "May the LORD give strength to his people! May the LORD bless his people with peace!",
+    "ref": "Psalm 29:11"
+  },
+  "closingVerse": {
+    "text": "He shall judge between the nations, and shall decide for many peoples; and they shall beat their swords into plowshares, and their spears into pruning hooks; nation shall not lift up sword against nation, neither shall they learn war any more.",
+    "ref": "Isaiah 2:4"
+  },
+  "heroNote": {
+    "q": "Whose side is this novena on?",
+    "a": "It prays for people on every side, and it names no country at war today, so it can be prayed in any war. That doesn’t mean both sides of a war are always equally right or wrong. The Church asks everyone to pray and work to avoid war. She also recognizes a country’s right to lawful self-defense, within strict limits, once all peace efforts have failed (CCC&nbsp;2307–2309)."
+  },
+  "printTitle": [
+    "Novena for Peace",
+    "in the World"
+  ],
+  "printClosing": [
+    "He shall judge between the nations, and shall decide for many peoples; and they shall beat their swords into plowshares,",
+    "and their spears into pruning hooks; nation shall not lift up sword against nation, neither shall they learn war any more."
+  ],
+  "saints": [
+    {
+      "id": "elizabeth-portugal",
+      "name": "St. Elizabeth of Portugal",
+      "dates": "1271–1336",
+      "feast": "Feast · Jul 4",
+      "patron": "Known as the Peacemaker",
+      "bio": "Queen of Portugal. As a widow she retired to a convent she had founded in Coimbra. In 1336 she left it to try to stop a war between Portugal and Castile, and died soon after.",
+      "alt": "Painting: St. Elizabeth of Portugal, a young queen in a small crown and a blue and gold gown, holding roses in her lifted skirt, by Francisco de Zurbarán",
+      "openingRole": "who left her quiet to seek peace between two kingdoms"
+    },
+    {
+      "id": "nicholas-flue",
+      "name": "St. Nicholas of Flüe",
+      "dates": "1417–1487",
+      "feast": "Feast · Mar 21",
+      "patron": "Patron of Switzerland",
+      "bio": "Called Brother Klaus: a Swiss farmer, officer, judge and father of 10 who became a hermit with his family’s consent. In 1481 his counsel helped the divided Swiss cantons reach agreement.",
+      "alt": "Painting: St. Nicholas of Flüe in a hermit’s brown robe, looking up in prayer with a crucifix and a rosary in his hands, by Jacob Carl Stauder",
+      "openingRole": "whose counsel helped a divided people agree"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Mary, Queen of Peace"
+    },
+    {
+      "img": "elizabeth-portugal",
+      "text": "St. Elizabeth of Portugal"
+    },
+    {
+      "img": "nicholas-flue",
+      "text": "St. Nicholas of Flüe"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, every nation is Yours, and every person is made in Your image. We come to You troubled by war and by the threat of war. We bring You those in danger, those who grieve, those who fight, and those who can choose peace. Spare lives, change hearts, and give the world a just peace. Today we ask Mary, Queen of Peace, mother of the Prince of Peace; St. Elizabeth of Portugal, who left her quiet to seek peace between two kingdoms; and St. Nicholas of Flüe, whose counsel helped a divided people agree, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, Prince of Peace, look with mercy on our world. Protect the innocent, comfort those who mourn, and turn every heart from hatred. Let peace begin in us today, and keep us faithful in prayer.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "If you can, go to Confession and Mass during these 9 days; a Mass can be offered for peace. Limit the news, and check a source before you share it. Give through Caritas or your parish, and check the name and account before you send money. If you are able, fast from one meal for peace."
+    },
+    {
+      "h": "If war is close to you",
+      "p": "Follow the official warnings and put safety first; one short prayer is enough. If fear won’t let you sleep, talk to someone you trust, or a doctor or counselor. If someone has died, there is a <a href=\"/grieving/\">Novena for Those Grieving a Loved One</a>. If you ever think of harming yourself, reach out right away to someone you trust or a <a href=\"https://findahelpline.com\" rel=\"noopener noreferrer\" target=\"_blank\">crisis helpline</a>."
+    }
+  ],
+  "intentionPlaceholder": "Write the place or the people you are praying for, on any side. An initial is enough.",
+  "icons": [
+    "cloud-lightning",
+    "drop",
+    "footprints",
+    "first-aid",
+    "chats",
+    "handshake",
+    "hand-heart",
+    "flame",
+    "bird"
+  ],
+  "credits": "Images: Jacob Carl Stauder, <em>St. Nicholas of Flüe before the Trinity</em> (detail), 1736, monastery church of St. Katharinental · Francisco de Zurbarán, <em>Santa Isabel de Portugal</em>, c. 1635, Museo del Prado · Tommaso Andrea Lorenzone, <em>Mary Help of Christians</em>, c. 1868, Basilica of Mary Help of Christians, Turin. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "When the News Frightens Us",
+      "ref": "John 16:33",
+      "verse": "I have said this to you, that in me you may have peace. In the world you have tribulation; but be of good cheer, I have overcome the world.",
+      "refl": "Jesus said this at the Last Supper, shortly before His arrest. He knew what that night would bring, and He told His friends the truth: “In the world you have tribulation.” But that was not His last word: “I have overcome the world.” We come with our own fear: headlines we cannot stop reading, talk of war between countries, sirens at night, or someone we love who is there right now. “In me you may have peace,” He says. We can bring Him the fear exactly as it is, and begin there.",
+      "more": "His friends were soon scattered, as He had said (John 16:32). On Easter evening they were behind locked doors, still afraid. The risen Jesus came and stood among them, said, “Peace be with you,” and showed them His wounded hands and side (John 20:19–20). He did not wait for them to be brave first. His peace, won on the Cross and not by force, can reach us while we are still frightened, before anything outside has changed.",
+      "prayer": "Lord Jesus, You told Your friends the truth about the world, and You did not leave them alone in it. We bring You our fear of war, of tomorrow’s news, and of what could happen to people we love. We cannot see how this will end. Be near to everyone who is in danger tonight, and to everyone who cannot sleep. Give us Your peace, enough for today, and help us trust You with tomorrow.",
+      "step": "Unless you need the warnings to stay safe, check the news only once today. Then tell Jesus what frightens you most."
+    },
+    {
+      "title": "Rachel Weeping",
+      "ref": "Jeremiah 31:15",
+      "verse": "Thus says the LORD: / “A voice is heard in Ramah, / lamentation and bitter weeping. / Rachel is weeping for her children; / she refuses to be comforted for her children, / because they are not.”",
+      "refl": "Rachel, the mother of Joseph and Benjamin, had died centuries before Jeremiah wrote. He hears her weeping still, because war has carried her descendants away. She “refuses to be comforted,” and her whole cry is heard before God speaks of hope. Some grief is too great for anyone’s explanations. Today we pray for the children caught in war, and for their mothers and fathers, on every side. Some of us know these children by name. Some of us are their parents. God hears each voice, and He asks us to hear them too.",
+      "more": "St. Matthew remembered this verse when he told how Herod had the little boys of Bethlehem killed (Matthew 2:16–18). He did not explain their deaths away or soften them. He let Rachel weep in the Gospel, and we still hear her there. The Church honors those children as the Holy Innocents. A child’s death in war is never a punishment from God. And no one who mourns a child has to be calm.",
+      "prayer": "God our Father, You hear every mother and father who weeps tonight. We bring You the children living through war: those who are hurt, hungry or afraid, those who have lost their parents, and those who have been killed. Hold them close. Stay with parents who have buried a child, and those still searching. Protect every home, school and hospital. Where we have no words, Father, accept our silence as prayer.",
+      "step": "Keep one minute of silence for the children caught in war. Then pray one Hail Mary for their parents."
+    },
+    {
+      "title": "By Night, to Egypt",
+      "ref": "Matthew 2:14–15",
+      "verse": "And he rose and took the child and his mother by night, and departed to Egypt, and remained there until the death of Herod. This was to fulfil what the Lord had spoken by the prophet, “Out of Egypt have I called my son.”",
+      "refl": "“By night” is a small phrase, but people who have fled know what it holds: what to carry, whom to wake, how to keep a child quiet. A ruler wanted Jesus dead, so Joseph and Mary took Him into another country and stayed until that ruler was gone. The Son of God was a refugee. Today we pray for everyone who has had to run from war: those on the road, those waiting in camps and borrowed rooms, those longing to go home, and those with no home left to go back to.",
+      "more": "Matthew does not tell us who helped them in Egypt. We may wonder who sold them bread, gave Joseph work, or showed them where to draw water. Years later Jesus said, “I was a stranger and you welcomed me” (Matthew 25:35). So we pray also for the towns and households that take people in, often for much longer than they expected. They are welcoming Him, and they need our help to keep the door open.",
+      "prayer": "Lord Jesus, You know what it is to live far from home because home was not safe. Walk beside all who are fleeing war. Give them a safe road, clean water, a roof and kind people. Keep families together, and help the separated find one another. Bless everyone who makes room for a stranger, and give them patience and enough to share. Show us what we can do, and make us generous.",
+      "step": "Give something for refugees through Caritas or your parish, or send a kind message to someone who had to leave home."
+    },
+    {
+      "title": "A Soldier Asks for Help",
+      "ref": "Matthew 8:5–7",
+      "verse": "As he entered Caperna-um, a centurion came forward to him, beseeching him and saying, “Lord, my servant is lying paralyzed at home, in terrible distress.” And he said to him, “I will come and heal him.”",
+      "refl": "A centurion was used to giving orders. But no order of his could help the servant who lay at home in terrible pain, so this soldier came to Jesus and asked. He came for someone else, and Jesus was ready to go with him. In war, lives are easily counted as numbers, but this soldier cared about one. Today we pray for soldiers and for the families who wait for them, for medics and chaplains, for the wounded and for prisoners. Each of them is somebody’s son or daughter, and each one is known to God.",
+      "more": "We borrow this soldier’s next words at every Mass, just before Communion: “Lord, I am not worthy that you should enter under my roof, but only say the word …” The Church teaches that soldiers who do their duty honorably serve the common good and peace (CCC 2310). Civilians, the wounded and prisoners must be treated humanely (CCC 2313), and those who in conscience refuse to bear arms, fairly (CCC 2311). We bring all of them to Jesus.",
+      "prayer": "Lord, only say the word. We bring You soldiers, medics and chaplains, and those who in conscience refuse to fight. Guard their lives, and keep them from cruelty and despair. Heal the wounded. Let every prisoner be treated with mercy. Stay with families waiting for a message. St. Nicholas of Flüe, who knew a soldier’s life, pray for us. Lord Jesus, bring them safely home, and heal those who carry the war inside them.",
+      "step": "Write a few kind words to a soldier, a medic or someone waiting for one, or pray for them by name."
+    },
+    {
+      "title": "Wisdom from Above",
+      "ref": "James 3:17–18",
+      "verse": "But the wisdom from above is first pure, then peaceable, gentle, open to reason, full of mercy and good fruits, without uncertainty or insincerity. And the harvest of righteousness is sown in peace by those who make peace.",
+      "refl": "In the very next verse, St. James asks where wars come from, and he points to the desires at war inside us (James 4:1). First, though, he describes the wisdom that can make peace. It is “open to reason” and “full of mercy,” and it does not pretend. Then he speaks of a harvest. Peace is sown, he says, like seed: a promise kept, a meeting that goes on one more hour, an honest word in a tense room. Today we pray for leaders, diplomats and all who are trying to keep people talking.",
+      "more": "In 1481 the Swiss cantons, town against country, were close to breaking apart. St. Nicholas of Flüe, called Brother Klaus, had been a farmer and judge, and now lived as a hermit. A priest, Heimo Amgrund, carried his counsel to the delegates meeting at Stans, and they reached agreement. His advice was not written down. But a year later, in a letter to the Council of Bern, he said, “Peace is always in God, for God is peace.”",
+      "prayer": "Father of all nations, give Your wisdom to those who govern and those who negotiate. Make them honest, patient and open to reason. Let them see the people who will live or die by what they decide. Turn them from pride and revenge, and lead them to a just peace that protects the weak. St. Nicholas of Flüe, whose counsel helped rivals agree, pray for us. Father, teach us, too, to listen and to speak the truth.",
+      "step": "Pray by name for one leader you find it hard to pray for. Ask God to give them wisdom."
+    },
+    {
+      "title": "Blessed Are the Peacemakers",
+      "ref": "Matthew 5:9",
+      "verse": "Blessed are the peacemakers, for they shall be called sons of God.",
+      "refl": "Jesus blesses the people who make peace, and making it is work. A peacemaker walks toward a quarrel when it would be easier to stay away, and may be mistrusted by both sides. Some do this between nations: mediators, aid workers, people who arrange for prisoners to go home. Some do it in a kitchen or a group chat. Jesus says they will be called sons of God, because they act like their Father. None of us can end a war alone. But we can refuse to add to the hatred today.",
+      "more": "By 1336, St. Elizabeth of Portugal had left court life behind. A widow in her sixties, she lived at the convent she had founded in Coimbra, and could have stayed out of it when Portugal and Castile went to war. Instead she traveled to Estremoz to plead for peace. She died there of a fever that July, still urging her son to love peace. The war went on. Jesus blesses peacemakers, even those who never see the peace.",
+      "prayer": "Lord Jesus, You came to bring peace to those far off and those near. Bless everyone who stands between two sides today. Protect them, and give them courage when they are mistrusted. St. Elizabeth of Portugal, who left your quiet to make peace, pray for us. Lord, make us peacemakers too, at home, at work and online. Keep us from insults and rumors, and help us tell the truth with love.",
+      "step": "Hold back one angry post, comment or forwarded message today, and pray a Hail Mary for the person it was about."
+    },
+    {
+      "title": "Love Your Enemies",
+      "ref": "Luke 6:27–28",
+      "verse": "But I say to you that hear, Love your enemies, do good to those who hate you, bless those who curse you, pray for those who abuse you.",
+      "refl": "These may be the hardest words in the Gospel, above all for anyone whose home has been attacked. Jesus does not ask us to feel affection, or to say the harm was small. He asks for things we can choose, with His help: do good, bless, pray. We can start with the people we fear. We can also look at what fear may have done in us: the cruel joke we enjoyed, or the way we blame a whole people for what some of them did. Many of them are frightened tonight too.",
+      "more": "Loving our enemies does not mean staying in danger, leaving others undefended, or keeping quiet about crimes. We can want someone brought to justice and still refuse to hate them. The Church teaches that deliberate hatred goes against charity (CCC 2303), and that peace needs respect for every person’s dignity (CCC 2304). On the Cross, Jesus prayed, “Father, forgive them” (Luke 23:34). If we cannot pray that yet, we can tell Him so.",
+      "prayer": "Lord Jesus, You ask what we cannot do without You. We bring You the people we fear, and those we have begun to hate. Where they do harm, stop it, and turn their hearts. Turn ours too. Forgive us if we have wished suffering on a whole people. Give justice to all who have been wronged, and do not let revenge take root in us. Help us see, on every side, people You died to save.",
+      "step": "Pray one Our Father for someone on the side you fear: a parent, a child, a soldier. If you can’t yet, tell Jesus so."
+    },
+    {
+      "title": "For Those Who Died",
+      "ref": "2 Maccabees 12:44–45",
+      "verse": "For if he were not expecting that those who had fallen would rise again, it would have been superfluous and foolish to pray for the dead. But if he was looking to the splendid reward that is laid up for those who fall asleep in godliness, it was a holy and pious thought. Therefore he made atonement for the dead, that they might be delivered from their sin.",
+      "refl": "After a battle, Judas Maccabeus and his men went back to bury their dead. They found that the fallen, their own comrades, had broken God’s law. Judas did not hide it, and he did not give up on them. He and his men prayed that the sin be forgiven, and he sent an offering to Jerusalem. Dying in war does not mark anyone as a worse sinner; Jesus said so of people Pilate had killed (Luke 13:1–3). So we can entrust all who died in war to God’s mercy, those we loved and those we feared.",
+      "more": "The Church still prays for the dead, above all at Mass, so that they may come to see God (CCC 1032). War leaves many without a funeral, a grave or even a name. God knows every one of them. We pray also for those who mourn: the family that has had the news, and the family still waiting for it. If that is us, it is enough today to say one name to God.",
+      "prayer": "Merciful Father, we bring You all who have died in war, on every side: soldiers and civilians, those buried with honor and those no one has found. Forgive their sins, and bring them into Your light. Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. Jesus, You wept at the tomb of Your friend. Stay with all who mourn, today and in the long months when others have stopped asking.",
+      "step": "Light a candle or ask for a Mass for all who have died in war. If you have a name, say it."
+    },
+    {
+      "title": "Prince of Peace",
+      "ref": "Isaiah 9:6",
+      "verse": "For to us a child is born, / to us a son is given; / and the government will be upon his shoulder, / and his name will be called / “Wonderful Counselor, Mighty God, / Everlasting Father, Prince of Peace.”",
+      "refl": "Just before this verse, Isaiah sees soldiers’ boots and cloaks thrown on the fire, because no one needs them any more (Isaiah 9:5). Then he tells us why: a child is born. God’s answer to a world at war is His own Son, and “Prince of Peace” is His name. We have prayed for nine days, and there may still be war tonight. We do not have to pretend otherwise. We thank God for the Son He has given us, and we keep waiting for the day when swords become plowshares.",
+      "more": "In May 1917, during the First World War, Pope Benedict XV asked that “Queen of Peace, pray for us” be a lasting part of Mary’s Litany. The war went on for more than a year, and people kept praying. Mary is Queen of Peace because her Son is the Prince of Peace. She stood by His Cross, when peace seemed very far away. We can ask her to stay with us while we wait.",
+      "prayer": "Heavenly Father, thank You for Your Son, the Prince of Peace. Thank You for everyone who sheltered a stranger, tended the wounded or chose mercy over hatred. We place in Your hands all we have prayed for, living and dead. Where there is war, give a just peace. Where we are still afraid, stay with us. Mary, Queen of Peace, St. Elizabeth of Portugal and St. Nicholas of Flüe, pray for us. Father, Your will be done, on earth as it is in heaven.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
