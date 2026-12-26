@@ -12,7 +12,7 @@ No thee/thou. Quoted or paraphrased outside the verse blocks. Read in the same s
 
 ## St. Thomas More
 - St. John Paul II, motu proprio of 31 October 2000 (vatican.va): 1478–1535, judge, Lord Chancellor, moral integrity, sought to restrain those who advanced their own interests at the expense of the weak, Patron of Statesmen and Politicians. Bio, Day 5 prayer.
-- EARLY BIOGRAPHY, William Roper's Life (told as "St. Thomas More's son-in-law tells", Day 4): Mistress Crocker, the New Year's gloves and the forty pounds in gold. fordham.edu/Halsall/mod/16Croper-more.asp
+- EARLY BIOGRAPHY, William Roper's Life (told as "St. Thomas More's son-in-law tells", Day 4): Mrs. Crocker, a rich widow ("Mistress" in the old spelling), the New Year's gloves and the forty pounds in gold. fordham.edu/Halsall/mod/16Croper-more.asp
 - Dates, feast and patronage entry reused from novenas/loved-one-in-prison.
 
 ## St. Ivo of Kermartin
@@ -21,14 +21,16 @@ No thee/thou. Quoted or paraphrased outside the verse blocks. Read in the same s
 - Left out: the widow of Tours (legend); that he refused bribes (unconfirmed).
 
 ## St. John the Baptist
-- Luke 3:12–14 (Day 6); Mark 6:17–28 (Day 7, bio). Dates and feasts reused from novenas/christmas.
+- Luke 3:12–14 (Day 6); Luke 3:19 and Mark 6:17–28 (Day 7, bio). Dates and feasts reused from novenas/christmas.
 
 ## Mary, Mirror of Justice
 - Litany of Loreto, "Speculum iustitiae"; justice here means holiness (Day 9).
 
 ## Church teaching (Catechism, vatican.va; all paraphrased)
 - CCC 2235, 2236, 2238: authority as service; rules should not tempt people to set personal interest against the community’s; the right, and at times the duty, to voice just criticism (Day 5).
-- CCC 2240: the duty to vote (tips). CCC 2412: returning stolen goods, citing Zacchaeus (Day 8). CCC 2477–2478: rash judgment and calumny (tips).
+- CCC 2240: the duty to vote (tips). CCC 2412: returning stolen goods, citing Zacchaeus (Day 8). CCC 2477–2478: rash judgment and calumny (tips). CCC 1467: the seal of Confession (Day 8).
 - CCC 2434: a just wage (Day 6). Not in the research notes; same teaching and number as in novenas/strength-and-growth-at-work/sources.md (checked there).
 
 Pictures: see images.md and art/images.md.
+
+Reviewed twice before going live (Dec 26 2026), the second time by a fresh reader who checked the CCC numbers, the saint facts and the context of every verse again. No priest has read it.
