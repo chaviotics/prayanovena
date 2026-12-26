@@ -126,7 +126,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
    It sits in .before, under the today card; one with a helpline or an emergency step stays in the hero (tools/build.py) */
 .held{margin:14px auto 0;max-width:34em;padding:10px 16px;border:1px solid var(--rule-strong);border-radius:12px;font-size:calc(16px * var(--scale));line-height:1.45;color:var(--ink)}
 .heronote{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;text-align:left}
-.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3;text-wrap:balance}
+.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3}
 .heronote summary::-webkit-details-marker{display:none}
 .heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
 .heronote[open] summary svg{transform:rotate(180deg)}

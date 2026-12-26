@@ -647,9 +647,13 @@ def page(n, mode):
     # such questions; app only, never print. It sits under the today card with "who it's for", except one that gives a
     # helpline or an emergency step (URGENT_NOTE): that stays above "Pray Day 1", where someone in danger sees it first
     hn = n.get("heroNote") or []
+    def whole_end(q):   # the line fills up, but a question never ends on a scrap like "Day 9?": its last words (12+ letters) stay together
+        w = q.split(" ")
+        k = next((i for i in range(1, len(w)) if len(" ".join(w[-i:])) >= 12), 1)
+        return " ".join(w[:-k] + ["\u00a0".join(w[-k:])])
     def note_html(urgent):
         return "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
-                       '<p>%s</p></details>\n' % (esc(h["q"]), h["a"])
+                       '<p>%s</p></details>\n' % (esc(whole_end(h["q"])), h["a"])
                        for h in ([hn] if isinstance(hn, dict) else hn) if bool(URGENT_NOTE.search(h["a"])) == urgent)
     hero_note, before = note_html(True), note_html(False) + tell_apart(n, mode)
     if hero_note or before:
