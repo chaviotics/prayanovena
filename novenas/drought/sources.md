@@ -31,7 +31,7 @@ Quoted or retold in the reflections, read in the same source: Jeremiah 14:4 (Day
 ## St. Isidore the Farmer (bio, Days 4, 7)
 - Hired laborer near Madrid, Mass each morning before work, the laborers' complaint, wife Maria, patron of peasants and day laborers, May 15, canonized 12 March 1622: https://www.newadvent.org/cathen/08189a.htm (page re-read 2026-12-25). The early Life is by John the Deacon, 1265, about a century after him.
 - Death is given as 1130 or 1172, so the page says "12th century": https://en.wikipedia.org/wiki/Isidore_the_Laborer
-- Shared his food and settled for scraps: https://faith.nd.edu/saint/st-isidore-the-farmer (re-read 2026-12-25). Maria's pot of stew: https://en.wikipedia.org/wiki/Maria_Torribia . Both are tradition or legend, and worded so ("tradition remembers", "the story is told", "he is said to").
+- Shared his food and settled for scraps: https://faith.nd.edu/saint/st-isidore-the-farmer (re-read 2026-12-25). Brought hungry people home: https://en.wikipedia.org/wiki/Isidore_the_Laborer . Maria's pot of stew: https://en.wikipedia.org/wiki/Maria_Torribia . Both are tradition or legend, and worded so ("tradition remembers", "the story is told", "he is said to").
 - Left out: the spring from dry earth, the angels, the pigeons, and relics carried in processions for rain (unconfirmed). Maria is not called "St." (beatified 1697; canonization unconfirmed).
 
 ## St. Scholastica (bio, Day 5)
@@ -48,3 +48,12 @@ Quoted or retold in the reflections, read in the same source: Jeremiah 14:4 (Day
 
 ## Review (2026-12-26)
 A separate Catholic content and picture review found 0 must-fix and 19 small wording points, all applied: Day 9 was too close to storms-and-calamities, the heat warning signs and water-storage tip were made clearer, and picture lines were corrected. The Elijah portrait was lightened. No priest has read the text.
+
+## Second review (2026-12-26, asked for by Chav)
+A fresh content review, with the main sources opened again: 0 must-fix, 9 should-fix, 8 nits, all applied. Main changes:
+- Day 2 now says that the prophets tied some droughts to sin (1 Kings 18:18) and that we have no such word about ours.
+- Day 9 says that Jeremiah's tree is a person who trusts God, not a promise about crops (Jeremiah 17:7).
+- Day 4 includes the farmer who is praying; Day 1 no longer compares who has it harder.
+- Day 7: "kept a place at their table" had no source; now "brought hungry people home".
+- Question box: what to do if rain comes early. Tips: no drink for someone confused or fainted in the heat (CDC, https://cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf); boil water if unsure it is safe (https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html).
+No priest has read the text.

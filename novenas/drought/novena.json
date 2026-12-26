@@ -75,7 +75,7 @@
  },
  "heroNote": {
   "q": "What if it doesn’t rain in these 9 days?",
-  "a": "Pray it anyway, and pray it again if you need to. A drought can last for months, and this novena is not a way to make rain come. It asks God for rain in plain words, and for water, strength and kindness while we wait. If the rain doesn’t come, it doesn’t mean you prayed badly or that God is punishing you. If water is short where you live, follow your local water and heat notices first, then begin Day 1 when you can."
+  "a": "Pray it anyway, and pray it again if you need to. A drought can last for months, and this novena is not a way to make rain come. It asks God for rain in plain words, and for water, strength and kindness while we wait. If rain comes sooner, thank God and keep praying: one good rain may not end a drought, and others are still waiting. If the rain doesn’t come, it doesn’t mean you prayed badly or that God is punishing you. If water is short where you live, follow your local water and heat notices first, then begin Day 1 when you can."
  },
  "closingVerse": {
   "text": "For he satisfies him who is thirsty, and the hungry he fills with good things.",
@@ -106,7 +106,7 @@
    "dates": "12th century",
    "feast": "Feast · May 15",
    "patron": "Patron of farmers & laborers",
-   "bio": "A hired farmhand near Madrid, married to Maria de la Cabeza. An early Life says he went to Mass each morning before work. Tradition remembers him sharing his food with the poor. Canonized in 1622.",
+   "bio": "A hired farmhand near Madrid, married to Maria de la Cabeza. An early account says he went to Mass each morning before work. Tradition remembers him sharing his food with the poor. Canonized in 1622.",
    "alt": "Painting: St. Isidore the Farmer in a red-brown tunic, holding a long staff, with a man praying beside him, by Jusepe Leonardo",
    "openingRole": "who prayed before he worked the land"
   },
@@ -155,7 +155,7 @@
   },
   {
    "h": "Water and heat",
-   "p": "Follow local water notices. Keep stored water clean and covered; mosquitoes breed in open water. Drink often, rest in the shade, and check on older neighbors, small children and the sick. If someone in the heat is confused, faints or has very hot skin, it is an emergency: call for medical help, move them to a cool place, and cool them with water."
+   "p": "Follow local water notices. Keep stored water clean and covered; mosquitoes breed in open water. Boil it if you aren’t sure it is safe to drink. Drink often, rest in the shade, and check on older neighbors, small children and the sick. If someone in the heat is confused, faints or has very hot skin, it is an emergency: call for medical help, move them to a cool place, and cool them with water. Don’t give a drink to anyone who is confused or has fainted."
   },
   {
    "h": "When the worry is heavy",
@@ -180,17 +180,17 @@
    "title": "Empty Vessels",
    "ref": "Jeremiah 14:3",
    "verse": "Her nobles send their servants for water; / they come to the cisterns, / they find no water, / they return with their vessels empty; / they are ashamed and confounded and cover their heads.",
-   "refl": "Someone sends for water, and the servants come home with empty jars. Jeremiah lets us see them: ashamed, at a loss, heads covered. Many of us know a smaller version of that walk. We turn the tap and hear only air. We carry a container to the pump and carry it back light. We stand at the edge of a cracked field and don’t know what to tell the people at home. Before we ask God for anything today, we can show Him the empty vessel. He would rather have that than a brave face.",
+   "refl": "Someone sends for water, and the servants come home with empty jars. Jeremiah lets us see them: ashamed, at a loss, heads covered. Many of us know that walk. We turn the tap and hear only air. We carry a container to the pump and carry it back light. We stand at the edge of a cracked field and don’t know what to tell the people at home. Before we ask God for anything today, we can show Him the empty vessel. He would rather have that than a brave face.",
    "more": "In the next verse Jeremiah looks at the land itself: “there is no rain on the land, the farmers are ashamed, they cover their heads” (Jeremiah 14:4). The dry ground had nothing to give them. Shame often comes with need, even when we did nothing to cause it. Scripture noticed those farmers and kept their grief for us to read. God sees whoever is hiding their face today.",
    "prayer": "Father, we come to You with empty vessels. We bring You dry taps and dry wells, thin animals, brown fields, and everyone who has walked far for water and come home without it. We bring You our worry about the weeks ahead. Take away the shame that makes us hide our need. We need rain, Lord, and we need You. Look on this thirsty land, and stay with all who live and work on it.",
-   "step": "Tell God plainly what is running dry, in your home, your work or your heart. Name one person who has it harder."
+   "step": "Tell God plainly what is running dry, in your home, your work or your heart. Then name one other person who is waiting for rain or water."
   },
   {
    "title": "Hungry and Thirsty",
    "ref": "Psalm 107:4–6",
    "verse": "Some wandered in desert wastes, / finding no way to a city to dwell in; / hungry and thirsty, / their soul fainted within them. / Then they cried to the LORD in their trouble, / and he delivered them from their distress;",
    "refl": "These travelers are lost in a desert, with no town in sight. They are hungry and thirsty, and their strength is giving out. The psalm doesn’t say that they prayed beautifully. It says that they cried to the Lord. In a long dry spell we may be too hot, too tired or too worried to pray well. A cry is still a prayer. The psalm remembers that God heard them, and it teaches us to call on the same God.",
-   "more": "When there is no rain, someone may say that God is punishing us. Jesus says that our Father “sends rain on the just and on the unjust” (Matthew 5:45). He is teaching us to love even our enemies, as the Father does. Rain is not a wage for good people, so a dry field is no verdict on the farmer who planted it. We can cry out without first proving that we deserve to be heard.",
+   "more": "When there is no rain, someone may say that God is punishing us. In the Bible, prophets did tie some droughts to a people’s sin (1 Kings 18:18). We have no such word about ours. Jesus says that our Father “sends rain on the just and on the unjust” (Matthew 5:45), so a dry field is no verdict on whoever planted it. We all need mercy, and we can all cry out without earning it.",
    "prayer": "Lord, hear our cry. We are thirsty, and so are the land, the animals and the people we love. Be near to the sick and the old in the heat, and to children who go to bed hungry. When we are too tired to find words, take our sighs as prayer. Keep us from blaming one another, or thinking that You have turned away. Lead us through this dry place.",
    "step": "Pray one short cry three times today, morning, noon and night: “Lord, we are thirsty. Help us.”"
   },
@@ -199,7 +199,7 @@
    "ref": "1 Kings 17:7–9",
    "verse": "And after a while the brook dried up, because there was no rain in the land. Then the word of the LORD came to him, “Arise, go to Zarephath, which belongs to Sidon, and dwell there. Behold, I have commanded a widow there to feed you.”",
    "refl": "Elijah was where God had sent him, drinking from a brook, when the drought he had announced reached his own water. Being God’s prophet did not keep the brook full. Then God spoke again, and gave him only the next step: get up, go to Zarephath, a widow will feed you. It was a foreign town, and an unlikely helper. When something we counted on runs out, we may want the whole plan. God may show us one step, and one person at the other end of it.",
-   "more": "The widow was gathering sticks when Elijah asked her for a drink. She had a handful of meal and a little oil, and thought it would be her son’s last meal and her own. She shared it, and the jar did not run out (1 Kings 17:10–16). We can’t promise anyone a jar like hers. We can see that God cared for the prophet and the widow through each other.",
+   "more": "The widow was gathering sticks when Elijah asked her for a drink. She had a handful of flour and a little oil: enough, she thought, for one last meal with her son. She shared it, and the jar did not run out (1 Kings 17:10–16). We can’t promise anyone a jar like hers. We can see that God cared for the prophet and the widow through each other.",
    "prayer": "Lord God, You did not forget Elijah when the brook ran dry. Remember everyone whose water, work or savings are running out. Show us where to go next, and who is waiting there to help. Send help to those who are down to the last handful, and make us willing to be that help. St. Elijah, who saw the brook fail, pray for us. Lord, open our eyes to the people You send us.",
    "step": "Offer cold water to someone working in the heat, such as a driver, a vendor or a builder."
   },
@@ -207,9 +207,9 @@
    "title": "The Farmer Waits",
    "ref": "James 5:7",
    "verse": "Be patient, therefore, brethren, until the coming of the Lord. Behold, the farmer waits for the precious fruit of the earth, being patient over it until it receives the early and the late rain.",
-   "refl": "St. James is speaking first about waiting for Jesus to come again. To show us how, he points to a farmer. In the land of the Bible the early rain softened the ground for sowing, and the late rain filled out the grain. A farmer could bring neither one. Yet his patience was not idle. There was soil to tend and a fence to mend. Farmers and fisherfolk still live this way, working hard for something they can’t command. We bring them before God today, with their debts, their tired backs and their hopes.",
-   "more": "St. Isidore spent his life working someone else’s land near Madrid. An early Life says that he went to Mass every morning before work, and that other laborers complained that he came late. Many wonders are told about him, but this habit is easy to picture: a farmhand on his knees before a long day outdoors. He prayed first, and then he went out and did the work.",
-   "prayer": "Father, bless those who feed us: farmers, farmhands, fisherfolk, and all who work under the sun. You see what they have planted and what they owe. Send the rain their fields need, and give them patience when the sky doesn’t change. Guard their health, and don’t let them carry the worry alone. St. Isidore, who prayed before he worked, pray for them. Father, teach us to wait as they do, with our hands still busy.",
+   "refl": "St. James is speaking first about waiting for Jesus to come again. To show us how, he points to a farmer. In the land of the Bible the early rain softened the ground for sowing, and the late rain filled out the grain. A farmer could bring neither one. Yet his patience was not idle. There was ground to weed and a wall to mend. Farmers and fisherfolk still live this way, and some of us are among them. Today we bring God the debts, the tired backs and the hopes.",
+   "more": "St. Isidore spent his life working someone else’s land near Madrid. An early account of him says that he went to Mass every morning before work, and that other laborers complained that he came late. Many wonders are told about him, but this habit is easy to picture: a farmhand on his knees before a long day outdoors. He prayed first, and then he went out and did the work.",
+   "prayer": "Father, bless those who feed us: farmers, farmhands, fisherfolk, and all who work under the sun. You see what they have planted and what they owe. Send the rain their fields need, and give them patience when the sky doesn’t change. Guard their health, and don’t let them carry the worry alone. St. Isidore, who prayed before he worked, pray for them and for us. Father, teach us all to wait in hope, with our hands still busy.",
    "step": "Thank or buy from a farmer, a fisher or a market vendor. Before you eat, pray for whoever grew your food."
   },
   {
@@ -227,7 +227,7 @@
    "verse": "Jesus said to her, “Every one who drinks of this water will thirst again, but whoever drinks of the water that I shall give him will never thirst; the water that I shall give him will become in him a spring of water welling up to eternal life.”",
    "refl": "Jesus says this beside a well, to a woman who has come to fill her jar. He doesn’t call that water unimportant. He says that whoever drinks it will be thirsty again, and she knows it: every jar has to be refilled. A long drought can dry up other things too: our patience, our sleep, our wish to pray. For that thirst Jesus offers the life of the Holy Spirit within us, a spring that no dry season can reach. It doesn’t take the place of rain. We can ask Him for both.",
    "more": "Before He offered her anything, Jesus asked for something. He was “wearied” from the road, it was about noon, and He said, “Give me a drink” (John 4:6–7). The Son of God knew what it is to sit down hot and tired beside water He couldn’t reach. On the cross He would say, “I thirst” (John 19:28). When we tell Him that we are thirsty, we are speaking to someone who has been thirsty too.",
-   "prayer": "Lord Jesus, You sat tired beside a well and asked for a drink. Give clean water to those who have none, and strength to those who carry it a long way. Then give us the living water that only You can give. Where worry has made us short with one another, make us gentle. Where prayer has gone dry, let Your Spirit rise in us again. Jesus, we come to You as we are.",
+   "prayer": "Lord Jesus, You sat tired beside a well and asked for a drink. Give clean water to those who have none, and strength to those who carry it a long way. Then give us the living water that only You can give. Where worry has made us short with one another, make us gentle. Where prayer has gone dry, let Your Spirit rise in us again. Jesus, we are thirsty for You.",
    "step": "Before your next glass of water, thank Jesus for it. Then tell Him one thing you thirst for that water can’t give."
   },
   {
@@ -235,7 +235,7 @@
    "ref": "Genesis 26:22",
    "verse": "And he moved from there and dug another well, and over that they did not quarrel; so he called its name Rehoboth, saying, “For now the LORD has made room for us, and we shall be fruitful in the land.”",
    "refl": "Isaac’s servants had already dug two wells, and herdsmen quarreled with them over both. “The water is ours,” they said (Genesis 26:20). Isaac moved on and dug a third, and there was room. People still quarrel over a pump, a hose or a place in the line. Not everyone can move on and dig again, so we need fair rules, and leaders who keep them for the poor as well as the powerful. God meant the goods of the earth for everyone (CCC 2402), including whoever is next in line.",
-   "more": "The story is told that St. Isidore and his wife, Maria, kept a place at their table for people poorer than they were. They were not rich; he was a hired hand. He is said to have given away the food he had and settled for the scraps. Maria is remembered for a pot of stew that somehow fed everyone who came. The stories agree on this much: two people who had little made room for others.",
+   "more": "The story is told that St. Isidore often brought hungry people home to eat with him and his wife, Maria. They were not rich; he was a hired hand. He is said to have given away the food he had and settled for the scraps. Maria is remembered for a pot of stew that somehow fed everyone who came. The stories agree on this much: two people who had little made room for others.",
    "prayer": "Father, the water is Yours before it is ours. Forgive us when we waste it, or take more than our share. Bring peace where neighbors are quarreling, and fairness where some have plenty and others have none. Give our leaders honesty and care for the poor. Guide those who fix pipes, dig wells and protect rivers and forests. St. Isidore, who shared the food he had, pray for us. Father, make room in us for one another.",
    "step": "Choose one way to save water this week, such as fixing a leak or using rinse water on plants. Share some if you can."
   },
@@ -252,8 +252,8 @@
    "title": "In the Year of Drought",
    "ref": "Jeremiah 17:7–8",
    "verse": "“Blessed is the man who trusts in the LORD, / whose trust is the LORD. / He is like a tree planted by water, / that sends out its roots by the stream, / and does not fear when heat comes, / for its leaves remain green, / and is not anxious in the year of drought, / for it does not cease to bear fruit.”",
-   "refl": "Jeremiah doesn’t say that the tree is spared. The heat comes to it, and so does the year of drought. What keeps it green is out of sight: its roots. Perhaps rain has fallen during these nine days, and we thank God for it. Perhaps the ground is as dry as when we began. That doesn’t mean that we prayed badly, or that God wasn’t listening. We came to Him with our thirst, and that is how roots grow. Fruit can come even now: water shared, or a prayer for someone else’s field.",
-   "more": "The prophet who saw the empty vessels on our first day also saw this tree. He knew what it was to doubt. Once, worn out, he even asked God whether He would be like a brook that fails (Jeremiah 15:18). God called him back, and promised to be with him (Jeremiah 15:19–20). If we are still anxious today, the verse shows us where to put down roots, and we can begin again tomorrow.",
+   "refl": "Jeremiah’s tree is a person who trusts God, not a promise about our crops. The heat comes to it, and so does the year of drought. What keeps it green is out of sight: its roots. Perhaps rain has fallen, and we thank God for it. Perhaps the ground is as dry as when we began. That doesn’t mean that we prayed badly, or that God wasn’t listening. We came to Him with our thirst, and that is how roots grow. Fruit can come even now: water shared, or a prayer for someone else’s field.",
+   "more": "The prophet who saw the empty vessels on our first day also saw this tree. He knew what it was to doubt. Once, worn out, he even asked God whether He would be like a brook that fails (Jeremiah 15:18). God called him back, and promised to be with him (Jeremiah 15:19–20). If we are still anxious, today’s verse shows us where to put down roots, and we can begin again tomorrow.",
    "prayer": "Lord, we came to You with empty vessels, and You did not turn us away. On this ninth day we thank You, in rain or in drought. Thank you, Our Lady of Mount Carmel, St. Elijah, St. Isidore and St. Scholastica, for praying with us. Lord, remember the fields, the wells and everyone who is still thirsty. We go on asking You for rain. Keep us rooted in You, and let us bear fruit for others. Your will be done.",
    "step": "Write down three graces you noticed during these nine days, and thank God for them together."
   }
