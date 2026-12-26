@@ -23,5 +23,6 @@
  "caring-for-parents": ["tired", "exhausted", "burnout", "burned out", "overwhelmed", "guilty", "guilt", "can’t sleep", "sleepless", "mom", "dad", "mama", "papa", "mother", "father", "old age", "senior", "hospice", "carer", "in-law", "mother-in-law", "father-in-law"],
  "after-a-miscarriage": ["angel baby", "my baby died", "namatay ang anak", "namatay ang baby", "nawalan ng anak", "lost my baby", "lost our baby", "death of a baby", "unborn", "D&C", "raspa", "agas", "nakunan ako", "sad", "heartbroken", "guilt", "guilty"],
  "dying-loved-one": ["passing away", "end stage", "stage 4", "last days", "final hours", "saying goodbye", "goodbye", "icu", "ventilator", "no cure", "scared", "afraid", "mom", "dad", "lola", "lolo", "nanay", "tatay"],
- "loved-one-in-addiction": ["worried", "worry", "scared", "afraid", "helpless", "ashamed", "shame", "enabling", "lulong", "natatakot", "takot"]
+ "loved-one-in-addiction": ["worried", "worry", "scared", "afraid", "helpless", "ashamed", "shame", "enabling", "lulong", "natatakot", "takot"],
+ "peace-in-the-world": ["news", "world war", "war zone", "bombing", "missile", "nuclear", "scared", "afraid", "fear", "tension", "world leaders", "politics"]
 }

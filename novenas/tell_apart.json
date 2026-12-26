@@ -6,6 +6,10 @@
    {
     "slug": "family-reconciliation",
     "ask": "Has the hurt lasted for years, or have you stopped speaking?"
+   },
+   {
+    "slug": "peace-in-the-world",
+    "ask": "Are you praying about war, or tension between countries?"
    }
   ]
  },
@@ -456,6 +460,15 @@
    {
     "slug": "habitual-sin",
     "ask": "Is it your own struggle you are praying about?"
+   }
+  ]
+ },
+ "peace-in-the-world": {
+  "for": "For anyone troubled by war, or by tension between countries.",
+  "see": [
+   {
+    "slug": "peace-in-the-family",
+    "ask": "Is the fighting at home, in your own family?"
    }
   ]
  }

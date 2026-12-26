@@ -180,6 +180,10 @@ export default {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
  },
+ "peace-in-the-world": {
+  "title": "Novena for Peace in the World",
+  "saints": "Our Lady, St. Elizabeth of Portugal and St. Nicholas of Flüe"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
