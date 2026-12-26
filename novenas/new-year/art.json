@@ -1,0 +1,186 @@
+{
+ "days": [
+  {
+   "file": "Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.03,
+    1,
+    0.943
+   ],
+   "kind": "stretch",
+   "artist": "Gerard van Honthorst",
+   "title": "The Adoration of the Shepherds",
+   "year": "1622",
+   "place": "Pomeranian State Museum, Greifswald",
+   "alt": "Mary bends over the newborn Jesus, whose light falls on her face, while shepherds and Joseph gather around in the dark.",
+   "look": "Look again at Mary bending over her child, her face lit by Him. She kept this night in her heart too, Luke tells us. Which moment of the past year will you hold before God?",
+   "license": "Artist died 1656; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Luke 2:8–20"
+  },
+  {
+   "file": "Brooklyn Museum - The Vine Dresser and the Fig Tree (Le vigneron et le figuier) - James Tissot.jpg",
+   "width": 0,
+   "crop": [
+    0.02,
+    0.028,
+    0.983,
+    0.975
+   ],
+   "kind": "stretch",
+   "artist": "James Tissot",
+   "title": "The Vine Dresser and the Fig Tree",
+   "year": "1886–94",
+   "place": "Brooklyn Museum",
+   "alt": "A gardener bends and points to the stony ground beside a twisted fig tree with few leaves, while the owner looks on, a hand on his hip.",
+   "look": "Look again at the gardener bending beside the tree. He asked for one more year to tend a fig tree that bore nothing. What would you begin again with God?",
+   "license": "Artist died 1902; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Luke 13:6–9",
+   "full": [
+    0.02,
+    0.028,
+    0.983,
+    0.975
+   ]
+  },
+  {
+   "file": "Hans Memling - Adoration of the Magi - WGA14816.jpg",
+   "width": 960,
+   "crop": [
+    0.1,
+    0.02,
+    0.923,
+    0.98
+   ],
+   "kind": "stretch",
+   "artist": "Hans Memling",
+   "title": "The Adoration of the Magi",
+   "year": "c. 1470",
+   "place": "Museo del Prado, Madrid",
+   "alt": "Mary holds the child Jesus while an old Wise Man kneels to kiss his foot, a younger one kneels with a golden gift, and a third stands waiting at the right.",
+   "look": "Look again at the old Wise Man kissing the child’s foot, his hat on the floor. He followed a star from the East to worship Him. What will you offer Jesus before you know what comes?",
+   "license": "Artist died 1494; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)",
+   "passage": "Matthew 2:1–12"
+  },
+  {
+   "file": "Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0.025,
+    0,
+    0.974,
+    1
+   ],
+   "kind": "names",
+   "artist": "Pieter Bruegel the Elder",
+   "title": "Hunters in the Snow",
+   "year": "1565",
+   "place": "Kunsthistorisches Museum, Vienna",
+   "alt": "Hunters and their dogs trudge through snow above a wide winter valley with frozen ponds, skaters, houses and mountains.",
+   "look": "Look again at the hunters trudging home under bare trees, and the tiny skaters far below. One winter holds them both, the tired and the playful. What good thing from today will you thank God for?",
+   "license": "Artist died 1569; faithful photo of a 2D work (Commons: public domain, Google Art Project)"
+  },
+  {
+   "file": "Johannes Vermeer - The Geographer - Google Art Project.jpg",
+   "width": 1280,
+   "crop": [
+    0.05,
+    0.22,
+    0.95,
+    0.822
+   ],
+   "kind": "names",
+   "artist": "Johannes Vermeer",
+   "title": "The Geographer",
+   "year": "1668",
+   "place": "Städel Museum, Frankfurt",
+   "alt": "A man leaning over a map with a pair of dividers in his hand pauses and looks toward the light from the window.",
+   "look": "Look again at the man pausing over his map, dividers in hand, and lifting his eyes to the light. Which plan will you hold open for God to direct?",
+   "license": "Artist died 1675; faithful photo of a 2D work (Commons: public domain, Google Art Project)"
+  },
+  {
+   "file": "Rembrandt - Jacob Blessing the Children of Joseph - WGA19117.jpg",
+   "width": 960,
+   "crop": [
+    0,
+    0.055,
+    1,
+    0.948
+   ],
+   "kind": "stretch",
+   "artist": "Rembrandt",
+   "title": "Jacob Blessing the Children of Joseph",
+   "year": "1656",
+   "place": "Gemäldegalerie Alte Meister, Kassel",
+   "alt": "The aged Jacob sits up in bed and lays his hand on the head of a grandson, with Joseph beside him and a woman looking on.",
+   "look": "Look again at the old man’s hand on the child’s head. Near death, Jacob asked for Joseph’s sons so he could bless them. Whom will you bless by name?",
+   "license": "Artist died 1669; faithful photo of a 2D work (Commons: public domain, Web Gallery of Art)",
+   "passage": "Genesis 48"
+  },
+  {
+   "file": "Po vodam 1888.jpg",
+   "width": 1280,
+   "crop": [
+    0,
+    0.16,
+    1,
+    0.608
+   ],
+   "kind": "stretch",
+   "artist": "Ivan Aivazovsky",
+   "title": "Walking on Water",
+   "year": "1888",
+   "place": "State Museum of the History of Religion, St Petersburg",
+   "alt": "Jesus, shining with light, walks on dark waves while a man at the lower left lifts his hands toward him.",
+   "look": "Look again at Christ standing in light on the dark waves. He came to His friends while the waves beat against their boat. Where do you need Him near you?",
+   "license": "Artist died 1900; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Matthew 14:22–33"
+  },
+  {
+   "file": "Nicolaes Maes - A young boy receiving alms from an elderly man.jpg",
+   "width": 1280,
+   "crop": [
+    0.04,
+    0.285,
+    0.96,
+    0.834
+   ],
+   "kind": "practice",
+   "artist": "Nicolaes Maes",
+   "title": "A Young Boy Receiving Alms from an Elderly Man",
+   "year": "1656",
+   "place": "Montreal Museum of Fine Arts",
+   "alt": "An old man in a red cap leans over his half door to drop something into the cap a ragged boy holds up, while a small dog lies on the step.",
+   "look": "Look again at the old man leaning over his half door to give to the boy at his step. What one small kindness is God asking of you?",
+   "license": "Artist died 1693; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Lastman, Pieter - Abraham's Journey to Canaan - 1614.jpg",
+   "width": 960,
+   "crop": [
+    0.17,
+    0.1,
+    0.82,
+    0.86
+   ],
+   "kind": "stretch",
+   "artist": "Pieter Lastman",
+   "title": "Abraham’s Journey to Canaan",
+   "year": "1614",
+   "place": "Hermitage Museum, Saint Petersburg",
+   "alt": "An old man kneels on a path, hands crossed on his chest, looking up toward rays of light; behind him a woman in a red hat rides a donkey beside a goat.",
+   "look": "Look again at Abraham on his knees, his face turned up to the light. God called him to leave home for a land he had not seen. What unknown part of this year will you entrust to God?",
+   "license": "Artist died 1633; faithful photo of a 2D work (Commons: public domain)",
+   "passage": "Genesis 12:1–7"
+  }
+ ],
+ "card": {
+  "day": 3,
+  "focus": [
+   0.5,
+   0.47
+  ],
+  "zoom": 1
+ }
+}

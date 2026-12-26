@@ -1130,7 +1130,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     contSec.hidden = cont.length === 0;
     if (keep){ var back = ccList.querySelector('a[data-slug="' + keep + '"]'); if (back) back.focus({preventScroll:true}); }   /* back from a novena: focus stays on its card */
   }
-  /* In season: one card, from 10 days before a novena's season until its last day. It leaves for the rest of that season
+  /* In season: one card, from 10 days before a novena's season (or its 'lead') until its last day; if 2 overlap, the one that starts later. It leaves for the rest of that season
      once the novena is started, its page is opened (novena.html notes that) or the X is tapped. An early
      look, before the start day, hides it only until that day. SEASKEY keeps, per novena, the start date of the season it
      left for ("from" after an early look), so it is back next year */
@@ -1142,7 +1142,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     order.forEach(function(c){
       var slug = c.getAttribute("data-slug"), S = SEASONS[slug]; if (!S) return;
       var d = seasonDates(S, t), s = null;
-      if (t < d.from || seen[slug] === d.start || (seen[slug] === d.from && t < d.start) || (pick && pick.d.start <= d.start) || cont.some(function(x){ return x.c === c; })) return;
+      if (t < d.from || seen[slug] === d.start || (seen[slug] === d.from && t < d.start) || (pick && pick.d.start >= d.start) || cont.some(function(x){ return x.c === c; })) return;
       try{ s = JSON.parse(get(c.getAttribute("data-key")) || "null") || {}; }catch(e){ s = {}; }
       var on = s.on || {}, days = Object.keys(on).map(function(k){ return on[k]; }).concat(s.prayed || []);
       if (days.some(function(x){ return x >= d.from; })) return;   /* prayed this season, even if finished before the start day */

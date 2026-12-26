@@ -180,6 +180,10 @@ export default {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
  },
+ "new-year": {
+  "title": "Novena for the New Year",
+  "saints": "Our Lady, St. Ignatius of Loyola and St. Elizabeth Ann Seton"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
