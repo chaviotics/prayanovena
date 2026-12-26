@@ -6,6 +6,7 @@
  "healing": ["worried", "worry", "scared", "afraid", "diagnosis", "chemo", "operation", "mom", "dad", "lola", "lolo", "nanay", "tatay"],
  "grieving": ["sad", "sadness", "heartbroken", "passed away", "died"],
  "storms-and-calamities": ["scared", "afraid", "fear", "evacuate", "shelter", "lost our home", "power outage", "brownout", "trauma"],
+ "drought": ["thirsty", "no water", "water interruption", "crops", "harvest", "heat", "hot", "summer", "worried"],
  "unrequited-love": ["when love is not returned", "sad"],
  "after-a-breakup": ["breakup", "break up", "broke up", "dumped", "left me", "ex", "sad", "heartbroken"],
  "feeling-lost": ["sad", "down", "discouraged", "stuck", "unmotivated", "no purpose"],
