@@ -193,11 +193,16 @@
   }
  ],
  "card": {
-  "day": 7,
+  "file": "John Rogers Herbert (1810-1890) - John the Baptist Reproving Herod - 1420375 - National Trust.jpg",
+  "width": 1280,
+  "artist": "John Rogers Herbert",
+  "title": "John the Baptist Reproving Herod",
+  "year": "1848",
+  "license": "Artist died 1890 (Commons: public domain); faithful photo of a 2D work",
   "focus": [
-   0.5,
-   0.333
+   0.455,
+   0.283
   ],
-  "zoom": 1
+  "zoom": 1.38
  }
 }
