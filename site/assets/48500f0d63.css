@@ -97,7 +97,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .sub{font-family:var(--display);font-style:italic;font-size:calc(clamp(16.5px,4.6vw,20px) * var(--scale));line-height:1.35;color:var(--muted);margin:0 auto}
 .sub .l2{display:block;text-wrap:balance}
 .sub .nb{white-space:nowrap}
-.epi{margin:18px auto 0;font-style:italic;font-size:calc(17px * var(--scale));max-width:34ch}
+.epi{margin:18px auto 0;font-style:italic;font-size:calc(17px * var(--scale));max-width:34ch;text-wrap:balance}
 .cite{display:block;font-style:normal;font-family:var(--body);font-size:calc(11.5px * var(--scale));letter-spacing:.12em;color:var(--muted);margin-top:4px;text-transform:uppercase}
 .faces{display:flex;justify-content:center;gap:10px;margin:20px 0 0}
 .faces img{width:56px;height:56px;border-radius:50%;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--frame)}
@@ -122,20 +122,26 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .cover{margin:0 0 40px;height:auto;aspect-ratio:3/1;border-radius:14px}
   .cover-img{border-radius:14px}
 }
-/* an optional question a reader may have before Day 1 ("heroNote" in novena.json), closed by default so "Pray Day 1" stays near the top */
+/* an optional question a reader may have before Day 1 ("heroNote" in novena.json), closed by default so "Pray Day 1" stays near the top.
+   It sits in .before, under the today card; one with a helpline or an emergency step stays in the hero (tools/build.py) */
 .held{margin:14px auto 0;max-width:34em;padding:10px 16px;border:1px solid var(--rule-strong);border-radius:12px;font-size:calc(16px * var(--scale));line-height:1.45;color:var(--ink)}
 .heronote{margin:22px auto 0;max-width:34em;background:var(--wash);border-radius:12px;text-align:left}
-.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3}
+.heronote summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:12px;font-weight:600;color:var(--wine);font-size:calc(17px * var(--scale));line-height:1.3;text-wrap:balance}
 .heronote summary::-webkit-details-marker{display:none}
 .heronote summary svg{margin-left:auto;flex:none;color:var(--gold);transition:transform .2s}
 .heronote[open] summary svg{transform:rotate(180deg)}
 .heronote p{margin:0;padding:2px 16px 14px;font-size:calc(17px * var(--scale));line-height:1.5}
 .heronote+.heronote{margin-top:10px}
+/* what helps someone decide to begin, kept together: the question box, then who the novena is for */
+.before{margin:32px 0 10px}
+.before:not(:has(>:not([hidden]))){display:none}
+.before .heronote{margin:0;max-width:none}
+.before .heronote+*{margin-top:14px}
 /* a novena easily mixed up with another (novenas/tell_apart.json): who it is for, and the other one; hidden once a day is prayed.
    Under the today card on phones and tablets, so "Pray Day 1" stays above the day bar; under the title on desktop */
-.fit{margin:16px 0 8px;background:var(--wash);border-radius:12px;padding:16px 18px 18px}
+.fit{background:var(--wash);border-radius:12px;padding:16px 18px 18px}
 .fit[hidden]{display:none}
-.fit p{margin:0;line-height:1.45;font-size:calc(16px * var(--scale))}
+.fit p{margin:0;line-height:1.45;text-wrap:pretty;font-size:calc(16px * var(--scale))}
 .fit-for{color:var(--ink)}
 .fit .fit-h{margin-top:16px;font-size:calc(12px * var(--scale))}
 /* each other novena is a small card (its library picture, the question, its title), so it reads as a different novena */
@@ -681,12 +687,11 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .bar .iconbtn svg{font-size:calc(21px * var(--bs))}
   /* a shorter hero, so "Pray Day N" is on the first screen (Chav, 2026-12-24); the bar's arrow leads back */
   .hero{padding:16px 0 0}
-  .cover{height:min(22vw,10svh);min-height:56px;margin-bottom:30px}
+  .cover{height:min(22vw,8.8svh);min-height:56px;margin-bottom:30px}
   .sub{text-wrap:balance}
   .sub .via{display:none}   /* "through St. Joseph …", as on the library cards */
   .sub .l2{display:inline}
   .heronote{margin-top:10px}
-  .side>.heronote{margin:10px 0 0}   /* moved under today's card by the script (placeNotes) */
   .invited .cover{display:none}   /* a shared link on a short phone: the note needs the room, so no painting or faces */
   .invited .hero.has-cover{padding-top:16px}
   h1{margin:4px 0 2px}
@@ -694,7 +699,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .kicker{margin-top:0;letter-spacing:.08em;text-wrap:balance}   /* one line on most phones */
   .faces{margin-top:10px}
   .hero>.faces img{width:44px;height:44px}
-  .today{margin-top:10px}
+  .today{margin-top:18px}
   .today .status{line-height:1.4}
   /* the first screen grows with the text size only up to 1.15x, like the top bar and the buttons; the prayers grow fully */
   .kicker{font-size:calc(12px * var(--bs))}
@@ -726,6 +731,16 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .step{padding-left:0}
   .step .num{position:static;display:inline-grid;flex:none}
 }
+@media (max-width:1023px){.today{padding-bottom:8px}.startrow{padding-top:8px}}
+@media (max-width:600px){.hero:has(>.heronote)+.layout .today{margin-top:12px}}
+/* a taller phone has room to spare: the title and today's card breathe */
+@media (max-width:600px) and (min-height:700px){
+  .cover{height:min(22vw,10svh);margin-bottom:36px}
+  h1{margin:6px 0 4px}
+  .today{margin-top:24px}
+  .today .cta{margin-top:16px}
+  .hero .heronote{margin-top:20px}
+}
 /* phones: while reading down through the prayer, the bar and the 9 days slide away and one slim line says which of the
    5 parts this is. Any scroll up, "Mark Day N as prayed", or focus in a bar brings them back (script: "quiet") */
 .where{display:none}
@@ -745,7 +760,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 .epi-low{display:none}
 @media screen and (max-width:600px){
   .hero .epi{display:none}
-  .epi-low{display:block;margin:20px auto 8px;text-align:center;text-wrap:balance}
+  .epi-low{display:block;margin:32px auto 0;text-align:center}
 }
 /* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
 @media (max-width:480px){
@@ -790,7 +805,7 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .cover .faces{left:22px;transform:none;bottom:-28px}
   .cover .faces img{width:56px;height:56px}
   .hero.has-cover .sub{grid-column:1 / -1}
-  .fit{grid-area:fit;margin:0 0 32px}
+  .before{grid-area:fit;margin:0 0 32px}
   .today{margin:0;padding:18px 18px 14px}
   .today-top{gap:14px}
   .daynum{font-size:52px;min-width:44px}
@@ -901,7 +916,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
 .rm-alt{display:flex;justify-content:center;margin:4px 0 0}
 .rm-alt[hidden],.rm-alt .tlink[hidden]{display:none}
 .rm-fine{margin:8px 0 0;color:var(--muted);font-size:calc(14.5px * min(var(--scale),1.15));line-height:1.45;text-align:center}
-@media print{.cover,.fit,.held,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.rm-offer,.rm-line,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
+@media print{.cover,.before,.held,.heronote,.art,.lookagain,dialog.viewer,dialog.sheet,.printrow,.side-pdf,.bar,.days,.toc,.today .cta,.altbtn,.tplan,.markdone,.donenote,.litmark,.after,dialog.closing,dialog.calv,.rm-offer,.rm-line,.saint .also,.daynav,.intent,.startrow,.barshare,.sharerow,.foot-nav{display:none}}
 
 /* Text size and Light/Dark are icon-only on every screen (Chav, 2026-11-25): the bar was getting crowded. Their names
    stay for screen readers (aria-label) and show as a tooltip on hover (title) */
