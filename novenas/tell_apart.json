@@ -200,6 +200,10 @@
    {
     "slug": "habitual-sin",
     "ask": "Is it a sin you keep falling back into?"
+   },
+   {
+    "slug": "new-year",
+    "ask": "Want to offer God the whole new year, not only your habits?"
    }
   ]
  },
@@ -398,6 +402,19 @@
    {
     "slug": "protection-from-evil",
     "ask": "Afraid of evil, or of harm from other people?"
+   },
+   {
+    "slug": "drought",
+    "ask": "Is it a long dry spell, with no rain or little water?"
+   }
+  ]
+ },
+ "drought": {
+  "for": "For long dry spells, drought and water shortage, and for everyone who is waiting for rain.",
+  "see": [
+   {
+    "slug": "storms-and-calamities",
+    "ask": "Is the danger a storm, a flood or an earthquake?"
    }
   ]
  },
@@ -420,6 +437,15 @@
    {
     "slug": "chronic-illness",
     "ask": "Are you the one living with the illness?"
+   }
+  ]
+ },
+ "new-year": {
+  "for": "For anyone who wants to place the whole new year in God’s hands, resolutions or not.",
+  "see": [
+   {
+    "slug": "discipline",
+    "ask": "Working on a habit or a resolution, day by day?"
    }
   ]
  },

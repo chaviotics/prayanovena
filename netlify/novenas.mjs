@@ -180,6 +180,14 @@ export default {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
  },
+ "new-year": {
+  "title": "Novena for the New Year",
+  "saints": "Our Lady, St. Ignatius of Loyola and St. Elizabeth Ann Seton"
+ },
+ "drought": {
+  "title": "Novena for Times of Drought",
+  "saints": "Our Lady, St. Elijah, St. Isidore the Farmer and St. Scholastica"
+ },
  "peace-in-the-world": {
   "title": "Novena for Peace in the World",
   "saints": "Our Lady, St. Elizabeth of Portugal and St. Nicholas of Flüe"

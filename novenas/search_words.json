@@ -1,10 +1,12 @@
 {
  "_how": "Extra words the library search matches, by slug: how people describe what they feel or face, in their words (anxious, breakup, sad). Kept here, not in novena.json, so adding words never makes a printable PDF stale. Add a word only where that novena truly fits it; search matches parts of words, so give the forms people type (worried and worry). build.py adds these to each card's search text (search_text).",
+ "new-year": ["resolution", "fresh start", "start over", "next year", "media noche"],
  "relief-from-debt": ["worried", "worry", "anxious", "anxiety", "financial stress", "stressed", "bills", "broke", "loan"],
  "passing-an-exam": ["anxious", "anxiety", "nervous", "worried", "worry", "test", "review", "reviewer", "quiz"],
  "healing": ["worried", "worry", "scared", "afraid", "diagnosis", "chemo", "operation", "mom", "dad", "lola", "lolo", "nanay", "tatay"],
  "grieving": ["sad", "sadness", "heartbroken", "passed away", "died"],
  "storms-and-calamities": ["scared", "afraid", "fear", "evacuate", "shelter", "lost our home", "power outage", "brownout", "trauma"],
+ "drought": ["thirsty", "no water", "water interruption", "crops", "harvest", "heat", "hot", "summer", "worried"],
  "unrequited-love": ["when love is not returned", "sad"],
  "after-a-breakup": ["breakup", "break up", "broke up", "dumped", "left me", "ex", "sad", "heartbroken"],
  "feeling-lost": ["sad", "down", "discouraged", "stuck", "unmotivated", "no purpose"],
