@@ -1,0 +1,189 @@
+{
+ "days": [
+  {
+   "file": "Hagar in the Wilderness MET DT2013.jpg",
+   "width": 3840,
+   "crop": [
+    0.4,
+    0.55,
+    0.8,
+    0.956
+   ],
+   "kind": "stretch",
+   "artist": "Camille Corot",
+   "title": "Hagar in the Wilderness",
+   "year": "1835",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "In a rocky desert, a woman kneels with one hand to her forehead and the other raised, beside a child lying on the ground.",
+   "look": "Look again at the mother’s raised hand beside her child. Hagar’s water skin ran empty in the wilderness, and God heard the boy. What need will you hold up to Him?",
+   "license": "Artist died 1875; Commons: CC0, The Met",
+   "passage": "Genesis 21:15–19",
+   "full": [
+    0.008,
+    0.008,
+    0.992,
+    0.992
+   ]
+  },
+  {
+   "file": "Jan Steen, Dutch (active Leiden, Haarlem, and The Hague) - Moses Striking the Rock - Google Art Project.jpg",
+   "width": 960,
+   "crop": [
+    0.02,
+    0.35,
+    0.56,
+    0.7717
+   ],
+   "kind": "stretch",
+   "artist": "Jan Steen",
+   "title": "Moses Striking the Rock",
+   "year": "c. 1660–61",
+   "place": "Philadelphia Museum of Art",
+   "passage": "Exodus 17:1–6",
+   "alt": "Moses stands with one hand held out while, beside him, a man holds a bowl of water for a small child to drink.",
+   "look": "Look again at the small child drinking from the bowl. Israel was thirsty in the desert; Moses cried to God, and water came from the rock. What cry do you bring Him?",
+   "license": "Artist died 1679; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Victors Elijah and the widow of Zarephath.JPG",
+   "width": 3840,
+   "crop": [
+    0.04,
+    0.11,
+    0.99,
+    0.877
+   ],
+   "kind": "scene",
+   "artist": "Jan Victors",
+   "title": "Elijah and the Widow of Zarephath",
+   "year": "1640s",
+   "place": "",
+   "alt": "An old man with a hand on his chest speaks to a woman sitting by her doorway holding a rough piece of wood, while a boy stands beside her.",
+   "look": "Look again at the widow’s face turned up to Elijah, and the wood under her hand. She had very little left to give. What small thing could God ask of you today?",
+   "license": "Artist died after 1676; faithful photo of a 2D work (Commons: public domain)"
+  },
+  {
+   "file": "Vincent Willem van Gogh, Dutch - Rain - Google Art Project.jpg",
+   "width": 3840,
+   "crop": [
+    0.022,
+    0.035,
+    0.978,
+    0.958
+   ],
+   "kind": "names",
+   "artist": "Vincent van Gogh",
+   "title": "Rain",
+   "year": "1889",
+   "place": "Philadelphia Museum of Art",
+   "alt": "Slanting lines of rain fall over a walled field of young green crops, with hills behind.",
+   "look": "Look again at the rain slanting across the young field. A farmer cannot hurry it, and still keeps working. What faithful task can you carry on while you wait?",
+   "license": "Artist died 1890; Commons: public domain"
+  },
+  {
+   "file": "Jacob Isaacksz. van Ruisdael - Wheat Fields - WGA20512.jpg",
+   "width": 3840,
+   "crop": [
+    0.05,
+    0.1,
+    0.95,
+    0.982
+   ],
+   "kind": "names",
+   "artist": "Jacob van Ruisdael",
+   "title": "Wheat Fields",
+   "year": "c. 1670",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "Great gray clouds pile up over pale wheat fields, a sandy road and a line of trees.",
+   "look": "Look again at the heavy clouds gathering over the fields. The Lord who makes them invites you to ask. What will you ask for, in plain words?",
+   "license": "Artist died 1682; Commons: public domain"
+  },
+  {
+   "file": "Angelika Kauffmann - Christus und die Samariterin am Brunnen -1796.jpeg",
+   "width": 1280,
+   "crop": [
+    0,
+    0,
+    1,
+    0.977
+   ],
+   "kind": "scene",
+   "artist": "Angelica Kauffmann",
+   "title": "Christ and the Samaritan Woman",
+   "year": "1796",
+   "place": "Neue Pinakothek, Munich",
+   "alt": "Jesus, seated with one finger raised and a hand on his chest, speaks with a woman who rests her hand on a water pot.",
+   "look": "Look again at her hand resting on the water pot while Jesus speaks. She came for water and met Him. What are you most thirsty for today?",
+   "license": "Artist died 1807; Commons: public domain"
+  },
+  {
+   "file": "Nicolas Poussin - Rebecca at the Well - WGA18327.jpg",
+   "width": 960,
+   "crop": [
+    0.11,
+    0,
+    0.888,
+    1
+   ],
+   "kind": "stretch",
+   "artist": "Nicolas Poussin",
+   "title": "Eliezer and Rebecca",
+   "year": "c. 1648",
+   "place": "Louvre",
+   "alt": "At a well, women fill and carry water jars while a man in a turban speaks with a young woman in blue who holds her hand to her breast.",
+   "look": "Look again at Rebekah, in blue, one hand to her heart. Before she married Isaac, she gave a stranger a drink, then drew water for all his camels. Who could you share water with?",
+   "license": "Artist died 1665; Commons: public domain",
+   "passage": "Genesis 24"
+  },
+  {
+   "file": "The Calm Sea MET DT1973.jpg",
+   "width": 1920,
+   "crop": [
+    0.02,
+    0.09,
+    0.98,
+    0.973
+   ],
+   "kind": "names",
+   "artist": "Gustave Courbet",
+   "title": "The Calm Sea",
+   "year": "1869",
+   "place": "Metropolitan Museum of Art, New York",
+   "alt": "A quiet green sea under a wide sky heaped with pale clouds, with two small boats resting on the sand.",
+   "look": "Look again at the long line where the sea meets the sky. Elijah’s servant looked there and at first saw nothing. Will you pray and look once more?",
+   "license": "Artist died 1877; Commons: CC0, The Met"
+  },
+  {
+   "file": "Asher Brown Durand - A Creek in the Woods (1865).jpg",
+   "width": 1920,
+   "crop": [
+    0,
+    0.37,
+    1,
+    0.974
+   ],
+   "kind": "names",
+   "artist": "Asher B. Durand",
+   "title": "A Creek in the Woods",
+   "year": "1865",
+   "place": "Museo Thyssen-Bornemisza, Madrid",
+   "alt": "A tall birch leans beside a still creek in a green wood, its foot near the water’s edge.",
+   "look": "Look again at the tall birch with its foot beside the water. It drinks where no one sees. What has kept you rooted in God during these dry days?",
+   "license": "Artist died 1886; Commons: public domain",
+   "full": [
+    0.005,
+    0.005,
+    0.995,
+    0.995
+   ]
+  }
+ ],
+ "card": {
+  "day": 5,
+  "focus": [
+   0.5,
+   0.55
+  ],
+  "zoom": 1
+ }
+}

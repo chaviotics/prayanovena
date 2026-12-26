@@ -1,5 +1,5 @@
   /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
-     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start (or S.lead days),
      when the home page's In season card first shows; "last" is the last day the season counts as on */
   function seasonDates(S, iso){
     function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
@@ -14,6 +14,6 @@
     }
     for (var y = +iso.slice(0, 4), last; ; y++){
       last = day(S.end || S.last, y);
-      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
+      if (last >= iso) return {from: day(S.start, y, -(S.lead || 10)), start: day(S.start, y), end: S.end ? last : null, last: last};
     }
   }

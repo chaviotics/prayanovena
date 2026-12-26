@@ -45,15 +45,15 @@
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paintTheme); }
   try{ new MutationObserver(paintTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]}); }catch(e){}
 
-  /* phones: the question box ("heroNote") sits above today's card for a first visit. It moves just under the card, never away,
+  /* phones: a question box still in the hero is an urgent one (a helpline, a storm). It moves below today's card, never away,
      when it would push "Pray Day N" off the first screen: once a day is prayed, with a shared link's note, with larger text,
      or on a very short screen. H0 is the height when the page opens (the browser's bars showing), so scrolling moves nothing */
-  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
+  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".hero .heronote"));
   function placeNotes(low){
     var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
-    low = phone && (low || H0 < (hnotes[1] ? 650 : 600) || level() > 0);
-    if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
-    if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
+    low = phone && (low || H0 < 600 || level() > 0);
+    if (!hnotes[0] || low === !!hnotes[0].closest(".before")) return;
+    if (low) $("before").prepend.apply($("before"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
   }
 
   /* text size */
@@ -87,7 +87,7 @@
   function addDays(iso, k){ var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + k); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
   function daysBetween(a, b){ return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000); }
   /* the dates of a novena tied to a time of year (novenas/seasons.json says how the rules read), for the season that is on
-     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start,
+     or comes next as of iso: {from, start, end, last}, YYYY-MM-DD. "from" is 10 days before the start (or S.lead days),
      when the home page's In season card first shows; "last" is the last day the season counts as on */
   function seasonDates(S, iso){
     function out(y, m, d, k){ return new Date(Date.UTC(y, m - 1, d + k)).toISOString().slice(0, 10); }
@@ -102,7 +102,7 @@
     }
     for (var y = +iso.slice(0, 4), last; ; y++){
       last = day(S.end || S.last, y);
-      if (last >= iso) return {from: day(S.start, y, -10), start: day(S.start, y), end: S.end ? last : null, last: last};
+      if (last >= iso) return {from: day(S.start, y, -(S.lead || 10)), start: day(S.start, y), end: S.end ? last : null, last: last};
     }
   }
   /* opened once its In season card is on the home page: the card leaves until next year, or, opened before the start day,
