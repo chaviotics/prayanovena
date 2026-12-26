@@ -184,6 +184,10 @@ export default {
   "title": "Novena for Justice and an End to Corruption",
   "saints": "Our Lady, St. Thomas More, St. Ivo of Kermartin and St. John the Baptist"
  },
+ "new-year": {
+  "title": "Novena for the New Year",
+  "saints": "Our Lady, St. Ignatius of Loyola and St. Elizabeth Ann Seton"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
