@@ -44,3 +44,9 @@ Verses used: 30 (well under the 500-verse permission limit).
 
 - CCC 2638 (Days 1, 6): "every event and need can become an offering of thanksgiving"; cites 1 Thess 5:18. https://www.vatican.va/archive/ENG0015/__P99.HTM
 - CCC 1328, 1360 (Day 9, tips): "Eucharist" means thanksgiving; the Eucharist is the Church's thanksgiving to the Father for creation, redemption and sanctification. https://www.vatican.va/archive/ENG0015/__P3Y.HTM , https://www.vatican.va/archive/ENG0015/__P41.HTM
+
+## Content review (2026-12-26)
+
+- St. Thérèse, Last Conversations, June 5, 1897: she first calls receiving the sacraments a great grace, then says that if God does not allow it that is good too, and "everything is a grace" (bio, Day 7). https://archives.carmeldelisieux.fr/en/archive/cj-juin-1897/
+- St. John Chrysostom received Communion, then ended his last prayer with "his customary formula", "Glory to God for all things": Palladius, Dialogue, ch. 11, Moore's translation (Day 8). https://ecatholic2000.com/moore/untitled-14.shtml
+- The scroll in Correa de Vivar's painting (Day 8 picture) reads "Egressus es Domine in salutem populi tui, Habacuc c. 3" (Habakkuk 3:13, Vulgate).
