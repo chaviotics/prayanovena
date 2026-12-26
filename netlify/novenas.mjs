@@ -180,6 +180,10 @@ export default {
   "title": "Novena for Those Caring for Aging or Sick Parents",
   "saints": "Our Lady, St. John the Apostle, St. Jeanne Jugan and St. Louis Martin"
  },
+ "justice": {
+  "title": "Novena for Justice and an End to Corruption",
+  "saints": "Our Lady, St. Thomas More, St. Ivo of Kermartin and St. John the Baptist"
+ },
  "new-year": {
   "title": "Novena for the New Year",
   "saints": "Our Lady, St. Ignatius of Loyola and St. Elizabeth Ann Seton"
