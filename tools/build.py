@@ -543,6 +543,9 @@ def web_path(n):
     return ("preview/" if n.get("status") == "held" else "") + n["slug"]
 
 
+URGENT_NOTE = re.compile(r"helpline|emergency|official warnings")   # see "heroNote" in page()
+
+
 def tell_apart(n, mode):
     """for a novena easily mixed up with another (novenas/tell_apart.json): who it is for, then each other novena as a small
     card (its library picture, the question that sends a reader there, its title), so it reads as a different novena and not
@@ -575,7 +578,7 @@ def tell_apart(n, mode):
     if not alts:
         return ""
     head = "Another novena may fit better" if len(alts) == 1 else "Other novenas may fit better"
-    return ('\n  <div class="fit" id="fit"><p class="fit-for">This novena is f%s</p><p class="fit-h">%s</p>%s</div>'
+    return ('  <div class="fit" id="fit"><p class="fit-for">This novena is f%s</p><p class="fit-h">%s</p>%s</div>'
             % (esc(t["for"][1:]), head, "".join(alts)))
 
 
@@ -641,10 +644,20 @@ def page(n, mode):
             src(s["id"]), esc(s["alt"]), esc(s["name"]), esc(s["dates"]), esc(s["feast"]), esc(s["patron"]), esc(s["bio"]), also(s))
         for s in n["saints"])
     # "heroNote": {"q": a question a reader may have before Day 1, "a": its short answer (HTML)}, or a list of up to 2
-    # such questions; app only, never print
+    # such questions; app only, never print. It sits under the today card with "who it's for", except one that gives a
+    # helpline or an emergency step (URGENT_NOTE): that stays above "Pray Day 1", where someone in danger sees it first
     hn = n.get("heroNote") or []
-    hero_note = "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
-                        '<p>%s</p></details>\n' % (esc(h["q"]), h["a"]) for h in ([hn] if isinstance(hn, dict) else hn))
+    def whole_end(q):   # the line fills up, but a question never ends on a scrap like "Day 9?": its last words (12+ letters) stay together
+        w = q.split(" ")
+        k = next((i for i in range(1, len(w)) if len(" ".join(w[-i:])) >= 12), 1)
+        return " ".join(w[:-k] + ["\u00a0".join(w[-k:])])
+    def note_html(urgent):
+        return "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
+                       '<p>%s</p></details>\n' % (esc(whole_end(h["q"])), h["a"])
+                       for h in ([hn] if isinstance(hn, dict) else hn) if bool(URGENT_NOTE.search(h["a"])) == urgent)
+    hero_note, before = note_html(True), note_html(False) + tell_apart(n, mode)
+    if hero_note or before:
+        before = '\n  <div class="before" id="before">\n%s\n  </div>' % before.strip("\n")
     held = ('    <p class="held"><b>Preview.</b> This novena is on hold until %s can read it. If you are already praying it, you can go on.</p>\n'
             % esc(n["heldFor"])) if n.get("status") == "held" else ""
     tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), t["p"]) for t in n["tips"])
@@ -701,7 +714,7 @@ def page(n, mode):
         "BACK_LINK": back, "NAME_RUBRIC": name_rubric, "HOME_LABEL": "All novenas" if mode == "site" else "",
         "FOOTER": site_footer("../" if mode == "site" else SITE_URL + "/", credits=[n["credits"]], store_id=True, install=mode == "site"), "FOOTER_CSS": FOOTER_CSS, "HOME_ATTRS": home[0], "HOME_ARROW": home[1], "SEARCH_HREF": ("../index.html" if mode == "site" else SITE_URL + "/") + "?search", "SEARCH_JS": '<script src="../search.js" defer></script>' if mode == "site" else "", "KICKER": esc(n["kicker"]), "TITLE": esc(n["title"]),
         "SAINT_LINE": saint_line(n["saints"]), "EPI_TEXT": scripture(n["epigraph"]["text"]), "EPI_REF": esc(n["epigraph"]["ref"]),
-        "COVER": cover, "HERO_CLASS": " has-cover" if cover else "", "FACES_ROW": faces_row, "FIT": tell_apart(n, mode), "DAY1_TITLE": esc(n["days"][0]["title"]),
+        "COVER": cover, "HERO_CLASS": " has-cover" if cover else "", "FACES_ROW": faces_row, "BEFORE": before, "DAY1_TITLE": esc(n["days"][0]["title"]),
         # Day 1 is written into the HTML (the script swaps in the chosen day), so search engines see a full day of prayer
         "DAY1_VERSE": verse_html(n["days"][0]["verse"]), "DAY1_REF": esc(n["days"][0]["ref"]), "DAY1_REFL": esc(n["days"][0]["refl"]),
         "DAY_LIST": "\n".join(

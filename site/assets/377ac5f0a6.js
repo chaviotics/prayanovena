@@ -45,15 +45,15 @@
   if (window.matchMedia){ var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", paintTheme); }
   try{ new MutationObserver(paintTheme).observe(root, {attributes:true, attributeFilter:["data-theme"]}); }catch(e){}
 
-  /* phones: the question box ("heroNote") sits above today's card for a first visit. It moves just under the card, never away,
+  /* phones: a question box still in the hero is an urgent one (a helpline, a storm). It moves below today's card, never away,
      when it would push "Pray Day N" off the first screen: once a day is prayed, with a shared link's note, with larger text,
      or on a very short screen. H0 is the height when the page opens (the browser's bars showing), so scrolling moves nothing */
-  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".heronote"));
+  var H0 = window.innerHeight, hnotes = [].slice.call(document.querySelectorAll(".hero .heronote"));
   function placeNotes(low){
     var phone = !!window.matchMedia && matchMedia("(max-width:600px)").matches;
-    low = phone && (low || H0 < (hnotes[1] ? 650 : 600) || level() > 0);
-    if (!hnotes[0] || low === !!hnotes[0].closest(".side")) return;
-    if (low) $("today").after.apply($("today"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
+    low = phone && (low || H0 < 600 || level() > 0);
+    if (!hnotes[0] || low === !!hnotes[0].closest(".before")) return;
+    if (low) $("before").prepend.apply($("before"), hnotes); else hnotes.forEach(function(n){ document.querySelector(".hero").appendChild(n); });
   }
 
   /* text size */
