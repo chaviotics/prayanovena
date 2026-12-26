@@ -89,6 +89,7 @@ Copy an example's shape. Field rules:
 | `closingPrayer` | 25–40 words, addressed to Jesus. The template adds "Amen." |
 | `tips` | Keep the "Praying with others" text from the examples word for word. "Alongside prayer" names the sacraments that fit (Confession, Mass, Anointing of the Sick…) and one prudent action for this intention, plus a warning against false shortcuts if relevant (loan sharks, "sure cures") |
 | `nameHint`, `afterDay9`, `calPrivate` | Optional, for a loss: other words for the "N." line; for the screen after Day 9, when there is no answer to wait for; and a calendar reminder that starts without the novena’s name (example: `after-a-miscarriage`) |
+| `heroNote` | Optional `{"q", "a"}`: one closed question box for a doubt that would stop someone starting (join answers with `</p><p>`; app only). The build places it under today's card, next to "who it's for". An answer with a helpline or an emergency step stays above "Pray Day 1", so keep that question to one line |
 | `icons` | 9 Phosphor "regular" icon names, one per day. They must exist in `tools/icons/`. Add new ones from `@phosphor-icons/core` (npm, assets/regular) |
 | `credits` | Image credits: artist, *title*, date, collection, then "Public domain, via Wikimedia Commons." |
 | `days[9]` | See below |
