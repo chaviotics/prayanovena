@@ -188,6 +188,10 @@ export default {
   "title": "Novena for the New Year",
   "saints": "Our Lady, St. Ignatius of Loyola and St. Elizabeth Ann Seton"
  },
+ "drought": {
+  "title": "Novena for Times of Drought",
+  "saints": "Our Lady, St. Elijah, St. Isidore the Farmer and St. Scholastica"
+ },
  "protection-from-evil": {
   "title": "Novena for Protection from Evil",
   "saints": "Our Lady, St. Michael, St. John Vianney and St. Benedict of Nursia"
