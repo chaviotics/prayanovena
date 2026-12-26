@@ -1,0 +1,220 @@
+{
+  "slug": "new-year",
+  "storageKey": "novena-new-year",
+  "status": "published",
+  "order": 49,
+  "category": "seasons",
+  "title": "Novena for the New Year",
+  "cardTitle": "The New Year",
+  "icon": "calendar-check",
+  "barTitle": "Novena for the New Year",
+  "barShort": "New Year",
+  "kicker": "9 days of offering the year to God",
+  "card": "For anyone beginning a new year, hopeful, tired or unsure: 9 days of placing its days, plans and people in God’s hands.",
+  "startHint": "Begin on January 1, or on any day of January. Each day takes about 10 minutes.",
+  "ogDescription": "9 days of prayer to offer the new year to God, through Our Lady, St. Ignatius and St. Elizabeth Ann Seton.",
+  "description": "A 9-day Catholic novena for the new year: offer God your time, plans, loved ones and worries, with Our Lady, St. Ignatius and St. Elizabeth Ann Seton.",
+  "keywords": [
+    "new year",
+    "new year novena",
+    "new year prayer",
+    "january",
+    "january 1",
+    "new year’s day",
+    "new year’s eve",
+    "offering the year",
+    "resolutions",
+    "new year’s resolution",
+    "new beginning",
+    "fresh start",
+    "begin again",
+    "year ahead",
+    "past year",
+    "gratitude",
+    "regret",
+    "plans",
+    "time",
+    "examen",
+    "god’s will",
+    "entrust",
+    "surrender",
+    "mary mother of god",
+    "solemnity of mary",
+    "world day of peace",
+    "wise men",
+    "bagong taon",
+    "panalangin sa bagong taon",
+    "bagong simula",
+    "pasasalamat",
+    "st. ignatius",
+    "st. ignatius of loyola",
+    "st. elizabeth ann seton"
+  ],
+  "ogSaints": [
+    "ignatius",
+    "seton"
+  ],
+  "epigraph": {
+    "text": "Commit your way to the LORD; trust in him, and he will act.",
+    "ref": "Psalm 37:5"
+  },
+  "closingVerse": {
+    "text": "And I am sure that he who began a good work in you will bring it to completion at the day of Jesus Christ.",
+    "ref": "Philippians 1:6"
+  },
+  "printTitle": [
+    "Novena for",
+    "the New Year"
+  ],
+  "printClosing": [
+    "And I am sure that he who began a good work in you",
+    "will bring it to completion at the day of Jesus Christ."
+  ],
+  "saints": [
+    {
+      "id": "ignatius",
+      "name": "St. Ignatius of Loyola",
+      "dates": "1491–1556",
+      "feast": "Feast · Jul 31",
+      "patron": "Patron of spiritual exercises & retreats",
+      "bio": "In 1522 he left his sword at Our Lady’s altar at Montserrat, offering God a future he could not yet see. Founder of the Jesuits, he taught others to review each day with God.",
+      "alt": "Painting: St. Ignatius of Loyola in red vestments, looking up, by Peter Paul Rubens",
+      "openingRole": "who offered You his future before he could see it"
+    },
+    {
+      "id": "seton",
+      "name": "St. Elizabeth Ann Seton",
+      "dates": "1774–1821",
+      "feast": "Feast · Jan 4",
+      "patron": "First native-born American saint",
+      "bio": "She began 1804 newly widowed, far from home and from four of her children. She became Catholic the next year, founded the Sisters of Charity, and taught them to seek God’s will in daily work.",
+      "alt": "Engraving: Elizabeth Seton in profile, her curled hair tied with a ribbon, by Saint-Mémin",
+      "openingRole": "who sought Your will through a year she had not planned"
+    }
+  ],
+  "litany": [
+    {
+      "img": "mary",
+      "text": "Holy Mary, Mother of God"
+    },
+    {
+      "img": "ignatius",
+      "text": "St. Ignatius of Loyola"
+    },
+    {
+      "img": "seton",
+      "text": "St. Elizabeth Ann Seton"
+    }
+  ],
+  "openingPrayer": "Heavenly Father, all time belongs to You. We begin a new year, some of us hopeful, some tired, some afraid of what it may bring. We cannot see what is ahead, but You can. We offer You this year, with its days and plans, its joys and losses, and everyone we love. Today we ask Holy Mary, Mother of God, who pondered Your works in her heart; St. Ignatius, who offered You his future before he could see it; and St. Elizabeth Ann Seton, who sought Your will through a year she had not planned, to join their prayers with ours, through Christ our Lord.",
+  "closingPrayer": "Lord Jesus, yesterday, today and for ever You are the same. Receive the year we place in Your hands. Walk with us through each day of it, and keep us close to You until we see You face to face.",
+  "memorare": {
+    "to": "Mary"
+  },
+  "tips": [
+    {
+      "h": "Praying with others",
+      "p": "One person leads each part; all respond <span class=\"resp\">pray for us</span> and <span class=\"resp\">Amen</span>, and say the closing prayers together. The prayers say “we”; if you pray alone, say “I”."
+    },
+    {
+      "h": "Alongside prayer",
+      "p": "Go to Mass on Sundays, and offer the year to God there. January 1 is a day for Mass too, the Solemnity of Mary, Mother of God. Confession is a good way to begin again (Day&nbsp;2). Talk over your plans for the year with someone you trust, especially a big decision or a money worry. And if lucky charms or fortune-telling are part of the new year where you live, we can leave them behind (CCC 2116–2117): the year is already in God’s hands."
+    }
+  ],
+  "intentionPlaceholder": "Write what you want to place in God’s hands this year, or the people you are praying for.",
+  "icons": [
+    "heart",
+    "plant",
+    "gift",
+    "hourglass-medium",
+    "path",
+    "users-three",
+    "waves",
+    "footprints",
+    "door-open"
+  ],
+  "credits": "Images: Peter Paul Rubens, <em>Saint Ignatius of Loyola</em>, c. 1620–1622, Norton Simon Museum · Charles Balthazar Julien Févret de Saint-Mémin, <em>Elizabeth Ann Bayley Seton</em>, 1797 · Bartolomé Esteban Murillo, <em>The Rest on the Flight into Egypt</em> (detail), 17th century. Public domain, via Wikimedia Commons.",
+  "days": [
+    {
+      "title": "Kept in Her Heart",
+      "ref": "Luke 2:19",
+      "verse": "But Mary kept all these things, pondering them in her heart.",
+      "refl": "The shepherds have told what the angel said, and everyone wonders at it. Mary holds more than she can explain: a birth far from home, a manger, a message from heaven. She does not rush to make sense of it. She keeps it all and ponders it with God. We can look back on the past year the same way. Some of it was good, and we can say thank You. Some of it hurt, and we can say that too. If thanks is hard to find, honesty is a good enough place to begin.",
+      "more": "Twelve years later, after three days of searching, Mary found Jesus in the Temple. Luke says that she and Joseph did not understand His answer, and again that she kept all these things in her heart (Luke 2:46–51). Even the Mother of God did not understand everything at once. We don’t need to have understood the past year before we hand it to God.",
+      "prayer": "Heavenly Father, You were with us in every day of the past year, the days we would gladly keep and the ones we would not live again. We thank You for what was good. We bring You what hurt, and what we do not understand. Holy Mary, who kept all these things in your heart, pray for us. Father, stay with us as we look back, and teach us to ponder our lives with You.",
+      "step": "Tell God about one hard thing from the past year, and thank Him for one good thing if you can find one."
+    },
+    {
+      "title": "As Far as East from West",
+      "ref": "Psalm 103:11–12",
+      "verse": "For as the heavens are high above the earth, / so great is his steadfast love toward those who fear him; / as far as the east is from the west, / so far does he remove our transgressions from us.",
+      "refl": "The psalmist looks for something big enough to compare with God’s mercy. He looks up, and the sky has no ceiling. He looks east and west, and the horizon has no end. That is how far God takes our sins from us when we fear Him, turning to Him with reverence and trust. Many of us carry regrets into a new year: harsh words, broken promises. Some are sins to confess, and some are only mistakes. We can bring Him all of them. We do not have to drag them behind us.",
+      "more": "Jesus told of a fig tree that had given no fruit for three years. The owner was ready to cut it down, but the gardener asked for one more year, and promised to dig around it and feed it (Luke 13:6–9). We can hear God’s patience in that request. He gives us time to turn back to Him, and He does not leave us to do it alone. He works the soil with us.",
+      "prayer": "Merciful Father, Your love is higher than the heavens. We hand You our regrets from the past year: the harm we did and the good we left undone. Forgive our sins, and give us courage to confess them. Where we have hurt someone, show us how to make it right. Where we were not to blame, lift the weight from us. Be patient with us, Lord, and help us bear good fruit.",
+      "step": "Write down one regret and give it to God. If it is a sin, choose a day to go to Confession."
+    },
+    {
+      "title": "Opening Our Treasures",
+      "ref": "Matthew 2:10–11",
+      "verse": "When they saw the star, they rejoiced exceedingly with great joy; and going into the house they saw the child with Mary his mother, and they fell down and worshiped him. Then, opening their treasures, they offered him gifts, gold and frankincense and myrrh.",
+      "refl": "The Wise Men find a small child with His mother. Before they open a single gift, they fall down and worship Him. The kneeling comes first, and the gifts follow. We can begin the year in that order. Before the plans and the lists, we kneel. Then we open what we have: our time, our work, our loves, our worries. We offer Jesus the whole year without knowing what is in it. He does not need our gifts. He welcomes us, and we place the year in His hands.",
+      "more": "In March 1522, St. Ignatius of Loyola came to the shrine of Our Lady at Montserrat. He gave his fine clothes to a beggar, put on a pilgrim’s dress, and kept vigil all night before her altar, standing or kneeling. He left his sword and dagger there. He did not know what his life would become. He gave God what he had in his hands, and the rest was shown to him later.",
+      "prayer": "Lord Jesus, with the Wise Men we kneel before You, and we open our treasures. We offer You every day of this new year, the ones we look forward to and the ones we fear. We offer You our work, our rest, our health, our plans and the people we love. St. Ignatius, pray for us. Jesus, receive this year, and make it Yours.",
+      "step": "Kneel, or bow your head, and tell Jesus in one sentence that this year belongs to Him."
+    },
+    {
+      "title": "Our Days and Our Time",
+      "ref": "Ecclesiastes 3:11",
+      "verse": "He has made everything beautiful in its time; also he has put eternity into man’s mind, yet so that he cannot find out what God has done from the beginning to the end.",
+      "refl": "Just before this verse, Ecclesiastes lists the seasons of a life: a time to weep and a time to laugh, a time to keep and a time to cast away. We rarely get to choose which season comes next. We stand inside one day and see a small part, while God sees from the beginning to the end. This does not mean that every sorrow is beautiful. It means that no season falls outside His care, and that He can bring good in His own time. Ours is to live today with Him.",
+      "more": "St. Ignatius taught a simple way to live our days with God. His Spiritual Exercises suggest looking back over the day: thank God for His gifts, ask for light to see our sins, go through the hours one by one, ask pardon, and resolve to do better with His grace. A year can feel too large to give to God, but a day can be given back each night.",
+      "prayer": "Eternal Father, all our days are in Your sight. We see only a little, and we often want to hurry what is slow or hold on to what is passing. We offer You our time: our busy hours and the long hours of waiting. St. Ignatius, pray for us. Father, teach us to notice You in each day as it comes, and to trust You with the seasons we would not have chosen.",
+      "step": "Tonight, look back over your day with God: thank Him for one thing, and ask His pardon for one thing."
+    },
+    {
+      "title": "Our Work and Our Plans",
+      "ref": "Proverbs 16:9",
+      "verse": "A man’s mind plans his way, / but the LORD directs his steps.",
+      "refl": "The proverb does not tell us to stop planning. God gave us minds, and it is good to use them: to set a budget, look for work, finish a course, or arrange care for someone. But we draw the map, and the LORD guides the walking. That is a relief when the road bends. If work is uncertain this year, or illness or age has made our plans small, our steps still matter to Him. We can plan with care, and hold the plan with open hands.",
+      "more": "St. James wrote to people who had it all worked out: go to a certain town, spend a year there, trade and make a profit. He reminded them that we do not know about tomorrow. He told them to say instead, “If the Lord wills” (James 4:13–15). Those four words can go in front of any plan. They keep us honest, and they keep us close to God.",
+      "prayer": "Lord God, You know our plans for this year, and You know the ones we are afraid to make. We offer You our work, paid or unpaid, and the search for work. Give us wisdom to plan well, diligence to do our part, and honesty in all of it. When the road turns, show us the next step. Direct our steps, Lord, and lead us where You want us to go.",
+      "step": "Take one plan you have for this year, and pray over it slowly: “If the Lord wills.”"
+    },
+    {
+      "title": "The People We Love",
+      "ref": "Numbers 6:24–26",
+      "verse": "The LORD bless you and keep you: / The LORD make his face to shine upon you, and be gracious to you: / The LORD lift up his countenance upon you, and give you peace.",
+      "refl": "This blessing asks for deep things: that God would keep us, look on us with a shining face, be gracious to us, and give us peace. It is a good prayer to carry into a year, because we can’t keep everyone we love safe by ourselves. We can place each of them, by name, under God’s gaze. We can name those far away, and those who have died. We can also name someone we find hard to love. A blessing can be prayed from a distance, and God can be trusted with the rest.",
+      "more": "God Himself gave these words to Moses, for Aaron and his sons to speak over the people of Israel (Numbers 6:22–27). The Church reads them at Mass on January 1, a day she also keeps as the World Day of Peace. So the blessing reaches past our own circle. It takes in our neighbors, people who have no one to pray for them, and every place at war.",
+      "prayer": "Father, bless the people we love, and keep them. We name them before You now, those near and far. Make Your face shine on the one who is sick, the one who is lonely, and the one we worry about most. Bless also the person we find hard to love. Welcome our dead into Your light. Give peace to our homes, and to every land at war.",
+      "step": "Pray today’s blessing for three people by name. Let one of them be someone far away or hard to love."
+    },
+    {
+      "title": "What We Cannot Control",
+      "ref": "Isaiah 43:2",
+      "verse": "When you pass through the waters I will be with you; / and through the rivers, they shall not overwhelm you; / when you walk through fire you shall not be burned, / and the flame shall not consume you.",
+      "refl": "God spoke these words to a people who would know exile and loss. He does not say “if” you pass through the waters. He says “when.” He also says “through,” and “I will be with you.” We may already know what we fear this year: a test result, a debt, an empty chair at the table. Or we may not be able to name it. This verse does not promise a year without floods or fire. It promises that we will not face them without Him, and that they will not have the last word.",
+      "more": "St. Elizabeth Ann Seton began the year 1804 in Italy, an ocean away from home. She had sailed there with her husband, William, hoping the climate would help him. He had died on December 27. Their daughter Anna Maria was with her; their other four children were in New York. Catholic friends, the Filicchis, took her in, and among them she came to know the Catholic faith. God was with her there.",
+      "prayer": "Lord, You know what we fear in this new year, and what we have no power to change. We give You our health, our needs, and the losses we carry or dread. Do not let the waters overwhelm us. Send us help, and the humility to accept it. St. Elizabeth Ann Seton, pray for us. Lord, when we cannot see the way ahead, help us to know that You are with us.",
+      "step": "Write down one thing you cannot control this year. Under it, write God’s words: “I will be with you.”"
+    },
+    {
+      "title": "What God Is Asking",
+      "ref": "Micah 6:8",
+      "verse": "He has showed you, O man, what is good; / and what does the LORD require of you / but to do justice, and to love kindness, / and to walk humbly with your God?",
+      "refl": "Just before this verse, a worshiper asks what we might ask: what could I bring that would be enough for God? Burnt offerings? Thousands of rams? The answer is much nearer. Do justice, love kindness, walk humbly with God. A new year can bring a long list of things to fix about ourselves. Resolutions can be good, and we may keep ours. But first we can ask a quieter question: Lord, what are You asking of me? It may be one small thing: an apology, a visit, a fair wage, a few minutes of prayer.",
+      "more": "St. Elizabeth Ann Seton once told her sisters what to aim for in their daily work: first, to do the will of God; then, to do it in the way He wills; and last, to do it because He wills it. She was speaking of ordinary days, not great deeds. God’s will is often waiting in the next task and the next person. We can begin there.",
+      "prayer": "Lord, we have many things we would like to change this year. Let us hear what You are asking. Show us one act of justice we can do, one kindness we can give, and one way to walk more humbly with You. St. Elizabeth Ann Seton, pray for us. Lord, help us to do Your will in small things, for love of You, and to begin again with You each time we fail.",
+      "step": "Ask God for one small invitation this year. Write it in one line, and do the first part of it today."
+    },
+    {
+      "title": "From This Time Forth",
+      "ref": "Psalm 121:7–8",
+      "verse": "The LORD will keep you from all evil; / he will keep your life. / The LORD will keep your going out and your coming in / from this time forth and for evermore.",
+      "refl": "A year is made of goings out and comings in: to work and back, to the hospital, to church, to a new place, home again. The psalm says the LORD keeps them all. That is not a promise of an easy year. People who love God still fall ill, lose work, and bury those they love. The promise goes deeper: He guards our life for eternity, and no sorrow can undo His care. So we entrust the whole year to Him before we know how it ends.",
+      "more": "“From this time forth” can begin on any day. We may forget this offering by next week, or a hard month may make it difficult to say again. Then we can simply make it once more, in a sentence, before we sleep. At every Mass, too, we can place our lives with the bread and wine that are brought to the altar, and join them to the offering of Jesus.",
+      "prayer": "Father, on this ninth day we thank You for being with us before we ever asked. Thank you, Holy Mary, St. Ignatius and St. Elizabeth Ann Seton, for praying with us. Lord, we entrust this whole year to You: its joys and sorrows, all we love and all we fear. Keep our going out and our coming in. Let Your will be done in us, from this time forth and for evermore.",
+      "step": "Write down three graces you noticed during these nine days, and thank God for them together."
+    }
+  ]
+}
