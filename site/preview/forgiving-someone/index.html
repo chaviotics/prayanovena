@@ -27,7 +27,7 @@
 <link rel="preload" href="../../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../fonts/fonts.css?v=3">
-<link rel="stylesheet" href="../../assets/a92cce2c5d.css">
+<link rel="stylesheet" href="../../assets/6e20a57e02.css">
 </head>
 <body>
 <a class="skip" href="#prayHead">Skip to the prayer</a>
@@ -50,6 +50,7 @@
         <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
         <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
+      <button type="button" class="wkset" id="wkSet" role="switch" aria-checked="false" hidden><span>Keep screen on while praying</span><i aria-hidden="true"></i></button>
     </div>
     <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
@@ -126,7 +127,7 @@
 
   <section id="prayer" aria-labelledby="prayHead">
     <h2 class="h2" id="prayHead" tabindex="-1"><span id="prayHeadText">Pray Day 1</span><span class="n" id="prayHeadN" aria-hidden="true">DAY 1 OF 9</span></h2>
-    <button class="iconbtn wake" id="wakeBtn" type="button" hidden aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span id="wakeLabel">Keep screen on while praying</span></button>
+    <div class="wkask" id="wkAsk" role="group" aria-labelledby="wkQ" hidden><p id="wkQ">Keep your screen on while you pray?</p><button type="button" id="wkNo">No</button><button type="button" id="wkYes">Yes</button></div>
     <p class="flow" aria-hidden="true">Opening Prayer › Scripture &amp; Reflection › Prayer › Closing Prayer &amp; Memorare › Our Father · Hail Mary · Glory Be</p>
 
     <ol class="steps">
@@ -406,7 +407,7 @@ var NV = {
   START_HINT: "Begin on any day. Each day takes about 10 minutes." /* the status line before Day 1 */
 };
 </script>
-<script src="../../assets/89624f9eab.js"></script>
+<script src="../../assets/cc20e182a1.js"></script>
 <script>
 if ("serviceWorker" in navigator && window.isSecureContext){
   try{ navigator.serviceWorker.register("../../sw.js").then(function(){ return navigator.serviceWorker.ready; }).then(function(){ var n = document.getElementById("offlineNote"); if (n) n.hidden = false; }).catch(function(){}); }catch(e){}

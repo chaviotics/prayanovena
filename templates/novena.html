@@ -222,8 +222,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* ---- prayer steps ---- */
 .h2{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(27px * var(--scale));margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
 .h2 .n{font-family:var(--body);font-size:12px;margin-left:auto}
-.wake{margin:-4px 0 14px;font-size:calc(15px * min(var(--scale),1.15))}
-.wake[aria-pressed="true"]{border-color:var(--gold);background:var(--wash)}
 .flow{font-size:calc(14.5px * var(--scale));color:var(--muted);margin:-6px 0 18px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .step{position:relative;padding:18px 0 20px 46px;border-bottom:1px solid var(--rule)}
@@ -535,6 +533,25 @@ ol.how li::marker{color:var(--gold-text);font-weight:600}
 .sz-mode svg.i{width:20px;height:20px;fill:currentColor}
 .sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
 @media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
+/* keep the screen on (Chav, Dec 30 2026): a switch under text size and theme, and one question at the bottom of the first
+   prayer. Phones and tablets only (script: "keep the screen on"). Its words grow with the text up to 1.15x; A− and A+ stay
+   put, so they don't move under the finger that taps them */
+.sizer.haswake.open{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;row-gap:6px}
+.sizer .wkset{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;width:0;min-width:100%;height:auto;min-height:48px;padding:6px 4px 2px 6px;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;color:var(--ink);font-family:var(--body);font-size:calc(17px * var(--bs));line-height:1.25;text-align:left;text-wrap:balance}
+.sizer .wkset[hidden]{display:none}
+.wkset i{flex:none;position:relative;width:48px;height:28px;border:1.5px solid var(--rule-strong);border-radius:999px;background:var(--paper);transition:background .15s,border-color .15s}
+.wkset i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.wkset[aria-checked="true"] i{background:var(--wine);border-color:var(--wine)}
+.wkset[aria-checked="true"] i::after{transform:translateX(20px);background:var(--paper)}
+.wkask{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border:1px solid var(--rule-strong);border-radius:16px;background:var(--sheet);box-shadow:0 8px 24px rgb(0 0 0 / .2);transition:transform .25s ease-out;animation:wkIn .25s ease-out}
+.wkask[hidden]{display:none}
+@keyframes wkIn{from{opacity:0}}
+.wkask p{flex:1;min-width:0;margin:0;font-size:calc(17px * var(--bs));line-height:1.25;text-wrap:balance}
+.wkask button{flex:none;min-width:54px;height:44px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);color:var(--ink);font:600 17px/1 var(--body);cursor:pointer}
+.wkask #wkYes{border-color:transparent;background:var(--wine);color:var(--paper)}
+@media (max-width:600px){.wkask{bottom:calc(100px + env(safe-area-inset-bottom))}.quiet .wkask{transform:translateY(84px)}body:has(.wkask:not([hidden])) .toast{bottom:calc(184px + env(safe-area-inset-bottom))}}  /* above the 9 days, and down with them */
+@media (prefers-reduced-motion:reduce){.wkask,.wkset i,.wkset i::after{transition:none;animation:none}}
+@media print{.wkask{display:none}}
 .toast{position:fixed;z-index:21;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:calc(15px * min(var(--scale),1.15));width:max-content;max-width:calc(100vw - 32px);text-align:center;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 /* share sheet: our own on every phone; "More apps" opens the phone's menu (or Open in Chrome inside Messenger's and Facebook's browsers on Android) */
@@ -738,7 +755,6 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .side-pdf{display:block;margin:14px 0 0}
   .toc .num{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-text);display:grid;place-items:center;font-size:12.5px;font-weight:600}
   .toc a[aria-current] .num{background:var(--gold);color:var(--sheet)}
-  .wake{margin:0 0 6px}
   /* short laptop screens: keep the whole sidebar in view */
   @media (max-height:820px){
     .today{padding:14px 16px 12px}
@@ -861,6 +877,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
         <button type="button" class="sz-mode" data-mode="light" aria-pressed="false" aria-label="Light" title="Light"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg></button>
         <button type="button" class="sz-mode" data-mode="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
       </div>
+      <button type="button" class="wkset" id="wkSet" role="switch" aria-checked="false" hidden><span>Keep screen on while praying</span><i aria-hidden="true"></i></button>
     </div>
     <span class="sr" id="szSay" aria-live="polite"></span>
   </div>
@@ -930,7 +947,7 @@ dialog.rem .cta[aria-disabled="true"]{opacity:.5;cursor:default}
 
   <section id="prayer" aria-labelledby="prayHead">
     <h2 class="h2" id="prayHead" tabindex="-1"><span id="prayHeadText">Pray Day 1</span><span class="n" id="prayHeadN" aria-hidden="true">DAY 1 OF 9</span></h2>
-    <button class="iconbtn wake" id="wakeBtn" type="button" hidden aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span id="wakeLabel">Keep screen on while praying</span></button>
+    <div class="wkask" id="wkAsk" role="group" aria-labelledby="wkQ" hidden><p id="wkQ">Keep your screen on while you pray?</p><button type="button" id="wkNo">No</button><button type="button" id="wkYes">Yes</button></div>
     <p class="flow" aria-hidden="true">Opening Prayer › Scripture &amp; Reflection › Prayer › Closing Prayer &amp; Memorare › Our Father · Hail Mary · Glory Be</p>
 
     <ol class="steps">
@@ -1906,17 +1923,60 @@ var NV = {
   window.addEventListener("pageshow", refreshDay);
   setInterval(refreshDay, 60000);
 
-  /* keep the screen awake, only where the phone and page allow it */
-  var lock = null, want = false, wb = $("wakeBtn");
-  function paintWake(){ wb.setAttribute("aria-pressed", String(want)); $("wakeLabel").textContent = want ? "Screen stays on" : "Keep screen on while praying"; }
-  function acquire(){ navigator.wakeLock.request("screen").then(function(l){ lock = l; l.addEventListener("release", function(){ lock = null; }); })
-    .catch(function(){ want = false; paintWake(); wb.hidden = true; }); }
-  var allowed = true; try{ if (document.featurePolicy) allowed = document.featurePolicy.allowsFeature("screen-wake-lock"); }catch(e){}
-  if ("wakeLock" in navigator && allowed){
-    wb.hidden = false;
-    wb.addEventListener("click", function(){ want = !want; paintWake(); if (want) acquire(); else if (lock) lock.release(); });
-    document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
-  }
+  /* keep the screen on, on phones and tablets that allow it. Asked once, when the first prayer is on screen; the answer
+     covers every novena on this device ("novenas-awake": "yes", "no", or "asked" when the question was passed by, which
+     earns one more on a later visit) and can be changed in the text size panel. An iPhone allows it only after a tap on this
+     visit, so a saved "yes" is tried again at each tap. After 10 minutes with no touch the phone locks as usual, so a page
+     left open doesn't keep it lit all night. Home-screen apps on iPhones older than iOS 18.4 ignore it (WebKit bug 254545) */
+  (function(){
+    var WAKEKEY = "novenas-awake", IDLE = 600000, ask = $("wkAsk"), set = $("wkSet"), ios = /CPU (?:iPhone )?OS (\d+)_(\d+)/.exec(navigator.userAgent);
+    var allowed = "wakeLock" in navigator && !!window.matchMedia && matchMedia("(hover:none) and (pointer:coarse)").matches;
+    try{ if (document.featurePolicy) allowed = allowed && document.featurePolicy.allowsFeature("screen-wake-lock"); }catch(e){}
+    if (!allowed || (navigator.standalone && ios && (+ios[1] < 18 || (+ios[1] === 18 && +ios[2] < 4)))) return;
+    var answer = null, lock = null, busy = false, touched = Date.now(), over = false, before = null, shown = 0;
+    function read(){ try{ answer = localStorage.getItem(WAKEKEY) || answer; }catch(e){} return answer; }
+    function keep(v){ answer = v; try{ localStorage.setItem(WAKEKEY, v); }catch(e){} paint(); }
+    function paint(){ set.setAttribute("aria-checked", String(read() === "yes")); }
+    function on(told){
+      if (answer !== "yes" || lock || busy || document.hidden) return;
+      busy = true;
+      navigator.wakeLock.request("screen").then(function(l){
+        busy = false; lock = l; l.addEventListener("release", function(){ if (lock === l) lock = null; });
+        if (answer !== "yes") off();   /* switched off while it was being asked for */
+      }, function(){ busy = false; if (told) toast("Saved, but your phone isn\u2019t allowing it right now. Battery saver can cause that.", 5000); });
+    }
+    function off(){ if (lock){ lock.release(); lock = null; } }
+    function active(){ touched = Date.now(); }
+    function choose(yes){
+      keep(yes ? "yes" : "no"); active(); hide();
+      if (yes) on(true); else off();
+    }
+    function hide(){ over = true; ask.hidden = true; }
+    [["wkYes", true], ["wkNo", false]].forEach(function(b){ $(b[0]).addEventListener("click", function(){
+      toast(b[1] ? "Saved. Your screen will stay on." : "Okay. You can turn it on in settings, at the top.", 4500);
+      choose(b[1]); try{ $("prayHead").focus({preventScroll: true}); }catch(e){}
+    }); });
+    set.addEventListener("click", function(e){ e.stopPropagation(); choose(read() !== "yes"); });
+    /* the question comes and goes with the first prayer. Reading past it counts as passing it by; a quick skim doesn't */
+    function look(){
+      if (over) return;
+      var first = $("step-1").getBoundingClientRect(), past = first.bottom <= innerHeight * .3;
+      if (ask.hidden){
+        before = read(); if (!canStore || before === "yes" || before === "no") over = true;
+        else if (!past && first.top < innerHeight * .6){ ask.hidden = false; shown = Date.now(); }
+      } else if (past || first.top > innerHeight * .9){
+        ask.hidden = true;
+        if (past && Date.now() - shown > 2500){ over = true; if (read() === before) keep(before === "asked" ? "no" : "asked"); }   /* not if answered in another tab */
+      }
+    }
+    ["touchend", "click", "keydown"].forEach(function(t){ document.addEventListener(t, function(){ active(); on(); }, {passive: true}); });
+    window.addEventListener("scroll", function(){ active(); look(); }, {passive: true});
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden){ paint(); if (answer === "yes" || answer === "no") hide(); active(); on(); } });
+    setInterval(function(){ if (lock && Date.now() - touched > IDLE) off(); }, 30000);
+    set.hidden = false; $("sizer").classList.add("haswake");
+    [$("sizeBtn"), $("sizer")].forEach(function(el){ el.setAttribute("aria-label", "Text size, theme and screen"); }); $("sizeBtn").title = "Text size, theme and screen";
+    paint(); on(); look();
+  })();
 
   /* a daily reminder in the person's own calendar, until Day 9 (Chav, 2026-12-24). One event that repeats daily, titled
      with the novena (or not, if they untick it: calendars get shared) but no day number, so it stays right after a missed day. Google Calendar opens from a link; Apple, Outlook and others
