@@ -18,7 +18,9 @@ Each novena may have novenas/<slug>/art.json:
   }
   and an optional "card": the picture on the novena's library card, a detail of one day picture:
     {"day": N, "focus": [x, y] centre of the detail as fractions of that day picture, "zoom": 1 or more,
-     "from": another slug, only when the picture comes from that novena's days}
+     "from": another slug, only when the picture comes from that novena's days,
+     "strip": 0 (top) to 1 (bottom), which part of the card picture shows on the novena page, where phones cut it to a
+     strip about a third as tall (default the middle): keep the main person's face in it, above the saints' circles}
   or, for a picture that is not a day picture (rare: a credited photo, e.g. the Santo Niño image itself),
     {"file", "width", "focus", "zoom", "artist", "title", "year", "license"} like a day, cut from the download in .cache/art/
 
@@ -84,6 +86,7 @@ def check(slug, art):
     c = art.get("card")
     if c:
         assert (c.get("day") in range(1, 10) or c.get("file")) and len(c.get("focus", [])) == 2 and c.get("zoom", 1) >= 1, (slug, "card needs day or file, focus, zoom")
+        assert 0 <= c.get("strip", .5) <= 1, (slug, "card strip is 0 (top) to 1 (bottom)")
         if not c.get("file"):
             src = load(c["from"]) if c.get("from") else art
             assert src and src["days"][c["day"] - 1], (slug, "card picture's day has no picture")

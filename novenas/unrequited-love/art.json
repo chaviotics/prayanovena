@@ -168,5 +168,5 @@
    "license": "Artist died 1441; faithful photo of a 2D work (Commons: public domain)"
   }
  ],
- "card": {"day": 6, "focus": [0.5, 0.45], "zoom": 1}
+ "card": {"day": 6, "focus": [0.5, 0.45], "zoom": 1, "strip": 0.24}
 }

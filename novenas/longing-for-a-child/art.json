@@ -166,5 +166,5 @@
    "license": "Artist died 1510; faithful photo of a 2D work (Commons: public domain)"
   }
  ],
- "card": {"day": 3, "focus": [0.42, 0.38], "zoom": 1.2}
+ "card": {"day": 3, "focus": [0.42, 0.38], "zoom": 1.2, "strip": 0.25}
 }

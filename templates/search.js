@@ -10,7 +10,7 @@
   var me = document.currentScript;
   if (!link || !me || !window.fetch) return;
   var ROOT = new URL(".", me.src).href;   /* the site's root: search.json and its paths are from here */
-  var data = null, loading = null, panel, box, q, clear, idle, live, none, opened = false, pushed = false, keepY = 0, act = -1, liveQ = null, moreSaints = false;
+  var data = null, loading = null, panel, box, q, clear, idle, live, none, help, opened = false, pushed = false, keepY = 0, act = -1, liveQ = null, moreSaints = false;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   function esc(x){ return String(x).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
@@ -25,12 +25,14 @@
       return n ? "<b>" + esc(tok.slice(0, n)) + "</b>" + esc(tok.slice(n)) : esc(tok);
     }).join(" ");
   }
+{{RANK_JS}}
   function url(p){ return new URL(p, ROOT).href; }
   function icon(n){ return '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-' + esc(n) + '"/></svg>'; }
 
   function load(){
     if (!loading) loading = fetch(url("search.json")).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){
       data = d;
+      d.novenas.forEach(function(n){ n.hay = norm(n.search); });
       var tmp = document.createElement("div");   /* the icons this panel uses, where the page has none of them */
       tmp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">' + d.sprite + "</svg>";
       var sp = tmp.firstChild;
@@ -75,6 +77,7 @@
     + '.ns-row .s{font-size:calc(14.5px * var(--scale,1));color:var(--muted)}'
     + '.ns-row.more,.ns-row.all{min-height:46px;color:var(--wine);font-weight:600;font-size:calc(15.5px * var(--scale,1))}'
     + '.ns-row.all{justify-content:space-between;margin-top:4px;border-top:1px solid var(--rule)}.ns-row.all .i{width:18px;height:18px;color:var(--gold)}'
+    + '.ns-help{margin:12px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--wash);font-size:calc(16px * var(--scale,1));line-height:1.5}.ns-help[hidden]{display:none}.ns-help a{color:var(--wine);font-weight:600}.ns-help .tel{white-space:nowrap}'
     + '.ns-none{margin:0;padding:14px 16px 2px;color:var(--muted)}'
     + '.ns-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}'
     /* phones: the whole screen, the box at the top */
@@ -91,10 +94,10 @@
       + '<label class="ns-sr" for="nsQ">Search novenas</label><input id="nsQ" type="search" placeholder="Search by intention or saint" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-controls="nsList" aria-expanded="false">'
       + '<button type="button" class="ns-clear" aria-label="Clear search" hidden><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>'
       + '<button type="button" class="ns-close" aria-label="Close search"><span class="w">Cancel</span><span class="k" aria-hidden="true">Esc</span></button></div>'
-      + '<div class="ns-body"><p class="ns-none" hidden></p><div class="ns-idle"></div><div class="ns-live" id="nsList" role="listbox" aria-label="Suggestions"></div></div></div>';
+      + '<div class="ns-body"><p class="ns-help" role="status" hidden></p><p class="ns-none" hidden></p><div class="ns-idle"></div><div class="ns-live" id="nsList" role="listbox" aria-label="Suggestions"></div></div></div>';
     document.body.appendChild(panel);
     box = panel.querySelector(".ns-box"); q = panel.querySelector("#nsQ"); clear = panel.querySelector(".ns-clear");
-    idle = panel.querySelector(".ns-idle"); live = panel.querySelector(".ns-live"); none = panel.querySelector(".ns-none");
+    idle = panel.querySelector(".ns-idle"); live = panel.querySelector(".ns-live"); none = panel.querySelector(".ns-none"); help = panel.querySelector(".ns-help");
 
     panel.querySelector(".ns-scrim").addEventListener("click", function(){ close(); });
     panel.querySelector(".ns-close").addEventListener("click", function(){ close(); });
@@ -103,7 +106,7 @@
     panel.addEventListener("pointerdown", function(e){ if (e.target.closest("[role=option]")) e.preventDefault(); });   /* the box keeps focus */
     panel.addEventListener("click", function(e){
       var el = e.target.closest("[data-q],[data-saint],[data-more],a[href]");
-      if (!el || !panel.contains(el)) return;
+      if (!el || !panel.contains(el) || help.contains(el)) return;
       if (el.hasAttribute("data-q")){ q.value = el.getAttribute("data-q"); moreSaints = false; paint(); if (e.detail === 0 || matchMedia("(pointer: fine)").matches) q.focus(); else q.blur(); return; }
       if (el.hasAttribute("data-more")){ moreSaints = true; liveQ = null; paint(); return; }
       if (el.hasAttribute("data-saint")){ go(saintHref(el.getAttribute("data-saint"))); return; }
@@ -126,7 +129,7 @@
         if (act >= 0 && o[act]){ o[act].click(); return; }
         var all = live.querySelector(".all");
         if (all) go(all.href);   /* Enter: every match, in the library */
-        else if (q.value.trim() && matches(words(q.value)).length === 1) go(live.querySelector('[data-kind="n"]').href);
+        else if (q.value.trim() && matches(q.value).length === 1) go(live.querySelector('[data-kind="n"]').href);
       }
     });
   }
@@ -143,10 +146,7 @@
     if (act >= 0){ q.setAttribute("aria-activedescendant", o[act].id); o[act].scrollIntoView({block: "nearest"}); }
     else q.removeAttribute("aria-activedescendant");
   }
-  function matches(qw){   /* every typed word in the novena's search words; titles that start with it first */
-    var all = data.novenas.filter(function(n){ var h = norm(n.search); return qw.every(function(w){ return h.indexOf(w) >= 0; }); });
-    return all.filter(function(n){ return hits(n.title, qw); }).concat(all.filter(function(n){ return !hits(n.title, qw); }));
-  }
+  function matches(v){ var r = findNovenas(v, data.novenas), l = r.list.map(function(i){ return data.novenas[i]; }); l.close = r.close; return l; }
 
   function paintIdle(){
     if (idle.firstChild || !data) return;
@@ -161,7 +161,7 @@
     var qw = words(v);
     if (v === liveQ) return !!live.firstChild;
     liveQ = v; act = -1; q.removeAttribute("aria-activedescendant");
-    var ss = data.saints.filter(function(x){ return hits(x.name, qw); }), ns = matches(qw), h = "", id = 0;
+    var ss = data.saints.filter(function(x){ return hits(x.name, qw); }), ns = matches(v), h = "", id = 0;
     function opt(){ return ' role="option" tabindex="-1" id="nso' + (id++) + '" aria-selected="false"'; }
     if (ss.length){
       var cut = moreSaints || ss.length <= 5 ? ss.length : 4;
@@ -178,7 +178,7 @@
       h += "</div>";
     }
     if (ns.length){
-      h += '<div class="ns-sec" role="group" aria-labelledby="nsN"><p class="ns-h" id="nsN">Novenas</p>';
+      h += '<div class="ns-sec" role="group" aria-labelledby="nsN"><p class="ns-h" id="nsN">' + (ns.close ? "Closest novenas" : "Novenas") + "</p>";
       ns.slice(0, 5).forEach(function(n){
         h += '<a class="ns-row" data-kind="n" href="' + esc(url(n.slug + "/index.html")) + '"' + opt() + ">"
           + (n.pic ? '<img class="th" src="' + esc(url(n.pic)) + '" alt="" width="56" height="40">' : '<span class="ic">' + icon(n.icon) + "</span>")
@@ -196,6 +196,7 @@
     if (!v){ live.innerHTML = ""; liveQ = null; }
     clear.hidden = !q.value;
     paintIdle();
+    var hn = needsHelp(v); if (hn === help.hidden){ help.innerHTML = hn ? data.help : ""; help.hidden = !hn; }
     idle.hidden = has;
     none.hidden = !v || has;
     if (v && !has) none.textContent = "No novena matches “" + v + "”. Try one of these, or a saint’s name.";

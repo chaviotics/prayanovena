@@ -168,5 +168,5 @@
    "passage": "Luke 17"
   }
  ],
- "card": {"day": 4, "focus": [0.55, 0.42], "zoom": 1.5}
+ "card": {"day": 4, "focus": [0.55, 0.42], "zoom": 1.5, "strip": 0.15}
 }
