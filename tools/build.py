@@ -184,6 +184,7 @@ FOOTER_CSS = """
 .foot-nav a[aria-current="page"]{text-decoration:none;color:var(--muted)}
 .foot-gift{font-size:calc(14.5px * var(--scale));line-height:1.5;color:var(--muted);margin:2px auto 18px}
 .foot-gift a{display:inline-block;padding:6px 2px;color:var(--wine);text-underline-offset:3px}
+.foot-gift svg{width:1.25em;height:1.25em;margin-right:.35em;vertical-align:-.22em;fill:currentColor;color:var(--gold)}
 .fnote{font-size:calc(13.5px * var(--scale));line-height:1.5;color:var(--muted);max-width:62ch;margin:0 auto 10px}
 .fnote a{color:inherit;text-underline-offset:2px}
 .foot-move a{display:inline-block;padding:6px 2px;color:var(--wine)}
@@ -281,7 +282,7 @@ def site_footer(up, current=None, credits=(), store_id=False, scripture=True, in
              '    p.then(function(){ say("Link copied"); }, function(){ say(S.url); });\n'
              '  });\n})();\n</script>\n' % (up, json.dumps(SITE_URL + "/"))) if install else ""
     if install and current != "support/index.html":
-        share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html">Ways to support this site</a></p>\n' % up
+        share += '    <p class="foot-gift">Every novena is free. <a href="%ssupport/index.html"><svg aria-hidden="true" focusable="false"><use href="#i-hand-heart"/></svg>Ways to support this site</a></p>\n' % up
     # under "Saved on this device", because that line is what raises the question (Chav, Dec 25 2026)
     move = ('\n    <p class="fnote foot-move">Changing devices? <a href="%smove/index.html">Move your novena progress</a></p>' % up
             if install and current != "move/index.html" else "")
@@ -301,7 +302,7 @@ INSTALL_OFFER = ('<div class="inst-offer" id="instOffer" data-inst="offer" hidde
                  '<p class="io-s" data-inst-sub>Tomorrow’s prayer will be one tap away, even without signal.</p>'
                  '<div class="io-btns"><button class="inst-btn" type="button" data-install><span data-inst-label>Add to home screen</span></button>'
                  '<button class="io-later" type="button" id="instLater">Not now</button></div></div></div>')
-INSTALL_ICONS = ["export", "plus-square", "dots-three", "dots-three-vertical", "list", "arrow-square-out", "x"]   # the guide's step icons and the bar's X (add to every page's sprite)
+INSTALL_ICONS = ["export", "plus-square", "dots-three", "dots-three-vertical", "list", "arrow-square-out", "x", "hand-heart"]   # the guide's step icons, the bar's X and the footer's gift line (add to every page's sprite)
 
 
 def install_kit(up):
