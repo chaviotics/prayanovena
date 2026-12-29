@@ -626,8 +626,22 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .today{padding:12px 14px 18px}
   .today .cta{margin-top:10px}
   .daynum{font-size:52px}
-  .step{padding-left:0}
-  .step .num{position:static;display:inline-grid;flex:none}
+}
+/* phones: the 5 steps use the full width (layout B, Chav, Dec 30 2026). The number is a plain gold numeral in the heading,
+   the day's icon sits on its title's line (a long title wraps under its own first letter), and the shared prayers and the
+   intention lose their outer box. Tablets and up keep the circles and the indent: their lines are already long. */
+@media screen and (max-width:600px){
+  .step{padding:24px 0 26px}
+  .label{margin-bottom:14px;gap:.42em;align-items:baseline}
+  .step .num{position:static;display:inline;flex:none;width:auto;height:auto;border:0;border-radius:0;font-family:var(--display);font-size:1em;font-weight:700}
+  .dayicon{float:left;height:calc(27px * var(--scale) * 1.15);margin-right:9px}
+  .dayicon svg{font-size:calc(23px * var(--scale))}
+  .daytitle{display:flow-root}
+  .intent{background:none;padding:0;margin-top:18px}
+  details.prayer{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;margin:0}
+  .label+details.prayer{border-top:0}
+  details.prayer summary{padding:10px 0;min-height:44px}
+  details.prayer .read{padding:0 0 14px}
 }
 @media (max-width:1023px){.today{padding-bottom:8px}.startrow{padding-top:8px}}
 @media (max-width:600px){.hero:has(>.heronote)+.layout .today{margin-top:12px}}
