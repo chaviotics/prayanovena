@@ -169,5 +169,5 @@
    "license": "Artists died 1441 and 1426; faithful photo of a 2D work (Commons: PD-Art)"
   }
  ],
- "card": {"day": 1, "focus": [0.5, 0.45], "zoom": 1}
+ "card": {"day": 1, "focus": [0.5, 0.45], "zoom": 1, "strip": 0.28}
 }

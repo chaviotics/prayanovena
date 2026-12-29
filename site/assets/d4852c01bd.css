@@ -116,6 +116,10 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
   .begun .cover{display:none}
   .begun .hero.has-cover{padding-top:16px}
   .begun .hero.has-cover>.faces{display:flex}
+  /* with larger text the button needs their room: a returning reader knows the novena, and the saints are named under the title */
+  .begun.bigtext .hero>.faces,.begun.bigtext .hero .kicker{display:none}
+  /* the line at the top names each part as you read, and the days below say which one it is: the prayer starts sooner */
+  .flow,#prayHeadN{display:none}
 }
 @media (min-width:601px){  /* tablets and up: a 3:1 picture within the column, so a wide screen doesn't turn it into a thin strip */
   .hero.has-cover{padding-top:24px}

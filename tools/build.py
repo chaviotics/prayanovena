@@ -25,6 +25,7 @@ MARIAN_MEMORARE = PRAYERS["memorare"]
 TELL_APART = json.load(open(os.path.join(ROOT, "novenas", "tell_apart.json"), encoding="utf-8"))  # similar novenas told apart (see its "_how")
 SEASONS = json.load(open(os.path.join(ROOT, "novenas", "seasons.json"), encoding="utf-8"))  # novenas tied to a time of year (see its "_how")
 SEASON_JS = open(os.path.join(ROOT, "templates", "season.js"), encoding="utf-8").read().rstrip("\n")
+RANK_JS = open(os.path.join(ROOT, "templates", "rank.js"), encoding="utf-8").read().rstrip("\n")  # which novenas a search finds, for the home page and search.js
 SEARCH_WORDS = json.load(open(os.path.join(ROOT, "novenas", "search_words.json"), encoding="utf-8"))  # extra words search matches (see its "_how")
 
 
@@ -543,6 +544,16 @@ def web_path(n):
     return ("preview/" if n.get("status") == "held" else "") + n["slug"]
 
 
+def phone_links(t):
+    """the site's words with each Philippine mobile number ("0917-899-8727") as a link a phone can call, kept on one line.
+    Done here, not in novena.json, so the print stays plain and no PDF goes stale"""
+    return re.sub(r"(?<![\d+-])0(9\d\d)-(\d{3})-(\d{4})(?![\d-])", r'<a class="tel" href="tel:+63\1\2\3">\g<0></a>', t)
+
+
+# shown with the results when a search may mean someone is in danger (needsHelp in templates/rank.js); the words of the
+# question box in anxiety and grieving
+HELP_NOW = phone_links('If you might harm yourself, please don\u2019t wait. Tell someone now, or call a crisis helpline. In the Philippines: 0917-899-8727 '
+                       '(NCMH, any time). Elsewhere: <a href="https://findahelpline.com" rel="noopener noreferrer" target="_blank">findahelpline.com</a>.')
 URGENT_NOTE = re.compile(r"helpline|emergency|official warnings")   # see "heroNote" in page()
 
 
@@ -619,8 +630,8 @@ def page(n, mode):
                 csrc = "data:image/webp;base64," + base64.b64encode(f.read()).decode()
         else:
             csrc = "art/card.webp"  # the same file as the library card, so it is usually already cached
-        cover = ('    <div class="cover" aria-hidden="true"><img class="cover-img" src="%s" alt="" width="720" height="360" fetchpriority="high">'
-                 '<div class="faces">%s</div></div>\n' % (csrc, faces))
+        cover = ('    <div class="cover" aria-hidden="true"><img class="cover-img" src="%s" alt="" width="720" height="360" fetchpriority="high"%s>'
+                 '<div class="faces">%s</div></div>\n' % (csrc, strip_style(a["card"]), faces))
     else:
         cover = ""
     faces_row = '    <div class="faces" aria-hidden="true">%s</div>\n' % faces  # hidden while the cover shows
@@ -653,14 +664,14 @@ def page(n, mode):
         return " ".join(w[:-k] + ["\u00a0".join(w[-k:])])
     def note_html(urgent):
         return "".join('    <details class="heronote"><summary>%s <svg class="i" aria-hidden="true" focusable="false"><use href="#i-caret-down"/></svg></summary>'
-                       '<p>%s</p></details>\n' % (esc(whole_end(h["q"])), h["a"])
+                       '<p>%s</p></details>\n' % (esc(whole_end(h["q"])), phone_links(h["a"]))
                        for h in ([hn] if isinstance(hn, dict) else hn) if bool(URGENT_NOTE.search(h["a"])) == urgent)
     hero_note, before = note_html(True), note_html(False) + tell_apart(n, mode)
     if hero_note or before:
         before = '\n  <div class="before" id="before">\n%s\n  </div>' % before.strip("\n")
     held = ('    <p class="held"><b>Preview.</b> This novena is on hold until %s can read it. If you are already praying it, you can go on.</p>\n'
             % esc(n["heldFor"])) if n.get("status") == "held" else ""
-    tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), t["p"]) for t in n["tips"])
+    tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), phone_links(t["p"])) for t in n["tips"])
     mem = n["memorare"]
     mem_text = MARIAN_MEMORARE if mem.get("to") == "Mary" and not mem.get("text") else mem["text"]
     mem_title = "Memorare" if mem.get("to") == "Mary" else "Memorare to " + mem["to"]
@@ -914,6 +925,16 @@ def build_seo(novenas, site):
     print("built sitemap.xml (%d pages), robots.txt, _headers, _redirects" % len(pages))
 
 
+def strip_style(c):
+    """the cover shows a short strip of the card picture: "strip" (0 top to 1 bottom, default the middle) keeps faces in it"""
+    return ' style="object-position:50%% %d%%"' % round(c["strip"] * 100) if "strip" in c else ""
+
+
+def search_first(n):
+    """the words that mean this novena before any other ("_first" in search_words.json)"""
+    return SEARCH_WORDS.get("_first", {}).get(n["slug"], [])
+
+
 def search_text(n, title):
     """what the search box matches: title, card, saints, Marian title, category and keywords"""
     parts = [title, n["title"], n["card"], dict(CATEGORIES)[n["category"]]]
@@ -956,12 +977,12 @@ def search_index(novenas):
         names = [x["name"] for x in n["saints"]]
         a = art_data(n["slug"])
         nov.append({"slug": n["slug"], "title": title, "through": "through " + (names[0] if len(names) == 1 else ", ".join(names[:-1]) + " & " + names[-1]),
-                    "pic": n["slug"] + "/art/card.webp" if a and a.get("card") else "", "icon": n.get("icon", "cross"), "search": search_text(n, title)})
+                    "pic": n["slug"] + "/art/card.webp" if a and a.get("card") else "", "icon": n.get("icon", "cross"), "search": search_text(n, title), "first": search_first(n)})
     icons = sorted(set([ic for _, _, ic in SEARCH_SUGGEST] + [x["icon"] for x in nov] + ["magnifying-glass", "x", "arrow-right"]))
     return {"sugg": [[l, v, ic] for l, v, ic in SEARCH_SUGGEST],
             "saints": [{"key": x["key"], "name": x["name"], "label": x["label"], "count": x["count"], "face": site_img(x["slug"], x["id"] + "_face"),
                         "slug": x["slug"], "pill": x["pill"]} for x in saint_list(pub)],
-            "novenas": nov, "sprite": "".join(icon_symbol(i) for i in icons)}
+            "novenas": nov, "help": HELP_NOW, "sprite": "".join(icon_symbol(i) for i in icons)}
 
 
 def card(n, labels, first=False, path=None, up="", waiting=False):
@@ -991,13 +1012,13 @@ def card(n, labels, first=False, path=None, up="", waiting=False):
     save = ('<button type="button" class="save" aria-pressed="false" aria-label="Save %s" title="Save this novena">'
             '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-bookmark-simple"/></svg></button>' % esc(title))
     return (
-        '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"><a href="%s/index.html" aria-labelledby="t-%s p-%s g-%s">'
+        '<li class="card" data-key="%s" data-slug="%s" data-cat="%s" data-icon="%s" data-saints="%s" data-search="%s"%s><a href="%s/index.html" aria-labelledby="t-%s p-%s g-%s">'
         '%s<h3 id="t-%s">%s</h3><p class="through">through %s</p><p class="saints">%s</p>'
         '<p class="blurb">%s</p>'
         '<div class="foot"><p class="prog" id="p-%s">%s</p>'
         '<span class="go" aria-hidden="true"><span id="g-%s">%s</span><svg class="i"><use href="#i-arrow-right"/></svg></span></div></a>'
         '%s</li>' % (
-            esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), path, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl,
+            esc(n["storageKey"]), sl, n["category"], n.get("icon", "cross"), " ".join(saint_key(x) for x in n["saints"]), esc(search_words(search_text(n, title))), ' data-first="%s"' % esc(" ".join(search_first(n))) if search_first(n) else "", path, sl, sl, sl, top, sl, esc(title), through, short, blurb, sl,
             '<span class="onhold">On hold</span> Waiting for %s' % esc(n["heldFor"]) if waiting else "", sl, "Open" if waiting else "Pray", "" if waiting else save))
 
 
@@ -1032,6 +1053,10 @@ def library(novenas, search=None):
     for w in SEARCH_HINTS + [v for _, v, _ in SEARCH_SUGGEST]:   # each hint and suggestion must lead to a novena
         if not any(all(x in h for x in w.lower().split()) for h in texts):
             print("WARNING: the search hint/suggestion %r finds no novena" % w)
+    for n in pub:
+        for w in search_first(n):
+            if w not in search_text(n, n.get("cardTitle") or n["title"]):
+                print("WARNING: search_words.json _first %r isn't in %s's own search words" % (w, n["slug"]))
     sugg = "".join('<button type="button" class="pill" data-q="%s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-%s"/></svg>%s</button>'
                    % (esc(v), ic, esc(l)) for l, v, ic in SEARCH_SUGGEST)
     spills = "".join('<button type="button" class="pill face" data-saint="%s" aria-label="%s, %d novenas"><img src="%s" alt="" width="32" height="32" loading="lazy">%s<span class="n" aria-hidden="true">%d</span></button>'
@@ -1064,7 +1089,7 @@ def library(novenas, search=None):
         tools = ('<div class="filters">%s%s<p class="count" id="count" hidden></p></div>\n  <p class="sr" id="filterStatus" role="status" aria-live="polite"></p>'
                  % (chips, bar))
     # the search box sits in the hero, under the tagline (its suggestions open under it); the filters stay with the cards
-    t = t.replace("{{SEARCH}}", '<div class="finder">%s</div>' % box if box else "")
+    t = t.replace("{{SEARCH}}", '<div class="finder">%s<p class="helpnow" id="helpNow" role="status" hidden></p></div>' % box if box else "")
     t = t.replace("{{FILTERS}}", tools)
     seasons = {}
     for n in pub:
@@ -1074,6 +1099,7 @@ def library(novenas, search=None):
             assert os.path.exists(os.path.join(ROOT, "novenas", n["slug"], "art", s.get("pic", "card") + ".webp")), (n["slug"], "novenas/seasons.json: no such picture")
             seasons[n["slug"]] = dict({k: v for k, v in s.items() if k not in ("pic", "after")}, img="%s/art/%s.webp" % (n["slug"], s.get("pic", "card")))
     t = t.replace("{{SEASONS}}", json.dumps(seasons, ensure_ascii=False)).replace("{{SEASON_JS}}", SEASON_JS)
+    t = t.replace("{{RANK_JS}}", RANK_JS).replace("{{HELP_NOW}}", json.dumps(HELP_NOW, ensure_ascii=False))
     names = {saint_key(x): x["name"] for n in pub for x in n["saints"]}
     t = t.replace("{{CANDLE}}", candle("candle")).replace("{{SUGG}}", sugg if search else "").replace("{{SEARCH_HINTS}}", json.dumps(SEARCH_HINTS))
     t = t.replace("{{SAINT_NAMES}}", json.dumps(names, ensure_ascii=False, sort_keys=True))
@@ -1501,7 +1527,8 @@ def build_site(search=None):
     # the search panel the other pages open from their top bar
     with open(os.path.join(site, "search.json"), "w", encoding="utf-8") as f:
         json.dump(search_index(novenas), f, ensure_ascii=False, separators=(",", ":"))
-    shutil.copy(os.path.join(ROOT, "templates", "search.js"), os.path.join(site, "search.js"))
+    with open(os.path.join(site, "search.js"), "w", encoding="utf-8") as f:
+        f.write(read(os.path.join(ROOT, "templates", "search.js")).replace("{{RANK_JS}}", RANK_JS))
     build_about(novenas, site)
     for path in LEARN_PAGES:
         os.makedirs(os.path.join(site, path), exist_ok=True)

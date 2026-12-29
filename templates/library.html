@@ -355,6 +355,10 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 .count{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 2px;font-size:calc(15.5px * var(--scale));color:var(--muted)}
 .count[hidden]{display:none}
 .count b{color:var(--ink);font-weight:600}
+.helpnow{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:var(--wash);color:var(--ink);font-size:calc(17px * var(--scale));line-height:1.5;text-align:left}
+.helpnow[hidden]{display:none}
+.helpnow a{color:var(--wine);font-weight:600}
+.helpnow .tel{white-space:nowrap}
 @media (max-width:1099px){.filters .chips{display:none}}
 .chips .ch{display:none}
 /* wide screens: the intentions become a sidebar beside the cards, and stay in view while scrolling (Chav, Dec 1:
@@ -688,16 +692,30 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
       lastShown = 0, saint = null;   /* a saint's novenas only (?saint=joseph, from the About page or a novena's intercessors) */
   var order = cards.slice();   /* the library's own order, before anything is moved to the top */
   function norm(t){ return (t || "").toLowerCase().replace(/[’']/g, "'").normalize("NFD").replace(/[̀-ͯ]/g, "").trim(); }
+{{RANK_JS}}
+  var ITEMS = order.map(function(c){ return {title: c.querySelector("h3").textContent, hay: norm(c.getAttribute("data-search")), first: (c.getAttribute("data-first") || "").split(" ").filter(Boolean)}; });
+  var base = order.slice(), HELP = {{HELP_NOW}}, helpNow = document.getElementById("helpNow"), close = false;   /* base: the list as it stands without a search (saved first) */
+  function lay(list){   /* put the cards in this order, only when it changed */
+    var ul = document.getElementById("cards"), now = ul.children;
+    if (list.some(function(c, i){ return now[i] !== c; })) list.forEach(function(c){ ul.appendChild(c); });
+  }
   function chipName(c){ var b = document.querySelector('.chip[data-cat="' + c + '"]'); return b ? (b.querySelector(".lbl") || b.firstChild).textContent : ""; }
   function apply(announce){
-    var words = q ? norm(q.value).split(/\s+/).filter(Boolean) : [], shown = 0, saved = savedList();
+    var typed = !!q && !!q.value.trim(), shown = 0, saved = savedList(), fits = [];
     cards.forEach(function(c){
-      var hay = norm(c.getAttribute("data-search"));
       var inCat = cat === "all" || (cat === "saved" ? saved.indexOf(c.getAttribute("data-slug")) >= 0 : cat === "prayed" ? c.classList.contains("prayed") : c.getAttribute("data-cat") === cat);
-      var ok = inCat && words.every(function(w){ return hay.indexOf(w) >= 0; })
-        && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
-      c.hidden = !ok; if (ok) shown++;
+      var ok = inCat && (!saint || (" " + c.getAttribute("data-saints") + " ").indexOf(" " + saint.key + " ") >= 0);
+      c.hidden = !ok || typed; if (ok){ shown++; fits.push(c); }
     });
+    close = false;
+    if (typed){   /* the closest novena first */
+      var at = order.filter(function(c){ return fits.indexOf(c) >= 0; }), r = findNovenas(q.value, at.map(function(c){ return ITEMS[order.indexOf(c)]; }));
+      var found = r.list.map(function(i){ return at[i]; });
+      found.forEach(function(c){ c.hidden = false; });
+      shown = found.length; close = r.close;
+      lay(found.concat(base.filter(function(c){ return found.indexOf(c) < 0; })));
+    } else lay(base);
+    if (helpNow){ var hn = typed && needsHelp(q.value); if (hn === helpNow.hidden){ helpNow.innerHTML = hn ? HELP : ""; helpNow.hidden = !hn; } }
     lastShown = shown;
     chips.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cat") === cat)); });
     if (qClear) qClear.hidden = !(q && q.value);
@@ -708,7 +726,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     }
     paintSaved();   /* the top bar's Saved shows whether the Saved filter is on */
     if (q) q.parentNode.classList.toggle("has-v", !!q.value);   /* the hint shows only over an empty box */
-    document.body.classList.toggle("searching", words.length > 0);   /* results come straight under the box: Continue praying steps aside */
+    document.body.classList.toggle("searching", typed);   /* results come straight under the box: Continue praying steps aside */
     paintTools(shown);
   }
   function dropSaint(){
@@ -747,7 +765,7 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     count.hidden = !((cat !== "all" || qv || saint) && shown > 0);
     if (count.hidden) return;
     count.innerHTML = "<span><b>" + (shown === 1 ? "1 novena" : shown + " novenas") + "</b>" + (saint ? " with " + esc(saint.name) : cat === "saved" ? " saved" : cat === "prayed" ? " prayed" : cat !== "all" ? " for " + esc(name) : "")
-      + (qv ? " matching \u201c" + esc(qv) + "\u201d" : "") + '</span><button type="button" class="linkbtn" data-all>Show all</button>';
+      + (qv ? (close ? " close to \u201c" : " matching \u201c") + esc(qv) + "\u201d" : "") + '</span><button type="button" class="linkbtn" data-all>Show all</button>';
   }
   if (count) count.addEventListener("click", function(e){
     if (!e.target.closest("[data-all]")) return;
@@ -1073,10 +1091,11 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     paintPrayed(nPrayed);
     /* the list: saved novenas first (newest saved first), then the rest in the library's order. Novenas in progress
        stay in their place here, since Continue praying above already brings them to the top */
-    var saved = savedList(), ul = document.getElementById("cards");
+    var saved = savedList();
     var mine = order.filter(function(c){ return saved.indexOf(c.getAttribute("data-slug")) >= 0; })
       .sort(function(a, b){ return saved.indexOf(a.getAttribute("data-slug")) - saved.indexOf(b.getAttribute("data-slug")); });
-    mine.concat(order.filter(function(c){ return mine.indexOf(c) < 0; })).forEach(function(c){ ul.appendChild(c); });
+    base = mine.concat(order.filter(function(c){ return mine.indexOf(c) < 0; }));
+    if (!q || !q.value.trim()) lay(base);   /* a search keeps its own order */
   }
 
   /* Continue praying: one card per novena in progress, what needs praying today first */

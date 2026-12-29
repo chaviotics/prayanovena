@@ -64,7 +64,7 @@
   }
   function paintScale(){
     var i = level();
-    root.style.setProperty("--scale", SCALES[i]);
+    root.style.setProperty("--scale", SCALES[i]); root.classList.toggle("bigtext", i > 0);
     steps.forEach(function(b){ var j = i + +b.getAttribute("data-step"); b.setAttribute("aria-disabled", String(j < 0 || j >= SCALES.length)); });
     dots.forEach(function(d, k){ d.className = k <= i ? "on" : ""; });
     document.getElementById("szSize").setAttribute("aria-label", "Text size, " + (i + 1) + " of " + SCALES.length);
