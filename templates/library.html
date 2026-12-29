@@ -709,8 +709,8 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
     });
     close = false;
     if (typed){   /* the closest novena first */
-      var at = order.filter(function(c){ return fits.indexOf(c) >= 0; }), r = findNovenas(q.value, at.map(function(c){ return ITEMS[order.indexOf(c)]; }));
-      var found = r.list.map(function(i){ return at[i]; });
+      var r = findNovenas(q.value, ITEMS);   /* the whole library: with a filter on, a near match never stands in for the exact one it hides */
+      var found = r.list.map(function(i){ return order[i]; }).filter(function(c){ return fits.indexOf(c) >= 0; });
       found.forEach(function(c){ c.hidden = false; });
       shown = found.length; close = r.close;
       lay(found.concat(base.filter(function(c){ return found.indexOf(c) < 0; })));

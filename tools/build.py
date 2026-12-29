@@ -945,9 +945,9 @@ def search_text(n, title):
 
 def search_words(text):
     """search_text for the home page's cards, each word once: the box looks for typed words one at a time, anywhere in this
-    text, so a repeated word, or one inside a longer word ("exam" in "exams"), finds nothing more"""
+    text, so a repeated word, or one that starts a longer word ("exam" in "exams"), finds nothing more"""
     ws = list(dict.fromkeys(text.split()))
-    return " ".join(w for w in ws if not any(w != x and w in x for x in ws))
+    return " ".join(w for w in ws if not any(w != x and x.startswith(w) for x in ws))
 
 
 def saint_list(pub):
