@@ -948,6 +948,8 @@
   $("rmLater").addEventListener("click", function(){ state.remNo = true; save(state); render(); toast("You can still add it: tap the calendar line at the top of the page.", 3600); $("markBtn").focus({preventScroll: true}); });
   $("rmRow").addEventListener("click", function(){ var again = !!rmKept() && !rmShort(facts()); closeCal(function(){ openRem($("tPlan"), again); }); });
 
+  function prayerOver(){ return $("markBtn").getBoundingClientRect().top < innerHeight * .6; }   /* "Mark Day N" is well in view, so the last prayer is read, on a tall tablet too */
+
   /* phones: a quieter screen while praying. Reading down through the prayer slides the bars away (.quiet); a scroll up of
      a thumb's nudge, the end of the prayer, or focus in a bar (keyboard, screen reader) brings them back */
   (function(){
@@ -960,7 +962,7 @@
       var y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - innerHeight));   /* no bounce past the ends (iPhone) */
       if ((y > last) !== (last > turn)) turn = last;   /* where this run up or down began */
       last = y;
-      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || $("markBtn").getBoundingClientRect().top < innerHeight - 20) return quiet(false);
+      if (!phone.matches || parts[0].getBoundingClientRect().top > 60 || prayerOver()) return quiet(false);
       var f = document.activeElement, held = $("sizer").classList.contains("open") || bars.some(function(b){ return b.contains(f); }) && f.matches(":focus-visible");   /* in use */
       if (y - turn > 12 && !held) quiet(true); else if (turn - y > 24) quiet(false);
       var k = 0; parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < innerHeight * .4) k = i; });
@@ -976,6 +978,62 @@
     last = turn = Math.max(0, window.scrollY);
   })();
 
+  /* the section bar (phones and tablets): out of the way while someone prays, marks the section on screen, and slides its
+     current name into view */
+  (function(){
+    var nav = $("secnav"), row = nav.querySelector("ul"), ink = document.createElement("li"), prayer = $("prayer"), phone = matchMedia("(max-width:600px)");
+    var items = [].slice.call(nav.querySelectorAll("a")).map(function(a){ return {a: a, el: $(a.getAttribute("href").slice(1))}; });
+    var cur = null, last = Math.max(0, scrollY), turn = last, tick = false, hold = 0;
+    ink.className = "ink"; ink.setAttribute("aria-hidden", "true"); row.appendChild(ink);
+    function shown(){ return nav.offsetHeight > 0; }
+    function keyed(el){ try{ return el.querySelector(":focus-visible"); }catch(e){ return null; } }   /* iPhones before iOS 15.4 don't know :focus-visible */
+    function place(){
+      ink.classList.toggle("on", !!cur); if (!cur) return;
+      var pad = parseFloat(getComputedStyle(cur.a).paddingLeft);
+      ink.style.setProperty("--x", cur.a.parentNode.offsetLeft + pad + "px"); ink.style.setProperty("--w", cur.a.offsetWidth - 2 * pad + "px");
+    }
+    function keep(slide){ row.scrollTo({left: cur ? cur.a.parentNode.offsetLeft - (row.clientWidth - cur.a.offsetWidth) / 2 : 0, behavior: slide && !reduce ? "smooth" : "auto"}); }
+    function mark(t, slide){
+      if (t === cur) return;
+      if (cur) cur.a.removeAttribute("aria-current"); else ink.classList.remove("glide");
+      cur = t; if (t) t.a.setAttribute("aria-current", "true");
+      place(); ink.getBoundingClientRect(); ink.classList.add("glide"); keep(slide);
+    }
+    function find(){
+      var t = null; items.forEach(function(i){ if (i.el.getBoundingClientRect().top <= Math.max(innerHeight * .3, 170)) t = i; });
+      return t;
+    }
+    function look(){
+      tick = false; if (!shown()) return;
+      var y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight)), past = prayerOver();
+      if ((y > last) !== (last > turn)) turn = last;
+      last = y;
+      if (hold){ clearTimeout(hold); hold = setTimeout(free, 140); return; }   /* a tapped jump is still moving */
+      root.classList.toggle("praying", !past && !keyed(nav) && prayer.getBoundingClientRect().top <= parseFloat(getComputedStyle(nav).top) + nav.offsetHeight + 1);
+      var held = $("sizer").classList.contains("open") || !!keyed(document.querySelector(".bar"));
+      if (!phone.matches || !past) root.classList.remove("low");
+      else if (y - turn > 12 && !held) root.classList.add("low"); else if (turn - y > 24) root.classList.remove("low");
+      mark(find(), true);
+    }
+    function free(){ clearTimeout(hold); hold = 0; last = turn = Math.max(0, scrollY); look(); }
+    nav.addEventListener("click", function(e){
+      var a = e.target.closest("a"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var t = items.filter(function(i){ return i.a === a; })[0], first = t === items[0], near = Math.abs(t.el.getBoundingClientRect().top) < innerHeight * 1.5;
+      root.classList.remove("low"); mark(t, true);
+      if (first) goPrayer(near);
+      else { t.el.scrollIntoView({behavior: near && !reduce ? "smooth" : "auto"}); t.el.focus({preventScroll: true}); }
+      clearTimeout(hold); hold = setTimeout(free, 200);
+    });
+    window.addEventListener("scroll", function(){ if (!tick){ tick = true; requestAnimationFrame(look); } }, {passive: true});
+    document.querySelector(".bar").addEventListener("focusin", function(){ root.classList.remove("low"); });
+    function refit(){ if (!shown()) return; ink.classList.remove("glide"); place(); keep(false); look(); }
+    window.addEventListener("resize", refit);
+    if ("ResizeObserver" in window) new ResizeObserver(refit).observe(row);
+    if (document.fonts) document.fonts.ready.then(refit);
+    look();
+  })();
+
   /* desktop sidebar: mark the part of the prayer on screen (the last one whose top has passed under the bar) */
   var tocLinks = [].slice.call(document.querySelectorAll(".toc a")).map(function(a){
     var el = document.getElementById(a.getAttribute("href").slice(1)); if (el && el.tagName === "H2") el = el.parentNode; return {a: a, el: el}; });
@@ -984,6 +1042,7 @@
     tocTick = false; var cur = null;
     if (getComputedStyle(document.querySelector(".toc")).display === "none") return;
     tocLinks.forEach(function(t){ if (t.el && t.el.getBoundingClientRect().top <= 140) cur = t; });
+    if (cur && cur.el.getBoundingClientRect().bottom < 100) cur = null;   /* past the last one listed (the print section) */
     tocLinks.forEach(function(t){ if (t === cur) t.a.setAttribute("aria-current", "true"); else t.a.removeAttribute("aria-current"); });
   }
   window.addEventListener("scroll", function(){ if (!tocTick){ tocTick = true; requestAnimationFrame(paintToc); } }, {passive: true});
