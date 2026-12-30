@@ -555,6 +555,8 @@ def phone_links(t):
 # question box in anxiety and grieving
 HELP_NOW = phone_links('If you might harm yourself, please don\u2019t wait. Tell someone now, or call a crisis helpline. In the Philippines: 0917-899-8727 '
                        '(NCMH, any time). Elsewhere: <a href="https://findahelpline.com" rel="noopener noreferrer" target="_blank">findahelpline.com</a>.')
+HOW_TIPS = re.compile("Praying |If you are praying|How to pray|Naming your|Short on time|Alone or|Together, alone|If (the date|your event) comes")   # tips that stay under How to Pray
+HELP_TIP = re.compile(r"helpline|hotline|emergency", re.I)
 URGENT_NOTE = re.compile(r"helpline|emergency|official warnings")   # see "heroNote" in page()
 
 
@@ -672,7 +674,12 @@ def page(n, mode):
         before = '\n  <div class="before" id="before">\n%s\n  </div>' % before.strip("\n")
     held = ('    <p class="held"><b>Preview.</b> This novena is on hold until %s can read it. If you are already praying it, you can go on.</p>\n'
             % esc(n["heldFor"])) if n.get("status") == "held" else ""
-    tips = "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), phone_links(t["p"])) for t in n["tips"])
+    # tips on praying itself go under How to Pray; the rest (sacraments, care, helplines) under Care & Help, higher up, with any
+    # helpline or emergency step first
+    def tip_html(ts):
+        return "\n".join('      <div class="tip"><h3>%s</h3><p>%s</p></div>' % (esc(t["h"]), phone_links(t["p"])) for t in ts)
+    care = sorted((t for t in n["tips"] if HELP_TIP.search(t["p"]) or "get help" in t["p"] or not HOW_TIPS.match(t["h"])), key=lambda t: not HELP_TIP.search(t["p"]))
+    tips = [t for t in n["tips"] if t not in care]
     mem = n["memorare"]
     mem_text = MARIAN_MEMORARE if mem.get("to") == "Mary" and not mem.get("text") else mem["text"]
     mem_title = "Memorare" if mem.get("to") == "Mary" else "Memorare to " + mem["to"]
@@ -741,7 +748,7 @@ def page(n, mode):
         "SEASON": json.dumps({k: v for k, v in SEASONS.get(slug, {}).items() if k not in ("pic", "crop")} or None, ensure_ascii=False), "SEASON_JS": SEASON_JS,
         "ENDS_ON": json.dumps(n.get("endsOn")),   # "MM-DD": a dated novena's fixed last day (christmas "12-24"); the page offers a way to still end on it
         "LITANY": litany, "CLOSING_PRAYER": esc(n["closingPrayer"]), "MEMORARE_TITLE": esc(mem_title),
-        "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tips, "HERO_NOTE": hero_note, "HELD": held,
+        "MEMORARE_TEXT": esc(mem_text), "HOW_MEMORARE": how_mem, "TIPS": tip_html(tips), "HELP": tip_html(care), "HERO_NOTE": hero_note, "HELD": held,
         "SIGN_OF_THE_CROSS": esc(PRAYERS["signOfTheCross"]), "COME_HOLY_SPIRIT": esc(PRAYERS["comeHolySpirit"]),
         "OUR_FATHER": esc(PRAYERS["ourFather"]), "HAIL_MARY": esc(PRAYERS["hailMary"]), "GLORY_BE": esc(PRAYERS["gloryBe"]),
         "SAINTS_HEAD": NUMWORD[len(n["saints"])], "SAINTS": saints, "CANDLE": candle("candle"), "CLOSE_TEXT": scripture(n["closingVerse"]["text"]),
@@ -763,7 +770,7 @@ def page(n, mode):
         "FONTS": local_fonts("../") if mode == "site" else GOOGLE_FONTS,
         "SW": sw_register("../") if mode == "site" else "",
         "SHARE": json.dumps(share(n), ensure_ascii=False), "CAL": json.dumps(calendar_words(n), ensure_ascii=False),
-        "PRINT_HOW": printing[0], "PRINT_SIDE": printing[1],
+        "PRINT_HOW": printing[0], "PRINT_SIDE": printing[1], "PRINT_NAV": printing[2],
         "SAVE_BTN": SAVE_BTN if mode == "site" else "", "SLUG": json.dumps(slug if mode == "site" else ""),
     }
     vals.update(art_parts(n, mode))
@@ -795,20 +802,24 @@ STALE_PDFS = set()
 
 
 def print_link(n, mode):
-    """the "Print or download (PDF)" link: under How to pray, and in the desktop sidebar"""
+    """the "Print or download (PDF)" link: its own last section, the desktop sidebar, and its name in the section bar"""
     p = pdf_path(n)
     if not p:
-        return "", ""
+        return "", "", ""
     name = os.path.basename(p)
     href = name if mode == "site" else "%s/%s/%s" % (SITE_URL, n["slug"], name)
     kb = os.path.getsize(p) // 1024
     pages = len(re.findall(rb"/Type\s*/Page[^s]", open(p, "rb").read()))  # 3 to 5 (tools/print_pdf.py)
-    how = ('    <p class="printrow"><a class="printlink" href="%s" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false">'
-           '<use href="#i-printer"/></svg>Print or download (PDF)</a><span class="printmeta">%d pages, A4 · %d KB</span></p>' % (href, pages, kb))
+    sec = ('\n  <section class="printsec" aria-labelledby="printHead">\n    <h2 class="h2" id="printHead" tabindex="-1">Print or Download</h2>\n    <div class="printcard">\n'
+           '      <p>Prefer to pray from paper, or praying as a group? The PDF has the whole novena: all 9 days, with every prayer and reflection.</p>\n'
+           '      <a class="printlink" href="%s" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false">'
+           '<use href="#i-printer"/></svg>Print or download (PDF)</a>\n'
+           '      <p class="printmeta">%d pages, A4 · %d KB</p>\n    </div>\n  </section>\n' % (href, pages, kb))
+    nav = '    <li><a href="#printHead">Print</a></li>\n'
     # opens in a new tab: an installed (home-screen) app has no back button, so a PDF in the same view would trap the reader
     side = ('  <p class="side-pdf"><a class="printlink" href="%s" type="application/pdf" target="_blank" rel="noopener"><svg class="i" aria-hidden="true" focusable="false">'
             '<use href="#i-printer"/></svg>Print or download (PDF)</a></p>' % href)
-    return how, side
+    return sec, side, nav
 
 
 def share(n):
