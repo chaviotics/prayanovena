@@ -667,24 +667,25 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .daynum{font-size:52px}
 }
 /* every screen: the 5 steps have plain gold numbers, no rings, and the day's icon sits on its title's line (a long title
-   wraps under its own first letter). Print keeps its rings (Chav, Dec 30 2026) */
+   wraps under its own first letter). The shared prayers have no boxes, only a hairline between them. Print keeps its
+   rings and boxes (Chav, Dec 30 2026) */
 @media screen{
   .step .num{top:18px;width:auto;height:auto;border:0;border-radius:0;font-family:var(--display);font-size:1em;font-weight:700}
   .dayicon{float:left;height:calc(27px * var(--scale) * 1.15);margin-right:9px}
   .dayicon svg{font-size:calc(23px * var(--scale))}
   .daytitle{display:flow-root}
+  details.prayer{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;margin:0}
+  .label+details.prayer{border-top:0}
+  details.prayer summary{padding:10px 0;min-height:44px}
+  details.prayer .read{padding:0 0 14px}
 }
-/* phones: the steps also use the full width, and the shared prayers and the intention lose their outer box. Tablets and
-   up keep the indent and the boxes: their lines are already long. */
+/* phones: the steps also use the full width, and the intention loses its outer box. Tablets and up keep the indent and
+   that box: their lines are already long. */
 @media screen and (max-width:600px){
   .step{padding:24px 0 26px}
   .label{margin-bottom:14px;gap:.42em;align-items:baseline}
   .step .num{position:static;display:inline;flex:none}
   .intent{background:none;padding:0;margin-top:18px}
-  details.prayer{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;margin:0}
-  .label+details.prayer{border-top:0}
-  details.prayer summary{padding:10px 0;min-height:44px}
-  details.prayer .read{padding:0 0 14px}
 }
 @media (max-width:1023px){.today{padding-bottom:8px}.startrow{padding-top:8px}}
 @media (max-width:600px){.hero:has(>.heronote)+.layout .today{margin-top:12px}}
