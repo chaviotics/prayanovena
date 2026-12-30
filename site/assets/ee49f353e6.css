@@ -212,8 +212,6 @@ h1{font-family:var(--display);font-weight:700;color:var(--wine);font-size:clamp(
 /* ---- prayer steps ---- */
 .h2{display:flex;align-items:baseline;gap:10px;font-family:var(--display);font-weight:700;color:var(--wine);font-size:calc(27px * var(--scale));margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--gold)}
 .h2 .n{font-family:var(--body);font-size:12px;margin-left:auto}
-.wake{margin:-4px 0 14px;font-size:calc(15px * min(var(--scale),1.15))}
-.wake[aria-pressed="true"]{border-color:var(--gold);background:var(--wash)}
 .flow{font-size:calc(14.5px * var(--scale));color:var(--muted);margin:-6px 0 18px}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .step{position:relative;padding:18px 0 20px 46px;border-bottom:1px solid var(--rule)}
@@ -642,6 +640,25 @@ dialog.isheet::backdrop{background:rgb(8 10 16 / .5)}
 .sz-mode svg.i{width:20px;height:20px;fill:currentColor}
 .sizer .sz-mode[aria-pressed="true"]{background:var(--wine);color:var(--paper)}
 @media (max-width:340px){#sizer{right:8px;gap:6px;padding:6px}#sizer .sz-step{width:42px}#sizer .sz-mode{width:40px}}  /* folded phones, heavy zoom */
+/* keep the screen on (Chav, Dec 30 2026): a switch under text size and theme, and one question at the bottom of the first
+   prayer. Phones and tablets only (script: "keep the screen on"). Its words grow with the text up to 1.15x; A− and A+ stay
+   put, so they don't move under the finger that taps them */
+.sizer.haswake.open{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;row-gap:6px}
+.sizer .wkset{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;width:0;min-width:100%;height:auto;min-height:48px;padding:6px 4px 2px 6px;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;color:var(--ink);font-family:var(--body);font-size:calc(17px * var(--bs));line-height:1.25;text-align:left;text-wrap:balance}
+.sizer .wkset[hidden]{display:none}
+.wkset i{flex:none;position:relative;width:48px;height:28px;border:1.5px solid var(--rule-strong);border-radius:999px;background:var(--paper);transition:background .15s,border-color .15s}
+.wkset i::after{content:"";position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:var(--muted);transition:transform .15s,background .15s}
+.wkset[aria-checked="true"] i{background:var(--wine);border-color:var(--wine)}
+.wkset[aria-checked="true"] i::after{transform:translateX(20px);background:var(--paper)}
+.wkask{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border:1px solid var(--rule-strong);border-radius:16px;background:var(--sheet);box-shadow:0 8px 24px rgb(0 0 0 / .2);transition:transform .25s ease-out;animation:wkIn .25s ease-out}
+.wkask[hidden]{display:none}
+@keyframes wkIn{from{opacity:0}}
+.wkask p{flex:1;min-width:0;margin:0;font-size:calc(17px * var(--bs));line-height:1.25;text-wrap:balance}
+.wkask button{flex:none;min-width:54px;height:44px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--paper);color:var(--ink);font:600 17px/1 var(--body);cursor:pointer}
+.wkask #wkYes{border-color:transparent;background:var(--wine);color:var(--paper)}
+@media (max-width:600px){.wkask{bottom:calc(100px + env(safe-area-inset-bottom))}.quiet .wkask{transform:translateY(84px)}body:has(.wkask:not([hidden])) .toast{bottom:calc(184px + env(safe-area-inset-bottom))}}  /* above the 9 days, and down with them */
+@media (prefers-reduced-motion:reduce){.wkask,.wkset i,.wkset i::after{transition:none;animation:none}}
+@media print{.wkask{display:none}}
 .toast{position:fixed;z-index:21;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:calc(15px * min(var(--scale),1.15));width:max-content;max-width:calc(100vw - 32px);text-align:center;overflow-wrap:anywhere;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 /* share sheet: our own on every phone; "More apps" opens the phone's menu (or Open in Chrome inside Messenger's and Facebook's browsers on Android) */
@@ -848,7 +865,6 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .side-pdf{display:block;margin:14px 0 0}
   .toc .num{flex:none;width:18px;color:var(--gold-text);font-family:var(--display);font-size:calc(19px * min(var(--scale),1.15));font-weight:700}
   .toc a[aria-current] .num{color:var(--wine)}
-  .wake{margin:0 0 6px}
   /* short laptop screens: keep the whole sidebar in view */
   @media (max-height:820px){
     .today{padding:14px 16px 12px}

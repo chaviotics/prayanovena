@@ -767,17 +767,60 @@
   window.addEventListener("pageshow", refreshDay);
   setInterval(refreshDay, 60000);
 
-  /* keep the screen awake, only where the phone and page allow it */
-  var lock = null, want = false, wb = $("wakeBtn");
-  function paintWake(){ wb.setAttribute("aria-pressed", String(want)); $("wakeLabel").textContent = want ? "Screen stays on" : "Keep screen on while praying"; }
-  function acquire(){ navigator.wakeLock.request("screen").then(function(l){ lock = l; l.addEventListener("release", function(){ lock = null; }); })
-    .catch(function(){ want = false; paintWake(); wb.hidden = true; }); }
-  var allowed = true; try{ if (document.featurePolicy) allowed = document.featurePolicy.allowsFeature("screen-wake-lock"); }catch(e){}
-  if ("wakeLock" in navigator && allowed){
-    wb.hidden = false;
-    wb.addEventListener("click", function(){ want = !want; paintWake(); if (want) acquire(); else if (lock) lock.release(); });
-    document.addEventListener("visibilitychange", function(){ if (!document.hidden && want && !lock) acquire(); });
-  }
+  /* keep the screen on, on phones and tablets that allow it. Asked once, when the first prayer is on screen; the answer
+     covers every novena on this device ("novenas-awake": "yes", "no", or "asked" when the question was passed by, which
+     earns one more on a later visit) and can be changed in the text size panel. An iPhone allows it only after a tap on this
+     visit, so a saved "yes" is tried again at each tap. After 10 minutes with no touch the phone locks as usual, so a page
+     left open doesn't keep it lit all night. Home-screen apps on iPhones older than iOS 18.4 ignore it (WebKit bug 254545) */
+  (function(){
+    var WAKEKEY = "novenas-awake", IDLE = 600000, ask = $("wkAsk"), set = $("wkSet"), ios = /CPU (?:iPhone )?OS (\d+)_(\d+)/.exec(navigator.userAgent);
+    var allowed = "wakeLock" in navigator && !!window.matchMedia && matchMedia("(hover:none) and (pointer:coarse)").matches;
+    try{ if (document.featurePolicy) allowed = allowed && document.featurePolicy.allowsFeature("screen-wake-lock"); }catch(e){}
+    if (!allowed || (navigator.standalone && ios && (+ios[1] < 18 || (+ios[1] === 18 && +ios[2] < 4)))) return;
+    var answer = null, lock = null, busy = false, touched = Date.now(), over = false, before = null, shown = 0;
+    function read(){ try{ answer = localStorage.getItem(WAKEKEY) || answer; }catch(e){} return answer; }
+    function keep(v){ answer = v; try{ localStorage.setItem(WAKEKEY, v); }catch(e){} paint(); }
+    function paint(){ set.setAttribute("aria-checked", String(read() === "yes")); }
+    function on(told){
+      if (answer !== "yes" || lock || busy || document.hidden) return;
+      busy = true;
+      navigator.wakeLock.request("screen").then(function(l){
+        busy = false; lock = l; l.addEventListener("release", function(){ if (lock === l) lock = null; });
+        if (answer !== "yes") off();   /* switched off while it was being asked for */
+      }, function(){ busy = false; if (told) toast("Saved, but your phone isn\u2019t allowing it right now. Battery saver can cause that.", 5000); });
+    }
+    function off(){ if (lock){ lock.release(); lock = null; } }
+    function active(){ touched = Date.now(); }
+    function choose(yes){
+      keep(yes ? "yes" : "no"); active(); hide();
+      if (yes) on(true); else off();
+    }
+    function hide(){ over = true; ask.hidden = true; }
+    [["wkYes", true], ["wkNo", false]].forEach(function(b){ $(b[0]).addEventListener("click", function(){
+      toast(b[1] ? "Saved. Your screen will stay on." : "Okay. You can turn it on in settings, at the top.", 4500);
+      choose(b[1]); try{ $("prayHead").focus({preventScroll: true}); }catch(e){}
+    }); });
+    set.addEventListener("click", function(e){ e.stopPropagation(); choose(read() !== "yes"); });
+    /* the question comes and goes with the first prayer. Reading past it counts as passing it by; a quick skim doesn't */
+    function look(){
+      if (over) return;
+      var first = $("step-1").getBoundingClientRect(), past = first.bottom <= innerHeight * .3;
+      if (ask.hidden){
+        before = read(); if (!canStore || before === "yes" || before === "no") over = true;
+        else if (!past && first.top < innerHeight * .6){ ask.hidden = false; shown = Date.now(); }
+      } else if (past || first.top > innerHeight * .9){
+        ask.hidden = true;
+        if (past && Date.now() - shown > 2500){ over = true; if (read() === before) keep(before === "asked" ? "no" : "asked"); }   /* not if answered in another tab */
+      }
+    }
+    ["touchend", "click", "keydown"].forEach(function(t){ document.addEventListener(t, function(){ active(); on(); }, {passive: true}); });
+    window.addEventListener("scroll", function(){ active(); look(); }, {passive: true});
+    document.addEventListener("visibilitychange", function(){ if (!document.hidden){ paint(); if (answer === "yes" || answer === "no") hide(); active(); on(); } });
+    setInterval(function(){ if (lock && Date.now() - touched > IDLE) off(); }, 30000);
+    set.hidden = false; $("sizer").classList.add("haswake");
+    [$("sizeBtn"), $("sizer")].forEach(function(el){ el.setAttribute("aria-label", "Text size, theme and screen"); }); $("sizeBtn").title = "Text size, theme and screen";
+    paint(); on(); look();
+  })();
 
   /* a daily reminder in the person's own calendar, until Day 9 (Chav, 2026-12-24). One event that repeats daily, titled
      with the novena (or not, if they untick it: calendars get shared) but no day number, so it stays right after a missed day. Google Calendar opens from a link; Apple, Outlook and others
