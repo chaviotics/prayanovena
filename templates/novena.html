@@ -627,16 +627,20 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .today .cta{margin-top:10px}
   .daynum{font-size:52px}
 }
-/* phones: the 5 steps use the full width (layout B, Chav, Dec 30 2026). The number is a plain gold numeral in the heading,
-   the day's icon sits on its title's line (a long title wraps under its own first letter), and the shared prayers and the
-   intention lose their outer box. Tablets and up keep the circles and the indent: their lines are already long. */
-@media screen and (max-width:600px){
-  .step{padding:24px 0 26px}
-  .label{margin-bottom:14px;gap:.42em;align-items:baseline}
-  .step .num{position:static;display:inline;flex:none;width:auto;height:auto;border:0;border-radius:0;font-family:var(--display);font-size:1em;font-weight:700}
+/* every screen: the 5 steps have plain gold numbers, no rings, and the day's icon sits on its title's line (a long title
+   wraps under its own first letter). Print keeps its rings (Chav, Dec 30 2026) */
+@media screen{
+  .step .num{top:18px;width:auto;height:auto;border:0;border-radius:0;font-family:var(--display);font-size:1em;font-weight:700}
   .dayicon{float:left;height:calc(27px * var(--scale) * 1.15);margin-right:9px}
   .dayicon svg{font-size:calc(23px * var(--scale))}
   .daytitle{display:flow-root}
+}
+/* phones: the steps also use the full width, and the shared prayers and the intention lose their outer box. Tablets and
+   up keep the indent and the boxes: their lines are already long. */
+@media screen and (max-width:600px){
+  .step{padding:24px 0 26px}
+  .label{margin-bottom:14px;gap:.42em;align-items:baseline}
+  .step .num{position:static;display:inline;flex:none}
   .intent{background:none;padding:0;margin-top:18px}
   details.prayer{border:0;border-top:1px solid var(--rule);border-radius:0;background:none;margin:0}
   .label+details.prayer{border-top:0}
@@ -728,16 +732,15 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
   .startrow{gap:4px 10px}
   .startrow input{flex:1 1 130px}
   .toc{display:block;margin:20px 0 0}
-  .toc-h{margin:0 0 6px;padding:0 4px;font-size:calc(12px * min(var(--scale),1.15))}
+  .toc-h{margin:0 0 6px;padding:0 12px;font-size:calc(12px * min(var(--scale),1.15))}
   .toc ol,.toc ul{list-style:none;margin:0 0 16px;padding:0}
-  .toc a{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px 4px 4px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:calc(16.5px * min(var(--scale),1.15));line-height:1.25}
+  .toc a{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px 4px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:calc(16.5px * min(var(--scale),1.15));line-height:1.25}
   .toc a:hover{background:var(--wash)}
-  .toc a[aria-current]{color:var(--wine);font-weight:600;background:var(--wash)}
-  .toc ul a{padding-left:38px}
+  .toc a[aria-current]{color:var(--wine);font-weight:600;background:var(--wash);box-shadow:inset 3px 0 0 var(--gold)}  /* the fill alone is too faint to see */
   /* the PDF button sits right under the 9-day card, so it is in view without scrolling the sidebar */
   .side-pdf{display:block;margin:14px 0 0}
-  .toc .num{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-text);display:grid;place-items:center;font-size:12.5px;font-weight:600}
-  .toc a[aria-current] .num{background:var(--gold);color:var(--sheet)}
+  .toc .num{flex:none;width:18px;color:var(--gold-text);font-family:var(--display);font-size:calc(19px * min(var(--scale),1.15));font-weight:700}
+  .toc a[aria-current] .num{color:var(--wine)}
   .wake{margin:0 0 6px}
   /* short laptop screens: keep the whole sidebar in view */
   @media (max-height:820px){
