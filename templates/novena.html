@@ -720,13 +720,14 @@ dialog.sheet::backdrop{background:rgb(8 10 16 / .5)}
 }
 /* narrow screens or large text: the saint's story runs under the portrait instead of in a thin column */
 @media (max-width:480px){
-  .saint{grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:14px;row-gap:0;padding:14px}
+  .saint{grid-template-columns:76px minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:14px;row-gap:0;padding:14px}
   .saint>div{display:contents}
-  .saint .portrait{grid-column:1;grid-row:1 / span 4;width:76px;height:95px;border-radius:38px 38px 8px 8px}
-  .saint h3,.saint .meta,.saint .pat{grid-column:2}
+  .saint .portrait{grid-column:1;grid-row:1 / span 5;align-self:center;width:76px;height:95px;border-radius:38px 38px 8px 8px}
+  .saint h3,.saint .meta,.saint .pat{grid-column:2}  /* the 1fr rows above and below centre these beside the portrait, and a longer text centres the portrait */
+  .saint h3{grid-row:2}.saint .meta{grid-row:3}.saint .pat{grid-row:4}
   .saint .pat{margin-bottom:0}
-  .saint div p:last-of-type{grid-column:1 / -1;grid-row:5;margin-top:10px}
-  .saint .also{grid-column:1 / -1;grid-row:6;justify-self:start}
+  .saint div p:last-of-type{grid-column:1 / -1;grid-row:6;margin-top:10px}
+  .saint .also{grid-column:1 / -1;grid-row:7;justify-self:start}
 }
 
 /* ---- desktop: a prayer column with a sidebar ---- */
