@@ -78,6 +78,7 @@ Copy an example's shape. Field rules:
 | `kicker` | "9 days of …", up to 45 characters |
 | `card` | One sentence for the library card, up to 140 characters |
 | `description` | Meta description, up to 160 characters |
+| `searchTitle` | Optional: the title Google sees, up to 43 characters so " \| Pray a Novena" still fits; only when Search Console shows people search with other words than `title`. No single saint in it |
 | `ogDescription` | Link-preview description, under 125 characters: "9 days of prayer for …, through …" with short saint names |
 | `status` | `"draft"` (page builds, no library card) until the user approves, then `"published"`. `"held"` with `heldFor` ("a priest and a counselor"): made, but waiting for a reader, so its page is `/preview/<slug>/` and in no list |
 | `order` | Position on the library page |
