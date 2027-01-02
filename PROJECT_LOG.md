@@ -2,7 +2,7 @@
 
 **Pray a Novena** (formerly Catholic Novenas; tagline "Catholic novenas for every intention") is a library of 9-day Catholic novenas. Each novena has a phone prayer page (light and dark, day-by-day progress) and a printable A4 PDF (up to 5 pages, the whole text) made from the same text. New novenas are made from just an intention with the **novena-maker** skill.
 
-This file is the present state: read it at the start of a work session. Dated history is in `log/` (one file per month, newest `log/2026-12.md`); grep it when you need something specific. At the end of a session that changed something, add a 3 to 5 line entry to this month's log file, update `log/novenas.csv` or the rules here, and move finished items out of "Open items".
+This file is the present state: read it at the start of a work session. Dated history is in `log/` (one file per month, newest `log/2027-01.md`); grep it when you need something specific. At the end of a session that changed something, add a 3 to 5 line entry to this month's log file, update `log/novenas.csv` or the rules here, and move finished items out of "Open items".
 
 ## Where things live
 
